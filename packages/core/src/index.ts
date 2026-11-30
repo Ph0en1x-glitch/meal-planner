@@ -8,3 +8,4 @@ export { scoreRecipe } from "./scoring";
 export {
   generatePlan, replaceSlot, type PlanInput, type PlanResult, type PlanSlot, type PlanWarning,
 } from "./planner";
+export { validateCatalog, type CatalogIssue } from "./validate";

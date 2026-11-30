@@ -1,0 +1,20 @@
+[
+  {
+    "id": "r_egg_rice", "name": { "ru": "Рис с яйцом", "cs": "Rýže s vejcem", "en": "Egg fried rice" },
+    "steps": [
+      { "ru": "Сварить рис.", "cs": "Uvařit rýži.", "en": "Boil the rice." },
+      { "ru": "Добавить яйца.", "cs": "Přidat vejce.", "en": "Add the eggs." }
+    ],
+    "minutes": 20, "servings": 2, "ingredients": [{ "productId": "rice", "quantity": 200 }, { "productId": "egg", "quantity": 4 }],
+    "kidFriendly": true, "occasions": [], "cuisine": "international", "mealTypes": ["lunch", "dinner"]
+  },
+  {
+    "id": "r_rice_pudding", "name": { "ru": "Рисовая каша", "cs": "Rýžová kaše", "en": "Rice pudding" },
+    "steps": [
+      { "ru": "Варить рис в молоке.", "cs": "Vařit rýži v mléce.", "en": "Simmer rice in milk." },
+      { "ru": "Подавать тёплой.", "cs": "Podávat teplou.", "en": "Serve warm." }
+    ],
+    "minutes": 40, "servings": 2, "ingredients": [{ "productId": "rice", "quantity": 150 }, { "productId": "milk", "quantity": 500 }],
+    "kidFriendly": true, "occasions": ["kids_party"], "cuisine": "slavic", "mealTypes": ["breakfast", "dessert"]
+  }
+]

@@ -1,0 +1,95 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { afterAll, describe, expect, it } from "vitest";
+import { loadContent, validateContent } from "../src/load";
+
+const fixturesDir = fileURLToPath(new URL("./fixtures", import.meta.url));
+const tmp = mkdtempSync(join(tmpdir(), "content-"));
+afterAll(() => rmSync(tmp, { recursive: true, force: true }));
+
+const errors = (c: Parameters<typeof validateContent>[0]) => validateContent(c).filter((i) => i.level === "error");
+
+describe("loadContent", () => {
+  const c = loadContent(fixturesDir);
+
+  it("loads products, groups and recipes into a catalog", () => {
+    expect(c.products.map((p) => p.id)).toEqual(["milk", "egg", "rice"]);
+    expect(c.recipes.map((r) => r.id)).toEqual(["r_egg_rice", "r_rice_pudding"]);
+    expect(c.allergyGroups).toHaveLength(2);
+    expect(c.catalog.products.size).toBe(3);
+    expect(c.catalog.recipes).toHaveLength(2);
+  });
+
+  it("converts pcs macros from per 100 g to per 100 pieces", () => {
+    const egg = c.catalog.products.get("egg")!;
+    expect(egg.macros.protein).toBeCloseTo(13 * 60);
+    expect(egg.macros.kcal).toBeCloseTo(155 * 60);
+    expect(c.catalog.products.get("rice")!.macros.protein).toBe(7);
+    expect(egg.components).toEqual([]);
+  });
+
+  it("validates cleanly", () => {
+    expect(errors(c)).toEqual([]);
+  });
+
+  it("tolerates missing recipes/ and empty dirs", () => {
+    const dir = join(tmp, "empty");
+    mkdirSync(join(dir, "products"), { recursive: true });
+    writeFileSync(join(dir, "allergy-groups.json"), "[]");
+    const e = loadContent(dir);
+    expect(e.products).toEqual([]);
+    expect(e.recipes).toEqual([]);
+  });
+
+  it("names the file on invalid JSON or non-array top level", () => {
+    const bad = join(tmp, "bad");
+    mkdirSync(join(bad, "products"), { recursive: true });
+    writeFileSync(join(bad, "allergy-groups.json"), "[]");
+    writeFileSync(join(bad, "products", "broken.json"), "{ nope");
+    expect(() => loadContent(bad)).toThrow(/broken\.json/);
+    writeFileSync(join(bad, "products", "broken.json"), "{}");
+    expect(() => loadContent(bad)).toThrow(/broken\.json.*array/);
+  });
+});
+
+describe("validateContent", () => {
+  const c = loadContent(fixturesDir);
+  const r0 = c.recipes[0]!;
+  const p0 = c.products[0]!;
+  const codes = (x: Parameters<typeof validateContent>[0]) => validateContent(x).map((i) => i.code);
+
+  it("flags bad cuisine and meal types", () => {
+    expect(validateContent({ ...c, recipes: [{ ...r0, cuisine: "french" as any }] }))
+      .toContainEqual(expect.objectContaining({ code: "bad_cuisine" }));
+    expect(codes({ ...c, recipes: [{ ...r0, mealTypes: ["brunch" as any] }] })).toContain("bad_meal_type");
+    expect(codes({ ...c, recipes: [{ ...r0, mealTypes: [] }] })).toContain("bad_meal_type");
+  });
+
+  it("flags bad ids", () => {
+    expect(codes({ ...c, recipes: [{ ...r0, id: "egg_rice" }] })).toContain("bad_id");
+    const dev = { ...p0, id: "dev_milk" };
+    const withDev = { ...c, products: [dev], catalog: { ...c.catalog, products: new Map([["dev_milk", { ...c.catalog.products.get(p0.id)!, id: "dev_milk" }]]) } };
+    expect(validateContent(withDev)).toContainEqual(expect.objectContaining({ code: "bad_id", id: "dev_milk" }));
+    expect(codes({ ...c, products: [{ ...p0, id: "Bad-Id" }] })).toContain("bad_id");
+  });
+
+  it("flags duplicate product records", () => {
+    expect(codes({ ...c, products: [p0, p0] })).toContain("duplicate_id");
+  });
+
+  it("flags bad department and pcs without pieceGrams", () => {
+    expect(codes({ ...c, products: [{ ...p0, department: "other" as any }] })).toContain("bad_department");
+    const egg = c.products.find((p) => p.id === "egg")!;
+    const { pieceGrams: _drop, ...noGrams } = egg;
+    expect(codes({ ...c, products: [noGrams] })).toContain("pcs_without_piece_grams");
+  });
+
+  it("flags out-of-range minutes, servings and steps", () => {
+    const step = r0.steps[0]!;
+    for (const bad of [{ minutes: 4 }, { minutes: 481 }, { servings: 0 }, { servings: 13 }, { steps: Array(13).fill(step) }]) {
+      expect(codes({ ...c, recipes: [{ ...r0, ...bad }] }), JSON.stringify(Object.keys(bad))).toContain("bad_range");
+    }
+  });
+});

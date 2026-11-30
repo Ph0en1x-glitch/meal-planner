@@ -1,0 +1,4 @@
+[
+  { "id": "eggs", "name": { "ru": "Яйца", "cs": "Vejce", "en": "Eggs" }, "productIds": ["egg"] },
+  { "id": "milk", "name": { "ru": "Молоко", "cs": "Mléko", "en": "Milk" }, "productIds": ["milk"] }
+]
