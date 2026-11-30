@@ -248,18 +248,24 @@ export function generatePlan(input: PlanInput): PlanResult {
   const ctx = createContext(input);
   const occasionBySlot = new Map(input.occasions.map((o) => [o.slot, o.occasion]));
   const warnings: PlanWarning[] = [];
-  const chosen: ChosenSlot[] = [];
+  const bySlot = new Map<number, ChosenSlot>();
+  const used = new Set<RecipeId>();
+  const allSlots = Array.from({ length: input.profile.cooksPerWeek }, (_, i) => i);
+  // Occasion slots are filled first so a plain slot cannot take the only matching occasion recipe.
+  const fillOrder = [...allSlots.filter((i) => occasionBySlot.has(i)), ...allSlots.filter((i) => !occasionBySlot.has(i))];
 
-  for (let slot = 0; slot < input.profile.cooksPerWeek; slot++) {
-    const used = new Set(chosen.map((c) => c.recipe.id));
+  for (const slot of fillOrder) {
     const pick = pickForSlot(ctx, occasionBySlot.get(slot), used);
     if (!pick) {
       warnings.push("not_enough_recipes");
       continue;
     }
     if (pick.allowRecent) warnings.push("repeats_allowed");
-    chosen.push(pick);
+    bySlot.set(slot, pick);
+    used.add(pick.recipe.id);
   }
+  // Output stays dense and in slot order.
+  const chosen = allSlots.flatMap((i) => bySlot.get(i) ?? []);
 
   // The authoritative list also validates the pantry and products before swapping.
   shoppingFor(ctx, chosen.map((c) => c.recipe));

@@ -91,6 +91,16 @@ describe("generatePlan (rulings)", () => {
     expect(p.slots[1]).toMatchObject({ recipeId: "salmon_potato", occasion: "romantic_dinner" });
   });
 
+  it("fills occasion slots first, so a plain slot cannot take the only occasion recipe", () => {
+    // salmon_potato is the only romantic_dinner recipe and, as a favourite, the best plain pick too
+    const profile = { ...baseProfile(), favoriteRecipeIds: ["salmon_potato"] };
+    const p = generatePlan(input({ profile, occasions: [{ slot: 2, occasion: "romantic_dinner" }] }));
+    expect(p.slots).toHaveLength(3);
+    expect(p.warnings).not.toContain("not_enough_recipes");
+    expect(p.slots[2]).toMatchObject({ recipeId: "salmon_potato", occasion: "romantic_dinner" });
+    expect(p.slots.slice(0, 2).every((s) => s.occasion === undefined && s.recipeId !== "salmon_potato")).toBe(true);
+  });
+
   it("breaks ties within 0.25 by recipe id using rng, clamping rng() === 1", () => {
     const twin = (id: string) => recipe([["rice", 100]], { id });
     const tiny: Catalog = { ...catalog, recipes: [twin("b"), twin("a"), twin("c")] };
@@ -230,18 +240,17 @@ describe("replaceSlot (rulings)", () => {
   });
 
   it("keeps the slot's occasion and picks an eligible recipe for it", () => {
+    // a local catalog with a second romantic_dinner recipe, so there is an alternative
+    const romanticRice = recipe([["salmon", 200], ["rice", 150]], { id: "salmon_rice", occasions: ["romantic_dinner"] });
+    const cat: Catalog = { ...catalog, recipes: [...catalog.recipes, romanticRice] };
     const occasions = [{ slot: 1, occasion: "romantic_dinner" as const }];
-    const p = generatePlan(input({ occasions }));
-    const q = replaceSlot(input({ occasions }), p, 1);
-    const romantic = catalog.recipes.filter((r) => r.occasions.includes("romantic_dinner")).map((r) => r.id);
-    if (romantic.length > 1) {
-      expect(q.slots[1]!.recipeId).not.toBe(p.slots[1]!.recipeId);
-      expect(romantic).toContain(q.slots[1]!.recipeId);
-    } else {
-      expect(q.slots).toEqual(p.slots);
-      expect(q.warnings).toContain("not_enough_recipes");
-    }
+    const p = generatePlan(input({ catalog: cat, occasions }));
+    const q = replaceSlot(input({ catalog: cat, occasions }), p, 1);
+    expect(p.slots[1]!.occasion).toBe("romantic_dinner");
+    expect(q.slots[1]!.recipeId).not.toBe(p.slots[1]!.recipeId);
+    expect(["salmon_potato", "salmon_rice"]).toContain(q.slots[1]!.recipeId);
     expect(q.slots[1]!.occasion).toBe("romantic_dinner");
+    expect(q.warnings).not.toContain("not_enough_recipes");
   });
 
   it("returns slots, shopping and overBudget unchanged when nothing else fits", () => {
