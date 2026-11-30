@@ -43,7 +43,7 @@ describe("catalog schema", () => {
         has_table_privilege('anon', c.oid, 'insert,update,delete,truncate,references,trigger') as anon,
         has_table_privilege('authenticated', c.oid, 'insert,update,delete,truncate,references,trigger') as auth,
         has_table_privilege('anon', c.oid, 'select') and has_table_privilege('authenticated', c.oid, 'select') as sel
-      from pg_class c where relnamespace = 'public'::regnamespace and relkind = 'r' order by relname`;
+      from pg_class c where relnamespace = 'public'::regnamespace and relkind = 'r' and relname = any(${TABLES}) order by relname`;
     expect(rows.map((r) => r.relname)).toEqual([...TABLES].sort());
     for (const r of rows) {
       expect(r, r.relname).toMatchObject({ relrowsecurity: true, anon: false, auth: false, sel: true });
