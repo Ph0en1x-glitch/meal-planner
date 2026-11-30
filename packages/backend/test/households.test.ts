@@ -95,6 +95,7 @@ describe("households", () => {
     await expect(asUser(sql, u, (tx) => tx`insert into households default values`)).rejects.toThrow(/permission denied/);
     await expect(asUser(sql, u, (tx) => tx`delete from household_members`)).rejects.toThrow(/permission denied/);
     await expect(asUser(sql, u, (tx) => tx`update households set created_at = now()`)).rejects.toThrow(/permission denied/);
+    await expect(asUser(sql, u, (tx) => tx`update households set mode = 'family'`)).rejects.toThrow(/permission denied/);
     await expect(
       asUser(sql, u, (tx) => tx`update household_profile set household_id = gen_random_uuid()`),
     ).rejects.toThrow(/permission denied/);
@@ -119,5 +120,88 @@ describe("households", () => {
       expect(r, r.relname).toMatchObject({ rls: true, anon: false, ins_del: false });
       expect(r.any, r.relname).toBe(r.relname !== "household_invites");
     }
+  });
+
+  it("cannot update another household", async () => {
+    const a = await createUser(sql), b = await createUser(sql);
+    const hb = first(await asUser(sql, b, (tx) => tx`select id from households`)).id;
+    expect(await asUser(sql, a, (tx) => tx`update households set name = 'x' where id = ${hb} returning 1`)).toEqual([]);
+  });
+
+  it("does not let clients execute create_solo_household", async () => {
+    const u = await createUser(sql);
+    await expect(asUser(sql, u, (tx) => tx`select create_solo_household(${u})`)).rejects.toThrow(/permission denied/);
+  });
+
+  it("raises not_authenticated for an authenticated role without a subject", async () => {
+    for (const q of ["create_invite()", "accept_invite('ABCDEFGH')", "leave_household()"]) {
+      await expect(
+        sql.begin(async (tx) => {
+          await tx`select set_config('request.jwt.claims', ${JSON.stringify({ role: "authenticated" })}, true)`;
+          await tx.unsafe("set local role authenticated");
+          await tx.unsafe(`select ${q}`);
+        }),
+      ).rejects.toThrow("not_authenticated");
+    }
+  });
+
+  it("normalizes invite codes", async () => {
+    const owner = await createUser(sql), u = await createUser(sql);
+    const { create_invite: code } = first(await asUser(sql, owner, (tx) => tx`select create_invite()`));
+    const typed = ` ${String(code).toLowerCase()} `;
+    const { accept_invite: h } = first(await asUser(sql, u, (tx) => tx`select accept_invite(${typed})`));
+    expect(first(await asUser(sql, owner, (tx) => tx`select my_household_id() as h`)).h).toBe(h);
+  });
+
+  it("removes a deleted user's solo household and profile but keeps a family with other members", async () => {
+    const owner = await createUser(sql), joiner = await createUser(sql), solo = await createUser(sql);
+    const soloH = first(await asUser(sql, solo, (tx) => tx`select id from households`)).id;
+    const { create_invite: code } = first(await asUser(sql, owner, (tx) => tx`select create_invite()`));
+    const famH = first(await asUser(sql, joiner, (tx) => tx`select accept_invite(${code}) as h`)).h;
+    await sql`delete from auth.users where id = ${solo}`;
+    expect(await sql`select 1 from households where id = ${soloH}`).toEqual([]);
+    expect(await sql`select 1 from household_profile where household_id = ${soloH}`).toEqual([]);
+    await sql`delete from auth.users where id = ${joiner}`;
+    expect(await sql`select id from households where id = ${famH}`).toEqual([{ id: famH }]);
+    await sql`delete from auth.users where id = ${owner}`;
+    expect(await sql`select 1 from households where id = ${famH}`).toEqual([]);
+  });
+
+  it("a join racing with the last member leaving never strands the joiner", async () => {
+    const owner = await createUser(sql), joiner = await createUser(sql);
+    const { create_invite: code } = first(await asUser(sql, owner, (tx) => tx`select create_invite()`));
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    let held!: () => void;
+    const holding = new Promise<void>((r) => (held = r));
+    // A: the last member leaves and keeps the transaction open (household lock held).
+    const a = sql.begin(async (tx) => {
+      await tx`select set_config('request.jwt.claims', ${JSON.stringify({ sub: owner, role: "authenticated" })}, true)`;
+      await tx.unsafe("set local role authenticated");
+      await tx`select leave_household()`;
+      held();
+      await gate;
+    });
+    await holding;
+    // C: joins through the invite while A holds the lock.
+    const c = asUser(sql, joiner, (tx) => tx`select accept_invite(${code})`).then(
+      () => "joined",
+      (e: Error) => e.message,
+    );
+    for (let i = 0; i < 100; i++) {
+      const [w] = await sql`select count(*)::int as n from pg_stat_activity
+        where wait_event_type = 'Lock' and query like '%accept_invite%' and pid <> pg_backend_pid()`;
+      if (w!.n > 0) break;
+      await new Promise((r) => setTimeout(r, 20));
+    }
+    release();
+    await a;
+    const outcome = await c;
+    expect(["joined", "invite_not_found"]).toContain(outcome);
+    expect(await sql`select 1 from household_members where user_id = ${joiner}`).toHaveLength(1);
+    expect(await sql`select 1 from household_members where user_id = ${owner}`).toHaveLength(1);
+    expect(
+      await sql`select 1 from households h where not exists (select 1 from household_members m where m.household_id = h.id)`,
+    ).toEqual([]);
   });
 });

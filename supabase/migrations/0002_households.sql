@@ -61,25 +61,26 @@ revoke execute on function public.my_household_id() from public, anon;
 grant execute on function public.my_household_id() to authenticated;
 
 grant select on public.households, public.household_members, public.household_profile to authenticated;
-grant update (name, mode) on public.households to authenticated;
+grant update (name) on public.households to authenticated;
 grant update (adults, children, blocked_product_ids, blocked_group_ids, favorite_product_ids,
   disliked_product_ids, favorite_recipe_ids, store_ids, macro_preference, kid_mode,
   weekly_budget_czk, cooks_per_week) on public.household_profile to authenticated;
 
 create policy households_select on public.households for select to authenticated
-  using (id = public.my_household_id());
+  using (id = (select public.my_household_id()));
 create policy households_update on public.households for update to authenticated
-  using (id = public.my_household_id()) with check (id = public.my_household_id());
+  using (id = (select public.my_household_id())) with check (id = (select public.my_household_id()));
 create policy household_members_select on public.household_members for select to authenticated
-  using (household_id = public.my_household_id());
+  using (household_id = (select public.my_household_id()));
 create policy household_profile_select on public.household_profile for select to authenticated
-  using (household_id = public.my_household_id());
+  using (household_id = (select public.my_household_id()));
 create policy household_profile_update on public.household_profile for update to authenticated
-  using (household_id = public.my_household_id()) with check (household_id = public.my_household_id());
+  using (household_id = (select public.my_household_id()))
+  with check (household_id = (select public.my_household_id()));
 
 -- Creates a solo household with a default profile and puts the user in it.
 create function public.create_solo_household(p_user uuid) returns uuid
-language plpgsql security definer set search_path = ''
+language plpgsql security invoker set search_path = ''
 as $$
 declare h uuid;
 begin
@@ -90,6 +91,22 @@ begin
 end $$;
 
 revoke execute on function public.create_solo_household(uuid) from public, anon, authenticated;
+
+-- Drops a household once its last member is gone (leave, join elsewhere, user deletion).
+create function public.drop_empty_household() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  delete from public.households h
+    where h.id = old.household_id
+      and not exists (select 1 from public.household_members m where m.household_id = h.id);
+  return null;
+end $$;
+
+revoke execute on function public.drop_empty_household() from public, anon, authenticated;
+
+create trigger on_household_member_deleted after delete on public.household_members
+  for each row execute function public.drop_empty_household();
 
 create function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = ''
@@ -117,6 +134,7 @@ declare
 begin
   if uid is null then raise exception 'not_authenticated'; end if;
   h := public.my_household_id();
+  if h is null then raise exception 'no_household'; end if;
   loop
     bytes := extensions.gen_random_bytes(8);
     c := '';
@@ -137,20 +155,23 @@ language plpgsql security definer set search_path = ''
 as $$
 declare
   uid uuid := auth.uid();
+  v_code text := upper(btrim(p_code));
   old_h uuid;
   inv public.household_invites;
 begin
   if uid is null then raise exception 'not_authenticated'; end if;
   select household_id into old_h from public.household_members where user_id = uid for update;
-  select * into inv from public.household_invites where code = p_code;
+  select * into inv from public.household_invites where code = v_code;
+  if not found then raise exception 'invite_not_found'; end if;
+  -- Serialize with other joins/leaves on the same households (in id order to avoid deadlocks).
+  perform 1 from public.households where id in (old_h, inv.household_id) order by id for update;
+  -- The invite's household may have been dropped while we waited for the lock.
+  select * into inv from public.household_invites where code = v_code;
   if not found then raise exception 'invite_not_found'; end if;
   if inv.expires_at <= now() then raise exception 'invite_expired'; end if;
   if inv.household_id = old_h then return old_h; end if;
 
   delete from public.household_members where user_id = uid;
-  delete from public.households h
-    where h.id = old_h
-      and not exists (select 1 from public.household_members m where m.household_id = h.id);
   insert into public.household_members (household_id, user_id) values (inv.household_id, uid);
   update public.households set mode = 'family' where id = inv.household_id;
   return inv.household_id;
@@ -165,10 +186,8 @@ declare
 begin
   if uid is null then raise exception 'not_authenticated'; end if;
   select household_id into old_h from public.household_members where user_id = uid for update;
+  perform 1 from public.households where id = old_h for update;
   delete from public.household_members where user_id = uid;
-  delete from public.households h
-    where h.id = old_h
-      and not exists (select 1 from public.household_members m where m.household_id = h.id);
   return public.create_solo_household(uid);
 end $$;
 
@@ -181,3 +200,7 @@ begin
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;
 end $$;
+
+-- Users that existed before this migration get a solo household too (idempotent).
+select public.create_solo_household(u.id) from auth.users u
+  where not exists (select 1 from public.household_members m where m.user_id = u.id);
