@@ -28,14 +28,25 @@ function sumByProduct(entries: { productId: ProductId; quantity: number }[], pro
  * Cheapest multiset of packs whose total size >= target (integer units).
  * Tie: smaller surplus, then fewer packs. Costs are handled in integer cents.
  */
-function choosePacks(target: number, packs: Product["packs"]): ChosenPack[] {
+const MAX_DP_UNITS = 1_000_000;
+const EPS = 1e-9;
+const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
+function choosePacks(rawTarget: number, packs: Product["packs"]): ChosenPack[] {
   for (const p of packs) {
     if (!Number.isInteger(p.size) || p.size <= 0 || !Number.isFinite(p.priceCzk) || p.priceCzk < 0) {
       throw new Error(`Invalid pack option: ${JSON.stringify(p)}`);
     }
   }
-  const maxSize = Math.max(...packs.map((p) => p.size));
+  const g = packs.reduce((acc, p) => gcd(acc, p.size), 0);
+  const sizes = packs.map((p) => p.size / g);
+  const target = Math.ceil(rawTarget / g - EPS);
+  const maxSize = Math.max(...sizes);
   const limit = target + maxSize - 1;
+  if (limit > MAX_DP_UNITS) {
+    throw new Error(`Quantity too large to plan packs (${rawTarget} with pack sizes ${packs.map((p) => p.size).join("/")})`);
+  }
   const cents = packs.map((p) => Math.round(p.priceCzk * 100));
   const cost: number[] = new Array(limit + 1).fill(Infinity);
   const count: number[] = new Array(limit + 1).fill(Infinity);
@@ -43,7 +54,7 @@ function choosePacks(target: number, packs: Product["packs"]): ChosenPack[] {
   cost[0] = 0; count[0] = 0;
   for (let j = 1; j <= limit; j++) {
     packs.forEach((p, i) => {
-      const prev = j - p.size;
+      const prev = j - (sizes[i] as number);
       if (prev < 0 || cost[prev] === Infinity) return;
       const c = (cost[prev] as number) + (cents[i] as number);
       const n = (count[prev] as number) + 1;
@@ -59,7 +70,7 @@ function choosePacks(target: number, packs: Product["packs"]): ChosenPack[] {
     if (best < 0 || (cost[j] as number) < (cost[best] as number)) best = j;
   }
   const counts = new Map<number, number>();
-  for (let j = best; j > 0; j -= (packs[via[j] as number] as { size: number }).size) {
+  for (let j = best; j > 0; j -= sizes[via[j] as number] as number) {
     const i = via[j] as number;
     counts.set(i, (counts.get(i) ?? 0) + 1);
   }
@@ -81,30 +92,30 @@ export function buildShoppingList(
   for (const [id, total] of need) {
     const product = products.get(id) as Product;
     const pantryQty = have.get(id) ?? 0;
-    const needed = round1(total - pantryQty);
-    if (needed <= 0) {
+    const needed = total - pantryQty;
+    if (needed <= EPS) {
       leftover.set(id, Math.max(0, pantryQty - total));
       continue;
     }
     leftover.set(id, 0);
-    const base = { productId: id, department: product.department, needed, checked: false };
+    const base = { productId: id, department: product.department, needed: round1(needed), checked: false };
     if (product.packs.length === 0) {
       missing = true;
       items.push({ ...base, packs: [], costCzk: 0 });
       continue;
     }
-    const packs = choosePacks(Math.ceil(needed), product.packs);
+    const packs = choosePacks(needed, product.packs);
     const bought = packs.reduce((s, p) => s + p.size * p.count, 0);
     const costCzk = round2(packs.reduce((s, p) => s + p.priceCzk * p.count, 0));
     leftover.set(id, bought - needed);
     items.push({ ...base, packs, costCzk });
   }
 
-  items.sort((a, b) => a.department.localeCompare(b.department) || a.productId.localeCompare(b.productId));
+  items.sort((a, b) => cmp(a.department, b.department) || cmp(a.productId, b.productId));
   const leftovers = [...leftover.entries()]
     .map(([productId, q]) => ({ productId, quantity: round1(q) }))
     .filter((l) => l.quantity > 0)
-    .sort((a, b) => a.productId.localeCompare(b.productId));
+    .sort((a, b) => cmp(a.productId, b.productId));
   return {
     items,
     totalCzk: round2(items.reduce((s, i) => s + i.costCzk, 0)),

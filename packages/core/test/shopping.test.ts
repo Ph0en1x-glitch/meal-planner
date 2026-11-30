@@ -91,4 +91,25 @@ describe("buildShoppingList", () => {
     expect(() => buildShoppingList([{ productId: "rice", quantity: NaN }], [], catalog.products)).toThrow();
     expect(() => buildShoppingList([], [{ productId: "rice", quantity: Infinity }], catalog.products)).toThrow();
   });
+
+  it("does not drop a sub-0.05 shortfall to rounding", () => {
+    const c = withProducts(catalog, [prod("h", [], [{ size: 100, priceCzk: 10 }, { size: 300, priceCzk: 25 }])]);
+    const r = buildShoppingList([{ productId: "h", quantity: 100.04 }], [], c.products);
+    expect(r.items[0]?.packs).toEqual([{ size: 100, count: 2, priceCzk: 10 }]);
+    expect(r.leftovers).toContainEqual({ productId: "h", quantity: 100 });
+    const r2 = buildShoppingList([{ productId: "h", quantity: 100.04 }], [{ productId: "h", quantity: 100 }], c.products);
+    expect(r2.items[0]?.packs).toEqual([{ size: 100, count: 1, priceCzk: 10 }]);
+  });
+
+  it("reduces by gcd of pack sizes", () => {
+    const r = buildShoppingList([{ productId: "milk", quantity: 4500 }], [], catalog.products);
+    expect(r.items[0]?.packs).toEqual([
+      { size: 1000, count: 4, priceCzk: 25 }, { size: 500, count: 1, priceCzk: 16 },
+    ]);
+    expect(r.totalCzk).toBe(116);
+  });
+
+  it("throws cleanly on absurdly large quantities", () => {
+    expect(() => buildShoppingList([{ productId: "milk", quantity: 1e9 }], [], catalog.products)).toThrow(/too large/);
+  });
 });
