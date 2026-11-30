@@ -11,8 +11,8 @@ const fnDir = join(ROOT, "supabase/functions/plan");
 const metadata = { entrypoint_path: "index.ts", name: "plan", verify_jwt: true };
 const form = new FormData();
 form.append("metadata", new Blob([JSON.stringify(metadata)], { type: "application/json" }));
-for (const name of ["index.ts", "backend.js"]) {
-  form.append("file", new Blob([readFileSync(join(fnDir, name))], { type: "application/typescript" }), name);
+for (const [name, type] of [["index.ts", "application/typescript"], ["backend.js", "application/javascript"]]) {
+  form.append("file", new Blob([readFileSync(join(fnDir, name))], { type }), name);
 }
 
 const { status, body } = await api(`/projects/${REF}/functions/deploy?slug=plan`, { method: "POST", body: form });

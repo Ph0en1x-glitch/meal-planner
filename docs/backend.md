@@ -36,7 +36,14 @@ No Supabase CLI, Docker or Deno is needed.
 
 Migration tracking lives in `app_private.schema_migrations(name text primary key, applied_at timestamptz)`.
 A failed migration rolls back with its tracking row and the script exits 1 with the API's response
-body. Fix the migration file; never hand-edit the remote database.
+body (after a best-effort `rollback;` request). Fix the migration file; never hand-edit the remote database.
+
+Observed behaviour of the query endpoint (probed 2026-11-30): `begin; create temp table _probe(x int); select 1/0; commit;`
+returned HTTP 400 `{"message":"Failed to run sql query: ERROR:  22012: division by zero\n"}`; the next
+requests (`select count(*) from pg_class where relname = '_probe'` → 0, `select 1` → 1) returned 201 normally,
+and `pg_backend_pid()` differed between consecutive requests. So each request runs on a fresh connection, a
+failed batch leaves no open aborted transaction, and nothing from it persists (also checked with a regular
+`public` table created inside a failing batch: absent afterwards).
 
 ## Credentials
 
@@ -65,7 +72,15 @@ header `apikey` and body `{}` (anonymous sign-up, returns `access_token`), and
 ## The `plan` function
 
 `supabase/functions/plan/index.ts` connects with `postgres(Deno.env.get("SUPABASE_DB_URL"), { prepare: false, max: 1 })`
-(Supabase injects `SUPABASE_DB_URL`) and serves `handleRequest`. The gateway verifies the JWT
+and serves `handleRequest`; it throws at start-up with a clear message if the variable is missing.
+
+Connection model: Supabase injects `SUPABASE_DB_URL` into edge functions. Whether it is the direct
+connection (port 5432) or a pooler URL is **unverified** here (the Supabase docs were not reachable from
+this environment, and the value is never printed). Each isolate creates one client with `max: 1`, so
+concurrent isolates each hold one connection; `prepare: false` keeps it compatible with a
+transaction-mode pooler. If load grows, revisit: if the injected URL is direct, set a custom function
+secret with the transaction pooler URL (port 6543) and read that instead, so many isolates cannot
+exhaust direct connections. The gateway verifies the JWT
 (`verify_jwt: true`); the handler reads its claims and runs each request in one transaction as role
 `authenticated` with `request.jwt.claims` set, so row-level security applies.
 

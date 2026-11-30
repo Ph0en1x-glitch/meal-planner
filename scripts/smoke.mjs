@@ -16,12 +16,28 @@ const signup = await fetch(`${PROJECT_URL}/auth/v1/signup`, {
 });
 const session = await signup.json().catch(() => ({}));
 console.log(`signup (anonymous): HTTP ${signup.status}`);
+const userId = session.user?.id;
+
+/** Best effort: remove the throwaway user (its household and plans cascade). */
+async function cleanup() {
+  if (!userId || process.argv.includes("--keep-user")) return;
+  try {
+    await runSql(`delete from auth.users where id = '${String(userId).replace(/[^0-9a-f-]/gi, "")}' and is_anonymous`);
+    console.log("cleanup: anonymous smoke user deleted");
+  } catch (e) {
+    console.warn(`cleanup failed: ${e.message}`);
+  }
+}
+
 if (signup.status !== 200 || typeof session.access_token !== "string") {
   // Print only error fields: a successful body would contain tokens.
-  console.error(`smoke: anonymous sign-up failed: ${session.error_code ?? session.code ?? ""} ${session.msg ?? session.message ?? ""}`);
+  const detail = `${session.error_code ?? session.code ?? ""} ${session.msg ?? session.message ?? ""}`.trim();
+  console.error(signup.status === 200
+    ? "smoke: sign-up returned 200 but no access_token"
+    : `smoke: anonymous sign-up failed (HTTP ${signup.status})${detail ? `: ${detail}` : ""}`);
+  await cleanup();
   process.exit(1);
 }
-const userId = session.user?.id;
 
 async function plan(payload) {
   const res = await fetch(`${PROJECT_URL}/functions/v1/plan`, {
@@ -54,15 +70,7 @@ try {
     console.log(`replace slot 0: ${changed ? `${gen.plan.slots[0].recipeId} -> ${rep.plan.slots[0].recipeId}` : noMore ? "unchanged (not_enough_recipes)" : "NOT changed"}`);
   }
 } finally {
-  // Best effort: remove the throwaway user (its household and plans cascade).
-  if (userId && !process.argv.includes("--keep-user")) {
-    try {
-      await runSql(`delete from auth.users where id = '${String(userId).replace(/[^0-9a-f-]/gi, "")}' and is_anonymous`);
-      console.log("cleanup: anonymous smoke user deleted");
-    } catch (e) {
-      console.warn(`cleanup failed: ${e.message}`);
-    }
-  }
+  await cleanup();
 }
 console.log(ok ? "SMOKE OK" : "SMOKE FAILED");
 process.exit(ok ? 0 : 1);

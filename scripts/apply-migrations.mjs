@@ -23,7 +23,15 @@ console.log(`project ${REF}: ${files.length} migrations, ${applied.size} already
 for (const name of pending) {
   if (!/^[\w.-]+\.sql$/.test(name)) throw new Error(`unsafe migration file name: ${name}`);
   const body = readFileSync(join(dir, name), "utf8");
-  await runSql(`begin;\n${body}\n;\ninsert into app_private.schema_migrations(name) values ('${name}');\ncommit;`);
+  try {
+    await runSql(`begin;\n${body}\n;\ninsert into app_private.schema_migrations(name) values ('${name}');\ncommit;`);
+  } catch (e) {
+    console.error(`FAILED ${name}\n${e.message}`);
+    // The endpoint uses a fresh connection per request, so the failed batch is already rolled back;
+    // this is a defensive no-op in case a session were ever reused.
+    await runSql("rollback;").catch((r) => console.error(`(best-effort rollback failed: ${r.message})`));
+    process.exit(1);
+  }
   console.log(`applied ${name}`);
 }
 

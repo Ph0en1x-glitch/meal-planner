@@ -2,6 +2,9 @@
 import postgres from "npm:postgres@3.4.5";
 import { handleRequest } from "./backend.js";
 
-const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { prepare: false, max: 1 });
+// One client per isolate; max 1 connection; prepare: false so a transaction-mode pooler URL also works.
+const dbUrl = Deno.env.get("SUPABASE_DB_URL");
+if (!dbUrl) throw new Error("plan: SUPABASE_DB_URL is not set (Supabase injects it into edge functions)");
+const sql = postgres(dbUrl, { prepare: false, max: 1 });
 
 Deno.serve((req) => handleRequest(req, { sql, now: () => new Date(), rng: Math.random }));
