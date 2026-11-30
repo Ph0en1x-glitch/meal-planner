@@ -113,14 +113,43 @@ describe("plans, shopping list, pantry", () => {
   });
 
   it("has RLS on and minimal privileges for the plan tables", async () => {
-    const rows = await sql<{ relname: string; rls: boolean; anon: boolean; bad: boolean; all4: boolean }[]>`
-      select relname, relrowsecurity as rls,
-        has_table_privilege('anon', c.oid, 'select,insert,update,delete,truncate,references,trigger') as anon,
-        has_table_privilege('authenticated', c.oid, 'truncate,references,trigger') as bad,
-        has_table_privilege('authenticated', c.oid, 'select,insert,delete') as all4
-      from pg_class c where relnamespace = 'public'::regnamespace and relkind = 'r'
-        and relname in ('plans','plan_slots','shopping_list_items','pantry_items') order by relname`;
-    expect(rows.map((r) => r.relname)).toEqual(["pantry_items", "plan_slots", "plans", "shopping_list_items"]);
-    for (const r of rows) expect(r, r.relname).toMatchObject({ rls: true, anon: false, bad: false, all4: true });
+    const privs = ["select", "insert", "update", "delete", "truncate", "references", "trigger"] as const;
+    const granted = { select: true, insert: true, update: false, delete: true, truncate: false, references: false, trigger: false };
+    const tables = ["pantry_items", "plan_slots", "plans", "shopping_list_items"];
+    for (const t of tables) {
+      const [r] = await sql<{ rls: boolean }[]>`select relrowsecurity as rls from pg_class where oid = ${`public.${t}`}::regclass`;
+      expect(r!.rls, t).toBe(true);
+      for (const p of privs) {
+        const [g] = await sql<{ anon: boolean; auth: boolean }[]>`select
+          has_table_privilege('anon', ${`public.${t}`}, ${p}) as anon,
+          has_table_privilege('authenticated', ${`public.${t}`}, ${p}) as auth`;
+        // Table-level only: updates are column grants (checked/quantity/...), never a table-level update.
+        expect(g, `${t} ${p}`).toEqual({ anon: false, auth: granted[p] });
+      }
+    }
+  });
+
+  it("grants no client privileges on the shopping list id sequence", async () => {
+    for (const role of ["anon", "authenticated"]) {
+      for (const p of ["usage", "select", "update"]) {
+        const [g] = await sql<{ ok: boolean }[]>`
+          select has_sequence_privilege(${role}, 'public.shopping_list_items_id_seq', ${p}) as ok`;
+        expect(g!.ok, `${role} ${p}`).toBe(false);
+      }
+    }
+  });
+
+  it("indexes the foreign keys used by deletes and lookups", async () => {
+    const rows = await sql<{ tbl: string; cols: string }[]>`
+      select i.indrelid::regclass::text as tbl,
+        (select string_agg(a.attname, ',' order by k.n) from unnest(i.indkey) with ordinality k(attnum, n)
+          join pg_attribute a on a.attrelid = i.indrelid and a.attnum = k.attnum) as cols
+      from pg_index i where i.indrelid in ('public.plan_slots'::regclass, 'public.shopping_list_items'::regclass,
+        'public.pantry_items'::regclass, 'public.invite_attempts'::regclass)`;
+    const leading = rows.map((r) => `${r.tbl}(${r.cols.split(",")[0]})`);
+    for (const want of ["plan_slots(recipe_id)", "shopping_list_items(product_id)", "shopping_list_items(household_id)",
+      "pantry_items(product_id)", "invite_attempts(user_id)"]) {
+      expect(leading).toContain(want);
+    }
   });
 });

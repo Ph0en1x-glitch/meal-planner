@@ -5,6 +5,18 @@ const sql = db();
 const first = (rows: readonly Record<string, any>[]) => rows[0]!;
 afterAll(() => sql.end());
 
+type Accept = { status: "joined"; household_id: string } | { status: "invite_not_found" | "invite_expired" };
+/** accept_invite returns a status object; failures are statuses (not raised) so the throttle row persists. */
+const accept = async (user: string, code: string): Promise<Accept> =>
+  first(await asUser(sql, user, (tx) => tx`select accept_invite(${code}) as r`)).r;
+const joined = async (user: string, code: string): Promise<string> => {
+  const r = await accept(user, code);
+  if (r.status !== "joined") throw new Error(r.status);
+  return r.household_id;
+};
+const invite = async (user: string): Promise<string> =>
+  first(await asUser(sql, user, (tx) => tx`select create_invite()`)).create_invite;
+
 describe("households", () => {
   it("creates a solo household with default profile on signup (also anonymous)", async () => {
     for (const isAnonymous of [false, true]) {
@@ -35,7 +47,7 @@ describe("households", () => {
     const { id: oldH } = first(await asUser(sql, joiner, (tx) => tx`select id from households`));
     const { create_invite: code } = first(await asUser(sql, owner, (tx) => tx`select create_invite()`));
     expect(code).toMatch(/^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{8}$/);
-    const { accept_invite: famH } = first(await asUser(sql, joiner, (tx) => tx`select accept_invite(${code})`));
+    const famH = await joined(joiner, code);
     expect(await sql`select 1 from households where id = ${oldH}`).toEqual([]);
     expect(await sql`select 1 from household_profile where household_id = ${oldH}`).toEqual([]);
     expect(await asUser(sql, joiner, (tx) => tx`select id, mode from households`)).toEqual([{ id: famH, mode: "family" }]);
@@ -46,25 +58,24 @@ describe("households", () => {
     const owner = await createUser(sql);
     const { create_invite: code } = first(await asUser(sql, owner, (tx) => tx`select create_invite()`));
     const { my_household_id: h } = first(await asUser(sql, owner, (tx) => tx`select my_household_id()`));
-    const { accept_invite: r } = first(await asUser(sql, owner, (tx) => tx`select accept_invite(${code})`));
-    expect(r).toBe(h);
+    expect(await accept(owner, code)).toEqual({ status: "joined", household_id: h });
     expect(await asUser(sql, owner, (tx) => tx`select mode from households`)).toEqual([{ mode: "solo" }]);
   });
 
   it("rejects unknown and expired invites without changing membership", async () => {
     const owner = await createUser(sql), u = await createUser(sql);
     const before = await asUser(sql, u, (tx) => tx`select my_household_id() as h`);
-    await expect(asUser(sql, u, (tx) => tx`select accept_invite('ZZZZZZZZ')`)).rejects.toThrow("invite_not_found");
+    expect(await accept(u, "ZZZZZZZZ")).toEqual({ status: "invite_not_found" });
     const { create_invite: code } = first(await asUser(sql, owner, (tx) => tx`select create_invite()`));
     await sql`update household_invites set expires_at = now() - interval '1 second' where code = ${code}`;
-    await expect(asUser(sql, u, (tx) => tx`select accept_invite(${code})`)).rejects.toThrow("invite_expired");
+    expect(await accept(u, code)).toEqual({ status: "invite_expired" });
     expect(await asUser(sql, u, (tx) => tx`select my_household_id() as h`)).toEqual(before);
   });
 
   it("leave_household puts the user in a new solo household", async () => {
     const owner = await createUser(sql), joiner = await createUser(sql);
     const { create_invite: code } = first(await asUser(sql, owner, (tx) => tx`select create_invite()`));
-    const { accept_invite: famH } = first(await asUser(sql, joiner, (tx) => tx`select accept_invite(${code})`));
+    const famH = await joined(joiner, code);
     const { leave_household: newH } = first(await asUser(sql, joiner, (tx) => tx`select leave_household()`));
     expect(newH).not.toBe(famH);
     expect(await asUser(sql, joiner, (tx) => tx`select id, mode from households`)).toEqual([{ id: newH, mode: "solo" }]);
@@ -134,7 +145,7 @@ describe("households", () => {
   });
 
   it("raises not_authenticated for an authenticated role without a subject", async () => {
-    for (const q of ["create_invite()", "accept_invite('ABCDEFGH')", "leave_household()"]) {
+    for (const q of ["create_invite()", "accept_invite('ABCDEFGH')", "leave_household()", "revoke_invites()"]) {
       await expect(
         sql.begin(async (tx) => {
           await tx`select set_config('request.jwt.claims', ${JSON.stringify({ role: "authenticated" })}, true)`;
@@ -149,7 +160,7 @@ describe("households", () => {
     const owner = await createUser(sql), u = await createUser(sql);
     const { create_invite: code } = first(await asUser(sql, owner, (tx) => tx`select create_invite()`));
     const typed = ` ${String(code).toLowerCase()} `;
-    const { accept_invite: h } = first(await asUser(sql, u, (tx) => tx`select accept_invite(${typed})`));
+    const h = await joined(u, typed);
     expect(first(await asUser(sql, owner, (tx) => tx`select my_household_id() as h`)).h).toBe(h);
   });
 
@@ -157,7 +168,7 @@ describe("households", () => {
     const owner = await createUser(sql), joiner = await createUser(sql), solo = await createUser(sql);
     const soloH = first(await asUser(sql, solo, (tx) => tx`select id from households`)).id;
     const { create_invite: code } = first(await asUser(sql, owner, (tx) => tx`select create_invite()`));
-    const famH = first(await asUser(sql, joiner, (tx) => tx`select accept_invite(${code}) as h`)).h;
+    const famH = await joined(joiner, code);
     await sql`delete from auth.users where id = ${solo}`;
     expect(await sql`select 1 from households where id = ${soloH}`).toEqual([]);
     expect(await sql`select 1 from household_profile where household_id = ${soloH}`).toEqual([]);
@@ -174,10 +185,7 @@ describe("households", () => {
     let outcome: string;
     try {
       // C joins through the invite while A holds the household lock.
-      const c = asUser(sql, joiner, (tx) => tx`select accept_invite(${code})`).then(
-        () => "joined",
-        (e: Error) => e.message,
-      );
+      const c = accept(joiner, code).then((r) => r.status, (e: Error) => e.message);
       await waitBlocked("accept_invite");
       held.release();
       await held.done;
@@ -194,7 +202,7 @@ describe("households", () => {
   it("a user deletion racing with a leave never leaves an empty household", async () => {
     const owner = await createUser(sql), joiner = await createUser(sql);
     const { create_invite: code } = first(await asUser(sql, owner, (tx) => tx`select create_invite()`));
-    const famH = first(await asUser(sql, joiner, (tx) => tx`select accept_invite(${code}) as h`)).h;
+    const famH = await joined(joiner, code);
     const held = await holdLeave(owner);
     try {
       const d = sql`delete from auth.users where id = ${joiner}`.then(() => "deleted");
@@ -207,6 +215,90 @@ describe("households", () => {
     }
     expect(await sql`select 1 from households where id = ${famH}`).toEqual([]);
     expect(await emptyHouseholds()).toEqual([]);
+  });
+
+  it("requires a full account to create or accept invites", async () => {
+    const owner = await createUser(sql), anon = await createUser(sql, { isAnonymous: true });
+    const code = await invite(owner);
+    await expect(asUser(sql, anon, (tx) => tx`select create_invite()`, { isAnonymous: true })).rejects.toThrow(
+      "account_required",
+    );
+    await expect(asUser(sql, anon, (tx) => tx`select accept_invite(${code})`, { isAnonymous: true })).rejects.toThrow(
+      "account_required",
+    );
+    expect(await sql`select count(*)::int as n from household_members where household_id = (
+      select household_id from household_members where user_id = ${owner})`).toEqual([{ n: 1 }]);
+  });
+
+  it("records failed invite attempts and blocks after 10 in an hour, even for a valid code", async () => {
+    const owner = await createUser(sql), u = await createUser(sql);
+    const code = await invite(owner);
+    const expired = await invite(owner);
+    await sql`update household_invites set expires_at = now() - interval '1 second' where code = ${expired}`;
+    for (let i = 0; i < 9; i++) expect(await accept(u, `ZZZZZZZ${i}`)).toEqual({ status: "invite_not_found" });
+    expect(await accept(u, expired)).toEqual({ status: "invite_expired" });
+    expect(await sql`select count(*)::int as n from invite_attempts where user_id = ${u}`).toEqual([{ n: 10 }]);
+    await expect(accept(u, code)).rejects.toThrow("too_many_attempts");
+    expect(await sql`select 1 from household_members m join household_invites i using (household_id)
+      where m.user_id = ${u} and i.code = ${code}`).toEqual([]);
+  });
+
+  it("does not count failed attempts older than an hour", async () => {
+    const owner = await createUser(sql), u = await createUser(sql);
+    const code = await invite(owner);
+    await sql`insert into invite_attempts (user_id, at)
+      select ${u}, now() - interval '61 minutes' from generate_series(1, 10)`;
+    await sql`insert into invite_attempts (user_id) select ${u} from generate_series(1, 9)`;
+    expect((await accept(u, code)).status).toBe("joined");
+  });
+
+  it("does not count successful accepts as failed attempts", async () => {
+    const owner = await createUser(sql), u = await createUser(sql);
+    const code = await invite(owner);
+    await joined(u, code);
+    expect(await sql`select count(*)::int as n from invite_attempts where user_id = ${u}`).toEqual([{ n: 0 }]);
+  });
+
+  it("revoke_invites deletes the household's invites so their codes stop working", async () => {
+    const owner = await createUser(sql), other = await createUser(sql), u = await createUser(sql);
+    const [c1, c2] = [await invite(owner), await invite(owner)];
+    const keep = await invite(other);
+    expect(first(await asUser(sql, owner, (tx) => tx`select revoke_invites() as n`)).n).toBe(2);
+    expect(await accept(u, c1)).toEqual({ status: "invite_not_found" });
+    expect(await accept(u, c2)).toEqual({ status: "invite_not_found" });
+    expect(await sql`select 1 from household_invites where code = ${keep}`).toHaveLength(1);
+    expect(first(await asUser(sql, owner, (tx) => tx`select revoke_invites() as n`)).n).toBe(0);
+  });
+
+  it("locks down revoke_invites and invite_attempts", async () => {
+    const u = await createUser(sql);
+    await expect(asUser(sql, null, (tx) => tx`select revoke_invites()`)).rejects.toThrow(/permission denied/);
+    await expect(asUser(sql, u, (tx) => tx`select * from invite_attempts`)).rejects.toThrow(/permission denied/);
+    await expect(asUser(sql, u, (tx) => tx`delete from invite_attempts`)).rejects.toThrow(/permission denied/);
+    const [f] = await sql<{ definer: boolean; config: string[]; pub: boolean; anon: boolean; auth: boolean }[]>`
+      select prosecdef as definer, proconfig as config,
+        has_function_privilege('public', p.oid, 'execute') as pub,
+        has_function_privilege('anon', p.oid, 'execute') as anon,
+        has_function_privilege('authenticated', p.oid, 'execute') as auth
+      from pg_proc p where oid = 'public.revoke_invites()'::regprocedure`;
+    expect(f).toEqual({ definer: true, config: ['search_path=""'], pub: false, anon: false, auth: true });
+    const [t] = await sql<{ rls: boolean; anon: boolean; auth: boolean }[]>`
+      select relrowsecurity as rls,
+        has_table_privilege('anon', c.oid, 'select,insert,update,delete,truncate,references,trigger') as anon,
+        has_table_privilege('authenticated', c.oid, 'select,insert,update,delete,truncate,references,trigger') as auth
+      from pg_class c where oid = 'public.invite_attempts'::regclass`;
+    expect(t).toEqual({ rls: true, anon: false, auth: false });
+  });
+
+  it("keeps a deleted creator's invites with created_by set to null", async () => {
+    const owner = await createUser(sql), joiner = await createUser(sql);
+    await joined(joiner, await invite(owner));
+    const code = await invite(joiner);
+    await sql`delete from auth.users where id = ${joiner}`;
+    expect(await sql`select created_by from household_invites where code = ${code}`).toEqual([{ created_by: null }]);
+    await expect(sql`update household_invites set created_by = gen_random_uuid() where code = ${code}`).rejects.toThrow(
+      /household_invites_created_by_fkey/,
+    );
   });
 });
 

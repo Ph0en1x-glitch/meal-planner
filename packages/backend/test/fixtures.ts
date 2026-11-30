@@ -16,8 +16,9 @@ export async function familyWithPlan(sql: Sql) {
 
   const owner = await createUser(sql), joiner = await createUser(sql);
   const [inv] = await asUser(sql, owner, (tx) => tx<{ create_invite: string }[]>`select create_invite()`);
-  const [acc] = await asUser(sql, joiner, (tx) => tx<{ accept_invite: string }[]>`select accept_invite(${inv!.create_invite})`);
-  const householdId = acc!.accept_invite;
+  const [acc] = await asUser(sql, joiner, (tx) =>
+    tx<{ h: string }[]>`select accept_invite(${inv!.create_invite}) ->> 'household_id' as h`);
+  const householdId = acc!.h;
 
   const [plan] = await sql<{ id: string }[]>`
     insert into plans (household_id, created_on, weekly_budget_czk, total_czk, over_budget_czk)
