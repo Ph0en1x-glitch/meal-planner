@@ -14,12 +14,18 @@ const CUISINES: readonly string[] = Object.keys(CUISINE_SET);
 const MEAL_TYPES: readonly string[] = Object.keys(MEAL_TYPE_SET);
 
 function readArray<T>(file: string): T[] {
-  if (!existsSync(file)) throw new Error(`missing file ${file}`);
+  let text: string;
+  try {
+    text = readFileSync(file, "utf8");
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") throw new Error(`missing file ${file}`);
+    throw new Error(`cannot read ${file}: ${(e as Error).message}`);
+  }
   let data: unknown;
   try {
-    data = JSON.parse(readFileSync(file, "utf8"));
+    data = JSON.parse(text);
   } catch (e) {
-    throw new Error(`${file}: invalid JSON (${(e as Error).message})`);
+    throw new Error(`invalid JSON in ${file}: ${(e as Error).message}`);
   }
   if (!Array.isArray(data)) throw new Error(`${file}: top level must be an array`);
   return data as T[];
@@ -36,10 +42,11 @@ function toProduct(r: ProductRecord): Product {
   const k = r.unit === "pcs" ? (Number.isFinite(grams) && grams > 0 ? grams : 0) : 1;
   // A missing or non-object per100 yields NaN macros, which validateCatalog reports as bad_number.
   const per100 = r.per100 !== null && typeof r.per100 === "object" ? r.per100 : ({} as Partial<ProductRecord["per100"]>);
-  const { protein = NaN, fat = NaN, carbs = NaN, kcal = NaN } = per100;
+  const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : NaN);
+  const { protein, fat, carbs, kcal } = per100;
   return {
     id: r.id, name: r.name, unit: r.unit, department: r.department,
-    macros: { protein: protein * k, fat: fat * k, carbs: carbs * k, kcal: kcal * k },
+    macros: { protein: num(protein) * k, fat: num(fat) * k, carbs: num(carbs) * k, kcal: num(kcal) * k },
     packs: r.packs, components: r.components ?? [],
   };
 }

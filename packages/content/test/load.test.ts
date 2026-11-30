@@ -57,13 +57,22 @@ describe("loadContent", () => {
     writeFileSync(join(dir, "products", "p.json"), JSON.stringify([
       { ...base, id: "noper", unit: "g" },
       { ...base, id: "strper", unit: "g", per100: "x" },
+      { ...base, id: "nullmac", unit: "g", per100: { protein: null, fat: 1, carbs: 1, kcal: 13 } },
       { ...base, id: "badpc", unit: "pcs", pieceGrams: "lots", per100: { protein: 1, fat: 1, carbs: 1, kcal: 17 } },
     ]));
     const e = loadContent(dir);
     const issues = validateContent(e);
     expect(issues).toContainEqual(expect.objectContaining({ code: "bad_number", id: "noper" }));
     expect(issues).toContainEqual(expect.objectContaining({ code: "bad_number", id: "strper" }));
+    expect(issues).toContainEqual(expect.objectContaining({ code: "bad_number", id: "nullmac" }));
     expect(issues.filter((i) => i.id === "badpc").map((i) => i.code)).toEqual(["pcs_without_piece_grams"]);
+  });
+
+  it("distinguishes unreadable files from invalid JSON", () => {
+    const dir = join(tmp, "unreadable");
+    mkdirSync(join(dir, "products", "dir.json"), { recursive: true });
+    writeFileSync(join(dir, "allergy-groups.json"), "[]");
+    expect(() => loadContent(dir)).toThrow(/cannot read .*dir\.json/);
   });
 
   it("names the file on invalid JSON or non-array top level", () => {
@@ -71,7 +80,7 @@ describe("loadContent", () => {
     mkdirSync(join(bad, "products"), { recursive: true });
     writeFileSync(join(bad, "allergy-groups.json"), "[]");
     writeFileSync(join(bad, "products", "broken.json"), "{ nope");
-    expect(() => loadContent(bad)).toThrow(/broken\.json/);
+    expect(() => loadContent(bad)).toThrow(/invalid JSON in .*broken\.json/);
     writeFileSync(join(bad, "products", "broken.json"), "{}");
     expect(() => loadContent(bad)).toThrow(/broken\.json.*array/);
   });
