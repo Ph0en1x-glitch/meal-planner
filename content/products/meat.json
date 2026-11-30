@@ -1,6 +1,6 @@
 [
   {"id":"chicken_breast","name":{"ru":"Куриное филе","cs":"Kuřecí prsní řízky","en":"Chicken breast fillets"},"unit":"g","department":"meat","per100":{"protein":23,"fat":1.5,"carbs":0,"kcal":110},"packs":[{"size":500,"priceCzk":115},{"size":1000,"priceCzk":219}]},
-  {"id":"chicken_thighs","name":{"ru":"Куриные бёдра","cs":"Kuřecí stehna","en":"Chicken legs"},"unit":"g","department":"meat","per100":{"protein":17,"fat":13,"carbs":0,"kcal":185},"packs":[{"size":1000,"priceCzk":99}]},
+  {"id":"chicken_thighs","name":{"ru":"Куриные бёдра","cs":"Kuřecí stehna","en":"Chicken thighs"},"unit":"g","department":"meat","per100":{"protein":17,"fat":13,"carbs":0,"kcal":185},"packs":[{"size":1000,"priceCzk":99}]},
   {"id":"chicken_thigh_fillet","name":{"ru":"Филе куриного бедра","cs":"Kuřecí stehenní řízky","en":"Boneless chicken thighs"},"unit":"g","department":"meat","per100":{"protein":18,"fat":8,"carbs":0,"kcal":150},"packs":[{"size":500,"priceCzk":99}]},
   {"id":"chicken_drumsticks","name":{"ru":"Куриные голени","cs":"Kuřecí paličky","en":"Chicken drumsticks"},"unit":"g","department":"meat","per100":{"protein":18,"fat":10,"carbs":0,"kcal":165},"packs":[{"size":1000,"priceCzk":89}]},
   {"id":"whole_chicken","name":{"ru":"Курица целая","cs":"Kuře celé","en":"Whole chicken"},"unit":"g","department":"meat","per100":{"protein":18,"fat":14,"carbs":0,"kcal":200},"packs":[{"size":1300,"priceCzk":139}]},

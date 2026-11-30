@@ -20,5 +20,7 @@
   {"id":"bbq_sauce","name":{"ru":"Соус барбекю","cs":"BBQ omáčka","en":"BBQ sauce"},"unit":"g","department":"sauces","per100":{"protein":1,"fat":0.5,"carbs":35,"kcal":150},"packs":[{"size":400,"priceCzk":59}],"components":["tomato_paste","sugar","vinegar"]},
   {"id":"worcestershire_sauce","name":{"ru":"Вустерширский соус","cs":"Worcesterová omáčka","en":"Worcestershire sauce"},"unit":"ml","department":"sauces","per100":{"protein":0,"fat":0,"carbs":19,"kcal":78},"packs":[{"size":150,"priceCzk":59}]},
   {"id":"balsamic_vinegar","name":{"ru":"Бальзамический уксус","cs":"Balzamikový ocet","en":"Balsamic vinegar"},"unit":"ml","department":"sauces","per100":{"protein":0.5,"fat":0,"carbs":17,"kcal":88},"packs":[{"size":250,"priceCzk":49}]},
-  {"id":"wine_vinegar","name":{"ru":"Винный уксус","cs":"Vinný ocet","en":"Wine vinegar"},"unit":"ml","department":"sauces","per100":{"protein":0,"fat":0,"carbs":0.5,"kcal":18},"packs":[{"size":500,"priceCzk":39}]}
+  {"id":"wine_vinegar","name":{"ru":"Винный уксус","cs":"Vinný ocet","en":"Wine vinegar"},"unit":"ml","department":"sauces","per100":{"protein":0,"fat":0,"carbs":0.5,"kcal":18},"packs":[{"size":500,"priceCzk":39}]},
+  {"id":"salsa","name":{"ru":"Соус сальса","cs":"Salsa dip","en":"Salsa dip"},"unit":"g","per100":{"protein":1.5,"fat":0.3,"carbs":7,"kcal":37},"packs":[{"size":300,"priceCzk":59}],"department":"sauces"},
+  {"id":"lingonberry_sauce","name":{"ru":"Брусничный соус","cs":"Brusinková omáčka","en":"Lingonberry sauce"},"unit":"g","per100":{"protein":0.3,"fat":0.2,"carbs":45,"kcal":185},"packs":[{"size":350,"priceCzk":69}],"department":"sauces"}
 ]

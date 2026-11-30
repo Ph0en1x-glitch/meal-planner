@@ -47,4 +47,24 @@ describe("real product catalog", () => {
       expect(blocked.has(id), id).toBe(true);
     }
   });
+
+  it("blocks processed foods conservatively for their typical allergens", () => {
+    const expected: Record<string, string[]> = {
+      gluten: ["liver_pate", "frankfurters", "spekacky", "bouillon_chicken", "bouillon_veg", "bouillon_beef", "veg_seasoning"],
+      milk: ["wafers", "liver_pate", "frankfurters", "spekacky", "salami", "chorizo", "instant_cocoa", "choco_cereal",
+        "toast_bread", "hamburger_buns", "bouillon_chicken", "bouillon_veg", "bouillon_beef", "frozen_pizza"],
+      soy: ["wafers", "liver_pate", "frankfurters", "spekacky", "salami", "chorizo", "choco_cereal", "toast_bread",
+        "hamburger_buns", "dark_chocolate", "milk_chocolate", "white_chocolate", "cooking_chocolate", "croissant",
+        "butter_biscuits", "bouillon_chicken", "bouillon_veg", "chicken_nuggets"],
+      eggs: ["ice_cream"],
+      fish: ["red_curry_paste", "green_curry_paste"],
+      celery: ["worcestershire_sauce", "bbq_sauce", "ketchup", "pickles", "frankfurters", "spekacky", "tartar_sauce"],
+      mustard: ["worcestershire_sauce", "bbq_sauce", "ketchup", "pickles", "frankfurters", "spekacky", "salami", "chorizo"],
+      sulphites: ["white_wine_cooking"],
+    };
+    for (const [group, ids] of Object.entries(expected)) {
+      const blocked = resolveBlocked(profileBlocking([group]), c.catalog);
+      for (const id of ids) expect(blocked.has(id), `${group}: ${id}`).toBe(true);
+    }
+  });
 });

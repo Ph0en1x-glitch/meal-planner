@@ -78,5 +78,6 @@
   {"id":"vinegar","name":{"ru":"Уксус столовый 8%","cs":"Ocet kvasný lihový 8 %","en":"Spirit vinegar 8%"},"unit":"ml","department":"dry","per100":{"protein":0,"fat":0,"carbs":0,"kcal":15},"packs":[{"size":1000,"priceCzk":15}]},
   {"id":"apple_cider_vinegar","name":{"ru":"Яблочный уксус","cs":"Jablečný ocet","en":"Apple cider vinegar"},"unit":"ml","department":"dry","per100":{"protein":0,"fat":0,"carbs":0.9,"kcal":18},"packs":[{"size":500,"priceCzk":35}]},
   {"id":"salt","name":{"ru":"Соль йодированная","cs":"Sůl jedlá jodidovaná","en":"Iodised salt"},"unit":"g","department":"dry","per100":{"protein":0,"fat":0,"carbs":0,"kcal":0},"packs":[{"size":1000,"priceCzk":12}]},
-  {"id":"breadcrumbs","name":{"ru":"Панировочные сухари","cs":"Strouhanka","en":"Breadcrumbs"},"unit":"g","department":"dry","per100":{"protein":12,"fat":2,"carbs":72,"kcal":360},"packs":[{"size":500,"priceCzk":25}],"components":["wheat_flour"]}
+  {"id":"breadcrumbs","name":{"ru":"Панировочные сухари","cs":"Strouhanka","en":"Breadcrumbs"},"unit":"g","department":"dry","per100":{"protein":12,"fat":2,"carbs":72,"kcal":360},"packs":[{"size":500,"priceCzk":25}],"components":["wheat_flour"]},
+  {"id":"dried_mushrooms","name":{"ru":"Грибы сушёные","cs":"Houby sušené","en":"Dried mushrooms"},"unit":"g","per100":{"protein":25,"fat":3,"carbs":35,"kcal":270},"packs":[{"size":20,"priceCzk":59}],"department":"dry"}
 ]

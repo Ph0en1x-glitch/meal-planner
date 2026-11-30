@@ -11,5 +11,6 @@
   {"id":"fruit_tea","name":{"ru":"Фруктовый чай","cs":"Ovocný čaj porcovaný","en":"Fruit tea bags"},"unit":"g","department":"drinks","per100":{"protein":0,"fat":0,"carbs":0,"kcal":1},"packs":[{"size":40,"priceCzk":35}]},
   {"id":"chamomile_tea","name":{"ru":"Ромашковый чай","cs":"Heřmánkový čaj","en":"Chamomile tea bags"},"unit":"g","department":"drinks","per100":{"protein":0,"fat":0,"carbs":0,"kcal":1},"packs":[{"size":30,"priceCzk":35}]},
   {"id":"ground_coffee","name":{"ru":"Кофе молотый","cs":"Káva mletá","en":"Ground coffee"},"unit":"g","department":"drinks","per100":{"protein":0,"fat":0,"carbs":0,"kcal":2},"packs":[{"size":250,"priceCzk":129}]},
-  {"id":"instant_cocoa","name":{"ru":"Какао-напиток растворимый","cs":"Kakaový nápoj instantní","en":"Instant cocoa drink"},"unit":"g","department":"drinks","per100":{"protein":4,"fat":3,"carbs":85,"kcal":385},"packs":[{"size":400,"priceCzk":65}],"components":["cocoa_powder","sugar"]}
+  {"id":"instant_cocoa","name":{"ru":"Какао-напиток растворимый","cs":"Kakaový nápoj instantní","en":"Instant cocoa drink"},"unit":"g","department":"drinks","per100":{"protein":4,"fat":3,"carbs":85,"kcal":385},"packs":[{"size":400,"priceCzk":65}],"components":["cocoa_powder","sugar"]},
+  {"id":"white_wine_cooking","name":{"ru":"Белое сухое вино (для готовки)","cs":"Víno bílé suché","en":"Dry white wine (for cooking)"},"unit":"ml","per100":{"protein":0.1,"fat":0,"carbs":3,"kcal":25},"packs":[{"size":750,"priceCzk":89}],"department":"drinks"}
 ]
