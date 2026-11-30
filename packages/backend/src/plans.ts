@@ -18,7 +18,6 @@ export interface StoredPlan {
   householdId: string;
   plan: PlanResult;
   rejected: RecipeId[][];
-  checked: Set<string>;
 }
 
 interface PlanRow {
@@ -70,10 +69,10 @@ export async function savePlan(tx: Tx, today: string, weeklyBudgetCzk: number, r
   return id;
 }
 
-async function loadRows(tx: Tx, planId: string) {
+async function loadRows(tx: Tx, planId: string, lock = false) {
   const [plan] = await tx<PlanRow[]>`
     select id, household_id, created_on::text as created_on, total_czk, over_budget_czk, warnings, leftovers
-    from plans where id = ${planId}`;
+    from plans where id = ${planId} ${lock ? tx`for update` : tx``}`;
   if (!plan) return null;
   const [slots, items] = await Promise.all([
     tx<SlotRow[]>`select position, recipe_id, occasion, ingredients, rejected_recipe_ids
@@ -97,9 +96,12 @@ function toShopping(plan: PlanRow, items: ItemRow[]): ShoppingResult {
   };
 }
 
-/** Loads a plan visible to the caller (RLS), or null. */
+/**
+ * Loads a plan visible to the caller (RLS), or null. Locks the plan row first, so concurrent replaces
+ * of the same plan run one after another and each starts from the previous one's committed state.
+ */
 export async function loadPlan(tx: Tx, planId: string): Promise<StoredPlan | null> {
-  const rows = await loadRows(tx, planId);
+  const rows = await loadRows(tx, planId, true);
   if (!rows) return null;
   const { plan, slots, items } = rows;
   return {
@@ -114,11 +116,13 @@ export async function loadPlan(tx: Tx, planId: string): Promise<StoredPlan | nul
       warnings: plan.warnings,
     },
     rejected: slots.map((s) => s.rejected_recipe_ids),
-    checked: new Set(items.filter((i) => i.checked).map((i) => i.product_id)),
   };
 }
 
-/** Writes `next` (core's `replaceSlot` result for `slot`) over the stored plan. */
+/**
+ * Writes `next` (core's `replaceSlot` result for `slot`) over the stored plan. The plan's
+ * weekly_budget_czk is the budget at creation and is deliberately not refreshed here.
+ */
 export async function saveReplacement(tx: Tx, stored: StoredPlan, slot: number, next: PlanResult): Promise<void> {
   await tx`update plans set total_czk = ${next.shopping.totalCzk}, over_budget_czk = ${next.overBudgetCzk},
       warnings = ${next.warnings}, leftovers = ${jsonb(tx, next.shopping.leftovers)}
@@ -128,8 +132,11 @@ export async function saveReplacement(tx: Tx, stored: StoredPlan, slot: number, 
   await tx`update plan_slots set recipe_id = ${after.recipeId}, ingredients = ${jsonb(tx, after.ingredients)},
       rejected_recipe_ids = ${[...stored.rejected[slot]!, before.recipeId]}
     where plan_id = ${stored.id} and position = ${slot}`;
-  await tx`delete from shopping_list_items where plan_id = ${stored.id}`;
-  await insertItems(tx, stored.id, stored.householdId, next.shopping, stored.checked);
+  // Ticks are read from the deleted rows themselves, so one committed after loadPlan is kept too.
+  const old = await tx<{ product_id: string; checked: boolean }[]>`
+    delete from shopping_list_items where plan_id = ${stored.id} returning product_id, checked`;
+  const checked = new Set(old.filter((r) => r.checked).map((r) => r.product_id));
+  await insertItems(tx, stored.id, stored.householdId, next.shopping, checked);
 }
 
 /** The plan as the app sees it, read back from the stored rows. */

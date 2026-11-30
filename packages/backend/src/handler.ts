@@ -74,11 +74,11 @@ function parseBody(text: string): Body {
   if (b.action === "generate") {
     const occasions = b.occasions ?? [];
     if (!Array.isArray(occasions)) throw badRequest("occasions must be an array");
-    for (const o of occasions) {
+    occasions.forEach((o, i) => {
       if (typeof o !== "object" || o === null || !Number.isInteger(o.slot) || !OCCASIONS.has(o.occasion)) {
-        throw badRequest(`Invalid occasion entry: ${JSON.stringify(o)}`);
+        throw badRequest(`occasions[${i}] is invalid`);
       }
-    }
+    });
     return { action: "generate", occasions: occasions.map((o) => ({ slot: o.slot, occasion: o.occasion })) };
   }
   if (b.action === "replace") {
@@ -91,7 +91,12 @@ function parseBody(text: string): Body {
 
 async function planInput(tx: Tx, deps: HandlerDeps, occasions: PlanInput["occasions"]) {
   const today = pragueToday(deps.now());
-  const [catalog, ctx] = await Promise.all([loadCatalog(tx), loadPlanningContext(tx, today)]);
+  const [catalog, ctx] = await Promise.all([
+    loadCatalog(tx),
+    loadPlanningContext(tx, today).catch((e: unknown) => {
+      throw e instanceof Error && e.message === "no_household" ? new HttpError(409, "no_household") : e;
+    }),
+  ]);
   const input: PlanInput = {
     catalog, profile: ctx.profile, pantry: ctx.pantry, history: ctx.history, today, occasions, rng: deps.rng,
   };
@@ -102,11 +107,11 @@ async function generate(tx: Tx, deps: HandlerDeps, occasions: PlanInput["occasio
   const input = await planInput(tx, deps, occasions);
   const n = input.profile.cooksPerWeek;
   const seen = new Set<number>();
-  for (const { slot } of occasions) {
-    if (slot < 0 || slot >= n) throw badRequest(`Occasion slot ${slot} is outside 0..${n - 1}`);
-    if (seen.has(slot)) throw badRequest(`Duplicate occasion slot ${slot}`);
+  occasions.forEach(({ slot }, i) => {
+    if (slot < 0 || slot >= n) throw badRequest(`occasions[${i}].slot is out of range (cooks per week: ${n})`);
+    if (seen.has(slot)) throw badRequest(`occasions[${i}].slot is a duplicate`);
     seen.add(slot);
-  }
+  });
   const result = generatePlan(input);
   return readPlanDto(tx, await savePlan(tx, input.today, input.profile.weeklyBudgetCzk, result));
 }
@@ -115,7 +120,7 @@ async function replace(tx: Tx, deps: HandlerDeps, planId: string, slot: number):
   const stored = await loadPlan(tx, planId);
   if (!stored) throw new HttpError(404, "plan_not_found");
   const slots = stored.plan.slots;
-  if (slot < 0 || slot >= slots.length) throw badRequest(`slot ${slot} is outside 0..${slots.length - 1}`);
+  if (slot < 0 || slot >= slots.length) throw badRequest(`slot is out of range (plan has ${slots.length})`);
   const occasions = slots.flatMap((s, i) => (s.occasion ? [{ slot: i, occasion: s.occasion }] : []));
   const input = await planInput(tx, deps, occasions);
   const next = replaceSlot(input, stored.plan, slot, stored.rejected[slot]);

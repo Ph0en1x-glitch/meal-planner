@@ -1,4 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { buildShoppingList } from "@meal-planner/core";
+import { loadCatalog } from "../src/catalog";
 import { handleRequest, type HandlerDeps } from "../src/handler";
 import { seedCatalog } from "./fixtures";
 import { asUser, createUser, db } from "./pg";
@@ -193,12 +195,76 @@ describe("handleRequest", () => {
     expect(res.headers.get("content-type")).toBeNull();
   });
 
-  it("hides internal errors behind 500 internal", async () => {
+  it("serializes concurrent replaces so the stored list matches the final slots", async () => {
+    const uid = await createUser(sql);
+    const { plan } = await read(await call({ action: "generate" }, uid));
+    // Give slot 0 a product no other slot has, so a list built from the stale slot 0 is detectable.
+    await asUser(sql, uid, (tx) => tx`update plan_slots set ingredients = ${tx.json([{ productId: "t_walnut", quantity: 100 }])}
+      where plan_id = ${plan.id} and position = 0`);
+    // Hold the plan row so both replaces start against the original plan, then let them race.
+    let release!: () => void, locked!: () => void;
+    const gate = new Promise<void>((r) => (release = r)), held = new Promise<void>((r) => (locked = r));
+    const holder = sql.begin(async (tx) => {
+      await tx`select 1 from plans where id = ${plan.id} for update`;
+      locked();
+      await gate;
+    });
+    await held;
+    const racing = Promise.all([
+      call({ action: "replace", planId: plan.id, slot: 0 }, uid),
+      call({ action: "replace", planId: plan.id, slot: 1 }, uid),
+    ]);
+    for (let waited = 0; ; waited += 10) {
+      const [w] = await sql<{ n: number }[]>`select count(*)::int as n from pg_stat_activity
+        where wait_event_type = 'Lock' and query ilike '%plans%' and pid <> pg_backend_pid()`;
+      if (w!.n >= 2) break;
+      if (waited > 5000) throw new Error("replaces never queued on the plan lock");
+      await new Promise((r) => setTimeout(r, 10));
+    }
+    release();
+    await holder;
+    const [a, b] = await racing;
+    expect([a.status, b.status]).toEqual([200, 200]);
+    const { slots, items, total } = await asUser(sql, uid, async (tx) => ({
+      slots: await tx<{ recipe_id: string; ingredients: { productId: string; quantity: number }[] }[]>`
+        select recipe_id, ingredients from plan_slots where plan_id = ${plan.id} order by position`,
+      items: await tx<{ product_id: string; needed: string; cost_czk: string }[]>`
+        select product_id, needed, cost_czk from shopping_list_items where plan_id = ${plan.id}
+        order by department collate "C", product_id collate "C"`,
+      total: (await tx<{ total_czk: string }[]>`select total_czk from plans where id = ${plan.id}`)[0]!.total_czk,
+    }));
+    expect(slots[0]!.recipe_id).not.toBe(plan.slots[0].recipeId);
+    expect(slots[1]!.recipe_id).not.toBe(plan.slots[1].recipeId);
+    const catalog = await asUser(sql, uid, (tx) => loadCatalog(tx));
+    const expected = buildShoppingList(slots.flatMap((s) => s.ingredients), [], catalog.products);
+    expect(items.map((i) => ({ productId: i.product_id, needed: Number(i.needed), costCzk: Number(i.cost_czk) })))
+      .toEqual(expected.items.map((i) => ({ productId: i.productId, needed: i.needed, costCzk: i.costCzk })));
+    expect(Number(total)).toBe(expected.totalCzk);
+  });
+
+  it("answers 409 no_household for a caller without a household", async () => {
     const uid = await createUser(sql);
     await sql`delete from household_members where user_id = ${uid}`;
+    const res = await call({ action: "generate" }, uid);
+    expect(res.status).toBe(409);
+    expect(await read(res)).toEqual({ error: "no_household" });
+  });
+
+  it("does not echo client input in bad-request messages", async () => {
+    const res = await raw("valid", { action: "generate", occasions: [{ slot: 0, occasion: "picnic" }, { slot: 1, occasion: "<script>" }] });
+    expect(res.status).toBe(400);
+    const { message } = await read(res);
+    expect(message).toBe("occasions[1] is invalid");
+  });
+
+  it("hides internal errors behind 500 internal", async () => {
+    const uid = await createUser(sql);
     const spy = vi.spyOn(console, "error").mockImplementation(() => {});
     try {
-      const res = await call({ action: "generate" }, uid);
+      // An invalid clock makes the date formatting throw inside the transaction.
+      const res = await handleRequest(new Request("http://localhost/plan", {
+        method: "POST", headers: { authorization: `Bearer ${tokenFor(uid)}` }, body: JSON.stringify({ action: "generate" }),
+      }), { ...deps, now: () => new Date(NaN) });
       expect(res.status).toBe(500);
       expect(await read(res)).toEqual({ error: "internal" });
       expect(spy).toHaveBeenCalledOnce();
