@@ -1,0 +1,16 @@
+[
+  {"id":"gluten","name":{"ru":"Глютен","cs":"Lepek","en":"Gluten"},"productIds":["wheat_flour","wheat_flour_semi","wheat_flour_coarse","wholemeal_flour","rye_flour","semolina","pearl_barley","rolled_oats","cornflakes","bulgur","soy_sauce","oyster_sauce","worcestershire_sauce","crab_sticks"]},
+  {"id":"crustaceans","name":{"ru":"Ракообразные","cs":"Korýši","en":"Crustaceans"},"productIds":["shrimp","red_curry_paste","green_curry_paste"]},
+  {"id":"eggs","name":{"ru":"Яйца","cs":"Vejce","en":"Eggs"},"productIds":["eggs","crab_sticks"]},
+  {"id":"fish","name":{"ru":"Рыба","cs":"Ryby","en":"Fish"},"productIds":["salmon_fillet","smoked_salmon","trout","carp","smoked_mackerel","rollmops","matjes","crab_sticks","canned_tuna","sardines","sprats","canned_mackerel","cod_liver","cod_fillet","pollock_fillet","fish_sauce","worcestershire_sauce"]},
+  {"id":"peanuts","name":{"ru":"Арахис","cs":"Arašídy","en":"Peanuts"},"productIds":["peanuts"]},
+  {"id":"soy","name":{"ru":"Соя","cs":"Sója","en":"Soy"},"productIds":["soy_drink","tofu","soy_sauce"]},
+  {"id":"milk","name":{"ru":"Молоко","cs":"Mléko","en":"Milk"},"productIds":["milk","whole_milk","lactose_free_milk","kefir","buttermilk","yogurt_plain","greek_yogurt","skyr","tvaroh_low_fat","tvaroh_half_fat","tvaroh_full_fat","sour_cream","whipping_cream","cooking_cream","edam","gouda","emmental","cheddar","mozzarella","grana_padano","feta","bryndza","cottage_cheese","ricotta","mascarpone","hermelin","olomoucke_tvaruzky","halloumi"]},
+  {"id":"nuts","name":{"ru":"Орехи","cs":"Skořápkové plody","en":"Tree nuts"},"productIds":["walnuts","hazelnuts","almonds","cashews"]},
+  {"id":"celery","name":{"ru":"Сельдерей","cs":"Celer","en":"Celery"},"productIds":["celeriac","celery_stalk","veg_seasoning","bouillon_chicken","bouillon_veg"]},
+  {"id":"mustard","name":{"ru":"Горчица","cs":"Hořčice","en":"Mustard"},"productIds":["mustard","dijon_mustard","mayonnaise"]},
+  {"id":"sesame","name":{"ru":"Кунжут","cs":"Sezam","en":"Sesame"},"productIds":["sesame_seeds","sesame_oil","tahini"]},
+  {"id":"sulphites","name":{"ru":"Сульфиты","cs":"Oxid siřičitý a siřičitany","en":"Sulphites"},"productIds":["raisins","dried_apricots","wine_vinegar","balsamic_vinegar","mustard","dijon_mustard","horseradish"]},
+  {"id":"lupin","name":{"ru":"Люпин","cs":"Vlčí bob (lupina)","en":"Lupin"},"productIds":["gluten_free_flour"]},
+  {"id":"molluscs","name":{"ru":"Моллюски","cs":"Měkkýši","en":"Molluscs"},"productIds":["squid_rings","mussels","oyster_sauce"]}
+]

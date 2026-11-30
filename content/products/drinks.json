@@ -1,0 +1,15 @@
+[
+  {"id":"still_water","name":{"ru":"Вода негазированная","cs":"Voda neperlivá","en":"Still water"},"unit":"ml","department":"drinks","per100":{"protein":0,"fat":0,"carbs":0,"kcal":0},"packs":[{"size":1500,"priceCzk":12}]},
+  {"id":"sparkling_water","name":{"ru":"Минеральная вода газированная","cs":"Minerální voda perlivá","en":"Sparkling mineral water"},"unit":"ml","department":"drinks","per100":{"protein":0,"fat":0,"carbs":0,"kcal":0},"packs":[{"size":1500,"priceCzk":15}]},
+  {"id":"apple_juice","name":{"ru":"Яблочный сок 100%","cs":"Jablečný džus 100 %","en":"Apple juice 100%"},"unit":"ml","department":"drinks","per100":{"protein":0.1,"fat":0.1,"carbs":11,"kcal":46},"packs":[{"size":1000,"priceCzk":39}]},
+  {"id":"orange_juice","name":{"ru":"Апельсиновый сок 100%","cs":"Pomerančový džus 100 %","en":"Orange juice 100%"},"unit":"ml","department":"drinks","per100":{"protein":0.7,"fat":0.2,"carbs":10,"kcal":45},"packs":[{"size":1000,"priceCzk":45}]},
+  {"id":"multivitamin_juice","name":{"ru":"Мультифруктовый нектар","cs":"Multivitamínový nektar","en":"Multivitamin nectar"},"unit":"ml","department":"drinks","per100":{"protein":0.3,"fat":0,"carbs":12,"kcal":50},"packs":[{"size":1000,"priceCzk":35}]},
+  {"id":"cola","name":{"ru":"Кола","cs":"Kola","en":"Cola"},"unit":"ml","department":"drinks","per100":{"protein":0,"fat":0,"carbs":10.6,"kcal":42},"packs":[{"size":1500,"priceCzk":39}]},
+  {"id":"raspberry_syrup","name":{"ru":"Малиновый сироп","cs":"Sirup malinový","en":"Raspberry cordial"},"unit":"ml","department":"drinks","per100":{"protein":0,"fat":0,"carbs":70,"kcal":280},"packs":[{"size":700,"priceCzk":59}]},
+  {"id":"black_tea","name":{"ru":"Чай чёрный в пакетиках","cs":"Čaj černý porcovaný","en":"Black tea bags"},"unit":"g","department":"drinks","per100":{"protein":0,"fat":0,"carbs":0,"kcal":1},"packs":[{"size":40,"priceCzk":39}]},
+  {"id":"green_tea","name":{"ru":"Чай зелёный в пакетиках","cs":"Čaj zelený porcovaný","en":"Green tea bags"},"unit":"g","department":"drinks","per100":{"protein":0,"fat":0,"carbs":0,"kcal":1},"packs":[{"size":30,"priceCzk":39}]},
+  {"id":"fruit_tea","name":{"ru":"Фруктовый чай","cs":"Ovocný čaj porcovaný","en":"Fruit tea bags"},"unit":"g","department":"drinks","per100":{"protein":0,"fat":0,"carbs":0,"kcal":1},"packs":[{"size":40,"priceCzk":35}]},
+  {"id":"chamomile_tea","name":{"ru":"Ромашковый чай","cs":"Heřmánkový čaj","en":"Chamomile tea bags"},"unit":"g","department":"drinks","per100":{"protein":0,"fat":0,"carbs":0,"kcal":1},"packs":[{"size":30,"priceCzk":35}]},
+  {"id":"ground_coffee","name":{"ru":"Кофе молотый","cs":"Káva mletá","en":"Ground coffee"},"unit":"g","department":"drinks","per100":{"protein":0,"fat":0,"carbs":0,"kcal":2},"packs":[{"size":250,"priceCzk":129}]},
+  {"id":"instant_cocoa","name":{"ru":"Какао-напиток растворимый","cs":"Kakaový nápoj instantní","en":"Instant cocoa drink"},"unit":"g","department":"drinks","per100":{"protein":4,"fat":3,"carbs":85,"kcal":385},"packs":[{"size":400,"priceCzk":65}],"components":["cocoa_powder","sugar"]}
+]
