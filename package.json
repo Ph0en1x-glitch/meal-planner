@@ -6,6 +6,7 @@
   ],
   "scripts": {
     "bundle": "node scripts/bundle.mjs",
+    "content:coverage": "vite-node scripts/coverage-report.mjs",
     "db:migrate": "NODE_USE_ENV_PROXY=1 node --no-warnings=UNDICI-EHPA scripts/apply-migrations.mjs",
     "fn:deploy": "NODE_USE_ENV_PROXY=1 node --no-warnings=UNDICI-EHPA scripts/deploy-function.mjs",
     "auth:configure": "NODE_USE_ENV_PROXY=1 node --no-warnings=UNDICI-EHPA scripts/configure-auth.mjs",
