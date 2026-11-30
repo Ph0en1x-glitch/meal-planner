@@ -154,6 +154,33 @@ describe("generatePlan (rulings)", () => {
     expect(p.warnings).toEqual(["not_enough_recipes", "missing_price"]);
   });
 
+  describe("invalid catalog numbers", () => {
+    it("throws a named Error (not a TypeError) on a NaN recipe quantity", () => {
+      const tiny: Catalog = { ...catalog, recipes: [recipe([["rice", Number.NaN]], { id: "nan_rice" })] };
+      expect(() => generatePlan(input({ catalog: tiny, profile: { ...baseProfile(), cooksPerWeek: 1 } })))
+        .toThrow(/nan_rice/);
+    });
+    it("throws a named Error (not a TypeError) on a NaN product macro", () => {
+      const odd = prod("odd");
+      odd.macros = { ...odd.macros, fat: Number.NaN };
+      const tiny: Catalog = { ...withProducts(catalog, [odd]), recipes: [recipe([["odd", 100]], { id: "odd_dish" })] };
+      expect(() => generatePlan(input({ catalog: tiny, profile: { ...baseProfile(), cooksPerWeek: 1 } })))
+        .toThrow(/odd_dish/);
+    });
+    it("throws naming the recipe when a score overflows to a non-finite number", () => {
+      // finite inputs, but 1e308 g x 50 g protein per 100 g overflows to Infinity, and the score becomes NaN
+      const dense = prod("dense");
+      dense.macros = { protein: 50, fat: 0, carbs: 0, kcal: 200 };
+      const tiny: Catalog = { ...withProducts(catalog, [dense]), recipes: [
+        recipe([["rice", 100]], { id: "plain" }), recipe([["dense", 1e308]], { id: "huge" })] };
+      let error: unknown;
+      try { generatePlan(input({ catalog: tiny, profile: { ...baseProfile(), cooksPerWeek: 1 } })); } catch (e) { error = e; }
+      expect(error).toBeInstanceOf(Error);
+      expect(error).not.toBeInstanceOf(TypeError);
+      expect((error as Error).message).toMatch(/huge/);
+    });
+  });
+
   it("treats a NaN rng as 0", () => {
     const twin = (id: string) => recipe([["rice", 100]], { id });
     const tiny: Catalog = { ...catalog, recipes: [twin("b"), twin("a")] };

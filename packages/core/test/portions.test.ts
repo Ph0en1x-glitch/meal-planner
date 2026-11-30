@@ -36,6 +36,10 @@ describe("scaleIngredients", () => {
       expect(() => scaleIngredients(recipe([["rice", 1]]), s, products)).toThrow(/servings/);
     }
   });
+  it.each([Number.NaN, -1, Number.POSITIVE_INFINITY])("throws naming recipe and product on quantity %s", (q) => {
+    const r = recipe([["rice", q]], { id: "bad_rice" });
+    expect(() => scaleIngredients(r, 2, products)).toThrow(/bad_rice.*rice/);
+  });
   it("throws on unknown product", () => {
     expect(() => scaleIngredients(recipe([["ghost", 1]]), 2, products)).toThrow(/ghost/);
   });

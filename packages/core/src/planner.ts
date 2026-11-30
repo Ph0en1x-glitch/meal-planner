@@ -137,10 +137,15 @@ function rngIndex(rng: () => number, n: number): number {
 /**
  * Highest score, preferring non-recent recipes when the pool has both; ties within
  * TIE_WINDOW of the top are broken by `rng` over candidates sorted by id.
+ * Throws naming the recipe if a score is not finite (it would otherwise empty the tie set).
  */
 function pickBest(ctx: PlanContext, pool: Recipe[]): Recipe {
   const fresh = pool.filter((r) => !ctx.recent(r.id));
   const group = fresh.length > 0 ? fresh : pool;
+  for (const r of group) {
+    const score = ctx.score(r);
+    if (!Number.isFinite(score)) throw new Error(`Non-finite score for recipe ${r.id}: ${score}`);
+  }
   const top = Math.max(...group.map((r) => ctx.score(r)));
   const near = group.filter((r) => ctx.score(r) >= top - TIE_WINDOW).sort(byId);
   return near[rngIndex(ctx.input.rng, near.length)] as Recipe;

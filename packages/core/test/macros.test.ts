@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { macroFit, macrosPerServing } from "../src/macros";
-import { catalog, recipe } from "./fixtures";
+import type { Macros } from "../src/types";
+import { catalog, prod, recipe, withProducts } from "./fixtures";
 
 describe("macrosPerServing", () => {
   it("sums ingredient macros per serving", () => {
@@ -13,6 +14,19 @@ describe("macrosPerServing", () => {
   it("throws on invalid recipe servings", () => {
     for (const s of [0, -1, NaN]) {
       expect(() => macrosPerServing(recipe([["chicken", 100]], { servings: s }), catalog.products)).toThrow(/servings/);
+    }
+  });
+  it.each([Number.NaN, -1, Number.POSITIVE_INFINITY])("throws naming recipe and product on quantity %s", (q) => {
+    expect(() => macrosPerServing(recipe([["chicken", q]], { id: "bad_chicken" }), catalog.products))
+      .toThrow(/bad_chicken.*chicken/);
+  });
+  it.each(["protein", "fat", "carbs", "kcal"] as const)("throws naming recipe and product on an undefined or NaN %s", (key) => {
+    for (const value of [undefined, Number.NaN]) {
+      const odd = prod("odd");
+      odd.macros = { ...odd.macros, [key]: value } as unknown as Macros;
+      const cat = withProducts(catalog, [odd]);
+      expect(() => macrosPerServing(recipe([["odd", 100]], { id: "odd_dish" }), cat.products))
+        .toThrow(new RegExp(`${key}.*odd.*odd_dish|odd_dish.*odd.*${key}`));
     }
   });
   it("throws naming a missing product", () => {

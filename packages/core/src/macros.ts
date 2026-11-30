@@ -1,5 +1,7 @@
 import type { Macros, MacroPreference, Product, ProductId, Recipe } from "./types";
 
+const MACRO_KEYS = ["protein", "fat", "carbs", "kcal"] as const;
+
 export function macrosPerServing(recipe: Recipe, products: Map<ProductId, Product>): Macros {
   if (!Number.isFinite(recipe.servings) || recipe.servings <= 0) {
     throw new Error(`Invalid recipe servings for ${recipe.id}: ${recipe.servings}`);
@@ -8,6 +10,14 @@ export function macrosPerServing(recipe: Recipe, products: Map<ProductId, Produc
   for (const { productId, quantity } of recipe.ingredients) {
     const product = products.get(productId);
     if (!product) throw new Error(`Unknown product in recipe ${recipe.id}: ${productId}`);
+    if (!Number.isFinite(quantity) || quantity < 0) {
+      throw new Error(`Invalid quantity in recipe ${recipe.id} for product ${productId}: ${quantity}`);
+    }
+    for (const key of MACRO_KEYS) {
+      if (!Number.isFinite(product.macros[key])) {
+        throw new Error(`Invalid ${key} in product ${productId} (recipe ${recipe.id}): ${product.macros[key]}`);
+      }
+    }
     total.protein += (quantity * product.macros.protein) / 100;
     total.fat += (quantity * product.macros.fat) / 100;
     total.carbs += (quantity * product.macros.carbs) / 100;
