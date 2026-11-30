@@ -67,6 +67,20 @@ describe("generatePlan (rulings)", () => {
       expect(() => generatePlan(input({ occasions: [
         { slot: 1, occasion: "guests" }, { slot: 1, occasion: "birthday" }] }))).toThrow(/slot/);
     });
+    it.each([-1, 1.5, Number.NaN, Number.POSITIVE_INFINITY])("throws on adults %s", (adults) => {
+      expect(() => generatePlan(input({ profile: { ...baseProfile(), adults } }))).toThrow(/adults/);
+    });
+    it.each([-1, Number.NaN, Number.POSITIVE_INFINITY])("throws on weeklyBudgetCzk %s", (weeklyBudgetCzk) => {
+      expect(() => generatePlan(input({ profile: { ...baseProfile(), weeklyBudgetCzk } }))).toThrow(/weeklyBudgetCzk/);
+    });
+    it("throws on an unknown child age group", () => {
+      const children = ["3-7", "toddler"] as unknown as ReturnType<typeof baseProfile>["children"];
+      expect(() => generatePlan(input({ profile: { ...baseProfile(), children } }))).toThrow(/toddler/);
+    });
+    it("accepts adults 0 and weeklyBudgetCzk 0", () => {
+      expect(() => generatePlan(input({ profile: { ...baseProfile(), adults: 0, children: ["8-12"], weeklyBudgetCzk: 0 } })))
+        .not.toThrow();
+    });
     it("propagates malformed history dates", () => {
       expect(() => generatePlan(input({ history: [{ recipeId: "tomato_egg", cookedOn: "2026-13-01" }] })))
         .toThrow(/Invalid ISO date/);
@@ -204,6 +218,21 @@ describe("generatePlan (rulings)", () => {
     expect(tight.slots.map((s) => s.recipeId)).toEqual(["a_s", "c_s"]);
     expect(tight.shopping.totalCzk).toBe(400);
     expect(tight.overBudgetCzk).toBe(399);
+  });
+
+  it("budget swaps prefer a cheaper disliked-free recipe over a cheaper disliked one", () => {
+    // pricey 400 (favourite, picked first); cheap_disliked 100 uses disliked d; cheap_ok 200.
+    // Both lower the total; cheap_ok brings the week within the 250 budget, so swapping stops there.
+    const cat = withProducts(catalog, [prod("x", [], [{ size: 1000, priceCzk: 400 }]),
+      prod("d", [], [{ size: 1000, priceCzk: 100 }]), prod("y", [], [{ size: 1000, priceCzk: 200 }])]);
+    const tiny: Catalog = { ...cat, recipes: [recipe([["x", 100]], { id: "pricey" }),
+      recipe([["d", 100]], { id: "cheap_disliked" }), recipe([["y", 100]], { id: "cheap_ok" })] };
+    const profile = { ...baseProfile(), cooksPerWeek: 1, favoriteRecipeIds: ["pricey"], dislikedProductIds: ["d"] };
+    expect(generatePlan(input({ catalog: tiny, profile: { ...profile, weeklyBudgetCzk: 10000 } })).slots[0]!.recipeId)
+      .toBe("pricey");
+    const p = generatePlan(input({ catalog: tiny, profile: { ...profile, weeklyBudgetCzk: 250 } }));
+    expect(p.slots[0]!.recipeId).toBe("cheap_ok");
+    expect(p.overBudgetCzk).toBe(0);
   });
 
   it("rankCandidates puts non-recent recipes first, each group in compare order", () => {

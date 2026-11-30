@@ -3,7 +3,7 @@ import { householdServings, scaleIngredients } from "./portions";
 import { scoreRecipe } from "./scoring";
 import { buildShoppingList, costForProduct, type ShoppingResult } from "./shopping";
 import type {
-  Catalog, HouseholdProfile, Occasion, PantryItem, Product, ProductId, Recipe, RecipeId,
+  AgeGroup, Catalog, HouseholdProfile, Occasion, PantryItem, Product, ProductId, Recipe, RecipeId,
   RecipeIngredient,
 } from "./types";
 
@@ -99,8 +99,17 @@ function createContext(input: PlanInput): PlanContext {
   };
 }
 
+const AGE_GROUPS = new Set<string>(["under3", "3-7", "8-12", "13+"] satisfies AgeGroup[]);
+
 function validate(input: PlanInput): void {
-  const n = input.profile.cooksPerWeek;
+  const { adults, children, weeklyBudgetCzk, cooksPerWeek: n } = input.profile;
+  if (!Number.isInteger(adults) || adults < 0) throw new Error(`Invalid adults: ${adults}`);
+  for (const age of children) {
+    if (!AGE_GROUPS.has(age)) throw new Error(`Unknown child age group: ${JSON.stringify(age)}`);
+  }
+  if (!Number.isFinite(weeklyBudgetCzk) || weeklyBudgetCzk < 0) {
+    throw new Error(`Invalid weeklyBudgetCzk: ${weeklyBudgetCzk}`);
+  }
   if (!Number.isInteger(n) || n < 0) throw new Error(`Invalid cooksPerWeek: ${n}`);
   const seen = new Set<number>();
   for (const { slot } of input.occasions) {
@@ -212,18 +221,22 @@ class WeekCost {
 
 /**
  * While over budget: for non-occasion slots in descending order of cost contribution, try
- * pool recipes (non-recent first, each group by ascending standalone cost); accept the first
- * strict improvement and re-rank. Stops when no slot improves.
+ * pool recipes (non-recent first; within each, recipes without disliked products first; then by
+ * ascending standalone cost); accept the first strict improvement and re-rank. Stops when no
+ * slot improves.
  */
 function swapTowardBudget(ctx: PlanContext, chosen: ChosenSlot[]): ChosenSlot[] {
   const slots = [...chosen];
   const week = new WeekCost(ctx, slots.map((s) => s.recipe));
   const budgetCents = toCents(ctx.input.profile.weeklyBudgetCzk);
-  const byCost = (a: Recipe, b: Recipe) => ctx.standaloneCents(a) - ctx.standaloneCents(b) || byId(a, b);
+  const disliked = new Set(ctx.input.profile.dislikedProductIds);
+  const hasDisliked = memo((r: Recipe) => (r.ingredients.some((i) => disliked.has(i.productId)) ? 1 : 0));
+  const byPreference = (a: Recipe, b: Recipe) =>
+    hasDisliked(a) - hasDisliked(b) || ctx.standaloneCents(a) - ctx.standaloneCents(b) || byId(a, b);
   let ranked: Recipe[] | undefined; // built only once the week is over budget
 
   while (week.total > budgetCents) {
-    ranked ??= rankCandidates(ctx.eligible(undefined), ctx.recent, byCost);
+    ranked ??= rankCandidates(ctx.eligible(undefined), ctx.recent, byPreference);
     const order = slots
       .map((s, i) => ({ s, i }))
       .filter(({ s }) => s.occasion === undefined)
