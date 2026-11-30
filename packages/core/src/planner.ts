@@ -286,17 +286,26 @@ export function generatePlan(input: PlanInput): PlanResult {
 }
 
 /**
- * "Another option" for one slot: the best eligible recipe for that slot's occasion that is not
- * already in the plan, with the same recency fallback and tie-break as `generatePlan`. There is no
- * budget swap afterwards (the user asked for this slot); shopping and overrun are recomputed.
+ * "Another option" for one slot: the best eligible recipe for that slot's occasion that is neither
+ * already in the plan nor in `exclude`, with the same recency fallback and tie-break as
+ * `generatePlan`. There is no budget swap afterwards (the user asked for this slot); shopping and
+ * overrun are recomputed. When nothing fits, the plan is returned unchanged with `not_enough_recipes`.
+ *
+ * @param exclude recipe ids the user already rejected for this slot; they are skipped in both the
+ *   non-recent and the recent pool, so repeated taps do not alternate between two recipes.
+ *
+ * Precondition: `plan` was generated from the same profile and catalog as `input`. The plan's other
+ * slots are not re-checked; after a profile or catalog change the app must call `generatePlan` again.
  */
-export function replaceSlot(input: PlanInput, plan: PlanResult, slot: number): PlanResult {
+export function replaceSlot(
+  input: PlanInput, plan: PlanResult, slot: number, exclude: RecipeId[] = [],
+): PlanResult {
   if (!Number.isInteger(slot) || slot < 0 || slot >= plan.slots.length) {
     throw new Error(`Invalid slot ${slot} (plan has ${plan.slots.length})`);
   }
   const ctx = createContext(input);
   const current = plan.slots[slot] as PlanSlot;
-  const pick = pickForSlot(ctx, current.occasion, new Set(plan.slots.map((s) => s.recipeId)));
+  const pick = pickForSlot(ctx, current.occasion, new Set([...plan.slots.map((s) => s.recipeId), ...exclude]));
 
   const added: PlanWarning[] = [];
   let slots = plan.slots;

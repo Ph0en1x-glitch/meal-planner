@@ -253,6 +253,36 @@ describe("replaceSlot (rulings)", () => {
     expect(q.warnings).not.toContain("not_enough_recipes");
   });
 
+  it("excludes rejected ids, so repeated taps give distinct recipes instead of alternating", () => {
+    let plan = generatePlan(input());
+    const original = plan.slots[0]!.recipeId;
+    const rejected: string[] = [];
+    const picks: string[] = [];
+    for (let i = 0; i < 4; i++) {
+      rejected.push(plan.slots[0]!.recipeId);
+      plan = replaceSlot(input(), plan, 0, rejected);
+      picks.push(plan.slots[0]!.recipeId);
+    }
+    expect(new Set(picks).size).toBe(4);
+    expect(picks).not.toContain(original);
+    expect(plan.warnings).not.toContain("not_enough_recipes");
+  });
+
+  it("excludes rejected ids from the recent pool too, and leaves the plan unchanged when none remain", () => {
+    const recipes = ["cur", "fresh", "old"].map((id) => recipe([["rice", 100]], { id }));
+    const tiny: Catalog = { ...catalog, recipes };
+    const profile = { ...baseProfile(), cooksPerWeek: 1 };
+    const history = [{ recipeId: "old", cookedOn: "2026-11-25" }];
+    const base = input({ catalog: tiny, profile, history });
+    const cur = { slots: [{ recipeId: "cur", ingredients: [{ productId: "rice", quantity: 100 }] }],
+      shopping: buildShoppingList([{ productId: "rice", quantity: 100 }], [], tiny.products),
+      overBudgetCzk: 0, warnings: [] } as ReturnType<typeof generatePlan>;
+    expect(replaceSlot(base, cur, 0, ["fresh"]).slots[0]!.recipeId).toBe("old");
+    const q = replaceSlot(base, cur, 0, ["fresh", "old"]);
+    expect(q.slots).toEqual(cur.slots);
+    expect(q.warnings).toEqual(["not_enough_recipes"]);
+  });
+
   it("returns slots, shopping and overBudget unchanged when nothing else fits", () => {
     const tiny = { ...catalog, recipes: catalog.recipes.slice(0, 3) };
     const pt = generatePlan(input({ catalog: tiny, profile: { ...baseProfile(), weeklyBudgetCzk: 1 } }));
