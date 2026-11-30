@@ -311,7 +311,7 @@
       {
         "ru": "В конце добавьте чеснок и майоран, посолите и подавайте с хлебом.",
         "cs": "Nakonec přidejte česnek a majoránku, osolte a podávejte s chlebem.",
-        "en": "Finish with garlic and marjoram, season with salt and serve with bread."
+        "en": "Finish with garlic and marjoram, season with salt and serve with rye bread."
       }
     ],
     "minutes": 100,
@@ -368,6 +368,10 @@
       {
         "productId": "salt",
         "quantity": 6
+      },
+      {
+        "productId": "bread_rye_wheat",
+        "quantity": 200
       }
     ],
     "kidFriendly": false,
@@ -2158,6 +2162,10 @@
       {
         "productId": "potatoes",
         "quantity": 1200
+      },
+      {
+        "productId": "pickles",
+        "quantity": 150
       },
       {
         "productId": "butter",

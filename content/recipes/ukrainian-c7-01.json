@@ -1094,9 +1094,9 @@
         "en": "Pound the garlic with salt and mix with the remaining oil, 2 tablespoons of water and the dill. Brush the hot pampushky generously with the garlic dressing."
       },
       {
-        "ru": "Подавайте к украинскому борщу.",
-        "cs": "Podávejte k ukrajinskému boršči.",
-        "en": "Serve with Ukrainian borshch."
+        "ru": "Подавайте тёплыми.",
+        "cs": "Podávejte ještě teplé.",
+        "en": "Serve warm."
       }
     ],
     "minutes": 100,
@@ -3044,14 +3044,14 @@
     },
     "steps": [
       {
-        "ru": "Сушёные грибы замочите на 2 часа, затем отварите 30 минут. Отвар сохраните — в нём варят постный борщ.",
-        "cs": "Sušené houby namočte na 2 hodiny a pak vařte 30 minut. Vývar si nechte – vaří se v něm postní boršč.",
-        "en": "Soak the dried mushrooms for 2 hours, then simmer for 30 minutes. Keep the broth; it's used for Lenten borshch."
+        "ru": "Сушёные грибы замочите на 2 часа, затем отварите в той же воде 30 минут и откиньте.",
+        "cs": "Sušené houby namočte na 2 hodiny, pak je ve stejné vodě vařte 30 minut a sceďte.",
+        "en": "Soak the dried mushrooms for 2 hours, then simmer them in the soaking water for 30 minutes and drain."
       },
       {
-        "ru": "Все грибы с луком мелко порубите и обжарьте на масле 10 минут, посолите и поперчите.",
-        "cs": "Všechny houby s cibulí najemno nasekejte a opékejte na oleji 10 minut, osolte a opepřete.",
-        "en": "Finely chop all the mushrooms with the onion and fry in oil for 10 minutes; season."
+        "ru": "Все грибы с двумя третями лука мелко порубите и обжарьте на масле 10 минут, посолите и поперчите.",
+        "cs": "Všechny houby se dvěma třetinami cibule najemno nasekejte a opékejte na oleji 10 minut, osolte a opepřete.",
+        "en": "Finely chop all the mushrooms with two thirds of the onion and fry in oil for 10 minutes; season."
       },
       {
         "ru": "Замесите тесто из муки, 150 мл тёплой воды, ложки масла и соли, тонко раскатайте и нарежьте квадратами 5 см.",
@@ -3064,9 +3064,9 @@
         "en": "Add a little filling, fold into a triangle and join two corners to make a little ear."
       },
       {
-        "ru": "Варите 3 минуты после всплытия и подавайте с постным борщом или с жареным луком и укропом.",
-        "cs": "Vařte 3 minuty od vyplavání a podávejte v postním boršči nebo s osmaženou cibulkou a koprem.",
-        "en": "Cook for 3 minutes after they float and serve in Lenten borshch or with fried onion and dill."
+        "ru": "Оставшийся лук обжарьте до золотистого цвета. Ушки варите 3 минуты после всплытия и подавайте с жареным луком и укропом.",
+        "cs": "Zbylou cibuli osmahněte dozlatova. Ouška vařte 3 minuty od vyplavání a podávejte s osmaženou cibulkou a koprem.",
+        "en": "Fry the remaining onion until golden. Cook the vushka for 3 minutes after they float and serve with the fried onion and dill."
       }
     ],
     "minutes": 90,
@@ -3090,7 +3090,7 @@
       },
       {
         "productId": "onion",
-        "quantity": 200
+        "quantity": 300
       },
       {
         "productId": "black_pepper",
