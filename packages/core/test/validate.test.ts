@@ -36,6 +36,18 @@ describe("validateCatalog", () => {
     expect(found[0]!.id).toBe("a");
   });
 
+  it("accepts a diamond-shaped component DAG", () => {
+    const d = withProducts(catalog, [prod("top", ["l", "r"]), prod("l", ["base"]), prod("r", ["base"]), prod("base")]);
+    expect(codes(d)).not.toContain("component_cycle");
+  });
+
+  it("reports two cycles sharing a node separately", () => {
+    const c = withProducts(catalog, [prod("a", ["b", "c"]), prod("b", ["a"]), prod("c", ["a"])]);
+    const found = validateCatalog(c).filter((i) => i.code === "component_cycle");
+    expect(found).toHaveLength(2);
+    expect(found.every((i) => i.id === "a")).toBe(true);
+  });
+
   it("flags duplicate ids", () => {
     const dup = { ...catalog, recipes: [...catalog.recipes, catalog.recipes[0]!] };
     expect(codes(dup)).toContain("duplicate_id");

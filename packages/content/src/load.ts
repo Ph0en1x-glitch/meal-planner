@@ -3,13 +3,18 @@ import { join } from "node:path";
 import { validateCatalog, type AllergyGroup, type CatalogIssue, type Product } from "@meal-planner/core";
 import type { Content, Cuisine, Department, MealType, ProductRecord, RecipeRecord } from "./types";
 
-const DEPARTMENTS: readonly string[] = [
-  "produce", "dairy", "meat", "fish", "bakery", "dry", "canned", "frozen", "spices", "sauces", "sweets", "drinks",
-];
-const CUISINES: readonly string[] = ["international", "slavic", "czech", "ukrainian"] satisfies Cuisine[];
-const MEAL_TYPES: readonly string[] = ["breakfast", "lunch", "dinner", "snack", "dessert"] satisfies MealType[];
+const DEPARTMENT_SET = {
+  produce: true, dairy: true, meat: true, fish: true, bakery: true, dry: true, canned: true, frozen: true,
+  spices: true, sauces: true, sweets: true, drinks: true,
+} satisfies Record<Department, true>;
+const CUISINE_SET = { international: true, slavic: true, czech: true, ukrainian: true } satisfies Record<Cuisine, true>;
+const MEAL_TYPE_SET = { breakfast: true, lunch: true, dinner: true, snack: true, dessert: true } satisfies Record<MealType, true>;
+const DEPARTMENTS: readonly string[] = Object.keys(DEPARTMENT_SET);
+const CUISINES: readonly string[] = Object.keys(CUISINE_SET);
+const MEAL_TYPES: readonly string[] = Object.keys(MEAL_TYPE_SET);
 
 function readArray<T>(file: string): T[] {
+  if (!existsSync(file)) throw new Error(`missing file ${file}`);
   let data: unknown;
   try {
     data = JSON.parse(readFileSync(file, "utf8"));
@@ -27,8 +32,11 @@ function readDir<T>(dir: string): T[] {
 
 function toProduct(r: ProductRecord): Product {
   // Core stores macros per 100 base units; for pcs that is per 100 pieces.
-  const k = r.unit === "pcs" ? (r.pieceGrams ?? 0) : 1;
-  const { protein, fat, carbs, kcal } = r.per100;
+  const grams = Number(r.pieceGrams);
+  const k = r.unit === "pcs" ? (Number.isFinite(grams) && grams > 0 ? grams : 0) : 1;
+  // A missing or non-object per100 yields NaN macros, which validateCatalog reports as bad_number.
+  const per100 = r.per100 !== null && typeof r.per100 === "object" ? r.per100 : ({} as Partial<ProductRecord["per100"]>);
+  const { protein = NaN, fat = NaN, carbs = NaN, kcal = NaN } = per100;
   return {
     id: r.id, name: r.name, unit: r.unit, department: r.department,
     macros: { protein: protein * k, fat: fat * k, carbs: carbs * k, kcal: kcal * k },

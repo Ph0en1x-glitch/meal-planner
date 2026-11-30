@@ -43,6 +43,29 @@ describe("loadContent", () => {
     expect(e.recipes).toEqual([]);
   });
 
+  it("reports a missing allergy-groups.json by path", () => {
+    const dir = join(tmp, "nogroups");
+    mkdirSync(dir, { recursive: true });
+    expect(() => loadContent(dir)).toThrow(/missing file .*allergy-groups\.json/);
+  });
+
+  it("loads products with missing per100 or bad pieceGrams and reports them via validation", () => {
+    const dir = join(tmp, "sloppy");
+    mkdirSync(join(dir, "products"), { recursive: true });
+    writeFileSync(join(dir, "allergy-groups.json"), "[]");
+    const base = { name: { ru: "a", cs: "a", en: "a" }, department: "dry", packs: [{ size: 10, priceCzk: 5 }] };
+    writeFileSync(join(dir, "products", "p.json"), JSON.stringify([
+      { ...base, id: "noper", unit: "g" },
+      { ...base, id: "strper", unit: "g", per100: "x" },
+      { ...base, id: "badpc", unit: "pcs", pieceGrams: "lots", per100: { protein: 1, fat: 1, carbs: 1, kcal: 17 } },
+    ]));
+    const e = loadContent(dir);
+    const issues = validateContent(e);
+    expect(issues).toContainEqual(expect.objectContaining({ code: "bad_number", id: "noper" }));
+    expect(issues).toContainEqual(expect.objectContaining({ code: "bad_number", id: "strper" }));
+    expect(issues.filter((i) => i.id === "badpc").map((i) => i.code)).toEqual(["pcs_without_piece_grams"]);
+  });
+
   it("names the file on invalid JSON or non-array top level", () => {
     const bad = join(tmp, "bad");
     mkdirSync(join(bad, "products"), { recursive: true });
