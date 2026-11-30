@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { chownSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { chownSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -44,9 +44,8 @@ export default async function setup({ provide }: GlobalSetupContext): Promise<()
   const asPg = process.getuid?.() === 0;
   const dir = mkdtempSync(join(tmpdir(), "mp-pg-"));
   const data = join(dir, "data");
-  let started = false;
   const teardown = () => {
-    if (started) {
+    if (existsSync(join(data, "postmaster.pid"))) {
       try {
         run(`${BIN}/pg_ctl`, ["stop", "-D", data, "-m", "immediate"], asPg);
       } catch {
@@ -63,15 +62,24 @@ export default async function setup({ provide }: GlobalSetupContext): Promise<()
     }
     run(`${BIN}/initdb`, ["-D", data, "-U", "postgres", "--auth=trust", "-E", "UTF8"], asPg);
     const port = await freePort();
-    run(
-      `${BIN}/pg_ctl`,
-      [
-        "start", "-D", data, "-w", "-s", "-l", join(dir, "pg.log"),
-        "-o", `-p ${port} -k ${dir} -c listen_addresses=127.0.0.1 -c fsync=off -c synchronous_commit=off`,
-      ],
-      asPg,
-    );
-    started = true;
+    try {
+      run(
+        `${BIN}/pg_ctl`,
+        [
+          "start", "-D", data, "-w", "-s", "-l", join(dir, "pg.log"),
+          "-o", `-p ${port} -k ${dir} -c listen_addresses=127.0.0.1 -c fsync=off -c synchronous_commit=off`,
+        ],
+        asPg,
+      );
+    } catch (e) {
+      let tail = "";
+      try {
+        tail = readFileSync(join(dir, "pg.log"), "utf8").split("\n").slice(-30).join("\n");
+      } catch {
+        /* no log */
+      }
+      throw new Error(`${(e as Error).message}\n--- pg.log tail ---\n${tail}`);
+    }
     const admin = postgres(`postgres://postgres@127.0.0.1:${port}/postgres`, { onnotice: () => {}, max: 1 });
     await admin.unsafe("create database app");
     await admin.end();

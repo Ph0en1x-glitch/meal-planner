@@ -1,7 +1,7 @@
 -- Catalog: shared, read-only reference data.
 
 create function public.is_localized(j jsonb) returns boolean
-language sql immutable as $$
+language sql immutable set search_path = '' as $$
   select jsonb_typeof(j) = 'object'
     and (select coalesce(array_agg(k order by k), '{}') from jsonb_object_keys(j) k) = array['cs','en','ru']
     and jsonb_typeof(j -> 'ru') = 'string' and j ->> 'ru' <> ''
@@ -10,7 +10,7 @@ language sql immutable as $$
 $$;
 
 create function public.is_localized_array(j jsonb) returns boolean
-language sql immutable as $$
+language sql immutable set search_path = '' as $$
   select jsonb_typeof(j) = 'array'
     and not exists (select 1 from jsonb_array_elements(j) e where not public.is_localized(e))
 $$;
