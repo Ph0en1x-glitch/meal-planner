@@ -528,7 +528,7 @@
       },
       {
         "productId": "sunflower_oil",
-        "quantity": 30
+        "quantity": 25
       },
       {
         "productId": "wheat_flour",
@@ -1752,7 +1752,7 @@
       },
       {
         "productId": "butter",
-        "quantity": 40
+        "quantity": 35
       },
       {
         "productId": "rice_long_grain",
