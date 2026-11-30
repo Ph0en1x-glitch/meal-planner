@@ -19,7 +19,7 @@
       },
       {
         "ru": "На сливочном масле обжарьте лук до золотистого цвета, всыпьте муку и пассеруйте 2 минуты.",
-        "cs": "Na másle osmahněte cibuli dozlatova, zasypte moukou a udělejte světlou jíšku.",
+        "cs": "Na másle osmahněte cibuli dozlatova, zasypte moukou a 2 minuty opékejte na světlou jíšku.",
         "en": "Fry the onion in butter until golden, stir in the flour and cook for 2 minutes to make a light roux."
       },
       {
@@ -495,7 +495,7 @@
       },
       {
         "ru": "На масле обжарьте лук, всыпьте муку и пассеруйте 2 минуты, разведите водой и влейте в суп.",
-        "cs": "Na oleji osmahněte cibuli, přidejte mouku, udělejte jíšku, rozmíchejte ji ve vodě a vlijte do polévky.",
+        "cs": "Na oleji osmahněte cibuli, přidejte mouku a 2 minuty opékejte na jíšku, pak ji rozmíchejte ve vodě a vlijte do polévky.",
         "en": "Fry the onion in oil, add the flour and cook for 2 minutes, then whisk with water and stir into the soup."
       },
       {
@@ -1593,6 +1593,11 @@
         "en": "Boil the potatoes in their skins for about 25 minutes and the carrot, parsley root and celeriac for 12. Cool, peel and dice."
       },
       {
+        "ru": "Два яйца варите 10 минут, остудите в холодной воде и очистите.",
+        "cs": "Dvě vejce vařte 10 minut, zchlaďte ve studené vodě a oloupejte.",
+        "en": "Boil 2 of the eggs for 10 minutes, cool them in cold water and peel."
+      },
+      {
         "ru": "Смешайте овощи с луком, огурцами, горошком, 2 рублеными варёными яйцами, майонезом, горчицей и уксусом. Оставьте в холодильнике минимум на час.",
         "cs": "Zeleninu smíchejte s cibulí, okurkami, hráškem, 2 nasekanými vařenými vejci, majonézou, hořčicí a octem. Nechte alespoň hodinu odležet v lednici.",
         "en": "Mix the vegetables with the onion, pickles, peas, 2 chopped hard-boiled eggs, mayonnaise, mustard and vinegar. Chill for at least an hour."
@@ -1991,6 +1996,11 @@
     },
     "steps": [
       {
+        "ru": "Яйца варите 10 минут, остудите в холодной воде, очистите и разрежьте на четвертинки.",
+        "cs": "Vejce vařte 10 minut, zchlaďte ve studené vodě, oloupejte a nakrájejte na čtvrtky.",
+        "en": "Boil the eggs for 10 minutes, cool them in cold water, peel and quarter."
+      },
+      {
         "ru": "Нарежьте говядину на 8 тонких ломтиков, отбейте, посолите, поперчите и смажьте горчицей.",
         "cs": "Hovězí nakrájejte na 8 tenkých plátků, naklepejte, osolte, opepřete a potřete hořčicí.",
         "en": "Cut the beef into 8 thin slices, pound them, season and spread with mustard."
@@ -2033,7 +2043,7 @@
       },
       {
         "productId": "eggs",
-        "quantity": 3
+        "quantity": 2
       },
       {
         "productId": "pickles",
@@ -2424,7 +2434,7 @@
   {
     "id": "r_cz_kuba",
     "name": {
-      "ru": "Куба (ячневая каша с грибами)",
+      "ru": "Куба (перловая каша с грибами)",
       "cs": "Kuba",
       "en": "Kuba (barley with mushrooms)"
     },

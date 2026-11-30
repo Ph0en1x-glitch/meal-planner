@@ -107,6 +107,11 @@
         "en": "Boil the potatoes in their skins for 25 minutes and the carrot and celeriac for 12; cool and dice."
       },
       {
+        "ru": "Два яйца варите 10 минут, остудите в холодной воде и очистите.",
+        "cs": "Dvě vejce vařte 10 minut, zchlaďte ve studené vodě a oloupejte.",
+        "en": "Boil 2 of the eggs for 10 minutes, cool them in cold water and peel."
+      },
+      {
         "ru": "Смешайте овощи с луком, огурцами, 2 рублеными яйцами, майонезом и горчицей. Оставьте в холоде на ночь или хотя бы на 2 часа.",
         "cs": "Zeleninu smíchejte s cibulí, okurkami, 2 nasekanými vejci, majonézou a hořčicí. Nechte v chladu přes noc nebo alespoň 2 hodiny.",
         "en": "Mix the vegetables with the onion, pickles, 2 chopped eggs, mayonnaise and mustard. Chill overnight or at least 2 hours."
@@ -1222,9 +1227,9 @@
         "en": "Pour in the eggs beaten with salt and pepper and stir gently for 2 minutes until just set."
       },
       {
-        "ru": "Подавайте с хлебом. Без хлеба блюдо подходит для безглютенового меню.",
-        "cs": "Podávejte s chlebem. Bez chleba je jídlo vhodné i pro bezlepkovou dietu.",
-        "en": "Serve with bread, or without it for a gluten-free meal."
+        "ru": "Подавайте сразу, пока лечо горячее.",
+        "cs": "Podávejte ihned, dokud je lečo horké.",
+        "en": "Serve straight away, while hot."
       }
     ],
     "minutes": 25,
@@ -1257,10 +1262,6 @@
       {
         "productId": "eggs",
         "quantity": 6
-      },
-      {
-        "productId": "bread_rye_wheat",
-        "quantity": 200
       },
       {
         "productId": "salt",
@@ -2139,7 +2140,7 @@
   {
     "id": "r_cz_livance",
     "name": {
-      "ru": "Ливанце с черникой",
+      "ru": "Ливанцы (чешские оладьи)",
       "cs": "Lívance s borůvkami",
       "en": "Lívance (Czech yeast pancakes) with blueberries"
     },
@@ -2971,7 +2972,7 @@
     "name": {
       "ru": "Ходские вдолки (пышки с повидлом и творогом)",
       "cs": "Chodské vdolky",
-      "en": "Chodské vdolky (Czech jam doughnuts)"
+      "en": "Chodské vdolky (Chod yeast cakes with plum jam and quark)"
     },
     "steps": [
       {

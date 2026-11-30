@@ -1331,6 +1331,11 @@
         "en": "Cut the pork into 8 thin slices, pound and season."
       },
       {
+        "ru": "Яйцо варите 10 минут, остудите в холодной воде и очистите.",
+        "cs": "Vejce vařte 10 minut, zchlaďte ve studené vodě a oloupejte.",
+        "en": "Boil the egg for 10 minutes, cool it in cold water and peel."
+      },
+      {
         "ru": "Грибы с луком обжарьте 8 минут, смешайте с нарезанным черносливом и рубленым варёным яйцом.",
         "cs": "Houby s cibulí opékejte 8 minut a smíchejte s nakrájenými švestkami a nasekaným vařeným vejcem.",
         "en": "Fry the mushrooms with the onion for 8 minutes and mix with the chopped prunes and chopped hard-boiled egg."
@@ -2101,15 +2106,15 @@
   {
     "id": "r_ua_kutia",
     "name": {
-      "ru": "Кутя с маком и орехами",
-      "cs": "Kuťja s mákem a ořechy",
-      "en": "Kutia with poppy seeds and walnuts"
+      "ru": "Кутья из перловки",
+      "cs": "Kuťja z krup",
+      "en": "Kutia with pearl barley"
     },
     "steps": [
       {
-        "ru": "Перловку замочите на ночь, затем варите в 1 л воды со щепоткой соли 40 минут до мягкости и откиньте.",
-        "cs": "Kroupy namočte přes noc a pak vařte v 1 l vody se špetkou soli 40 minut doměkka a sceďte.",
-        "en": "Soak the barley overnight, then simmer in 1 l of water with a pinch of salt for 40 minutes until tender and drain."
+        "ru": "Перловка здесь заменяет традиционную пшеницу. Замочите её на ночь, затем варите в 1 л воды со щепоткой соли 40 минут до мягкости и откиньте.",
+        "cs": "Kroupy tu nahrazují tradiční pšenici. Namočte je přes noc a pak vařte v 1 l vody se špetkou soli 40 minut doměkka a sceďte.",
+        "en": "Pearl barley stands in here for the traditional wheat berries. Soak it overnight, then simmer in 1 l of water with a pinch of salt for 40 minutes until tender and drain."
       },
       {
         "ru": "Мак залейте кипятком на 15 минут, слейте воду и разотрите в ступке до появления «молочка».",
