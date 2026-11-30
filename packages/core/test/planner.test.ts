@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { generatePlan, type PlanInput } from "../src/planner";
+import { generatePlan, rankCandidates, type PlanInput } from "../src/planner";
 import { householdServings, scaleIngredients } from "../src/portions";
 import { buildShoppingList } from "../src/shopping";
-import type { Catalog } from "../src/types";
+import type { Catalog, Product, Recipe } from "../src/types";
 import { baseProfile, catalog, prod, recipe, withProducts } from "./fixtures";
+
+// Runtime global in Node/vitest; the package compiles with lib ES2022 only (no DOM/Node types).
+declare const performance: { now(): number };
 
 const input = (o: Partial<PlanInput> = {}): PlanInput => ({ catalog, profile: baseProfile(), pantry: [],
   history: [], today: "2026-11-30", occasions: [], rng: () => 0, ...o });
@@ -139,5 +142,69 @@ describe("generatePlan (rulings)", () => {
     const p = generatePlan(input({ catalog: only, profile: { ...baseProfile(), cooksPerWeek: 3 } }));
     expect(p.slots.map((s) => s.recipeId)).toEqual(["herb_tea"]);
     expect(p.warnings).toEqual(["not_enough_recipes", "missing_price"]);
+  });
+
+  it("treats a NaN rng as 0", () => {
+    const twin = (id: string) => recipe([["rice", 100]], { id });
+    const tiny: Catalog = { ...catalog, recipes: [twin("b"), twin("a")] };
+    const p = generatePlan(input({ catalog: tiny, profile: { ...baseProfile(), cooksPerWeek: 1 }, rng: () => Number.NaN }));
+    expect(p.slots[0]!.recipeId).toBe("a");
+  });
+
+  it("when the costliest slot cannot improve, tries the next slot", () => {
+    // a_s and c_s share one 1000 g pack of s; b_t uses t alone.
+    // Week [a_s, b_t] = 400 + 300. Contributions: a_s 400 > b_t 300.
+    // a_s -> c_s keeps 700 (no gain); b_t -> c_s shares the s pack: 400.
+    const cat = withProducts(catalog, [
+      prod("s", [], [{ size: 1000, priceCzk: 400 }]), prod("t", [], [{ size: 1000, priceCzk: 300 }])]);
+    const tiny: Catalog = { ...cat, recipes: [
+      recipe([["s", 400]], { id: "a_s" }), recipe([["t", 100]], { id: "b_t" }), recipe([["s", 400]], { id: "c_s" })] };
+    const profile = { ...baseProfile(), cooksPerWeek: 2, favoriteRecipeIds: ["a_s", "b_t"] };
+    const loose = generatePlan(input({ catalog: tiny, profile: { ...profile, weeklyBudgetCzk: 10000 } }));
+    expect(loose.slots.map((s) => s.recipeId)).toEqual(["a_s", "b_t"]);
+    expect(loose.shopping.totalCzk).toBe(700);
+    const tight = generatePlan(input({ catalog: tiny, profile: { ...profile, weeklyBudgetCzk: 1 } }));
+    expect(tight.slots.map((s) => s.recipeId)).toEqual(["a_s", "c_s"]);
+    expect(tight.shopping.totalCzk).toBe(400);
+    expect(tight.overBudgetCzk).toBe(399);
+  });
+
+  it("rankCandidates puts non-recent recipes first, each group in compare order", () => {
+    const r = (id: string) => recipe([["rice", 100]], { id });
+    const pool = [r("d"), r("a"), r("c"), r("b")];
+    const recent = new Set(["a", "c"]);
+    const ranked = rankCandidates(pool, (id) => recent.has(id), (x, y) => (x.id < y.id ? 1 : -1));
+    expect(ranked.map((x) => x.id)).toEqual(["d", "b", "c", "a"]);
+  });
+
+  describe("performance", () => {
+    // Deterministic synthetic catalog: 200 products with 2 pack options, 500 recipes x 8 ingredients.
+    function syntheticCatalog(): Catalog {
+      let seed = 42;
+      const rand = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+      const products: Product[] = Array.from({ length: 200 }, (_, i) => {
+        const size = 250 * (1 + Math.floor(rand() * 4));
+        const price = 20 + Math.floor(rand() * 180);
+        return prod(`sp${i}`, [], [{ size, priceCzk: price }, { size: size * 2, priceCzk: Math.round(price * 1.8) }]);
+      });
+      const recipes: Recipe[] = Array.from({ length: 500 }, (_, i) => recipe(
+        Array.from({ length: 8 }, () => [`sp${Math.floor(rand() * 200)}`, 50 + Math.floor(rand() * 400)] as [string, number]),
+        { id: `sr${String(i).padStart(3, "0")}` }));
+      return { products: new Map(products.map((p) => [p.id, p])), recipes, allergyGroups: [] };
+    }
+    const big = syntheticCatalog();
+    const timed = (cooksPerWeek: number) => {
+      const t0 = performance.now();
+      const p = generatePlan(input({ catalog: big, profile: { ...baseProfile(), cooksPerWeek, weeklyBudgetCzk: 1 } }));
+      return { p, ms: performance.now() - t0 };
+    };
+
+    it("plans 14 slots over 500 recipes under a tight budget in < 300 ms", () => {
+      timed(7); // warm-up; also exercises the 7-slot path
+      const { p, ms } = timed(14);
+      expect(p.slots).toHaveLength(14);
+      expect(new Set(p.slots.map((s) => s.recipeId)).size).toBe(14);
+      expect(ms).toBeLessThan(300);
+    });
   });
 });

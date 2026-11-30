@@ -79,6 +79,21 @@ function choosePacks(rawTarget: number, packs: Product["packs"]): ChosenPack[] {
     .sort((a, b) => b.size - a.size);
 }
 
+function buyPacks(needed: number, product: Product): { packs: ChosenPack[]; costCzk: number } {
+  const packs = choosePacks(needed, product.packs);
+  return { packs, costCzk: round2(packs.reduce((s, p) => s + p.priceCzk * p.count, 0)) };
+}
+
+/**
+ * The CZK cost `buildShoppingList` assigns to one product whose recipes need `total`
+ * with `pantryQty` in stock: 0 when the pantry covers it or the product has no price.
+ */
+export function costForProduct(product: Product, total: number, pantryQty: number): number {
+  const needed = total - pantryQty;
+  if (needed <= EPS || product.packs.length === 0) return 0;
+  return buyPacks(needed, product).costCzk;
+}
+
 export function buildShoppingList(
   ingredients: RecipeIngredient[], pantry: PantryItem[], products: Map<ProductId, Product>,
 ): ShoppingResult {
@@ -104,9 +119,8 @@ export function buildShoppingList(
       items.push({ ...base, packs: [], costCzk: 0 });
       continue;
     }
-    const packs = choosePacks(needed, product.packs);
+    const { packs, costCzk } = buyPacks(needed, product);
     const bought = packs.reduce((s, p) => s + p.size * p.count, 0);
-    const costCzk = round2(packs.reduce((s, p) => s + p.priceCzk * p.count, 0));
     leftover.set(id, bought - needed);
     items.push({ ...base, packs, costCzk });
   }

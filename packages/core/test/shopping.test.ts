@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildShoppingList } from "../src/shopping";
+import { buildShoppingList, costForProduct } from "../src/shopping";
 import { catalog, prod, withProducts } from "./fixtures";
 
 describe("buildShoppingList", () => {
@@ -112,4 +112,17 @@ describe("buildShoppingList", () => {
   it("throws cleanly on absurdly large quantities", () => {
     expect(() => buildShoppingList([{ productId: "milk", quantity: 1e9 }], [], catalog.products)).toThrow(/too large/);
   });
+});
+
+describe("costForProduct", () => {
+  const milk = catalog.products.get("milk")!;
+  it("matches the item cost buildShoppingList assigns", () => {
+    for (const [total, pantry] of [[730, 0], [1200, 100], [1600, 0], [499.9, 0]] as const) {
+      const r = buildShoppingList([{ productId: "milk", quantity: total }],
+        pantry ? [{ productId: "milk", quantity: pantry }] : [], catalog.products);
+      expect(costForProduct(milk, total, pantry)).toBe(r.totalCzk);
+    }
+  });
+  it("is 0 when the pantry covers the need", () => expect(costForProduct(milk, 300, 300)).toBe(0));
+  it("is 0 for an unpriced product", () => expect(costForProduct(prod("herbs", [], []), 10, 0)).toBe(0));
 });
