@@ -53,7 +53,7 @@
       },
       {
         "productId": "iceberg_lettuce",
-        "quantity": 0.3
+        "quantity": 150
       },
       {
         "productId": "tomato",
@@ -302,7 +302,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "ketchup",
@@ -390,7 +390,7 @@
       },
       {
         "productId": "romaine_lettuce",
-        "quantity": 2
+        "quantity": 600
       },
       {
         "productId": "toast_bread",
@@ -414,7 +414,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.1
+        "quantity": 5
       },
       {
         "productId": "lemon",
@@ -518,7 +518,7 @@
       },
       {
         "productId": "red_cabbage",
-        "quantity": 0.3
+        "quantity": 300
       },
       {
         "productId": "carrot",
@@ -688,7 +688,7 @@
       },
       {
         "productId": "spring_onion",
-        "quantity": 0.5
+        "quantity": 50
       },
       {
         "productId": "butter",
@@ -936,7 +936,7 @@
       },
       {
         "productId": "lime",
-        "quantity": 1
+        "quantity": 70
       },
       {
         "productId": "tomato",
@@ -1237,7 +1237,7 @@
       },
       {
         "productId": "cucumber",
-        "quantity": 0.5
+        "quantity": 200
       },
       {
         "productId": "olives",
@@ -1435,7 +1435,7 @@
       },
       {
         "productId": "lime",
-        "quantity": 1
+        "quantity": 70
       },
       {
         "productId": "sour_cream",
@@ -1455,7 +1455,7 @@
       },
       {
         "productId": "spring_onion",
-        "quantity": 0.5
+        "quantity": 50
       },
       {
         "productId": "olives",
@@ -1631,7 +1631,7 @@
       },
       {
         "productId": "iceberg_lettuce",
-        "quantity": 0.2
+        "quantity": 100
       },
       {
         "productId": "ketchup",
@@ -1707,7 +1707,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.1
+        "quantity": 5
       },
       {
         "productId": "chives",
@@ -1932,7 +1932,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.1
+        "quantity": 5
       },
       {
         "productId": "lemon",
@@ -2006,7 +2006,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "chili_pepper",
@@ -2022,7 +2022,7 @@
       },
       {
         "productId": "lime",
-        "quantity": 1
+        "quantity": 70
       },
       {
         "productId": "parsley",
@@ -2030,7 +2030,7 @@
       },
       {
         "productId": "baguette",
-        "quantity": 0.5
+        "quantity": 130
       },
       {
         "productId": "salt",
@@ -2825,7 +2825,7 @@
       },
       {
         "productId": "lime",
-        "quantity": 1
+        "quantity": 70
       },
       {
         "productId": "honey",
@@ -3120,7 +3120,7 @@
       },
       {
         "productId": "lime",
-        "quantity": 1
+        "quantity": 70
       },
       {
         "productId": "coconut_flakes",

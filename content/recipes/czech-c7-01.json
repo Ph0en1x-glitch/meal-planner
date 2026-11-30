@@ -50,7 +50,7 @@
       },
       {
         "productId": "celeriac",
-        "quantity": 0.15
+        "quantity": 90
       },
       {
         "productId": "onion",
@@ -70,7 +70,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "marjoram",
@@ -237,7 +237,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.5
+        "quantity": 25
       },
       {
         "productId": "butter",
@@ -347,7 +347,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "caraway",
@@ -431,7 +431,7 @@
       },
       {
         "productId": "celeriac",
-        "quantity": 0.2
+        "quantity": 120
       },
       {
         "productId": "onion",
@@ -517,7 +517,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "sunflower_oil",
@@ -610,7 +610,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "lard",
@@ -771,7 +771,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.1
+        "quantity": 5
       },
       {
         "productId": "marjoram",
@@ -851,7 +851,7 @@
     "ingredients": [
       {
         "productId": "cauliflower",
-        "quantity": 1
+        "quantity": 600
       },
       {
         "productId": "potatoes",
@@ -963,7 +963,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.1
+        "quantity": 5
       },
       {
         "productId": "cooking_cream",
@@ -1045,7 +1045,7 @@
       },
       {
         "productId": "celeriac",
-        "quantity": 0.4
+        "quantity": 240
       },
       {
         "productId": "onion",
@@ -1184,7 +1184,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.4
+        "quantity": 20
       },
       {
         "productId": "caraway",
@@ -1279,7 +1279,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "caraway",
@@ -1533,7 +1533,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.4
+        "quantity": 20
       },
       {
         "productId": "onion",
@@ -1646,7 +1646,7 @@
       },
       {
         "productId": "celeriac",
-        "quantity": 0.1
+        "quantity": 60
       },
       {
         "productId": "onion",
@@ -1833,7 +1833,7 @@
       },
       {
         "productId": "celeriac",
-        "quantity": 0.1
+        "quantity": 60
       },
       {
         "productId": "butter",
@@ -2137,7 +2137,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "marjoram",
@@ -2228,7 +2228,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.4
+        "quantity": 20
       },
       {
         "productId": "marjoram",
@@ -2464,7 +2464,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "lard",
@@ -2891,7 +2891,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "caraway",
@@ -2974,7 +2974,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.4
+        "quantity": 20
       },
       {
         "productId": "caraway",
@@ -2986,7 +2986,7 @@
       },
       {
         "productId": "red_cabbage",
-        "quantity": 0.6
+        "quantity": 600
       },
       {
         "productId": "apple",

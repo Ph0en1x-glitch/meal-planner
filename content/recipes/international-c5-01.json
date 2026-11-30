@@ -58,7 +58,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.4
+        "quantity": 20
       },
       {
         "productId": "ginger",
@@ -151,7 +151,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.4
+        "quantity": 20
       },
       {
         "productId": "ginger",
@@ -252,7 +252,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.4
+        "quantity": 20
       },
       {
         "productId": "ginger",
@@ -342,7 +342,7 @@
       },
       {
         "productId": "cauliflower",
-        "quantity": 1
+        "quantity": 600
       },
       {
         "productId": "onion",
@@ -354,7 +354,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "ginger",
@@ -447,7 +447,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.4
+        "quantity": 20
       },
       {
         "productId": "ginger",
@@ -550,7 +550,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.4
+        "quantity": 20
       },
       {
         "productId": "ginger",
@@ -675,7 +675,7 @@
       },
       {
         "productId": "lime",
-        "quantity": 1
+        "quantity": 70
       },
       {
         "productId": "basil",
@@ -762,7 +762,7 @@
       },
       {
         "productId": "lime",
-        "quantity": 1
+        "quantity": 70
       },
       {
         "productId": "basil",
@@ -837,7 +837,7 @@
       },
       {
         "productId": "spring_onion",
-        "quantity": 1
+        "quantity": 100
       },
       {
         "productId": "carrot",
@@ -861,11 +861,11 @@
       },
       {
         "productId": "lime",
-        "quantity": 2
+        "quantity": 140
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "chili_flakes",
@@ -936,7 +936,7 @@
       },
       {
         "productId": "lime",
-        "quantity": 2
+        "quantity": 140
       },
       {
         "productId": "chili_pepper",
@@ -1026,7 +1026,7 @@
       },
       {
         "productId": "spring_onion",
-        "quantity": 1
+        "quantity": 100
       },
       {
         "productId": "soy_sauce",
@@ -1101,11 +1101,11 @@
       },
       {
         "productId": "spring_onion",
-        "quantity": 1
+        "quantity": 100
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "ginger",
@@ -1287,7 +1287,7 @@
       },
       {
         "productId": "broccoli",
-        "quantity": 1.5
+        "quantity": 600
       },
       {
         "productId": "oyster_sauce",
@@ -1299,7 +1299,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "ginger",
@@ -1376,7 +1376,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "ginger",
@@ -1400,7 +1400,7 @@
       },
       {
         "productId": "spring_onion",
-        "quantity": 1
+        "quantity": 100
       },
       {
         "productId": "rapeseed_oil",
@@ -1461,7 +1461,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "ginger",
@@ -1485,7 +1485,7 @@
       },
       {
         "productId": "spring_onion",
-        "quantity": 1
+        "quantity": 100
       }
     ],
     "kidFriendly": true,
@@ -1546,7 +1546,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "corn_starch",
@@ -1633,7 +1633,7 @@
       },
       {
         "productId": "spring_onion",
-        "quantity": 0.5
+        "quantity": 50
       },
       {
         "productId": "sesame_seeds",
@@ -1645,7 +1645,7 @@
       },
       {
         "productId": "cucumber",
-        "quantity": 0.5
+        "quantity": 200
       },
       {
         "productId": "wine_vinegar",
@@ -1826,7 +1826,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.4
+        "quantity": 20
       },
       {
         "productId": "mushrooms",
@@ -1838,7 +1838,7 @@
       },
       {
         "productId": "spring_onion",
-        "quantity": 1
+        "quantity": 100
       },
       {
         "productId": "sesame_oil",
@@ -1896,7 +1896,7 @@
     "ingredients": [
       {
         "productId": "cabbage",
-        "quantity": 0.2
+        "quantity": 300
       },
       {
         "productId": "wheat_flour",
@@ -1912,7 +1912,7 @@
       },
       {
         "productId": "spring_onion",
-        "quantity": 0.5
+        "quantity": 50
       },
       {
         "productId": "soy_sauce",
@@ -2026,7 +2026,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "sesame_seeds",
@@ -2100,7 +2100,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.4
+        "quantity": 20
       },
       {
         "productId": "ginger",
@@ -2116,7 +2116,7 @@
       },
       {
         "productId": "spring_onion",
-        "quantity": 1
+        "quantity": 100
       },
       {
         "productId": "sesame_seeds",
@@ -2132,7 +2132,7 @@
       },
       {
         "productId": "iceberg_lettuce",
-        "quantity": 0.5
+        "quantity": 250
       }
     ],
     "kidFriendly": false,
@@ -2186,7 +2186,7 @@
       },
       {
         "productId": "spring_onion",
-        "quantity": 0.3
+        "quantity": 30
       },
       {
         "productId": "salt",
@@ -2265,11 +2265,11 @@
       },
       {
         "productId": "cucumber",
-        "quantity": 0.5
+        "quantity": 200
       },
       {
         "productId": "iceberg_lettuce",
-        "quantity": 0.3
+        "quantity": 150
       },
       {
         "productId": "mint",
@@ -2289,7 +2289,7 @@
       },
       {
         "productId": "lime",
-        "quantity": 1
+        "quantity": 70
       },
       {
         "productId": "honey",
@@ -2379,7 +2379,7 @@
       },
       {
         "productId": "lime",
-        "quantity": 2
+        "quantity": 140
       },
       {
         "productId": "coriander",
@@ -2391,7 +2391,7 @@
       },
       {
         "productId": "spring_onion",
-        "quantity": 1
+        "quantity": 100
       },
       {
         "productId": "chili_pepper",
@@ -2440,7 +2440,7 @@
     "ingredients": [
       {
         "productId": "baguette",
-        "quantity": 2
+        "quantity": 500
       },
       {
         "productId": "pork_tenderloin",
@@ -2456,7 +2456,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "carrot",
@@ -2464,7 +2464,7 @@
       },
       {
         "productId": "cucumber",
-        "quantity": 0.5
+        "quantity": 200
       },
       {
         "productId": "wine_vinegar",
@@ -2558,7 +2558,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "chili_pepper",
@@ -2578,7 +2578,7 @@
       },
       {
         "productId": "cucumber",
-        "quantity": 0.5
+        "quantity": 200
       },
       {
         "productId": "tomato",
@@ -2656,7 +2656,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "peanut_butter",
@@ -2668,7 +2668,7 @@
       },
       {
         "productId": "lime",
-        "quantity": 1
+        "quantity": 70
       },
       {
         "productId": "rapeseed_oil",
@@ -2676,7 +2676,7 @@
       },
       {
         "productId": "cucumber",
-        "quantity": 0.5
+        "quantity": 200
       }
     ],
     "kidFriendly": true,
@@ -2742,7 +2742,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "cumin",
@@ -2829,7 +2829,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "olive_oil",
@@ -2929,7 +2929,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "parsley",
@@ -2973,7 +2973,7 @@
       },
       {
         "productId": "cucumber",
-        "quantity": 0.5
+        "quantity": 200
       },
       {
         "productId": "tahini",
@@ -3041,7 +3041,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "ginger",
@@ -3252,7 +3252,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.4
+        "quantity": 20
       },
       {
         "productId": "cumin",
@@ -3288,7 +3288,7 @@
       },
       {
         "productId": "cucumber",
-        "quantity": 0.5
+        "quantity": 200
       },
       {
         "productId": "red_onion",
@@ -3296,7 +3296,7 @@
       },
       {
         "productId": "iceberg_lettuce",
-        "quantity": 0.3
+        "quantity": 150
       },
       {
         "productId": "salt",
@@ -3448,11 +3448,11 @@
       },
       {
         "productId": "cucumber",
-        "quantity": 0.5
+        "quantity": 200
       },
       {
         "productId": "spring_onion",
-        "quantity": 0.5
+        "quantity": 50
       },
       {
         "productId": "lemon",
@@ -3516,7 +3516,7 @@
       },
       {
         "productId": "romaine_lettuce",
-        "quantity": 1
+        "quantity": 300
       },
       {
         "productId": "tomato",
@@ -3524,11 +3524,11 @@
       },
       {
         "productId": "cucumber",
-        "quantity": 0.5
+        "quantity": 200
       },
       {
         "productId": "radish",
-        "quantity": 0.5
+        "quantity": 100
       },
       {
         "productId": "red_onion",
@@ -3616,7 +3616,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "olive_oil",
@@ -3696,7 +3696,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "cumin",
@@ -3812,7 +3812,7 @@
       },
       {
         "productId": "cucumber",
-        "quantity": 0.5
+        "quantity": 200
       }
     ],
     "kidFriendly": false,
@@ -3865,7 +3865,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.1
+        "quantity": 5
       },
       {
         "productId": "butter",
@@ -3893,7 +3893,7 @@
       },
       {
         "productId": "baguette",
-        "quantity": 0.5
+        "quantity": 130
       }
     ],
     "kidFriendly": false,
@@ -3948,7 +3948,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "cumin",
@@ -3972,7 +3972,7 @@
       },
       {
         "productId": "iceberg_lettuce",
-        "quantity": 0.4
+        "quantity": 200
       },
       {
         "productId": "tomato",
@@ -4082,7 +4082,7 @@
       },
       {
         "productId": "lime",
-        "quantity": 1
+        "quantity": 70
       },
       {
         "productId": "coriander",
@@ -4155,7 +4155,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.4
+        "quantity": 20
       },
       {
         "productId": "bell_pepper",
@@ -4280,7 +4280,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "cumin",
@@ -4380,7 +4380,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "chopped_tomatoes",
@@ -4412,7 +4412,7 @@
       },
       {
         "productId": "lime",
-        "quantity": 1
+        "quantity": 70
       },
       {
         "productId": "parsley",
@@ -4487,7 +4487,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.1
+        "quantity": 5
       },
       {
         "productId": "cumin",
@@ -4590,11 +4590,11 @@
       },
       {
         "productId": "red_cabbage",
-        "quantity": 0.25
+        "quantity": 250
       },
       {
         "productId": "lime",
-        "quantity": 2
+        "quantity": 140
       },
       {
         "productId": "greek_yogurt",
@@ -4681,7 +4681,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "cumin",
@@ -4709,7 +4709,7 @@
       },
       {
         "productId": "lime",
-        "quantity": 1
+        "quantity": 70
       },
       {
         "productId": "coriander",

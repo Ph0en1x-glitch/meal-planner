@@ -46,7 +46,7 @@
       },
       {
         "productId": "cabbage",
-        "quantity": 0.3
+        "quantity": 450
       },
       {
         "productId": "potatoes",
@@ -74,7 +74,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.5
+        "quantity": 25
       },
       {
         "productId": "sunflower_oil",
@@ -190,7 +190,7 @@
       },
       {
         "productId": "spring_onion",
-        "quantity": 1
+        "quantity": 100
       },
       {
         "productId": "sour_cream",
@@ -258,7 +258,7 @@
       },
       {
         "productId": "cabbage",
-        "quantity": 0.25
+        "quantity": 380
       },
       {
         "productId": "potatoes",
@@ -290,7 +290,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "vinegar",
@@ -470,7 +470,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "dill",
@@ -962,7 +962,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.1
+        "quantity": 5
       },
       {
         "productId": "sunflower_oil",
@@ -1128,7 +1128,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.5
+        "quantity": 25
       },
       {
         "productId": "dill",
@@ -1189,7 +1189,7 @@
     "ingredients": [
       {
         "productId": "cabbage",
-        "quantity": 1
+        "quantity": 1500
       },
       {
         "productId": "buckwheat",
@@ -1713,7 +1713,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.1
+        "quantity": 5
       },
       {
         "productId": "eggs",
@@ -1811,7 +1811,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "sunflower_oil",
@@ -2072,7 +2072,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "dill",
@@ -2246,7 +2246,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "bay_leaves",
@@ -2334,7 +2334,7 @@
       },
       {
         "productId": "spring_onion",
-        "quantity": 1
+        "quantity": 100
       },
       {
         "productId": "salt",
@@ -2386,7 +2386,7 @@
     "ingredients": [
       {
         "productId": "pumpkin",
-        "quantity": 0.6
+        "quantity": 600
       },
       {
         "productId": "millet",
@@ -2814,7 +2814,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.1
+        "quantity": 5
       },
       {
         "productId": "breadcrumbs",
@@ -3232,7 +3232,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.6
+        "quantity": 30
       },
       {
         "productId": "carrot",
@@ -3325,7 +3325,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.1
+        "quantity": 5
       },
       {
         "productId": "dill",
@@ -3402,7 +3402,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "dill",
@@ -3731,7 +3731,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "bay_leaves",
@@ -3806,11 +3806,11 @@
       },
       {
         "productId": "cucumber",
-        "quantity": 1
+        "quantity": 400
       },
       {
         "productId": "radish",
-        "quantity": 0.5
+        "quantity": 100
       },
       {
         "productId": "eggs",
@@ -3822,7 +3822,7 @@
       },
       {
         "productId": "spring_onion",
-        "quantity": 1
+        "quantity": 100
       },
       {
         "productId": "lemon",

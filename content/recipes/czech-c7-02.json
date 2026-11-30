@@ -59,7 +59,7 @@
       },
       {
         "productId": "red_cabbage",
-        "quantity": 1
+        "quantity": 1000
       },
       {
         "productId": "sugar",
@@ -160,7 +160,7 @@
       },
       {
         "productId": "celeriac",
-        "quantity": 0.1
+        "quantity": 60
       },
       {
         "productId": "onion",
@@ -250,7 +250,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.1
+        "quantity": 5
       },
       {
         "productId": "marjoram",
@@ -663,7 +663,7 @@
     "ingredients": [
       {
         "productId": "cauliflower",
-        "quantity": 1.5
+        "quantity": 900
       },
       {
         "productId": "eggs",
@@ -827,7 +827,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.3
+        "quantity": 15
       },
       {
         "productId": "milk",
@@ -900,7 +900,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.5
+        "quantity": 25
       },
       {
         "productId": "caraway",
@@ -986,7 +986,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.4
+        "quantity": 20
       },
       {
         "productId": "honey",
@@ -1101,7 +1101,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "wheat_flour",
@@ -1314,7 +1314,7 @@
     "ingredients": [
       {
         "productId": "savoy_cabbage",
-        "quantity": 0.75
+        "quantity": 600
       },
       {
         "productId": "potatoes",
@@ -1338,7 +1338,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.2
+        "quantity": 10
       },
       {
         "productId": "marjoram",
@@ -1407,7 +1407,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.1
+        "quantity": 5
       },
       {
         "productId": "chili_flakes",
@@ -1423,7 +1423,7 @@
       },
       {
         "productId": "baguette",
-        "quantity": 1
+        "quantity": 250
       },
       {
         "productId": "thyme",
@@ -1544,7 +1544,7 @@
     "ingredients": [
       {
         "productId": "baguette",
-        "quantity": 2
+        "quantity": 500
       },
       {
         "productId": "butter",
@@ -1584,7 +1584,7 @@
       },
       {
         "productId": "cucumber",
-        "quantity": 0.5
+        "quantity": 200
       },
       {
         "productId": "parsley",
@@ -1640,7 +1640,7 @@
       },
       {
         "productId": "garlic",
-        "quantity": 0.4
+        "quantity": 20
       },
       {
         "productId": "lard",
@@ -1780,7 +1780,7 @@
       },
       {
         "productId": "radish",
-        "quantity": 0.5
+        "quantity": 100
       },
       {
         "productId": "sweet_paprika",
