@@ -1,0 +1,243 @@
+[
+  {
+    "id": "r_t_rybna_yushka",
+    "name": {
+      "ru": "Рыбная юшка с пшеном",
+      "cs": "Rybí juška s jáhlami",
+      "en": "Ukrainian fish yushka with millet"
+    },
+    "steps": [
+      {
+        "ru": "Пшено промойте горячей водой.",
+        "cs": "Jáhly propláchněte horkou vodou.",
+        "en": "Rinse the millet in hot water."
+      },
+      {
+        "ru": "Доведите до кипения 1,5 л воды с целой луковицей, лавровым листом и перцем горошком, добавьте картофель кубиками, морковь кружками и пшено и варите 15 минут.",
+        "cs": "Přiveďte k varu 1,5 l vody s celou cibulí, bobkovým listem a celým pepřem, přidejte brambory na kostky, mrkev na kolečka a jáhly a vařte 15 minut.",
+        "en": "Bring 1.5 l of water to the boil with the whole onion, bay leaf and peppercorns, add the diced potatoes, sliced carrot and millet and cook for 15 minutes."
+      },
+      {
+        "ru": "Положите кусочки рыбы и варите на слабом огне 7 минут.",
+        "cs": "Vložte kousky ryby a vařte na mírném ohni 7 minut.",
+        "en": "Add the fish pieces and simmer gently for 7 minutes."
+      },
+      {
+        "ru": "Выньте луковицу, посолите, добавьте рубленый укроп и дайте настояться 5 минут.",
+        "cs": "Cibuli vyndejte, osolte, přidejte nasekaný kopr a nechte 5 minut odstát.",
+        "en": "Remove the onion, season with salt, add the chopped dill and leave to stand for 5 minutes."
+      }
+    ],
+    "minutes": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "pollock_fillet",
+        "quantity": 500
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 400
+      },
+      {
+        "productId": "millet",
+        "quantity": 50
+      },
+      {
+        "productId": "carrot",
+        "quantity": 100
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "bay_leaves",
+        "quantity": 1
+      },
+      {
+        "productId": "black_pepper_whole",
+        "quantity": 1
+      },
+      {
+        "productId": "dill",
+        "quantity": 15
+      },
+      {
+        "productId": "salt",
+        "quantity": 8
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "ukrainian"
+  },
+  {
+    "id": "r_t_kvasolia_z_hrybamy",
+    "name": {
+      "ru": "Фасоль, тушённая с сушёными грибами",
+      "cs": "Fazole dušené se sušenými houbami",
+      "en": "White beans braised with dried mushrooms"
+    },
+    "steps": [
+      {
+        "ru": "С вечера замочите фасоль в холодной воде. Сушёные грибы залейте 300 мл тёплой воды на 30 минут.",
+        "cs": "Fazole namočte přes noc do studené vody. Sušené houby zalijte na 30 minut 300 ml vlažné vody.",
+        "en": "Soak the beans in cold water overnight. Soak the dried mushrooms in 300 ml of warm water for 30 minutes."
+      },
+      {
+        "ru": "Фасоль отварите в свежей воде до мягкости, около 60 минут, посолите в конце.",
+        "cs": "Fazole uvařte doměkka v čerstvé vodě, asi 60 minut, a na konci osolte.",
+        "en": "Boil the beans in fresh water until tender, about 60 minutes, salting them at the end."
+      },
+      {
+        "ru": "Обжарьте лук и тёртую морковь на масле 7 минут, добавьте нарезанные грибы и жарьте ещё 3 минуты.",
+        "cs": "Na oleji osmahněte 7 minut cibuli a nastrouhanou mrkev, přidejte nakrájené houby a opékejte další 3 minuty.",
+        "en": "Fry the onion and grated carrot in the oil for 7 minutes, add the chopped mushrooms and cook for 3 more minutes."
+      },
+      {
+        "ru": "Соедините с фасолью, влейте процеженную грибную воду, добавьте лавровый лист, чеснок и перец и тушите 15 минут. Посыпьте укропом.",
+        "cs": "Spojte s fazolemi, přilijte přecezenou vodu z hub, přidejte bobkový list, česnek a pepř a duste 15 minut. Posypte koprem.",
+        "en": "Combine with the beans, add the strained mushroom water, bay leaf, garlic and pepper and braise for 15 minutes. Sprinkle with dill."
+      }
+    ],
+    "minutes": 120,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "white_beans_dried",
+        "quantity": 300
+      },
+      {
+        "productId": "dried_mushrooms",
+        "quantity": 20
+      },
+      {
+        "productId": "onion",
+        "quantity": 150
+      },
+      {
+        "productId": "carrot",
+        "quantity": 100
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 15
+      },
+      {
+        "productId": "garlic",
+        "quantity": 10
+      },
+      {
+        "productId": "bay_leaves",
+        "quantity": 1
+      },
+      {
+        "productId": "dill",
+        "quantity": 10
+      },
+      {
+        "productId": "salt",
+        "quantity": 7
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "holiday"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "ukrainian"
+  },
+  {
+    "id": "r_t_kuriachi_zrazy_hryby",
+    "name": {
+      "ru": "Куриные зразы с грибами и отварным картофелем",
+      "cs": "Kuřecí zrazy plněné houbami s vařeným bramborem",
+      "en": "Chicken zrazy stuffed with mushrooms, with boiled potatoes"
+    },
+    "steps": [
+      {
+        "ru": "Мелко нарезанные лук и грибы обжарьте на половине масла 8 минут, добавьте укроп и остудите.",
+        "cs": "Nadrobno nakrájenou cibuli a houby osmahněte na polovině oleje 8 minut, přidejte kopr a nechte vychladnout.",
+        "en": "Fry the finely chopped onion and mushrooms in half the oil for 8 minutes, add the dill and let cool."
+      },
+      {
+        "ru": "Курицу измельчите, смешайте с яйцом, солью и перцем. На мокрой ладони расплющьте порцию фарша, положите начинку и сформуйте 8 овальных зраз.",
+        "cs": "Kuřecí maso umelte a smíchejte s vejcem, solí a pepřem. Na mokré dlani rozplácněte porci masa, dejte doprostřed náplň a vytvarujte 8 oválných zraz.",
+        "en": "Mince the chicken and mix with the egg, salt and pepper. Flatten a portion on a wet palm, add some filling and shape 8 oval zrazy."
+      },
+      {
+        "ru": "Обваляйте в сухарях, выложите на противень с бумагой, смажьте оставшимся маслом и запекайте при 200 °C 20–25 минут.",
+        "cs": "Obalte ve strouhance, položte na plech s pečicím papírem, potřete zbylým olejem a pečte při 200 °C 20–25 minut.",
+        "en": "Roll in the breadcrumbs, place on a lined tray, brush with the remaining oil and bake at 200 °C for 20–25 minutes."
+      },
+      {
+        "ru": "Тем временем отварите картофель в подсоленной воде 20 минут.",
+        "cs": "Mezitím uvařte brambory v osolené vodě 20 minut.",
+        "en": "Meanwhile boil the potatoes in salted water for 20 minutes."
+      }
+    ],
+    "minutes": 55,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "chicken_breast",
+        "quantity": 600
+      },
+      {
+        "productId": "mushrooms",
+        "quantity": 250
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "breadcrumbs",
+        "quantity": 30
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 10
+      },
+      {
+        "productId": "dill",
+        "quantity": 10
+      },
+      {
+        "productId": "salt",
+        "quantity": 7
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 800
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "ukrainian"
+  }
+]

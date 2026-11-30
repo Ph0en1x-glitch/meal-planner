@@ -1,0 +1,1081 @@
+[
+  {
+    "id": "r_t_lemon_herb_chicken_rice",
+    "name": {
+      "ru": "Курица с лимоном и травами, рисом и стручковой фасолью",
+      "cs": "Citronové kuře s bylinkami, rýží a fazolkami",
+      "en": "Lemon herb chicken with rice and green beans"
+    },
+    "steps": [
+      {
+        "ru": "Нарежьте куриную грудку полосками, смешайте с цедрой и соком лимона, давленым чесноком, орегано, солью и перцем и оставьте на 10 минут.",
+        "cs": "Kuřecí prsa nakrájejte na nudličky, smíchejte s citronovou kůrou a šťávou, prolisovaným česnekem, oregánem, solí a pepřem a nechte 10 minut odležet.",
+        "en": "Cut the chicken breast into strips and toss with the lemon zest and juice, crushed garlic, oregano, salt and pepper; leave for 10 minutes."
+      },
+      {
+        "ru": "Рис залейте 480 мл подсоленной воды, доведите до кипения и варите под крышкой на слабом огне 12 минут, затем дайте постоять 5 минут.",
+        "cs": "Rýži zalijte 480 ml osolené vody, přiveďte k varu a vařte pod pokličkou na mírném ohni 12 minut, pak nechte 5 minut dojít.",
+        "en": "Cover the rice with 480 ml of salted water, bring to the boil and cook covered over low heat for 12 minutes, then let it rest for 5 minutes."
+      },
+      {
+        "ru": "На сильно разогретой сковороде с оливковым маслом обжарьте курицу 6–7 минут, пока она не прожарится.",
+        "cs": "Na rozpálené pánvi s olivovým olejem opékejte kuře 6–7 minut, až bude propečené.",
+        "en": "Sear the chicken in the olive oil in a hot pan for 6–7 minutes until cooked through."
+      },
+      {
+        "ru": "Добавьте стручковую фасоль и 50 мл воды, накройте крышкой и тушите 5 минут. Подавайте с рисом.",
+        "cs": "Přidejte fazolky a 50 ml vody, přikryjte a duste 5 minut. Podávejte s rýží.",
+        "en": "Add the green beans and 50 ml of water, cover and steam for 5 minutes. Serve over the rice."
+      }
+    ],
+    "minutes": 35,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "chicken_breast",
+        "quantity": 600
+      },
+      {
+        "productId": "rice_basmati",
+        "quantity": 240
+      },
+      {
+        "productId": "frozen_green_beans",
+        "quantity": 400
+      },
+      {
+        "productId": "lemon",
+        "quantity": 100
+      },
+      {
+        "productId": "garlic",
+        "quantity": 10
+      },
+      {
+        "productId": "olive_oil",
+        "quantity": 15
+      },
+      {
+        "productId": "oregano",
+        "quantity": 2
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_t_baked_cod_tomatoes",
+    "name": {
+      "ru": "Треска, запечённая с помидорами черри и картофелем",
+      "cs": "Pečená treska s cherry rajčaty a bramborami",
+      "en": "Baked cod with cherry tomatoes and potatoes"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 200 °C. Картофель нарежьте ломтиками толщиной 5 мм, перемешайте с половиной масла и солью и запекайте на противне 20 минут.",
+        "cs": "Troubu předehřejte na 200 °C. Brambory nakrájejte na plátky silné 5 mm, promíchejte s polovinou oleje a solí a pečte na plechu 20 minut.",
+        "en": "Heat the oven to 200 °C. Slice the potatoes 5 mm thick, toss with half the oil and the salt, and roast on a tray for 20 minutes."
+      },
+      {
+        "ru": "Треску нарежьте на 4 порции, посолите и поперчите. Помидоры разрежьте пополам, чеснок нарежьте тонкими пластинками.",
+        "cs": "Tresku rozdělte na 4 porce, osolte a opepřete. Rajčata rozpulte, česnek nakrájejte na tenké plátky.",
+        "en": "Cut the cod into 4 portions and season with salt and pepper. Halve the tomatoes and thinly slice the garlic."
+      },
+      {
+        "ru": "Выложите рыбу, помидоры и чеснок на картофель, сбрызните оставшимся маслом и лимонным соком и запекайте 15 минут.",
+        "cs": "Na brambory položte rybu, rajčata a česnek, pokapejte zbylým olejem a citronovou šťávou a pečte 15 minut.",
+        "en": "Lay the fish, tomatoes and garlic on the potatoes, drizzle with the remaining oil and the lemon juice, and bake for 15 minutes."
+      },
+      {
+        "ru": "Перед подачей посыпьте рваными листьями базилика.",
+        "cs": "Před podáváním posypte natrhanými lístky bazalky.",
+        "en": "Scatter with torn basil leaves before serving."
+      }
+    ],
+    "minutes": 45,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "cod_fillet",
+        "quantity": 600
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 800
+      },
+      {
+        "productId": "cherry_tomato",
+        "quantity": 250
+      },
+      {
+        "productId": "garlic",
+        "quantity": 10
+      },
+      {
+        "productId": "olive_oil",
+        "quantity": 20
+      },
+      {
+        "productId": "basil",
+        "quantity": 15
+      },
+      {
+        "productId": "lemon",
+        "quantity": 50
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_t_turkey_bean_chili",
+    "name": {
+      "ru": "Чили с индейкой и фасолью",
+      "cs": "Krůtí chilli s fazolemi a rýží",
+      "en": "Turkey and bean chili with rice"
+    },
+    "steps": [
+      {
+        "ru": "Индейку нарежьте кубиками по 1,5 см, лук и перец — мелкими кубиками.",
+        "cs": "Krůtí maso nakrájejte na kostky asi 1,5 cm, cibuli a papriku nadrobno.",
+        "en": "Cut the turkey into 1.5 cm cubes; finely dice the onion and pepper."
+      },
+      {
+        "ru": "Обжарьте лук и перец на масле 5 минут, добавьте индейку, чеснок, кумин, паприку и хлопья чили и жарьте ещё 5 минут.",
+        "cs": "Na oleji osmahněte 5 minut cibuli s paprikou, přidejte krůtí maso, česnek, kmín římský, papriku a chilli vločky a opékejte dalších 5 minut.",
+        "en": "Fry the onion and pepper in the oil for 5 minutes, then add the turkey, garlic, cumin, paprika and chili flakes and cook for 5 more minutes."
+      },
+      {
+        "ru": "Добавьте помидоры, промытую фасоль и соль и тушите без крышки 20 минут, пока соус не загустеет.",
+        "cs": "Přidejte rajčata, propláchnuté fazole a sůl a duste bez pokličky 20 minut, až omáčka zhoustne.",
+        "en": "Add the tomatoes, rinsed beans and salt and simmer uncovered for 20 minutes until thick."
+      },
+      {
+        "ru": "Тем временем сварите рис в 480 мл подсоленной воды под крышкой за 12 минут. Подавайте чили с рисом.",
+        "cs": "Mezitím uvařte rýži v 480 ml osolené vody pod pokličkou za 12 minut. Chilli podávejte s rýží.",
+        "en": "Meanwhile cook the rice, covered, in 480 ml of salted water for 12 minutes. Serve the chili with the rice."
+      }
+    ],
+    "minutes": 45,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "turkey_breast",
+        "quantity": 500
+      },
+      {
+        "productId": "canned_red_beans",
+        "quantity": 400
+      },
+      {
+        "productId": "chopped_tomatoes",
+        "quantity": 800
+      },
+      {
+        "productId": "onion",
+        "quantity": 150
+      },
+      {
+        "productId": "bell_pepper",
+        "quantity": 200
+      },
+      {
+        "productId": "garlic",
+        "quantity": 10
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 15
+      },
+      {
+        "productId": "cumin",
+        "quantity": 3
+      },
+      {
+        "productId": "sweet_paprika",
+        "quantity": 5
+      },
+      {
+        "productId": "chili_flakes",
+        "quantity": 1
+      },
+      {
+        "productId": "rice_long_grain",
+        "quantity": 240
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "movie_night"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_t_garlic_prawns_rice_noodles",
+    "name": {
+      "ru": "Креветки с чесноком, рисовой лапшой и овощами",
+      "cs": "Krevety na česneku s rýžovými nudlemi a zeleninou",
+      "en": "Garlic prawns with rice noodles and vegetables"
+    },
+    "steps": [
+      {
+        "ru": "Залейте рисовую лапшу кипятком на 5 минут, откиньте и промойте холодной водой.",
+        "cs": "Rýžové nudle zalijte vroucí vodou, nechte 5 minut stát, sceďte a propláchněte studenou vodou.",
+        "en": "Soak the rice noodles in boiling water for 5 minutes, then drain and rinse under cold water."
+      },
+      {
+        "ru": "В воке разогрейте кунжутное масло, обжарьте рубленые чеснок и имбирь 30 секунд, добавьте креветки и жарьте 3 минуты.",
+        "cs": "Ve woku rozehřejte sezamový olej, nasekaný česnek a zázvor orestujte 30 sekund, přidejte krevety a opékejte 3 minuty.",
+        "en": "Heat the sesame oil in a wok, stir-fry the chopped garlic and ginger for 30 seconds, then add the prawns and cook for 3 minutes."
+      },
+      {
+        "ru": "Добавьте овощную смесь и жарьте на сильном огне 4 минуты.",
+        "cs": "Přidejte zeleninovou směs a restujte na prudkém ohni 4 minuty.",
+        "en": "Add the vegetable mix and stir-fry over high heat for 4 minutes."
+      },
+      {
+        "ru": "Вмешайте лапшу, соевый соус и сок лайма, прогрейте 1 минуту и посыпьте зелёным луком.",
+        "cs": "Vmíchejte nudle, sójovou omáčku a limetkovou šťávu, minutu prohřejte a posypte jarní cibulkou.",
+        "en": "Toss in the noodles, soy sauce and lime juice, heat for 1 minute and scatter with spring onion."
+      }
+    ],
+    "minutes": 25,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "shrimp",
+        "quantity": 500
+      },
+      {
+        "productId": "rice_noodles",
+        "quantity": 200
+      },
+      {
+        "productId": "wok_veg_mix",
+        "quantity": 400
+      },
+      {
+        "productId": "soy_sauce",
+        "quantity": 30
+      },
+      {
+        "productId": "garlic",
+        "quantity": 15
+      },
+      {
+        "productId": "ginger",
+        "quantity": 15
+      },
+      {
+        "productId": "sesame_oil",
+        "quantity": 10
+      },
+      {
+        "productId": "lime",
+        "quantity": 70
+      },
+      {
+        "productId": "spring_onion",
+        "quantity": 50
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_t_tuna_corn_pasta_salad",
+    "name": {
+      "ru": "Салат из пасты с тунцом и кукурузой",
+      "cs": "Těstovinový salát s tuňákem a kukuřicí",
+      "en": "Tuna and sweetcorn pasta salad"
+    },
+    "steps": [
+      {
+        "ru": "Отварите фузилли в подсоленной воде 10 минут, откиньте и промойте холодной водой.",
+        "cs": "Fusilli uvařte v osolené vodě 10 minut, sceďte a propláchněte studenou vodou.",
+        "en": "Boil the fusilli in salted water for 10 minutes, drain and rinse under cold water."
+      },
+      {
+        "ru": "Смешайте йогурт с лимонным соком, рубленым укропом, солью и перцем.",
+        "cs": "Jogurt smíchejte s citronovou šťávou, nasekaným koprem, solí a pepřem.",
+        "en": "Mix the yogurt with the lemon juice, chopped dill, salt and pepper."
+      },
+      {
+        "ru": "Соедините пасту с тунцом без жидкости, кукурузой и огурцом кубиками, заправьте и охладите 10 минут.",
+        "cs": "Těstoviny smíchejte s okapaným tuňákem, kukuřicí a okurkou na kostičky, zalijte zálivkou a nechte 10 minut vychladit.",
+        "en": "Combine the pasta with the drained tuna, corn and diced cucumber, fold in the dressing and chill for 10 minutes."
+      }
+    ],
+    "minutes": 20,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "fusilli",
+        "quantity": 300
+      },
+      {
+        "productId": "canned_tuna",
+        "quantity": 320
+      },
+      {
+        "productId": "canned_corn",
+        "quantity": 340
+      },
+      {
+        "productId": "cucumber",
+        "quantity": 200
+      },
+      {
+        "productId": "yogurt_plain",
+        "quantity": 150
+      },
+      {
+        "productId": "lemon",
+        "quantity": 30
+      },
+      {
+        "productId": "dill",
+        "quantity": 10
+      },
+      {
+        "productId": "salt",
+        "quantity": 4
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "picnic"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_t_ginger_poached_chicken_rice",
+    "name": {
+      "ru": "Курица, сваренная с имбирём, с жасминовым рисом",
+      "cs": "Kuře pošírované se zázvorem a jasmínovou rýží",
+      "en": "Ginger poached chicken with jasmine rice"
+    },
+    "steps": [
+      {
+        "ru": "Доведите до кипения 1,2 л воды с половиной имбиря ломтиками и солью, опустите куриные грудки и держите на самом слабом огне 15 минут, затем оставьте в бульоне ещё на 10 минут.",
+        "cs": "Přiveďte k varu 1,2 l vody s polovinou zázvoru na plátky a solí, vložte kuřecí prsa a 15 minut je jen táhněte na nejmenším plameni, pak je nechte 10 minut ve vývaru.",
+        "en": "Bring 1.2 l of water to the boil with half the ginger, sliced, and the salt; add the chicken breasts and keep at a bare simmer for 15 minutes, then leave them in the stock for 10 minutes more."
+      },
+      {
+        "ru": "Промытый рис сварите в 420 мл этого бульона под крышкой за 12 минут.",
+        "cs": "Propláchnutou rýži uvařte pod pokličkou ve 420 ml tohoto vývaru za 12 minut.",
+        "en": "Cook the rinsed rice in 420 ml of the stock, covered, for 12 minutes."
+      },
+      {
+        "ru": "Оставшийся имбирь натрите, смешайте с рубленым зелёным луком, чесноком, соевым соусом и кунжутным маслом.",
+        "cs": "Zbylý zázvor nastrouhejte a smíchejte s nasekanou jarní cibulkou, česnekem, sójovou omáčkou a sezamovým olejem.",
+        "en": "Grate the remaining ginger and mix it with the chopped spring onion, garlic, soy sauce and sesame oil."
+      },
+      {
+        "ru": "Нарежьте курицу ломтиками и подавайте на рисе с огурцом и соусом.",
+        "cs": "Kuře nakrájejte na plátky a podávejte na rýži s okurkou a omáčkou.",
+        "en": "Slice the chicken and serve it on the rice with the cucumber and the sauce."
+      }
+    ],
+    "minutes": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "chicken_breast",
+        "quantity": 600
+      },
+      {
+        "productId": "rice_jasmine",
+        "quantity": 280
+      },
+      {
+        "productId": "ginger",
+        "quantity": 30
+      },
+      {
+        "productId": "garlic",
+        "quantity": 10
+      },
+      {
+        "productId": "spring_onion",
+        "quantity": 50
+      },
+      {
+        "productId": "soy_sauce",
+        "quantity": 40
+      },
+      {
+        "productId": "sesame_oil",
+        "quantity": 10
+      },
+      {
+        "productId": "cucumber",
+        "quantity": 200
+      },
+      {
+        "productId": "salt",
+        "quantity": 5
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_t_skyr_tandoori_chicken",
+    "name": {
+      "ru": "Курица тандури на скире с рисом басмати",
+      "cs": "Kuře tandoori v marinádě ze skyru s rýží basmati",
+      "en": "Tandoori-style skyr chicken with basmati rice"
+    },
+    "steps": [
+      {
+        "ru": "Смешайте 150 г скира с гарам масалой, имбирём, куркумой, паприкой, давленым чесноком, лимонным соком и солью.",
+        "cs": "Smíchejte 150 g skyru s garam masalou, zázvorem, kurkumou, paprikou, prolisovaným česnekem, citronovou šťávou a solí.",
+        "en": "Mix 150 g of the skyr with the garam masala, ginger, turmeric, paprika, crushed garlic, lemon juice and salt."
+      },
+      {
+        "ru": "Обмажьте маринадом кусочки курицы и оставьте в холодильнике на 30 минут.",
+        "cs": "Kousky kuřete obalte v marinádě a nechte 30 minut v lednici.",
+        "en": "Coat the chicken pieces in the marinade and refrigerate for 30 minutes."
+      },
+      {
+        "ru": "Запекайте курицу на противне с бумагой при 220 °C 18–20 минут. Тем временем сварите рис в 480 мл подсоленной воды за 12 минут.",
+        "cs": "Kuře pečte na plechu s pečicím papírem při 220 °C 18–20 minut. Mezitím uvařte rýži v 480 ml osolené vody za 12 minut.",
+        "en": "Bake the chicken on a lined tray at 220 °C for 18–20 minutes. Meanwhile cook the rice in 480 ml of salted water for 12 minutes."
+      },
+      {
+        "ru": "Остаток скира смешайте с тёртым огурцом и мятой и подайте как соус райта.",
+        "cs": "Zbytek skyru smíchejte s nastrouhanou okurkou a mátou a podávejte jako raitu.",
+        "en": "Stir the grated cucumber and mint into the remaining skyr and serve as a raita."
+      }
+    ],
+    "minutes": 70,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "chicken_breast",
+        "quantity": 600
+      },
+      {
+        "productId": "skyr",
+        "quantity": 200
+      },
+      {
+        "productId": "garam_masala",
+        "quantity": 6
+      },
+      {
+        "productId": "ground_ginger",
+        "quantity": 2
+      },
+      {
+        "productId": "turmeric",
+        "quantity": 2
+      },
+      {
+        "productId": "sweet_paprika",
+        "quantity": 4
+      },
+      {
+        "productId": "garlic",
+        "quantity": 10
+      },
+      {
+        "productId": "lemon",
+        "quantity": 50
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      },
+      {
+        "productId": "rice_basmati",
+        "quantity": 240
+      },
+      {
+        "productId": "cucumber",
+        "quantity": 200
+      },
+      {
+        "productId": "mint",
+        "quantity": 10
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_t_red_lentil_bolognese",
+    "name": {
+      "ru": "Спагетти с болоньезе из красной чечевицы",
+      "cs": "Špagety s čočkovým boloňským ragú",
+      "en": "Red lentil bolognese with spaghetti"
+    },
+    "steps": [
+      {
+        "ru": "Лук, морковь и сельдерей нарежьте мелкими кубиками и томите на оливковом масле 6 минут.",
+        "cs": "Cibuli, mrkev a řapíkatý celer nakrájejte najemno a 6 minut duste na olivovém oleji.",
+        "en": "Finely dice the onion, carrot and celery and soften them in the olive oil for 6 minutes."
+      },
+      {
+        "ru": "Добавьте чеснок, промытую чечевицу, пассату, 400 мл воды, орегано и соль и тушите 20 минут, пока чечевица не станет мягкой.",
+        "cs": "Přidejte česnek, propláchnutou čočku, passatu, 400 ml vody, oregano a sůl a duste 20 minut, až čočka změkne.",
+        "en": "Add the garlic, rinsed lentils, passata, 400 ml of water, oregano and salt and simmer for 20 minutes until the lentils are soft."
+      },
+      {
+        "ru": "Отварите спагетти в подсоленной воде 9 минут, откиньте и смешайте с соусом.",
+        "cs": "Špagety uvařte v osolené vodě 9 minut, sceďte a promíchejte s omáčkou.",
+        "en": "Boil the spaghetti in salted water for 9 minutes, drain and toss with the sauce."
+      }
+    ],
+    "minutes": 35,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "spaghetti",
+        "quantity": 400
+      },
+      {
+        "productId": "red_lentils",
+        "quantity": 200
+      },
+      {
+        "productId": "passata",
+        "quantity": 500
+      },
+      {
+        "productId": "carrot",
+        "quantity": 150
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "celery_stalk",
+        "quantity": 80
+      },
+      {
+        "productId": "garlic",
+        "quantity": 10
+      },
+      {
+        "productId": "olive_oil",
+        "quantity": 15
+      },
+      {
+        "productId": "oregano",
+        "quantity": 2
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_t_chicken_black_bean_soup",
+    "name": {
+      "ru": "Мексиканский суп с курицей и чёрной фасолью",
+      "cs": "Mexická polévka s kuřetem a černými fazolemi",
+      "en": "Mexican chicken and black bean soup"
+    },
+    "steps": [
+      {
+        "ru": "Обжарьте нарезанные лук и перец на масле 5 минут, добавьте чеснок и кумин и прогрейте 1 минуту.",
+        "cs": "Na oleji osmahněte 5 minut nakrájenou cibuli s paprikou, přidejte česnek a kmín římský a minutu opékejte.",
+        "en": "Fry the chopped onion and pepper in the oil for 5 minutes, add the garlic and cumin and cook for 1 minute."
+      },
+      {
+        "ru": "Влейте 1 л воды, добавьте бульонный кубик, помидоры и целые куриные грудки и варите 15 минут.",
+        "cs": "Zalijte 1 l vody, přidejte bujón, rajčata a celá kuřecí prsa a vařte 15 minut.",
+        "en": "Pour in 1 l of water, add the stock cube, tomatoes and whole chicken breasts and simmer for 15 minutes."
+      },
+      {
+        "ru": "Выньте курицу, разберите вилками на волокна и верните в суп вместе с промытой фасолью и кукурузой. Варите ещё 5 минут.",
+        "cs": "Kuře vyndejte, natrhejte vidličkami na vlákna a vraťte do polévky spolu s propláchnutými fazolemi a kukuřicí. Vařte ještě 5 minut.",
+        "en": "Lift out the chicken, shred it with two forks and return it to the pot with the rinsed beans and the corn. Simmer for 5 more minutes."
+      },
+      {
+        "ru": "Приправьте солью и соком лайма и посыпьте кинзой.",
+        "cs": "Dochuťte solí a limetkovou šťávou a posypte koriandrem.",
+        "en": "Season with salt and lime juice and scatter with coriander."
+      }
+    ],
+    "minutes": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "chicken_breast",
+        "quantity": 400
+      },
+      {
+        "productId": "black_beans",
+        "quantity": 400
+      },
+      {
+        "productId": "chopped_tomatoes",
+        "quantity": 400
+      },
+      {
+        "productId": "frozen_corn",
+        "quantity": 200
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "bell_pepper",
+        "quantity": 150
+      },
+      {
+        "productId": "garlic",
+        "quantity": 10
+      },
+      {
+        "productId": "cumin",
+        "quantity": 3
+      },
+      {
+        "productId": "bouillon_chicken",
+        "quantity": 10
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 10
+      },
+      {
+        "productId": "lime",
+        "quantity": 70
+      },
+      {
+        "productId": "coriander",
+        "quantity": 15
+      },
+      {
+        "productId": "salt",
+        "quantity": 4
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_t_skyr_berry_oat_bowl",
+    "name": {
+      "ru": "Скир с ягодами и овсяными хлопьями",
+      "cs": "Skyr s lesním ovocem a ovesnými vločkami",
+      "en": "Skyr bowl with berries and toasted oats"
+    },
+    "steps": [
+      {
+        "ru": "Ягоды разморозьте в микроволновке 2 минуты или с вечера в холодильнике.",
+        "cs": "Ovoce rozmrazte 2 minuty v mikrovlnné troubě nebo přes noc v lednici.",
+        "en": "Thaw the berries for 2 minutes in the microwave, or overnight in the fridge."
+      },
+      {
+        "ru": "Обжарьте овсяные хлопья на сухой сковороде 3 минуты до орехового аромата.",
+        "cs": "Ovesné vločky opražte na suché pánvi 3 minuty dozlatova.",
+        "en": "Toast the oats in a dry pan for 3 minutes until they smell nutty."
+      },
+      {
+        "ru": "Разложите скир по мискам, сверху выложите ягоды с соком и хлопья и полейте мёдом.",
+        "cs": "Skyr rozdělte do misek, navrch dejte ovoce i se šťávou a vločky a pokapejte medem.",
+        "en": "Spoon the skyr into bowls, top with the berries and their juice and the oats, and drizzle with honey."
+      }
+    ],
+    "minutes": 10,
+    "servings": 2,
+    "ingredients": [
+      {
+        "productId": "skyr",
+        "quantity": 400
+      },
+      {
+        "productId": "frozen_berries",
+        "quantity": 200
+      },
+      {
+        "productId": "rolled_oats",
+        "quantity": 60
+      },
+      {
+        "productId": "honey",
+        "quantity": 20
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "breakfast_in_bed"
+    ],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_t_oat_quark_pancakes",
+    "name": {
+      "ru": "Овсяные панкейки с творогом и черникой",
+      "cs": "Ovesné lívanečky s tvarohem a borůvkami",
+      "en": "Oat and quark pancakes with blueberries"
+    },
+    "steps": [
+      {
+        "ru": "Измельчите овсяные хлопья в блендере в муку.",
+        "cs": "Ovesné vločky rozmixujte na mouku.",
+        "en": "Blitz the oats to a flour in a blender."
+      },
+      {
+        "ru": "Добавьте творог, яйцо, банан, молоко и разрыхлитель и взбейте до однородности.",
+        "cs": "Přidejte tvaroh, vejce, banán, mléko a prášek do pečiva a rozmixujte dohladka.",
+        "en": "Add the tvaroh, egg, banana, milk and baking powder and blend until smooth."
+      },
+      {
+        "ru": "Выкладывайте тесто по 2 столовые ложки на антипригарную сковороду без масла и жарьте на среднем огне по 2 минуты с каждой стороны.",
+        "cs": "Těsto dávejte po 2 lžících na nepřilnavou pánev bez tuku a pečte na středním ohni 2 minuty z každé strany.",
+        "en": "Drop 2 tablespoons of batter per pancake into a non-stick pan without oil and cook over medium heat for 2 minutes per side."
+      },
+      {
+        "ru": "Подавайте с черникой.",
+        "cs": "Podávejte s borůvkami.",
+        "en": "Serve with the blueberries."
+      }
+    ],
+    "minutes": 25,
+    "servings": 2,
+    "ingredients": [
+      {
+        "productId": "tvaroh_low_fat",
+        "quantity": 250
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "rolled_oats",
+        "quantity": 80
+      },
+      {
+        "productId": "banana",
+        "quantity": 100
+      },
+      {
+        "productId": "milk",
+        "quantity": 50
+      },
+      {
+        "productId": "baking_powder",
+        "quantity": 4
+      },
+      {
+        "productId": "blueberries",
+        "quantity": 125
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "breakfast_in_bed"
+    ],
+    "mealTypes": [
+      "breakfast"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_t_lemon_pepper_turkey_couscous",
+    "name": {
+      "ru": "Индейка с лимоном и перцем и кускус с зеленью",
+      "cs": "Krůtí plátky s citronem a pepřem a bylinkovým kuskusem",
+      "en": "Lemon pepper turkey with herb couscous"
+    },
+    "steps": [
+      {
+        "ru": "Залейте кускус 300 мл подсоленного кипятка, накройте на 5 минут, затем разрыхлите вилкой.",
+        "cs": "Kuskus zalijte 300 ml osolené vroucí vody, přikryjte na 5 minut a pak načechrejte vidličkou.",
+        "en": "Pour 300 ml of salted boiling water over the couscous, cover for 5 minutes, then fluff with a fork."
+      },
+      {
+        "ru": "Индейку нарежьте тонкими эскалопами, натрите цедрой лимона, перцем и солью.",
+        "cs": "Krůtí prsa nakrájejte na tenké plátky a ochuťte citronovou kůrou, pepřem a solí.",
+        "en": "Slice the turkey into thin escalopes and season with lemon zest, pepper and salt."
+      },
+      {
+        "ru": "Обжарьте индейку на 5 мл масла по 3 минуты с каждой стороны.",
+        "cs": "Krůtí plátky opečte na 5 ml oleje 3 minuty z každé strany.",
+        "en": "Sear the turkey in 5 ml of the oil for 3 minutes per side."
+      },
+      {
+        "ru": "Смешайте кускус с огурцом, половинками помидоров, петрушкой, лимонным соком и остатком масла и подавайте с индейкой.",
+        "cs": "Kuskus smíchejte s okurkou, rozpůlenými rajčaty, petrželkou, citronovou šťávou a zbylým olejem a podávejte s krůtím masem.",
+        "en": "Mix the couscous with the cucumber, halved tomatoes, parsley, lemon juice and the rest of the oil and serve with the turkey."
+      }
+    ],
+    "minutes": 25,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "turkey_breast",
+        "quantity": 500
+      },
+      {
+        "productId": "couscous",
+        "quantity": 240
+      },
+      {
+        "productId": "cucumber",
+        "quantity": 200
+      },
+      {
+        "productId": "cherry_tomato",
+        "quantity": 250
+      },
+      {
+        "productId": "parsley",
+        "quantity": 30
+      },
+      {
+        "productId": "lemon",
+        "quantity": 100
+      },
+      {
+        "productId": "olive_oil",
+        "quantity": 15
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 2
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "picnic"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_t_strawberry_skyr_mousse",
+    "name": {
+      "ru": "Клубничный мусс из скира",
+      "cs": "Jahodová pěna ze skyru",
+      "en": "Strawberry skyr mousse"
+    },
+    "steps": [
+      {
+        "ru": "Замочите желатин в 50 мл холодной воды на 10 минут.",
+        "cs": "Želatinu namočte na 10 minut do 50 ml studené vody.",
+        "en": "Soak the gelatin in 50 ml of cold water for 10 minutes."
+      },
+      {
+        "ru": "Пюрируйте 200 г клубники с мёдом и ванильным сахаром.",
+        "cs": "Rozmixujte 200 g jahod s medem a vanilkovým cukrem.",
+        "en": "Purée 200 g of the strawberries with the honey and vanilla sugar."
+      },
+      {
+        "ru": "Прогрейте желатин до растворения, не доводя до кипения, вмешайте в пюре, затем соедините со скиром.",
+        "cs": "Želatinu zahřejte, až se rozpustí, ale nevařte ji, vmíchejte do pyré a pak spojte se skyrem.",
+        "en": "Warm the gelatin until it dissolves without letting it boil, stir it into the purée, then fold everything into the skyr."
+      },
+      {
+        "ru": "Разлейте по 4 стаканам и охладите 2 часа. Украсьте оставшейся клубникой.",
+        "cs": "Rozlijte do 4 skleniček a nechte 2 hodiny ztuhnout v lednici. Ozdobte zbylými jahodami.",
+        "en": "Divide between 4 glasses and chill for 2 hours. Top with the remaining strawberries."
+      }
+    ],
+    "minutes": 140,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "skyr",
+        "quantity": 400
+      },
+      {
+        "productId": "strawberries",
+        "quantity": 300
+      },
+      {
+        "productId": "honey",
+        "quantity": 40
+      },
+      {
+        "productId": "gelatin",
+        "quantity": 10
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 8
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "romantic_dinner",
+      "birthday"
+    ],
+    "mealTypes": [
+      "dessert",
+      "snack"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_t_spanish_pollock_peppers_rice",
+    "name": {
+      "ru": "Минтай по-испански с перцем и рисом",
+      "cs": "Aljašská treska po španělsku s paprikou a rýží",
+      "en": "Spanish-style pollock with peppers and rice"
+    },
+    "steps": [
+      {
+        "ru": "Сварите рис в 480 мл подсоленной воды под крышкой за 12 минут.",
+        "cs": "Rýži uvařte pod pokličkou v 480 ml osolené vody za 12 minut.",
+        "en": "Cook the rice, covered, in 480 ml of salted water for 12 minutes."
+      },
+      {
+        "ru": "Обжарьте лук и перец соломкой на оливковом масле 6 минут, добавьте чеснок и копчёную паприку.",
+        "cs": "Na olivovém oleji osmahněte 6 minut cibuli a papriku na nudličky, přidejte česnek a uzenou papriku.",
+        "en": "Fry the onion and the pepper strips in the olive oil for 6 minutes, then add the garlic and smoked paprika."
+      },
+      {
+        "ru": "Добавьте помидоры и соль и тушите 8 минут.",
+        "cs": "Přidejte rajčata a sůl a duste 8 minut.",
+        "en": "Add the tomatoes and salt and simmer for 8 minutes."
+      },
+      {
+        "ru": "Уложите в соус кусочки рыбы, накройте и тушите 8–10 минут. Посыпьте петрушкой и подавайте с рисом.",
+        "cs": "Do omáčky vložte kousky ryby, přikryjte a duste 8–10 minut. Posypte petrželkou a podávejte s rýží.",
+        "en": "Nestle the fish pieces into the sauce, cover and simmer for 8–10 minutes. Sprinkle with parsley and serve with the rice."
+      }
+    ],
+    "minutes": 35,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "pollock_fillet",
+        "quantity": 600
+      },
+      {
+        "productId": "chopped_tomatoes",
+        "quantity": 400
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "bell_pepper",
+        "quantity": 250
+      },
+      {
+        "productId": "garlic",
+        "quantity": 10
+      },
+      {
+        "productId": "olive_oil",
+        "quantity": 15
+      },
+      {
+        "productId": "smoked_paprika",
+        "quantity": 4
+      },
+      {
+        "productId": "rice_long_grain",
+        "quantity": 240
+      },
+      {
+        "productId": "parsley",
+        "quantity": 15
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "international"
+  }
+]
