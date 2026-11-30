@@ -100,11 +100,11 @@ async function planInput(tx: Tx, deps: HandlerDeps, occasions: PlanInput["occasi
   const input: PlanInput = {
     catalog, profile: ctx.profile, pantry: ctx.pantry, history: ctx.history, today, occasions, rng: deps.rng,
   };
-  return input;
+  return { input, householdId: ctx.householdId };
 }
 
 async function generate(tx: Tx, deps: HandlerDeps, occasions: PlanInput["occasions"]): Promise<PlanDto> {
-  const input = await planInput(tx, deps, occasions);
+  const { input, householdId } = await planInput(tx, deps, occasions);
   const n = input.profile.cooksPerWeek;
   const seen = new Set<number>();
   occasions.forEach(({ slot }, i) => {
@@ -113,7 +113,7 @@ async function generate(tx: Tx, deps: HandlerDeps, occasions: PlanInput["occasio
     seen.add(slot);
   });
   const result = generatePlan(input);
-  return readPlanDto(tx, await savePlan(tx, input.today, input.profile.weeklyBudgetCzk, result));
+  return readPlanDto(tx, await savePlan(tx, householdId, input.today, input.profile.weeklyBudgetCzk, result));
 }
 
 async function replace(tx: Tx, deps: HandlerDeps, planId: string, slot: number): Promise<PlanDto> {
@@ -122,7 +122,7 @@ async function replace(tx: Tx, deps: HandlerDeps, planId: string, slot: number):
   const slots = stored.plan.slots;
   if (slot < 0 || slot >= slots.length) throw badRequest(`slot is out of range (plan has ${slots.length})`);
   const occasions = slots.flatMap((s, i) => (s.occasion ? [{ slot: i, occasion: s.occasion }] : []));
-  const input = await planInput(tx, deps, occasions);
+  const { input } = await planInput(tx, deps, occasions);
   const next = replaceSlot(input, stored.plan, slot, stored.rejected[slot]);
   await saveReplacement(tx, stored, slot, next);
   return readPlanDto(tx, planId);

@@ -19,7 +19,8 @@ describe("loadCatalog", () => {
     const a = c.recipes.find((r) => r.id === "t_recipe_a")!;
     expect(a).toMatchObject({ minutes: 20, servings: 4, kidFriendly: true, occasions: [] });
     expect(a.ingredients).toEqual([{ productId: "t_milk", quantity: 200 }, { productId: "t_rice", quantity: 300 }]);
-    expect(a.steps[0]!.en).toBe("cook");
+    // Planning never needs steps; the app reads them from `recipes` directly.
+    expect(a.steps).toEqual([]);
     expect(c.recipes.find((r) => r.id === "t_recipe_e")!.occasions).toEqual(["romantic_dinner"]);
   });
 });
@@ -37,6 +38,11 @@ describe("loadPlanningContext", () => {
         await tx`insert into plan_slots (plan_id, position, recipe_id, ingredients)
           values (${p!.id}, 0, ${recipe}, '[]'::jsonb)`;
       }
+      // A discarded regeneration on the same day (older created_at, inserted later) is not history.
+      const [old] = await tx<{ id: string }[]>`insert into plans (created_on, created_at, weekly_budget_czk, total_czk, over_budget_czk)
+        values ('2026-11-10', now() - interval '1 hour', 900, 0, 0) returning id`;
+      await tx`insert into plan_slots (plan_id, position, recipe_id, ingredients)
+        values (${old!.id}, 0, 't_recipe_c', '[]'::jsonb), (${old!.id}, 1, 't_recipe_d', '[]'::jsonb)`;
     });
     const ctx = await asUser(sql, uid, (tx) => loadPlanningContext(tx, "2026-11-30"));
     expect(ctx.profile).toMatchObject({

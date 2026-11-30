@@ -49,14 +49,20 @@ async function insertItems(
       cost_czk numeric, checked boolean)`;
 }
 
-/** Stores a freshly generated plan for the caller's household; returns its id. */
-export async function savePlan(tx: Tx, today: string, weeklyBudgetCzk: number, result: PlanResult): Promise<string> {
-  const [plan] = await tx<{ id: string; household_id: string }[]>`
-    insert into plans (created_on, weekly_budget_czk, total_czk, over_budget_czk, warnings, leftovers)
-    values (${today}, ${weeklyBudgetCzk}, ${result.shopping.totalCzk}, ${result.overBudgetCzk},
+/**
+ * Stores a freshly generated plan for `householdId` (the household its profile was loaded from); returns its id.
+ * The id is written explicitly rather than defaulted: if the caller switched household after the profile was
+ * read, the insert policy rejects the stale id instead of saving a plan built from another household's allergies.
+ */
+export async function savePlan(
+  tx: Tx, householdId: string, today: string, weeklyBudgetCzk: number, result: PlanResult,
+): Promise<string> {
+  const [plan] = await tx<{ id: string }[]>`
+    insert into plans (household_id, created_on, weekly_budget_czk, total_czk, over_budget_czk, warnings, leftovers)
+    values (${householdId}, ${today}, ${weeklyBudgetCzk}, ${result.shopping.totalCzk}, ${result.overBudgetCzk},
       ${result.warnings}, ${jsonb(tx, result.shopping.leftovers)})
-    returning id, household_id`;
-  const { id, household_id } = plan!;
+    returning id`;
+  const { id } = plan!;
   if (result.slots.length > 0) {
     const slots = result.slots.map((s, position) => ({
       position, recipe_id: s.recipeId, occasion: s.occasion ?? null, ingredients: s.ingredients,
@@ -65,7 +71,7 @@ export async function savePlan(tx: Tx, today: string, weeklyBudgetCzk: number, r
       select ${id}, x.position, x.recipe_id, x.occasion, x.ingredients
       from jsonb_to_recordset(${jsonb(tx, slots)}) as x(position integer, recipe_id text, occasion text, ingredients jsonb)`;
   }
-  await insertItems(tx, id, household_id, result.shopping, new Set());
+  await insertItems(tx, id, householdId, result.shopping, new Set());
   return id;
 }
 
@@ -133,9 +139,13 @@ export async function saveReplacement(tx: Tx, stored: StoredPlan, slot: number, 
       rejected_recipe_ids = ${[...stored.rejected[slot]!, before.recipeId]}
     where plan_id = ${stored.id} and position = ${slot}`;
   // Ticks are read from the deleted rows themselves, so one committed after loadPlan is kept too.
-  const old = await tx<{ product_id: string; checked: boolean }[]>`
-    delete from shopping_list_items where plan_id = ${stored.id} returning product_id, checked`;
-  const checked = new Set(old.filter((r) => r.checked).map((r) => r.product_id));
+  // A tick survives only if the product now needs no more than before: what was bought may not cover more.
+  const old = await tx<{ product_id: string; checked: boolean; needed: string }[]>`
+    delete from shopping_list_items where plan_id = ${stored.id} returning product_id, checked, needed`;
+  const tickedNeed = new Map(old.filter((r) => r.checked).map((r) => [r.product_id, Number(r.needed)]));
+  const checked = new Set(next.shopping.items
+    .filter((i) => i.needed <= (tickedNeed.get(i.productId) ?? -Infinity))
+    .map((i) => i.productId));
   await insertItems(tx, stored.id, stored.householdId, next.shopping, checked);
 }
 

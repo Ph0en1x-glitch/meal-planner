@@ -473,6 +473,16 @@ function replaceSlot(input, plan, slot, exclude = []) {
 }
 
 // packages/backend/src/catalog.ts
+function groupBy(rows, key, value) {
+  const groups = /* @__PURE__ */ new Map();
+  for (const r of rows) {
+    const k = key(r);
+    const g = groups.get(k);
+    if (g) g.push(value(r));
+    else groups.set(k, [value(r)]);
+  }
+  return groups;
+}
 async function loadCatalog(tx) {
   const [productRows, packRows, componentRows, groupRows, groupProductRows, recipeRows, ingredientRows] = await Promise.all([
     tx`
@@ -485,10 +495,18 @@ async function loadCatalog(tx) {
     tx`
       select group_id, product_id from allergy_group_products order by product_id`,
     tx`
-      select id, name, steps, minutes, servings, kid_friendly, occasions from recipes order by id`,
+      select id, name, minutes, servings, kid_friendly, occasions from recipes order by id`,
     tx`
       select recipe_id, product_id, quantity from recipe_ingredients order by product_id`
   ]);
+  const packs = groupBy(packRows, (r) => r.product_id, (r) => ({ size: r.size, priceCzk: Number(r.price_czk) }));
+  const components = groupBy(componentRows, (r) => r.product_id, (r) => r.component_id);
+  const groupProducts = groupBy(groupProductRows, (r) => r.group_id, (r) => r.product_id);
+  const ingredients = groupBy(
+    ingredientRows,
+    (r) => r.recipe_id,
+    (r) => ({ productId: r.product_id, quantity: Number(r.quantity) })
+  );
   const products = /* @__PURE__ */ new Map();
   for (const r of productRows) {
     products.set(r.id, {
@@ -497,26 +515,20 @@ async function loadCatalog(tx) {
       unit: r.unit,
       department: r.department,
       macros: { protein: Number(r.protein), fat: Number(r.fat), carbs: Number(r.carbs), kcal: Number(r.kcal) },
-      packs: [],
-      components: []
+      packs: packs.get(r.id) ?? [],
+      components: components.get(r.id) ?? []
     });
   }
-  for (const r of packRows) products.get(r.product_id)?.packs.push({ size: r.size, priceCzk: Number(r.price_czk) });
-  for (const r of componentRows) products.get(r.product_id)?.components.push(r.component_id);
-  const allergyGroups = groupRows.map((g) => ({
-    id: g.id,
-    name: g.name,
-    productIds: groupProductRows.filter((p) => p.group_id === g.id).map((p) => p.product_id)
-  }));
+  const allergyGroups = groupRows.map((g) => ({ id: g.id, name: g.name, productIds: groupProducts.get(g.id) ?? [] }));
   const recipes = recipeRows.map((r) => ({
     id: r.id,
     name: r.name,
-    steps: r.steps,
+    steps: [],
     minutes: r.minutes,
     servings: r.servings,
     kidFriendly: r.kid_friendly,
     occasions: r.occasions,
-    ingredients: ingredientRows.filter((i) => i.recipe_id === r.id).map((i) => ({ productId: i.product_id, quantity: Number(i.quantity) }))
+    ingredients: ingredients.get(r.id) ?? []
   }));
   return { products, recipes, allergyGroups };
 }
@@ -547,8 +559,12 @@ async function loadPlanningContext(tx, today) {
     select product_id, quantity from pantry_items where household_id = ${h.id} order by product_id`;
   const history = await tx`
     select s.recipe_id, p.created_on::text as cooked_on
-    from plan_slots s join plans p on p.id = s.plan_id
-    where p.household_id = ${h.id} and p.created_on >= ${minusDays(today, 21)}::date
+    from plan_slots s
+    join (
+      select distinct on (created_on) id, created_on from plans
+      where household_id = ${h.id} and created_on >= ${minusDays(today, 21)}::date
+      order by created_on, created_at desc, id desc
+    ) p on p.id = s.plan_id
     order by p.created_on, s.position`;
   return {
     householdId: h.id,
@@ -587,13 +603,13 @@ async function insertItems(tx, planId, householdId, shopping, checked) {
     from jsonb_to_recordset(${jsonb(tx, rows)}) as x(product_id text, department text, needed numeric, packs jsonb,
       cost_czk numeric, checked boolean)`;
 }
-async function savePlan(tx, today, weeklyBudgetCzk, result) {
+async function savePlan(tx, householdId, today, weeklyBudgetCzk, result) {
   const [plan] = await tx`
-    insert into plans (created_on, weekly_budget_czk, total_czk, over_budget_czk, warnings, leftovers)
-    values (${today}, ${weeklyBudgetCzk}, ${result.shopping.totalCzk}, ${result.overBudgetCzk},
+    insert into plans (household_id, created_on, weekly_budget_czk, total_czk, over_budget_czk, warnings, leftovers)
+    values (${householdId}, ${today}, ${weeklyBudgetCzk}, ${result.shopping.totalCzk}, ${result.overBudgetCzk},
       ${result.warnings}, ${jsonb(tx, result.shopping.leftovers)})
-    returning id, household_id`;
-  const { id, household_id } = plan;
+    returning id`;
+  const { id } = plan;
   if (result.slots.length > 0) {
     const slots = result.slots.map((s, position) => ({
       position,
@@ -605,7 +621,7 @@ async function savePlan(tx, today, weeklyBudgetCzk, result) {
       select ${id}, x.position, x.recipe_id, x.occasion, x.ingredients
       from jsonb_to_recordset(${jsonb(tx, slots)}) as x(position integer, recipe_id text, occasion text, ingredients jsonb)`;
   }
-  await insertItems(tx, id, household_id, result.shopping, /* @__PURE__ */ new Set());
+  await insertItems(tx, id, householdId, result.shopping, /* @__PURE__ */ new Set());
   return id;
 }
 async function loadRows(tx, planId, lock = false) {
@@ -667,8 +683,9 @@ async function saveReplacement(tx, stored, slot, next) {
       rejected_recipe_ids = ${[...stored.rejected[slot], before.recipeId]}
     where plan_id = ${stored.id} and position = ${slot}`;
   const old = await tx`
-    delete from shopping_list_items where plan_id = ${stored.id} returning product_id, checked`;
-  const checked = new Set(old.filter((r) => r.checked).map((r) => r.product_id));
+    delete from shopping_list_items where plan_id = ${stored.id} returning product_id, checked, needed`;
+  const tickedNeed = new Map(old.filter((r) => r.checked).map((r) => [r.product_id, Number(r.needed)]));
+  const checked = new Set(next.shopping.items.filter((i) => i.needed <= (tickedNeed.get(i.productId) ?? -Infinity)).map((i) => i.productId));
   await insertItems(tx, stored.id, stored.householdId, next.shopping, checked);
 }
 async function readPlanDto(tx, planId) {
@@ -773,10 +790,10 @@ async function planInput(tx, deps, occasions) {
     occasions,
     rng: deps.rng
   };
-  return input;
+  return { input, householdId: ctx.householdId };
 }
 async function generate(tx, deps, occasions) {
-  const input = await planInput(tx, deps, occasions);
+  const { input, householdId } = await planInput(tx, deps, occasions);
   const n = input.profile.cooksPerWeek;
   const seen = /* @__PURE__ */ new Set();
   occasions.forEach(({ slot }, i) => {
@@ -785,7 +802,7 @@ async function generate(tx, deps, occasions) {
     seen.add(slot);
   });
   const result = generatePlan(input);
-  return readPlanDto(tx, await savePlan(tx, input.today, input.profile.weeklyBudgetCzk, result));
+  return readPlanDto(tx, await savePlan(tx, householdId, input.today, input.profile.weeklyBudgetCzk, result));
 }
 async function replace(tx, deps, planId, slot) {
   const stored = await loadPlan(tx, planId);
@@ -793,7 +810,7 @@ async function replace(tx, deps, planId, slot) {
   const slots = stored.plan.slots;
   if (slot < 0 || slot >= slots.length) throw badRequest(`slot is out of range (plan has ${slots.length})`);
   const occasions = slots.flatMap((s, i) => s.occasion ? [{ slot: i, occasion: s.occasion }] : []);
-  const input = await planInput(tx, deps, occasions);
+  const { input } = await planInput(tx, deps, occasions);
   const next = replaceSlot(input, stored.plan, slot, stored.rejected[slot]);
   await saveReplacement(tx, stored, slot, next);
   return readPlanDto(tx, planId);

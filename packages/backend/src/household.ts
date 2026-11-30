@@ -23,10 +23,15 @@ export async function loadPlanningContext(tx: Tx, today: string): Promise<Planni
 
   const pantry = await tx<{ product_id: string; quantity: string }[]>`
     select product_id, quantity from pantry_items where household_id = ${h.id} order by product_id`;
+  // Only the latest plan of each day counts: earlier same-day plans were discarded regenerations.
   const history = await tx<{ recipe_id: string; cooked_on: string }[]>`
     select s.recipe_id, p.created_on::text as cooked_on
-    from plan_slots s join plans p on p.id = s.plan_id
-    where p.household_id = ${h.id} and p.created_on >= ${minusDays(today, 21)}::date
+    from plan_slots s
+    join (
+      select distinct on (created_on) id, created_on from plans
+      where household_id = ${h.id} and created_on >= ${minusDays(today, 21)}::date
+      order by created_on, created_at desc, id desc
+    ) p on p.id = s.plan_id
     order by p.created_on, s.position`;
 
   return {
