@@ -1,0 +1,4037 @@
+[
+  {
+    "id": "r_i2_classic_beef_burger",
+    "name": {
+      "ru": "Классический бургер с говядиной",
+      "cs": "Klasický hovězí burger",
+      "en": "Classic beef burger"
+    },
+    "steps": [
+      {
+        "ru": "Разделите фарш на 4 части и сформуйте котлеты толщиной 1,5 см чуть шире булочки, в центре сделайте небольшую ямку пальцем. Охладите 10 минут.",
+        "cs": "Maso rozdělíme na 4 díly a vytvarujeme placky silné 1,5 cm, o něco širší než bulka, a palcem do nich uděláme důlek. Necháme 10 minut chladit.",
+        "en": "Divide the beef into 4 and shape 1.5 cm patties slightly wider than the buns, pressing a dimple in the middle. Chill for 10 minutes."
+      },
+      {
+        "ru": "Нарежьте помидоры, лук и огурцы кружками, салат разберите на листья. Булочки разрежьте и подрумяньте срезом на сухой сковороде 1 минуту.",
+        "cs": "Rajčata, cibuli a okurky nakrájíme na kolečka a salát rozebereme na listy. Bulky rozkrojíme a řeznou stranou opečeme minutu na suché pánvi.",
+        "en": "Slice the tomatoes, onion and pickles and separate the lettuce leaves. Halve the buns and toast cut-side down in a dry pan for 1 minute."
+      },
+      {
+        "ru": "Посолите и поперчите котлеты только перед жаркой и жарьте на раскалённой сковороде или гриле по 3–4 минуты с каждой стороны. В последнюю минуту положите сверху сыр и накройте крышкой.",
+        "cs": "Placky osolíme a opepříme až těsně před pečením a na rozpálené pánvi nebo grilu je pečeme z každé strany 3–4 minuty. Poslední minutu na ně položíme sýr a přiklopíme.",
+        "en": "Season the patties just before cooking and sear in a very hot pan or on the grill for 3–4 minutes per side. Add the cheese for the last minute and cover."
+      },
+      {
+        "ru": "Смажьте булочки майонезом, кетчупом и горчицей и соберите бургеры с салатом, котлетой, помидором, луком и огурцами.",
+        "cs": "Bulky potřeme majonézou, kečupem a hořčicí a složíme burgery se salátem, masem, rajčetem, cibulí a okurkami.",
+        "en": "Spread the buns with mayonnaise, ketchup and mustard and build the burgers with lettuce, patty, tomato, onion and pickles."
+      }
+    ],
+    "minutes": 30,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "minced_beef",
+        "quantity": 600
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      },
+      {
+        "productId": "hamburger_buns",
+        "quantity": 4
+      },
+      {
+        "productId": "cheddar",
+        "quantity": 80
+      },
+      {
+        "productId": "iceberg_lettuce",
+        "quantity": 0.3
+      },
+      {
+        "productId": "tomato",
+        "quantity": 150
+      },
+      {
+        "productId": "red_onion",
+        "quantity": 60
+      },
+      {
+        "productId": "pickles",
+        "quantity": 80
+      },
+      {
+        "productId": "ketchup",
+        "quantity": 40
+      },
+      {
+        "productId": "mustard",
+        "quantity": 20
+      },
+      {
+        "productId": "mayonnaise",
+        "quantity": 40
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "birthday",
+      "movie_night",
+      "picnic"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_baked_mac_and_cheese",
+    "name": {
+      "ru": "Запечённые макароны с сыром (мак энд чиз)",
+      "cs": "Zapečené makarony se sýrem (mac and cheese)",
+      "en": "Baked mac and cheese"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 200 °C. Отварите макароны на 2 минуты меньше, чем указано на упаковке, и откиньте.",
+        "cs": "Troubu předehřejeme na 200 °C. Makarony uvaříme o 2 minuty kratší dobu, než uvádí obal, a slijeme.",
+        "en": "Heat the oven to 200 °C. Cook the macaroni 2 minutes less than the packet says and drain."
+      },
+      {
+        "ru": "Растопите масло, всыпьте муку и помешивайте 1 минуту, затем постепенно влейте молоко и варите, помешивая, 5 минут до загустения.",
+        "cs": "Rozpustíme máslo, vsypeme mouku a minutu mícháme, pak postupně přiléváme mléko a za stálého míchání vaříme 5 minut, až omáčka zhoustne.",
+        "en": "Melt the butter, stir in the flour for a minute, then gradually whisk in the milk and cook for 5 minutes, stirring, until thick."
+      },
+      {
+        "ru": "Снимите с огня, вмешайте горчицу, мускатный орех, соль и три четверти тёртого сыра до гладкости.",
+        "cs": "Odstavíme a vmícháme hořčici, muškátový oříšek, sůl a tři čtvrtiny nastrouhaného sýra, až se rozpustí.",
+        "en": "Off the heat, stir in the mustard, nutmeg, salt and three-quarters of the grated cheese until smooth."
+      },
+      {
+        "ru": "Смешайте соус с макаронами, переложите в форму, посыпьте остатком сыра и сухарями и запекайте 15 минут до румяной корочки.",
+        "cs": "Omáčku smícháme s makarony, přendáme do zapékací mísy, posypeme zbylým sýrem a strouhankou a zapékáme 15 minut dozlatova.",
+        "en": "Mix the sauce with the pasta, tip into a baking dish, top with the remaining cheese and breadcrumbs and bake for 15 minutes until golden."
+      }
+    ],
+    "minutes": 35,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "macaroni",
+        "quantity": 350
+      },
+      {
+        "productId": "butter",
+        "quantity": 40
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 35
+      },
+      {
+        "productId": "milk",
+        "quantity": 600
+      },
+      {
+        "productId": "cheddar",
+        "quantity": 200
+      },
+      {
+        "productId": "gouda",
+        "quantity": 80
+      },
+      {
+        "productId": "dijon_mustard",
+        "quantity": 5
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      },
+      {
+        "productId": "nutmeg",
+        "quantity": 0.5
+      },
+      {
+        "productId": "breadcrumbs",
+        "quantity": 30
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "kids_party",
+      "movie_night"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_bbq_chicken_drumsticks",
+    "name": {
+      "ru": "Куриные голени в соусе барбекю",
+      "cs": "Kuřecí paličky v BBQ omáčce",
+      "en": "BBQ chicken drumsticks"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 200 °C. Натрите голени маслом, солью, паприкой и чесночным порошком.",
+        "cs": "Troubu předehřejeme na 200 °C. Paličky potřeme olejem, solí, uzenou paprikou a sušeným česnekem.",
+        "en": "Heat the oven to 200 °C. Rub the drumsticks with the oil, salt, paprika and garlic granules."
+      },
+      {
+        "ru": "Выложите на противень вместе с картофелем, нарезанным дольками, и запекайте 25 минут.",
+        "cs": "Rozložíme je na plech spolu s brambory nakrájenými na měsíčky a pečeme 25 minut.",
+        "en": "Arrange on a tray with the potatoes cut into wedges and roast for 25 minutes."
+      },
+      {
+        "ru": "Смешайте соус барбекю с мёдом, щедро смажьте голени и запекайте ещё 20 минут, смазав ещё раз через 10 минут.",
+        "cs": "Smícháme BBQ omáčku s medem, paličky jí bohatě potřeme a pečeme dalších 20 minut, po 10 minutách potřeme znovu.",
+        "en": "Mix the BBQ sauce with the honey, brush generously over the chicken and roast for 20 more minutes, basting again after 10."
+      },
+      {
+        "ru": "Прогрейте кукурузу со сливочным маслом и подавайте с курицей и картофелем.",
+        "cs": "Kukuřici prohřejeme s máslem a podáváme s kuřetem a bramborami.",
+        "en": "Warm the corn with the butter and serve with the chicken and potatoes."
+      }
+    ],
+    "minutes": 60,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "chicken_drumsticks",
+        "quantity": 1200
+      },
+      {
+        "productId": "bbq_sauce",
+        "quantity": 150
+      },
+      {
+        "productId": "honey",
+        "quantity": 20
+      },
+      {
+        "productId": "smoked_paprika",
+        "quantity": 4
+      },
+      {
+        "productId": "garlic_powder",
+        "quantity": 3
+      },
+      {
+        "productId": "salt",
+        "quantity": 7
+      },
+      {
+        "productId": "rapeseed_oil",
+        "quantity": 15
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 800
+      },
+      {
+        "productId": "canned_corn",
+        "quantity": 200
+      },
+      {
+        "productId": "butter",
+        "quantity": 20
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "picnic",
+      "kids_party",
+      "birthday"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_sloppy_joes",
+    "name": {
+      "ru": "Слоппи джо (булочки с мясным соусом)",
+      "cs": "Sloppy joes (bulky s masovou omáčkou)",
+      "en": "Sloppy joes"
+    },
+    "steps": [
+      {
+        "ru": "Обжарьте мелко нарезанные лук и перец 5 минут, добавьте фарш и чеснок и жарьте 7 минут, разбивая комочки.",
+        "cs": "Osmahneme najemno nakrájenou cibuli a papriku 5 minut, přidáme maso s česnekem a za rozmělňování opékáme 7 minut.",
+        "en": "Fry the finely chopped onion and pepper for 5 minutes, add the beef and garlic and brown for 7 minutes, breaking it up."
+      },
+      {
+        "ru": "Добавьте кетчуп, томатную пасту, вустерский соус, горчицу, сахар, соль и 100 мл воды и тушите 10 минут до густоты.",
+        "cs": "Přidáme kečup, protlak, worcesterskou omáčku, hořčici, cukr, sůl a 100 ml vody a dusíme 10 minut, až směs zhoustne.",
+        "en": "Add the ketchup, tomato paste, Worcestershire sauce, mustard, sugar, salt and 100 ml water and simmer for 10 minutes until thick."
+      },
+      {
+        "ru": "Подрумяньте разрезанные булочки и щедро выложите на них мясо. Подавайте с огурчиками.",
+        "cs": "Rozkrojené bulky opečeme a bohatě na ně navršíme maso. Podáváme s okurkami.",
+        "en": "Toast the split buns and pile on the beef. Serve with pickles."
+      }
+    ],
+    "minutes": 30,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "minced_beef",
+        "quantity": 500
+      },
+      {
+        "productId": "onion",
+        "quantity": 120
+      },
+      {
+        "productId": "bell_pepper",
+        "quantity": 120
+      },
+      {
+        "productId": "garlic",
+        "quantity": 0.2
+      },
+      {
+        "productId": "ketchup",
+        "quantity": 100
+      },
+      {
+        "productId": "tomato_paste",
+        "quantity": 30
+      },
+      {
+        "productId": "worcestershire_sauce",
+        "quantity": 15
+      },
+      {
+        "productId": "mustard",
+        "quantity": 10
+      },
+      {
+        "productId": "brown_sugar",
+        "quantity": 10
+      },
+      {
+        "productId": "rapeseed_oil",
+        "quantity": 15
+      },
+      {
+        "productId": "salt",
+        "quantity": 4
+      },
+      {
+        "productId": "hamburger_buns",
+        "quantity": 4
+      },
+      {
+        "productId": "pickles",
+        "quantity": 60
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "movie_night",
+      "kids_party"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_chicken_caesar_salad",
+    "name": {
+      "ru": "Салат «Цезарь» с курицей",
+      "cs": "Caesar salát s kuřecím masem",
+      "en": "Chicken Caesar salad"
+    },
+    "steps": [
+      {
+        "ru": "Хлеб нарежьте кубиками, сбрызните половиной масла и подсушите в духовке при 200 °C 8 минут.",
+        "cs": "Toastový chléb nakrájíme na kostičky, pokapeme polovinou oleje a 8 minut opékáme v troubě na 200 °C.",
+        "en": "Cube the bread, toss with half the oil and toast in a 200 °C oven for 8 minutes."
+      },
+      {
+        "ru": "Курицу посолите, поперчите и обжарьте на оставшемся масле по 5–6 минут с каждой стороны. Дайте отдохнуть 5 минут и нарежьте.",
+        "cs": "Kuřecí prsa osolíme, opepříme a na zbylém oleji opékáme z každé strany 5–6 minut. Necháme 5 minut odpočinout a nakrájíme.",
+        "en": "Season the chicken and fry in the remaining oil for 5–6 minutes per side. Rest for 5 minutes, then slice."
+      },
+      {
+        "ru": "Для заправки смешайте майонез, горчицу, вустерский соус, тёртый чеснок, сок лимона и половину тёртого сыра.",
+        "cs": "Na dresink smícháme majonézu, hořčici, worcesterskou omáčku, prolisovaný česnek, citronovou šťávu a polovinu nastrouhaného sýra.",
+        "en": "For the dressing, whisk the mayonnaise, mustard, Worcestershire sauce, crushed garlic, lemon juice and half the grated cheese."
+      },
+      {
+        "ru": "Порвите салат, перемешайте с заправкой, выложите сверху курицу и гренки и посыпьте оставшимся сыром.",
+        "cs": "Salát natrháme, promícháme s dresinkem, navrch poklademe kuře a krutony a posypeme zbylým sýrem.",
+        "en": "Tear the lettuce, toss with the dressing, top with the chicken and croutons and finish with the remaining cheese."
+      }
+    ],
+    "minutes": 25,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "chicken_breast",
+        "quantity": 500
+      },
+      {
+        "productId": "romaine_lettuce",
+        "quantity": 2
+      },
+      {
+        "productId": "toast_bread",
+        "quantity": 120
+      },
+      {
+        "productId": "grana_padano",
+        "quantity": 50
+      },
+      {
+        "productId": "mayonnaise",
+        "quantity": 80
+      },
+      {
+        "productId": "dijon_mustard",
+        "quantity": 10
+      },
+      {
+        "productId": "worcestershire_sauce",
+        "quantity": 5
+      },
+      {
+        "productId": "garlic",
+        "quantity": 0.1
+      },
+      {
+        "productId": "lemon",
+        "quantity": 30
+      },
+      {
+        "productId": "olive_oil",
+        "quantity": 30
+      },
+      {
+        "productId": "salt",
+        "quantity": 4
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "guests"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_pulled_pork_burgers",
+    "name": {
+      "ru": "Бургеры с рваной свининой (пулд порк)",
+      "cs": "Burgery s trhaným vepřovým (pulled pork)",
+      "en": "Pulled pork burgers"
+    },
+    "steps": [
+      {
+        "ru": "Смешайте паприку, сахар, чесночный порошок, кумин и соль и натрите свинину со всех сторон.",
+        "cs": "Smícháme papriku, cukr, sušený česnek, kmín římský a sůl a maso tím ze všech stran potřeme.",
+        "en": "Mix the paprika, sugar, garlic granules, cumin and salt and rub all over the pork."
+      },
+      {
+        "ru": "Положите мясо в утятницу, влейте 200 мл воды и уксус, накройте и запекайте при 150 °C 4 часа, пока мясо не будет легко распадаться.",
+        "cs": "Maso vložíme do pekáče, podlijeme 200 ml vody a octem, přikryjeme a pečeme na 150 °C 4 hodiny, až se bude samo rozpadat.",
+        "en": "Put the pork in a casserole with 200 ml water and the vinegar, cover and roast at 150 °C for 4 hours until it falls apart."
+      },
+      {
+        "ru": "Разберите мясо двумя вилками на волокна и перемешайте с соусом барбекю и парой ложек сока из утятницы.",
+        "cs": "Maso roztrháme dvěma vidličkami na vlákna a promícháme s BBQ omáčkou a pár lžícemi výpeku.",
+        "en": "Shred the pork with two forks and mix with the BBQ sauce and a few spoons of the cooking juices."
+      },
+      {
+        "ru": "Для коулсло тонко нашинкуйте капусту, натрите морковь и смешайте с майонезом.",
+        "cs": "Na coleslaw nakrouháme zelí najemno, nastrouháme mrkev a smícháme s majonézou.",
+        "en": "For the coleslaw, finely shred the cabbage, grate the carrot and mix with the mayonnaise."
+      },
+      {
+        "ru": "Подрумяньте булочки и наполните их мясом и коулсло.",
+        "cs": "Bulky opečeme a naplníme masem a coleslawem.",
+        "en": "Toast the buns and fill with the pork and coleslaw."
+      }
+    ],
+    "minutes": 270,
+    "servings": 8,
+    "ingredients": [
+      {
+        "productId": "pork_shoulder",
+        "quantity": 1500
+      },
+      {
+        "productId": "smoked_paprika",
+        "quantity": 8
+      },
+      {
+        "productId": "brown_sugar",
+        "quantity": 30
+      },
+      {
+        "productId": "garlic_powder",
+        "quantity": 5
+      },
+      {
+        "productId": "cumin",
+        "quantity": 3
+      },
+      {
+        "productId": "salt",
+        "quantity": 15
+      },
+      {
+        "productId": "bbq_sauce",
+        "quantity": 250
+      },
+      {
+        "productId": "apple_cider_vinegar",
+        "quantity": 30
+      },
+      {
+        "productId": "hamburger_buns",
+        "quantity": 8
+      },
+      {
+        "productId": "red_cabbage",
+        "quantity": 0.3
+      },
+      {
+        "productId": "carrot",
+        "quantity": 150
+      },
+      {
+        "productId": "mayonnaise",
+        "quantity": 80
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "guests",
+      "birthday",
+      "picnic"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_buffalo_chicken_wings",
+    "name": {
+      "ru": "Острые куриные крылышки «Баффало»",
+      "cs": "Pikantní kuřecí křídla Buffalo",
+      "en": "Buffalo chicken wings"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 220 °C. Крылышки обсушите и перемешайте с разрыхлителем и солью — так кожица станет хрустящей.",
+        "cs": "Troubu předehřejeme na 220 °C. Křídla osušíme a promícháme s práškem do pečiva a solí – kůžička pak krásně zkřupne.",
+        "en": "Heat the oven to 220 °C. Pat the wings dry and toss with the baking powder and salt for extra-crisp skin."
+      },
+      {
+        "ru": "Разложите на решётке над противнем и запекайте 40–45 минут, перевернув в середине.",
+        "cs": "Rozložíme je na mřížku nad plechem a pečeme 40–45 minut, v polovině obrátíme.",
+        "en": "Spread on a rack over a tray and bake for 40–45 minutes, turning halfway."
+      },
+      {
+        "ru": "Растопите масло с хлопьями чили, паприкой, уксусом и чесночным порошком.",
+        "cs": "Rozpustíme máslo s chilli, paprikou, octem a sušeným česnekem.",
+        "en": "Melt the butter with the chilli, paprika, vinegar and garlic granules."
+      },
+      {
+        "ru": "Сметану смешайте с рубленым шнитт-луком и щепоткой соли, сельдерей и морковь нарежьте палочками.",
+        "cs": "Zakysanou smetanu smícháme s nasekanou pažitkou a špetkou soli, celer a mrkev nakrájíme na hranolky.",
+        "en": "Mix the sour cream with chopped chives and a pinch of salt; cut the celery and carrots into sticks."
+      },
+      {
+        "ru": "Перемешайте горячие крылышки с острым маслом и сразу подавайте с соусом и овощными палочками.",
+        "cs": "Horká křídla promícháme s pikantním máslem a ihned podáváme s dipem a zeleninovými hranolky.",
+        "en": "Toss the hot wings in the spicy butter and serve at once with the dip and vegetable sticks."
+      }
+    ],
+    "minutes": 50,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "chicken_wings",
+        "quantity": 1200
+      },
+      {
+        "productId": "baking_powder",
+        "quantity": 8
+      },
+      {
+        "productId": "salt",
+        "quantity": 8
+      },
+      {
+        "productId": "butter",
+        "quantity": 50
+      },
+      {
+        "productId": "chili_flakes",
+        "quantity": 3
+      },
+      {
+        "productId": "sweet_paprika",
+        "quantity": 3
+      },
+      {
+        "productId": "vinegar",
+        "quantity": 15
+      },
+      {
+        "productId": "garlic_powder",
+        "quantity": 2
+      },
+      {
+        "productId": "sour_cream",
+        "quantity": 150
+      },
+      {
+        "productId": "chives",
+        "quantity": 10
+      },
+      {
+        "productId": "celery_stalk",
+        "quantity": 200
+      },
+      {
+        "productId": "carrot",
+        "quantity": 150
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "movie_night",
+      "guests"
+    ],
+    "mealTypes": [
+      "snack",
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_loaded_baked_potatoes",
+    "name": {
+      "ru": "Печёный картофель с беконом и сыром",
+      "cs": "Pečené brambory plněné slaninou a sýrem",
+      "en": "Loaded baked potatoes"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 200 °C. Крупные картофелины вымойте, наколите вилкой, натрите маслом и солью и запекайте 55–60 минут до мягкости.",
+        "cs": "Troubu předehřejeme na 200 °C. Velké brambory omyjeme, propícháme vidličkou, potřeme olejem a solí a pečeme 55–60 minut doměkka.",
+        "en": "Heat the oven to 200 °C. Scrub large potatoes, prick with a fork, rub with oil and salt and bake for 55–60 minutes until soft."
+      },
+      {
+        "ru": "Тем временем обжарьте бекон до хруста 6 минут и раскрошите.",
+        "cs": "Mezitím na pánvi 6 minut opékáme slaninu dokřupava a rozdrobíme ji.",
+        "en": "Meanwhile fry the bacon for 6 minutes until crisp and crumble."
+      },
+      {
+        "ru": "Надрежьте картофелины крестом, сожмите с боков, положите внутрь масло, посыпьте сыром и беконом и верните в духовку на 5 минут.",
+        "cs": "Brambory nařízneme do kříže, zmáčkneme z boků, do středu dáme máslo, posypeme sýrem a slaninou a vrátíme na 5 minut do trouby.",
+        "en": "Cut a cross in each potato, squeeze open, add butter, top with cheese and bacon and return to the oven for 5 minutes."
+      },
+      {
+        "ru": "Подавайте с ложкой сметаны и колечками зелёного лука.",
+        "cs": "Podáváme se lžící zakysané smetany a kolečky jarní cibulky.",
+        "en": "Serve with a spoon of sour cream and sliced spring onion."
+      }
+    ],
+    "minutes": 70,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "potatoes",
+        "quantity": 1000
+      },
+      {
+        "productId": "bacon",
+        "quantity": 120
+      },
+      {
+        "productId": "cheddar",
+        "quantity": 120
+      },
+      {
+        "productId": "sour_cream",
+        "quantity": 150
+      },
+      {
+        "productId": "spring_onion",
+        "quantity": 0.5
+      },
+      {
+        "productId": "butter",
+        "quantity": 30
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      },
+      {
+        "productId": "rapeseed_oil",
+        "quantity": 10
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "movie_night"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_bbq_pork_ribs",
+    "name": {
+      "ru": "Свиные рёбрышки барбекю",
+      "cs": "Vepřová žebírka v BBQ glazuře",
+      "en": "BBQ pork ribs"
+    },
+    "steps": [
+      {
+        "ru": "Смешайте паприку, сахар, чесночный порошок, соль и перец и натрите рёбрышки со всех сторон.",
+        "cs": "Smícháme papriku, cukr, sušený česnek, sůl a pepř a žebírka tím ze všech stran potřeme.",
+        "en": "Mix the paprika, sugar, garlic granules, salt and pepper and rub all over the ribs."
+      },
+      {
+        "ru": "Плотно заверните в фольгу и запекайте при 150 °C 2 часа.",
+        "cs": "Pevně je zabalíme do alobalu a pečeme na 150 °C 2 hodiny.",
+        "en": "Wrap tightly in foil and bake at 150 °C for 2 hours."
+      },
+      {
+        "ru": "Параллельно последние 40 минут запекайте рядом картофель дольками с маслом и солью.",
+        "cs": "Posledních 40 minut vedle nich pečeme brambory na měsíčky s olejem a solí.",
+        "en": "For the last 40 minutes roast potato wedges with oil and salt alongside."
+      },
+      {
+        "ru": "Смешайте соус барбекю с мёдом и уксусом. Разверните рёбра, смажьте глазурью и запекайте при 220 °C 15 минут, смазав ещё раз в середине.",
+        "cs": "BBQ omáčku smícháme s medem a octem. Žebírka rozbalíme, potřeme glazurou a pečeme na 220 °C 15 minut, v polovině potřeme znovu.",
+        "en": "Mix the BBQ sauce with the honey and vinegar. Unwrap the ribs, brush with the glaze and roast at 220 °C for 15 minutes, glazing again halfway."
+      },
+      {
+        "ru": "Нарежьте рёбра между косточками и подавайте с картофелем.",
+        "cs": "Žebírka nakrájíme mezi kostmi a podáváme s bramborami.",
+        "en": "Cut between the bones and serve with the potatoes."
+      }
+    ],
+    "minutes": 150,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "pork_ribs",
+        "quantity": 1400
+      },
+      {
+        "productId": "smoked_paprika",
+        "quantity": 8
+      },
+      {
+        "productId": "brown_sugar",
+        "quantity": 30
+      },
+      {
+        "productId": "garlic_powder",
+        "quantity": 4
+      },
+      {
+        "productId": "salt",
+        "quantity": 12
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 2
+      },
+      {
+        "productId": "bbq_sauce",
+        "quantity": 200
+      },
+      {
+        "productId": "honey",
+        "quantity": 30
+      },
+      {
+        "productId": "apple_cider_vinegar",
+        "quantity": 20
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 800
+      },
+      {
+        "productId": "rapeseed_oil",
+        "quantity": 20
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "guests",
+      "picnic",
+      "holiday"
+    ],
+    "mealTypes": [
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_loaded_nachos",
+    "name": {
+      "ru": "Начос с сыром, фасолью и халапеньо",
+      "cs": "Zapečené nachos se sýrem a fazolemi",
+      "en": "Loaded nachos"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 200 °C. Обжарьте фарш со специями и солью 7 минут, добавьте откинутую фасоль и прогрейте.",
+        "cs": "Troubu předehřejeme na 200 °C. Mleté maso s kořením a solí opékáme 7 minut, přidáme slité fazole a prohřejeme.",
+        "en": "Heat the oven to 200 °C. Brown the beef with the spices and salt for 7 minutes, add the drained beans and warm through."
+      },
+      {
+        "ru": "Выложите чипсы на противень в один-два слоя, распределите мясо с фасолью и посыпьте тёртым чеддером.",
+        "cs": "Chipsy rozložíme na plech v jedné až dvou vrstvách, rozprostřeme maso s fazolemi a posypeme nastrouhaným čedarem.",
+        "en": "Spread the chips on a tray in one or two layers, scatter over the beef and beans and cover with grated cheddar."
+      },
+      {
+        "ru": "Запекайте 6–8 минут, пока сыр не расплавится.",
+        "cs": "Zapékáme 6–8 minut, až se sýr rozpustí.",
+        "en": "Bake for 6–8 minutes until the cheese melts."
+      },
+      {
+        "ru": "Посыпьте помидорами, красным луком, халапеньо и кинзой и подавайте сразу со сметаной.",
+        "cs": "Posypeme nakrájenými rajčaty, červenou cibulí, jalapeños a koriandrem a hned podáváme se zakysanou smetanou.",
+        "en": "Top with diced tomato, red onion, jalapeños and coriander and serve right away with sour cream."
+      }
+    ],
+    "minutes": 20,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "tortilla_chips",
+        "quantity": 200
+      },
+      {
+        "productId": "cheddar",
+        "quantity": 150
+      },
+      {
+        "productId": "black_beans",
+        "quantity": 200
+      },
+      {
+        "productId": "minced_beef",
+        "quantity": 250
+      },
+      {
+        "productId": "cumin",
+        "quantity": 2
+      },
+      {
+        "productId": "smoked_paprika",
+        "quantity": 2
+      },
+      {
+        "productId": "jalapenos",
+        "quantity": 50
+      },
+      {
+        "productId": "tomato",
+        "quantity": 150
+      },
+      {
+        "productId": "red_onion",
+        "quantity": 50
+      },
+      {
+        "productId": "sour_cream",
+        "quantity": 120
+      },
+      {
+        "productId": "coriander",
+        "quantity": 10
+      },
+      {
+        "productId": "rapeseed_oil",
+        "quantity": 10
+      },
+      {
+        "productId": "salt",
+        "quantity": 3
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "movie_night",
+      "guests",
+      "birthday"
+    ],
+    "mealTypes": [
+      "snack",
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_guacamole_chips",
+    "name": {
+      "ru": "Гуакамоле с кукурузными чипсами",
+      "cs": "Guacamole s tortilla chipsy",
+      "en": "Guacamole with tortilla chips"
+    },
+    "steps": [
+      {
+        "ru": "Разрежьте спелые авокадо, удалите косточки и выньте мякоть ложкой.",
+        "cs": "Zralá avokáda rozpůlíme, vyndáme pecky a dužinu vydlabeme lžící.",
+        "en": "Halve the ripe avocados, remove the stones and scoop out the flesh."
+      },
+      {
+        "ru": "Разомните вилкой с соком лайма и солью, оставив небольшие кусочки.",
+        "cs": "Dužinu rozmačkáme vidličkou s limetkovou šťávou a solí, ale ne úplně dohladka.",
+        "en": "Mash with a fork with the lime juice and salt, leaving it a little chunky."
+      },
+      {
+        "ru": "Вмешайте мелко нарезанные помидор без семян, лук, чили и кинзу. Подавайте сразу с чипсами.",
+        "cs": "Vmícháme najemno nakrájené rajče bez semínek, cibuli, chilli a koriandr a hned podáváme s chipsy.",
+        "en": "Fold in the finely chopped deseeded tomato, onion, chilli and coriander and serve immediately with the chips."
+      }
+    ],
+    "minutes": 15,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "avocado",
+        "quantity": 3
+      },
+      {
+        "productId": "lime",
+        "quantity": 1
+      },
+      {
+        "productId": "tomato",
+        "quantity": 120
+      },
+      {
+        "productId": "red_onion",
+        "quantity": 40
+      },
+      {
+        "productId": "chili_pepper",
+        "quantity": 5
+      },
+      {
+        "productId": "coriander",
+        "quantity": 10
+      },
+      {
+        "productId": "salt",
+        "quantity": 3
+      },
+      {
+        "productId": "tortilla_chips",
+        "quantity": 200
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "movie_night",
+      "guests",
+      "picnic"
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_ham_cheese_quesadillas",
+    "name": {
+      "ru": "Кесадильи с ветчиной и сыром",
+      "cs": "Quesadilly se šunkou a sýrem",
+      "en": "Ham and cheese quesadillas"
+    },
+    "steps": [
+      {
+        "ru": "Натрите сыр, ветчину нарежьте полосками, кукурузу откиньте.",
+        "cs": "Sýr nastrouháme, šunku nakrájíme na nudličky a kukuřici slijeme.",
+        "en": "Grate the cheese, slice the ham into strips and drain the corn."
+      },
+      {
+        "ru": "На половину тортилий выложите сыр, ветчину и кукурузу, накройте второй тортильей.",
+        "cs": "Na polovinu tortill rozprostřeme sýr, šunku a kukuřici a přikryjeme druhou tortillou.",
+        "en": "Top half the tortillas with cheese, ham and corn and cover with the rest."
+      },
+      {
+        "ru": "Жарьте на слегка смазанной сковороде на среднем огне по 2–3 минуты с каждой стороны, пока сыр не расплавится.",
+        "cs": "Opékáme na lehce potřené pánvi na středním ohni z každé strany 2–3 minuty, až se sýr rozteče.",
+        "en": "Cook in a lightly oiled pan over medium heat for 2–3 minutes per side until the cheese melts."
+      },
+      {
+        "ru": "Нарежьте треугольниками и подавайте со сметаной.",
+        "cs": "Nakrájíme na trojúhelníky a podáváme se zakysanou smetanou.",
+        "en": "Cut into wedges and serve with sour cream."
+      }
+    ],
+    "minutes": 15,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "tortilla_wheat",
+        "quantity": 8
+      },
+      {
+        "productId": "edam",
+        "quantity": 200
+      },
+      {
+        "productId": "ham",
+        "quantity": 150
+      },
+      {
+        "productId": "canned_corn",
+        "quantity": 100
+      },
+      {
+        "productId": "sour_cream",
+        "quantity": 100
+      },
+      {
+        "productId": "rapeseed_oil",
+        "quantity": 10
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "kids_party",
+      "movie_night",
+      "birthday"
+    ],
+    "mealTypes": [
+      "lunch",
+      "snack"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_popcorn_chicken",
+    "name": {
+      "ru": "Попкорн из курицы",
+      "cs": "Kuřecí popcorn",
+      "en": "Popcorn chicken"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 220 °C. Курицу нарежьте кубиками 2 см и залейте пахтой с солью на 10 минут.",
+        "cs": "Troubu předehřejeme na 220 °C. Kuře nakrájíme na kostky 2 cm a na 10 minut zalijeme podmáslím se solí.",
+        "en": "Heat the oven to 220 °C. Cut the chicken into 2 cm cubes and soak in the salted buttermilk for 10 minutes."
+      },
+      {
+        "ru": "Измельчите кукурузные хлопья в крошку и смешайте с мукой, паприкой и чесночным порошком.",
+        "cs": "Kukuřičné lupínky rozdrtíme na drobky a smícháme s moukou, paprikou a sušeným česnekem.",
+        "en": "Crush the cornflakes into crumbs and mix with the flour, paprika and garlic granules."
+      },
+      {
+        "ru": "Обваляйте кусочки курицы в панировке, выложите на противень с пергаментом и сбрызните маслом.",
+        "cs": "Kousky kuřete obalíme ve směsi, rozložíme na plech s pečicím papírem a pokapeme olejem.",
+        "en": "Coat the chicken pieces in the crumb, spread on a lined tray and drizzle with oil."
+      },
+      {
+        "ru": "Запекайте 15 минут, перевернув в середине, до хрустящей корочки. Подавайте с кетчупом.",
+        "cs": "Pečeme 15 minut dokřupava, v polovině obrátíme. Podáváme s kečupem.",
+        "en": "Bake for 15 minutes until crisp, turning halfway. Serve with ketchup."
+      }
+    ],
+    "minutes": 30,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "chicken_breast",
+        "quantity": 500
+      },
+      {
+        "productId": "buttermilk",
+        "quantity": 150
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 60
+      },
+      {
+        "productId": "cornflakes",
+        "quantity": 100
+      },
+      {
+        "productId": "sweet_paprika",
+        "quantity": 3
+      },
+      {
+        "productId": "garlic_powder",
+        "quantity": 2
+      },
+      {
+        "productId": "salt",
+        "quantity": 5
+      },
+      {
+        "productId": "rapeseed_oil",
+        "quantity": 30
+      },
+      {
+        "productId": "ketchup",
+        "quantity": 60
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "kids_party",
+      "movie_night",
+      "birthday"
+    ],
+    "mealTypes": [
+      "snack",
+      "lunch"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_pizza_toasts",
+    "name": {
+      "ru": "Пицца-тосты",
+      "cs": "Pizza tousty",
+      "en": "Pizza toasts"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 220 °C. Разложите ломтики хлеба на противне.",
+        "cs": "Troubu předehřejeme na 220 °C. Plátky toastového chleba rozložíme na plech.",
+        "en": "Heat the oven to 220 °C. Lay the bread slices on a baking tray."
+      },
+      {
+        "ru": "Смажьте каждый ломтик томатным соусом, выложите салями, нарезанный перец и оливки.",
+        "cs": "Každý plátek potřeme rajčatovou omáčkou a poklademe salámem, nakrájenou paprikou a olivami.",
+        "en": "Spread each slice with tomato sauce and top with salami, sliced pepper and olives."
+      },
+      {
+        "ru": "Посыпьте тёртой моцареллой и орегано и запекайте 8–10 минут, пока сыр не зарумянится.",
+        "cs": "Posypeme nastrouhanou mozzarellou a oreganem a zapékáme 8–10 minut, až sýr zezlátne.",
+        "en": "Sprinkle with grated mozzarella and oregano and bake for 8–10 minutes until the cheese is golden."
+      }
+    ],
+    "minutes": 20,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "toast_bread",
+        "quantity": 240
+      },
+      {
+        "productId": "pasta_sauce",
+        "quantity": 120
+      },
+      {
+        "productId": "mozzarella",
+        "quantity": 150
+      },
+      {
+        "productId": "salami",
+        "quantity": 80
+      },
+      {
+        "productId": "bell_pepper",
+        "quantity": 80
+      },
+      {
+        "productId": "oregano",
+        "quantity": 1
+      },
+      {
+        "productId": "olives",
+        "quantity": 40
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "kids_party",
+      "movie_night",
+      "birthday"
+    ],
+    "mealTypes": [
+      "snack",
+      "lunch"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_party_skewers",
+    "name": {
+      "ru": "Мини-шпажки с сыром, ветчиной и виноградом",
+      "cs": "Party jednohubky se sýrem, šunkou a hroznovým vínem",
+      "en": "Cheese, ham and grape party skewers"
+    },
+    "steps": [
+      {
+        "ru": "Сыр нарежьте кубиками 1,5 см, ветчину — полосками и сверните рулетиками, огурец — полукружьями.",
+        "cs": "Sýr nakrájíme na kostičky 1,5 cm, šunku na proužky, které stočíme do ruliček, a okurku na půlkolečka.",
+        "en": "Cut the cheese into 1.5 cm cubes, slice the ham into strips and roll up, and cut the cucumber into half-moons."
+      },
+      {
+        "ru": "Нанижите на короткие шпажки виноград, сыр, рулетик ветчины, огурец и помидор черри или оливку.",
+        "cs": "Na krátká párátka napichujeme hrozen, sýr, šunkovou ruličku, okurku a cherry rajče nebo olivu.",
+        "en": "Thread grapes, cheese, ham rolls, cucumber and cherry tomatoes or olives onto short skewers."
+      },
+      {
+        "ru": "Выложите на блюдо и держите в холодильнике до подачи, не дольше 3 часов.",
+        "cs": "Narovnáme na tác a do podávání uchováme v lednici, nejdéle 3 hodiny.",
+        "en": "Arrange on a platter and chill until serving, no more than 3 hours."
+      }
+    ],
+    "minutes": 15,
+    "servings": 6,
+    "ingredients": [
+      {
+        "productId": "gouda",
+        "quantity": 200
+      },
+      {
+        "productId": "ham",
+        "quantity": 150
+      },
+      {
+        "productId": "grapes",
+        "quantity": 200
+      },
+      {
+        "productId": "cherry_tomato",
+        "quantity": 200
+      },
+      {
+        "productId": "cucumber",
+        "quantity": 0.5
+      },
+      {
+        "productId": "olives",
+        "quantity": 60
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "kids_party",
+      "birthday",
+      "guests",
+      "picnic"
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_pigs_in_puff_pastry",
+    "name": {
+      "ru": "Сосиски в слоёном тесте",
+      "cs": "Párečky v listovém těstě",
+      "en": "Sausages in puff pastry"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 200 °C. Раскатайте тесто и нарежьте полосками шириной 2 см.",
+        "cs": "Troubu předehřejeme na 200 °C. Těsto rozválíme a nakrájíme na proužky široké 2 cm.",
+        "en": "Heat the oven to 200 °C. Roll out the pastry and cut into 2 cm wide strips."
+      },
+      {
+        "ru": "Сосиски разрежьте пополам и оберните каждую полоской теста спиралью.",
+        "cs": "Párky rozkrojíme napůl a každou půlku spirálovitě obtočíme proužkem těsta.",
+        "en": "Halve the frankfurters and wrap each half in a spiral of pastry."
+      },
+      {
+        "ru": "Выложите на противень с пергаментом, смажьте взбитым яйцом и посыпьте кунжутом.",
+        "cs": "Rozložíme na plech s pečicím papírem, potřeme rozšlehaným vejcem a posypeme sezamem.",
+        "en": "Place on a lined tray, brush with beaten egg and sprinkle with sesame."
+      },
+      {
+        "ru": "Запекайте 18–20 минут до золотистого цвета. Подавайте тёплыми с кетчупом и горчицей.",
+        "cs": "Pečeme 18–20 minut dozlatova. Podáváme teplé s kečupem a hořčicí.",
+        "en": "Bake for 18–20 minutes until golden. Serve warm with ketchup and mustard."
+      }
+    ],
+    "minutes": 30,
+    "servings": 6,
+    "ingredients": [
+      {
+        "productId": "puff_pastry",
+        "quantity": 500
+      },
+      {
+        "productId": "frankfurters",
+        "quantity": 400
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "sesame_seeds",
+        "quantity": 10
+      },
+      {
+        "productId": "ketchup",
+        "quantity": 80
+      },
+      {
+        "productId": "mustard",
+        "quantity": 40
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "kids_party",
+      "birthday",
+      "picnic",
+      "movie_night"
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_caramel_popcorn",
+    "name": {
+      "ru": "Карамельный попкорн",
+      "cs": "Karamelový popcorn",
+      "en": "Caramel popcorn"
+    },
+    "steps": [
+      {
+        "ru": "В большой кастрюле с крышкой разогрейте масло, всыпьте зёрна и, встряхивая, жарьте 3–4 минуты, пока хлопки не станут редкими.",
+        "cs": "Ve velkém hrnci s pokličkou rozehřejeme olej, vsypeme kukuřici a za protřepávání ji 3–4 minuty pražíme, až praskání ustane.",
+        "en": "Heat the oil in a large lidded pot, add the kernels and shake over the heat for 3–4 minutes until the popping slows."
+      },
+      {
+        "ru": "В сотейнике растопите масло с сахаром и солью и варите 2 минуты, помешивая, до золотистой карамели. Снимите с огня и вмешайте соду.",
+        "cs": "V kastrůlku rozpustíme máslo s cukrem a solí a za míchání vaříme 2 minuty do zlatavého karamelu. Odstavíme a vmícháme jedlou sodu.",
+        "en": "Melt the butter with the sugar and salt in a small pan and cook for 2 minutes, stirring, to a golden caramel. Off the heat, stir in the baking soda."
+      },
+      {
+        "ru": "Сразу полейте попкорн карамелью и быстро перемешайте. Выложите на пергамент и дайте застыть 5 минут.",
+        "cs": "Karamelem ihned přelijeme popcorn a rychle promícháme. Rozprostřeme na pečicí papír a necháme 5 minut ztuhnout.",
+        "en": "Pour the caramel over the popcorn at once and toss quickly. Spread on baking paper and leave to set for 5 minutes."
+      }
+    ],
+    "minutes": 15,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "popcorn_kernels",
+        "quantity": 100
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 20
+      },
+      {
+        "productId": "butter",
+        "quantity": 50
+      },
+      {
+        "productId": "brown_sugar",
+        "quantity": 80
+      },
+      {
+        "productId": "salt",
+        "quantity": 1
+      },
+      {
+        "productId": "baking_soda",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "movie_night",
+      "kids_party",
+      "birthday"
+    ],
+    "mealTypes": [
+      "snack",
+      "dessert"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_seven_layer_dip",
+    "name": {
+      "ru": "Мексиканский слоёный дип",
+      "cs": "Mexický vrstvený dip",
+      "en": "Seven-layer bean dip"
+    },
+    "steps": [
+      {
+        "ru": "Фасоль откиньте и разомните с кумином, солью и 2 ложками воды, распределите по дну прозрачной формы.",
+        "cs": "Fazole slijeme a rozmačkáme s kmínem římským, solí a 2 lžícemi vody a rozetřeme na dno skleněné mísy.",
+        "en": "Drain the beans and mash with the cumin, salt and 2 tablespoons of water, then spread over the bottom of a glass dish."
+      },
+      {
+        "ru": "Авокадо разомните с соком лайма и щепоткой соли и выложите вторым слоем.",
+        "cs": "Avokádo rozmačkáme s limetkovou šťávou a špetkou soli a navrstvíme na fazole.",
+        "en": "Mash the avocados with the lime juice and a pinch of salt and spread on top."
+      },
+      {
+        "ru": "Далее слоями — сметана, сальса и тёртый чеддер.",
+        "cs": "Dále navrstvíme zakysanou smetanu, salsu a nastrouhaný čedar.",
+        "en": "Layer on the sour cream, then the salsa, then the grated cheddar."
+      },
+      {
+        "ru": "Сверху посыпьте нарезанными помидорами, зелёным луком и оливками. Подавайте с чипсами.",
+        "cs": "Navrch posypeme nakrájenými rajčaty, jarní cibulkou a olivami. Podáváme s chipsy.",
+        "en": "Finish with diced tomato, spring onion and olives. Serve with tortilla chips."
+      }
+    ],
+    "minutes": 20,
+    "servings": 6,
+    "ingredients": [
+      {
+        "productId": "black_beans",
+        "quantity": 400
+      },
+      {
+        "productId": "cumin",
+        "quantity": 2
+      },
+      {
+        "productId": "avocado",
+        "quantity": 2
+      },
+      {
+        "productId": "lime",
+        "quantity": 1
+      },
+      {
+        "productId": "sour_cream",
+        "quantity": 200
+      },
+      {
+        "productId": "salsa",
+        "quantity": 200
+      },
+      {
+        "productId": "cheddar",
+        "quantity": 120
+      },
+      {
+        "productId": "tomato",
+        "quantity": 150
+      },
+      {
+        "productId": "spring_onion",
+        "quantity": 0.5
+      },
+      {
+        "productId": "olives",
+        "quantity": 50
+      },
+      {
+        "productId": "tortilla_chips",
+        "quantity": 250
+      },
+      {
+        "productId": "salt",
+        "quantity": 3
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "movie_night",
+      "guests",
+      "birthday"
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_puff_pastry_samosas",
+    "name": {
+      "ru": "Самоса из слоёного теста с картофелем и горошком",
+      "cs": "Samosy z listového těsta s bramborami a hráškem",
+      "en": "Puff pastry samosas"
+    },
+    "steps": [
+      {
+        "ru": "Картофель отварите кубиками 12 минут и откиньте. Обжарьте лук 4 минуты, добавьте специи, картофель и горошек и слегка разомните. Вмешайте кинзу и посолите.",
+        "cs": "Brambory na kostičky vaříme 12 minut a slijeme. Na oleji osmahneme cibuli 4 minuty, přidáme koření, brambory a hrášek a lehce rozmačkáme. Vmícháme koriandr a osolíme.",
+        "en": "Boil the diced potatoes for 12 minutes and drain. Fry the onion for 4 minutes, add the spices, potato and peas and crush lightly. Stir in the coriander and season."
+      },
+      {
+        "ru": "Разогрейте духовку до 200 °C. Тесто нарежьте квадратами 10 см.",
+        "cs": "Troubu předehřejeme na 200 °C. Těsto nakrájíme na čtverce 10 cm.",
+        "en": "Heat the oven to 200 °C. Cut the pastry into 10 cm squares."
+      },
+      {
+        "ru": "Положите на каждый квадрат ложку начинки, сложите треугольником и прижмите края вилкой.",
+        "cs": "Na každý čtverec dáme lžíci náplně, přeložíme do trojúhelníku a okraje přitiskneme vidličkou.",
+        "en": "Spoon filling onto each square, fold into a triangle and seal the edges with a fork."
+      },
+      {
+        "ru": "Смажьте яйцом и запекайте 20 минут до золотистого цвета. Подавайте с йогуртом, смешанным с рубленой мятой.",
+        "cs": "Potřeme vejcem a pečeme 20 minut dozlatova. Podáváme s jogurtem smíchaným s nasekanou mátou.",
+        "en": "Brush with egg and bake for 20 minutes until golden. Serve with the yogurt mixed with chopped mint."
+      }
+    ],
+    "minutes": 45,
+    "servings": 6,
+    "ingredients": [
+      {
+        "productId": "puff_pastry",
+        "quantity": 500
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 400
+      },
+      {
+        "productId": "frozen_peas",
+        "quantity": 100
+      },
+      {
+        "productId": "onion",
+        "quantity": 80
+      },
+      {
+        "productId": "garam_masala",
+        "quantity": 5
+      },
+      {
+        "productId": "cumin",
+        "quantity": 2
+      },
+      {
+        "productId": "turmeric",
+        "quantity": 1
+      },
+      {
+        "productId": "coriander",
+        "quantity": 10
+      },
+      {
+        "productId": "rapeseed_oil",
+        "quantity": 15
+      },
+      {
+        "productId": "salt",
+        "quantity": 4
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "greek_yogurt",
+        "quantity": 150
+      },
+      {
+        "productId": "mint",
+        "quantity": 5
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "guests",
+      "birthday",
+      "movie_night"
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_mini_burger_sliders",
+    "name": {
+      "ru": "Мини-бургеры для детского праздника",
+      "cs": "Mini burgery na dětskou oslavu",
+      "en": "Mini burger sliders"
+    },
+    "steps": [
+      {
+        "ru": "Посолите фарш и сформуйте 12 маленьких котлеток диаметром 5 см.",
+        "cs": "Maso osolíme a vytvarujeme 12 malých placiček o průměru 5 cm.",
+        "en": "Season the beef and shape 12 small patties, about 5 cm across."
+      },
+      {
+        "ru": "Жарьте на разогретой сковороде по 2–3 минуты с каждой стороны, в конце положите сверху квадратик сыра и накройте на минуту.",
+        "cs": "Opékáme na rozpálené pánvi z každé strany 2–3 minuty, nakonec na ně položíme čtvereček sýra a na minutu přiklopíme.",
+        "en": "Fry in a hot pan for 2–3 minutes per side, then top with a square of cheese and cover for a minute."
+      },
+      {
+        "ru": "Рогалики разрежьте пополам поперёк и вдоль, слегка подрумяньте.",
+        "cs": "Rohlíky rozkrojíme napůl napříč i podélně a lehce opečeme.",
+        "en": "Cut the rolls in half across and lengthways and toast lightly."
+      },
+      {
+        "ru": "Соберите мини-бургеры с листиком салата, котлеткой, кетчупом и кружком помидора, закрепите шпажкой.",
+        "cs": "Složíme mini burgery s lístkem salátu, masem, kečupem a plátkem rajčátka a zajistíme párátkem.",
+        "en": "Build the sliders with lettuce, a patty, ketchup and a slice of tomato and secure with a cocktail stick."
+      }
+    ],
+    "minutes": 30,
+    "servings": 6,
+    "ingredients": [
+      {
+        "productId": "minced_beef",
+        "quantity": 500
+      },
+      {
+        "productId": "salt",
+        "quantity": 5
+      },
+      {
+        "productId": "rohlik",
+        "quantity": 6
+      },
+      {
+        "productId": "edam",
+        "quantity": 100
+      },
+      {
+        "productId": "cherry_tomato",
+        "quantity": 150
+      },
+      {
+        "productId": "iceberg_lettuce",
+        "quantity": 0.2
+      },
+      {
+        "productId": "ketchup",
+        "quantity": 60
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "kids_party",
+      "birthday"
+    ],
+    "mealTypes": [
+      "snack",
+      "lunch"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_potato_wedges_dip",
+    "name": {
+      "ru": "Картофельные дольки с чесночным соусом",
+      "cs": "Pečené bramborové měsíčky s česnekovým dipem",
+      "en": "Crispy potato wedges with garlic dip"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 220 °C. Картофель вымойте и нарежьте дольками, не очищая.",
+        "cs": "Troubu předehřejeme na 220 °C. Brambory omyjeme a neloupané nakrájíme na měsíčky.",
+        "en": "Heat the oven to 220 °C. Scrub the potatoes and cut into wedges, skin on."
+      },
+      {
+        "ru": "Перемешайте с маслом, паприкой, чесночным порошком и солью и разложите в один слой на противне.",
+        "cs": "Promícháme s olejem, paprikou, sušeným česnekem a solí a rozložíme v jedné vrstvě na plech.",
+        "en": "Toss with the oil, paprika, garlic granules and salt and spread in a single layer on a tray."
+      },
+      {
+        "ru": "Запекайте 35 минут, перевернув через 20 минут, до хрустящей корочки.",
+        "cs": "Pečeme 35 minut dokřupava, po 20 minutách obrátíme.",
+        "en": "Roast for 35 minutes until crisp, turning after 20 minutes."
+      },
+      {
+        "ru": "Смешайте сметану с тёртым чесноком, шнитт-луком и солью и подавайте с дольками.",
+        "cs": "Zakysanou smetanu smícháme s prolisovaným česnekem, pažitkou a solí a podáváme s brambory.",
+        "en": "Mix the sour cream with crushed garlic, chives and salt and serve with the wedges."
+      }
+    ],
+    "minutes": 45,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "potatoes",
+        "quantity": 1000
+      },
+      {
+        "productId": "rapeseed_oil",
+        "quantity": 40
+      },
+      {
+        "productId": "sweet_paprika",
+        "quantity": 4
+      },
+      {
+        "productId": "garlic_powder",
+        "quantity": 2
+      },
+      {
+        "productId": "salt",
+        "quantity": 7
+      },
+      {
+        "productId": "sour_cream",
+        "quantity": 200
+      },
+      {
+        "productId": "garlic",
+        "quantity": 0.1
+      },
+      {
+        "productId": "chives",
+        "quantity": 10
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "movie_night",
+      "kids_party",
+      "picnic"
+    ],
+    "mealTypes": [
+      "snack",
+      "lunch"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_fruit_skewers_chocolate",
+    "name": {
+      "ru": "Фруктовые шпажки с шоколадным соусом",
+      "cs": "Ovocné špízy s čokoládovou omáčkou",
+      "en": "Fruit skewers with chocolate dip"
+    },
+    "steps": [
+      {
+        "ru": "Клубнику и виноград вымойте, бананы и киви очистите и нарежьте кусочками, ананас откиньте.",
+        "cs": "Jahody a hroznové víno omyjeme, banány a kiwi oloupeme a nakrájíme na kousky a ananas slijeme.",
+        "en": "Wash the strawberries and grapes, peel and chop the bananas and kiwis and drain the pineapple."
+      },
+      {
+        "ru": "Нанижите фрукты на шпажки, чередуя цвета.",
+        "cs": "Ovoce napichujeme na špejle a střídáme barvy.",
+        "en": "Thread the fruit onto skewers, alternating colours."
+      },
+      {
+        "ru": "Сливки доведите почти до кипения, снимите с огня, положите наломанный шоколад и перемешайте до гладкости.",
+        "cs": "Smetanu zahřejeme téměř k varu, odstavíme, přidáme nalámanou čokoládu a mícháme dohladka.",
+        "en": "Heat the cream until almost boiling, take off the heat, add the broken chocolate and stir until smooth."
+      },
+      {
+        "ru": "Подавайте шпажки с тёплым шоколадным соусом для макания.",
+        "cs": "Špízy podáváme s teplou čokoládovou omáčkou na namáčení.",
+        "en": "Serve the skewers with the warm chocolate sauce for dipping."
+      }
+    ],
+    "minutes": 20,
+    "servings": 6,
+    "ingredients": [
+      {
+        "productId": "strawberries",
+        "quantity": 250
+      },
+      {
+        "productId": "banana",
+        "quantity": 250
+      },
+      {
+        "productId": "grapes",
+        "quantity": 200
+      },
+      {
+        "productId": "kiwi",
+        "quantity": 3
+      },
+      {
+        "productId": "canned_pineapple",
+        "quantity": 230
+      },
+      {
+        "productId": "milk_chocolate",
+        "quantity": 150
+      },
+      {
+        "productId": "whipping_cream",
+        "quantity": 100
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "kids_party",
+      "birthday",
+      "picnic"
+    ],
+    "mealTypes": [
+      "dessert",
+      "snack"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_steak_pepper_sauce",
+    "name": {
+      "ru": "Стейк из говяжьей вырезки с перечным соусом",
+      "cs": "Hovězí steak s pepřovou omáčkou",
+      "en": "Sirloin steak with peppercorn sauce"
+    },
+    "steps": [
+      {
+        "ru": "Достаньте стейки из холодильника за 30 минут до жарки. Молодой картофель отварите в подсоленной воде 15 минут.",
+        "cs": "Steaky vyndáme z lednice 30 minut před pečením. Nové brambory uvaříme v osolené vodě za 15 minut.",
+        "en": "Take the steaks out of the fridge 30 minutes before cooking. Boil the new potatoes in salted water for 15 minutes."
+      },
+      {
+        "ru": "Перец крупно раздавите. Стейки посолите и обжарьте на очень горячей сковороде с маслом по 3 минуты с каждой стороны для средней прожарки, в конце добавьте сливочное масло и полейте им мясо.",
+        "cs": "Pepř nahrubo podrtíme. Steaky osolíme a na velmi rozpálené pánvi s olejem pečeme z každé strany 3 minuty (medium), nakonec přidáme máslo a maso jím přeléváme.",
+        "en": "Crack the peppercorns coarsely. Salt the steaks and sear in a smoking-hot oiled pan for 3 minutes per side for medium, adding the butter at the end to baste."
+      },
+      {
+        "ru": "Переложите стейки на доску и дайте отдохнуть 5 минут.",
+        "cs": "Steaky přendáme na prkénko a necháme 5 minut odpočinout.",
+        "en": "Rest the steaks on a board for 5 minutes."
+      },
+      {
+        "ru": "В ту же сковороду всыпьте перец, влейте 80 мл воды с бульоном, соскребите пригоревшие частички, добавьте сливки и горчицу и уварите 3 минуты.",
+        "cs": "Na stejnou pánev vsypeme pepř, podlijeme 80 ml vývaru z kostky, seškrábeme výpek, přidáme smetanu s hořčicí a 3 minuty svaříme.",
+        "en": "Add the pepper to the pan, deglaze with 80 ml stock, scraping up the bits, then add the cream and mustard and reduce for 3 minutes."
+      },
+      {
+        "ru": "Подавайте стейки с соусом, картофелем и руколой.",
+        "cs": "Steaky podáváme s omáčkou, bramborami a rukolou.",
+        "en": "Serve the steaks with the sauce, potatoes and rocket."
+      }
+    ],
+    "minutes": 25,
+    "servings": 2,
+    "ingredients": [
+      {
+        "productId": "beef_sirloin",
+        "quantity": 400
+      },
+      {
+        "productId": "black_pepper_whole",
+        "quantity": 5
+      },
+      {
+        "productId": "butter",
+        "quantity": 20
+      },
+      {
+        "productId": "rapeseed_oil",
+        "quantity": 10
+      },
+      {
+        "productId": "cooking_cream",
+        "quantity": 100
+      },
+      {
+        "productId": "dijon_mustard",
+        "quantity": 5
+      },
+      {
+        "productId": "bouillon_beef",
+        "quantity": 5
+      },
+      {
+        "productId": "salt",
+        "quantity": 3
+      },
+      {
+        "productId": "new_potatoes",
+        "quantity": 400
+      },
+      {
+        "productId": "arugula",
+        "quantity": 40
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "romantic_dinner"
+    ],
+    "mealTypes": [
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_salmon_honey_mustard",
+    "name": {
+      "ru": "Лосось в медово-горчичной глазури",
+      "cs": "Losos v medovo-hořčičné glazuře",
+      "en": "Honey-mustard glazed salmon"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 200 °C и поставьте вариться рис.",
+        "cs": "Troubu předehřejeme na 200 °C a dáme vařit rýži.",
+        "en": "Heat the oven to 200 °C and start the rice."
+      },
+      {
+        "ru": "Смешайте мёд, горчицу, тёртый чеснок и ложку лимонного сока.",
+        "cs": "Smícháme med, hořčici, prolisovaný česnek a lžíci citronové šťávy.",
+        "en": "Mix the honey, mustard, crushed garlic and a spoon of lemon juice."
+      },
+      {
+        "ru": "Выложите лосося на противень с пергаментом, посолите, смажьте глазурью и запекайте 12–14 минут.",
+        "cs": "Lososa položíme na plech s pečicím papírem, osolíme, potřeme glazurou a pečeme 12–14 minut.",
+        "en": "Place the salmon on a lined tray, season, brush with the glaze and bake for 12–14 minutes."
+      },
+      {
+        "ru": "Стручковую фасоль отварите 5 минут и перемешайте со сливочным маслом. Подавайте лосося с рисом, фасолью и дольками лимона.",
+        "cs": "Fazolové lusky povaříme 5 minut a promícháme s máslem. Lososa podáváme s rýží, lusky a měsíčky citronu.",
+        "en": "Boil the green beans for 5 minutes and toss with the butter. Serve the salmon with rice, beans and lemon wedges."
+      }
+    ],
+    "minutes": 25,
+    "servings": 2,
+    "ingredients": [
+      {
+        "productId": "salmon_fillet",
+        "quantity": 320
+      },
+      {
+        "productId": "honey",
+        "quantity": 20
+      },
+      {
+        "productId": "dijon_mustard",
+        "quantity": 20
+      },
+      {
+        "productId": "garlic",
+        "quantity": 0.1
+      },
+      {
+        "productId": "lemon",
+        "quantity": 40
+      },
+      {
+        "productId": "olive_oil",
+        "quantity": 10
+      },
+      {
+        "productId": "frozen_green_beans",
+        "quantity": 250
+      },
+      {
+        "productId": "butter",
+        "quantity": 10
+      },
+      {
+        "productId": "rice_basmati",
+        "quantity": 140
+      },
+      {
+        "productId": "salt",
+        "quantity": 3
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "romantic_dinner"
+    ],
+    "mealTypes": [
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_garlic_chili_prawns",
+    "name": {
+      "ru": "Креветки с чесноком, чили и лаймом",
+      "cs": "Krevety s česnekem, chilli a limetkou",
+      "en": "Garlic chilli prawns with lime"
+    },
+    "steps": [
+      {
+        "ru": "Креветки разморозьте и обсушите. Чеснок нарежьте тонкими пластинками, чили — колечками.",
+        "cs": "Krevety rozmrazíme a osušíme. Česnek nakrájíme na tenké plátky a chilli na kolečka.",
+        "en": "Thaw and pat dry the prawns. Slice the garlic thinly and the chilli into rings."
+      },
+      {
+        "ru": "Разогрейте масло с оливковым маслом на среднем огне, обжарьте чеснок и чили 1 минуту, не давая чесноку потемнеть.",
+        "cs": "Na středním ohni rozehřejeme máslo s olivovým olejem a minutu na něm osmahneme česnek s chilli, aby česnek nezhnědl.",
+        "en": "Heat the butter with the olive oil over medium heat and fry the garlic and chilli for 1 minute without letting the garlic brown."
+      },
+      {
+        "ru": "Добавьте креветки и прогрейте 2–3 минуты, посолите, сбрызните соком лайма и посыпьте петрушкой.",
+        "cs": "Přidáme krevety a 2–3 minuty prohřejeme, osolíme, pokapeme limetkou a posypeme petrželkou.",
+        "en": "Add the prawns and heat through for 2–3 minutes, then season, add lime juice and parsley."
+      },
+      {
+        "ru": "Подавайте сразу с подсушенным багетом, чтобы макать в чесночное масло.",
+        "cs": "Podáváme hned s opečenou bagetou na vytírání česnekového másla.",
+        "en": "Serve at once with toasted baguette to mop up the garlic butter."
+      }
+    ],
+    "minutes": 15,
+    "servings": 2,
+    "ingredients": [
+      {
+        "productId": "shrimp",
+        "quantity": 300
+      },
+      {
+        "productId": "garlic",
+        "quantity": 0.3
+      },
+      {
+        "productId": "chili_pepper",
+        "quantity": 10
+      },
+      {
+        "productId": "butter",
+        "quantity": 30
+      },
+      {
+        "productId": "olive_oil",
+        "quantity": 15
+      },
+      {
+        "productId": "lime",
+        "quantity": 1
+      },
+      {
+        "productId": "parsley",
+        "quantity": 10
+      },
+      {
+        "productId": "baguette",
+        "quantity": 0.5
+      },
+      {
+        "productId": "salt",
+        "quantity": 2
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "romantic_dinner",
+      "guests"
+    ],
+    "mealTypes": [
+      "dinner",
+      "snack"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_pork_tenderloin_maple",
+    "name": {
+      "ru": "Свиная вырезка в кленово-горчичной глазури",
+      "cs": "Vepřová panenka v javorovo-hořčičné glazuře",
+      "en": "Maple-mustard pork tenderloin"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 200 °C. Батат нарежьте кубиками, перемешайте с оливковым маслом и солью и запекайте 25 минут.",
+        "cs": "Troubu předehřejeme na 200 °C. Batáty nakrájíme na kostky, promícháme s olivovým olejem a solí a pečeme 25 minut.",
+        "en": "Heat the oven to 200 °C. Cube the sweet potato, toss with olive oil and salt and roast for 25 minutes."
+      },
+      {
+        "ru": "Вырезку зачистите от плёнок, посолите и поперчите и обжарьте со всех сторон на сковороде 4 минуты.",
+        "cs": "Panenku očistíme od blan, osolíme, opepříme a na pánvi ze všech stran opečeme 4 minuty.",
+        "en": "Trim the tenderloin, season and brown on all sides in a pan for 4 minutes."
+      },
+      {
+        "ru": "Смешайте кленовый сироп, горчицу и тимьян, смажьте мясо и запекайте в духовке 15 минут, смазав ещё раз в середине.",
+        "cs": "Smícháme javorový sirup, hořčici a tymián, maso potřeme a pečeme v troubě 15 minut, v polovině potřeme znovu.",
+        "en": "Mix the maple syrup, mustard and thyme, brush over the pork and roast for 15 minutes, glazing again halfway."
+      },
+      {
+        "ru": "Дайте мясу отдохнуть 5 минут, нарежьте медальонами и подавайте с бататом и шпинатом.",
+        "cs": "Maso necháme 5 minut odpočinout, nakrájíme na medailonky a podáváme s batáty a špenátem.",
+        "en": "Rest for 5 minutes, slice into medallions and serve with the sweet potato and spinach."
+      }
+    ],
+    "minutes": 35,
+    "servings": 2,
+    "ingredients": [
+      {
+        "productId": "pork_tenderloin",
+        "quantity": 400
+      },
+      {
+        "productId": "maple_syrup",
+        "quantity": 30
+      },
+      {
+        "productId": "dijon_mustard",
+        "quantity": 15
+      },
+      {
+        "productId": "thyme",
+        "quantity": 1
+      },
+      {
+        "productId": "rapeseed_oil",
+        "quantity": 10
+      },
+      {
+        "productId": "salt",
+        "quantity": 3
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      },
+      {
+        "productId": "sweet_potato",
+        "quantity": 400
+      },
+      {
+        "productId": "olive_oil",
+        "quantity": 15
+      },
+      {
+        "productId": "baby_spinach",
+        "quantity": 80
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "romantic_dinner",
+      "holiday"
+    ],
+    "mealTypes": [
+      "dinner"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_fudgy_brownies",
+    "name": {
+      "ru": "Шоколадные брауни",
+      "cs": "Čokoládové brownies",
+      "en": "Fudgy chocolate brownies"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 175 °C, застелите форму 20×30 см пергаментом.",
+        "cs": "Troubu předehřejeme na 175 °C a formu 20 × 30 cm vyložíme pečicím papírem.",
+        "en": "Heat the oven to 175 °C and line a 20×30 cm tin with baking paper."
+      },
+      {
+        "ru": "Растопите шоколад со сливочным маслом на водяной бане и слегка остудите.",
+        "cs": "Čokoládu s máslem rozpustíme ve vodní lázni a necháme mírně zchladnout.",
+        "en": "Melt the chocolate with the butter over a bain-marie and let it cool slightly."
+      },
+      {
+        "ru": "Взбейте яйца с сахаром 3 минуты до светлой пышной массы, вмешайте шоколад, затем просеянные муку, какао и соль и рубленые орехи.",
+        "cs": "Vejce s cukrem šleháme 3 minuty do světlé pěny, vmícháme čokoládu, pak prosátou mouku s kakaem a solí a nasekané ořechy.",
+        "en": "Whisk the eggs and sugar for 3 minutes until pale and thick, fold in the chocolate, then the sifted flour, cocoa and salt, and the chopped walnuts."
+      },
+      {
+        "ru": "Выложите в форму и выпекайте 22–25 минут — середина должна остаться влажной. Остудите в форме и нарежьте на 12 квадратов.",
+        "cs": "Těsto vlijeme do formy a pečeme 22–25 minut, střed má zůstat vláčný. Necháme vychladnout ve formě a nakrájíme na 12 čtverců.",
+        "en": "Pour into the tin and bake for 22–25 minutes, leaving the centre fudgy. Cool in the tin and cut into 12 squares."
+      }
+    ],
+    "minutes": 45,
+    "servings": 12,
+    "ingredients": [
+      {
+        "productId": "dark_chocolate",
+        "quantity": 200
+      },
+      {
+        "productId": "butter",
+        "quantity": 180
+      },
+      {
+        "productId": "sugar",
+        "quantity": 250
+      },
+      {
+        "productId": "eggs",
+        "quantity": 4
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 100
+      },
+      {
+        "productId": "cocoa_powder",
+        "quantity": 30
+      },
+      {
+        "productId": "salt",
+        "quantity": 1
+      },
+      {
+        "productId": "walnuts",
+        "quantity": 80
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "birthday",
+      "kids_party",
+      "movie_night"
+    ],
+    "mealTypes": [
+      "dessert",
+      "snack"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_blueberry_muffins",
+    "name": {
+      "ru": "Маффины с черникой",
+      "cs": "Borůvkové muffiny",
+      "en": "Blueberry muffins"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 190 °C и выложите форму для маффинов бумажными капсулами.",
+        "cs": "Troubu předehřejeme na 190 °C a formu na muffiny vyložíme papírovými košíčky.",
+        "en": "Heat the oven to 190 °C and line a muffin tin with paper cases."
+      },
+      {
+        "ru": "В одной миске смешайте муку, сахар, разрыхлитель, соль и цедру лимона, в другой — яйца, молоко, масло и ванильный сахар.",
+        "cs": "V jedné míse smícháme mouku, cukr, prášek do pečiva, sůl a citronovou kůru, ve druhé vejce, mléko, olej a vanilkový cukr.",
+        "en": "In one bowl mix the flour, sugar, baking powder, salt and lemon zest; in another whisk the eggs, milk, oil and vanilla sugar."
+      },
+      {
+        "ru": "Соедините, перемешав лопаткой всего несколько раз — комочки допустимы. Осторожно вмешайте чернику.",
+        "cs": "Obě směsi spojíme jen několika tahy stěrkou, hrudky nevadí, a opatrně vmícháme borůvky.",
+        "en": "Combine with just a few strokes of a spatula – lumps are fine – and gently fold in the blueberries."
+      },
+      {
+        "ru": "Разложите тесто по формочкам на три четверти и выпекайте 20–22 минуты, пока шпажка не будет выходить сухой.",
+        "cs": "Těsto rozdělíme do košíčků do tří čtvrtin a pečeme 20–22 minut, dokud špejle nevyjde suchá.",
+        "en": "Fill the cases three-quarters full and bake for 20–22 minutes until a skewer comes out clean."
+      }
+    ],
+    "minutes": 35,
+    "servings": 12,
+    "ingredients": [
+      {
+        "productId": "wheat_flour",
+        "quantity": 280
+      },
+      {
+        "productId": "sugar",
+        "quantity": 150
+      },
+      {
+        "productId": "baking_powder",
+        "quantity": 12
+      },
+      {
+        "productId": "salt",
+        "quantity": 1
+      },
+      {
+        "productId": "eggs",
+        "quantity": 2
+      },
+      {
+        "productId": "milk",
+        "quantity": 200
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 100
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 8
+      },
+      {
+        "productId": "blueberries",
+        "quantity": 200
+      },
+      {
+        "productId": "lemon",
+        "quantity": 30
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "breakfast_in_bed",
+      "picnic",
+      "kids_party"
+    ],
+    "mealTypes": [
+      "breakfast",
+      "dessert",
+      "snack"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_chocolate_chip_cookies",
+    "name": {
+      "ru": "Американское печенье с шоколадной крошкой",
+      "cs": "Americké cookies s kousky čokolády",
+      "en": "Chocolate chip cookies"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 180 °C. Мягкое сливочное масло взбейте с обоими видами сахара 2 минуты, добавьте яйцо и ванильный сахар.",
+        "cs": "Troubu předehřejeme na 180 °C. Změklé máslo utřeme s oběma cukry 2 minuty dohladka a přidáme vejce a vanilkový cukr.",
+        "en": "Heat the oven to 180 °C. Beat the soft butter with both sugars for 2 minutes, then beat in the egg and vanilla sugar."
+      },
+      {
+        "ru": "Вмешайте муку с содой и солью, затем крупно порубленный шоколад.",
+        "cs": "Vmícháme mouku se sodou a solí a nahrubo nasekanou čokoládu.",
+        "en": "Stir in the flour with the soda and salt, then the roughly chopped chocolate."
+      },
+      {
+        "ru": "Выкладывайте тесто ложкой по 24 шарика на два противня с пергаментом на расстоянии 5 см.",
+        "cs": "Lžící tvoříme 24 hrudek a klademe je na dva plechy s pečicím papírem 5 cm od sebe.",
+        "en": "Scoop 24 balls onto two lined trays, 5 cm apart."
+      },
+      {
+        "ru": "Выпекайте 10–12 минут, пока края не зарумянятся, а центр останется мягким. Остудите на противне 5 минут.",
+        "cs": "Pečeme 10–12 minut, až okraje zezlátnou a střed zůstane měkký. Necháme 5 minut vychladnout na plechu.",
+        "en": "Bake for 10–12 minutes until the edges are golden but the centres soft. Cool on the tray for 5 minutes."
+      }
+    ],
+    "minutes": 30,
+    "servings": 12,
+    "ingredients": [
+      {
+        "productId": "butter",
+        "quantity": 125
+      },
+      {
+        "productId": "brown_sugar",
+        "quantity": 120
+      },
+      {
+        "productId": "sugar",
+        "quantity": 50
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 8
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 220
+      },
+      {
+        "productId": "baking_soda",
+        "quantity": 3
+      },
+      {
+        "productId": "salt",
+        "quantity": 1
+      },
+      {
+        "productId": "dark_chocolate",
+        "quantity": 150
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "kids_party",
+      "movie_night",
+      "picnic"
+    ],
+    "mealTypes": [
+      "dessert",
+      "snack"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_new_york_cheesecake",
+    "name": {
+      "ru": "Нью-йоркский чизкейк",
+      "cs": "Newyorský cheesecake",
+      "en": "New York cheesecake"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 175 °C. Измельчите печенье в крошку, смешайте с растопленным маслом и утрамбуйте в форму диаметром 24 см. Выпекайте 10 минут.",
+        "cs": "Troubu předehřejeme na 175 °C. Sušenky rozdrtíme, smícháme s rozpuštěným máslem a upěchujeme na dno dortové formy o průměru 24 cm. Pečeme 10 minut.",
+        "en": "Heat the oven to 175 °C. Crush the biscuits, mix with the melted butter and press into a 24 cm springform tin. Bake for 10 minutes."
+      },
+      {
+        "ru": "Сливочный сыр комнатной температуры перемешайте с сахаром, мукой, ванильным сахаром и цедрой лимона, затем добавьте сметану и по одному яйца, не взбивая сильно.",
+        "cs": "Smetanový sýr pokojové teploty smícháme s cukrem, moukou, vanilkovým cukrem a citronovou kůrou, přidáme zakysanou smetanu a po jednom vejce. Nešleháme, jen mícháme.",
+        "en": "Mix the room-temperature cream cheese with the sugar, flour, vanilla sugar and lemon zest, then add the sour cream and the eggs one at a time without over-beating."
+      },
+      {
+        "ru": "Вылейте на основу, снизьте температуру до 150 °C и выпекайте 60 минут — центр должен слегка дрожать.",
+        "cs": "Vlijeme na korpus, troubu stáhneme na 150 °C a pečeme 60 minut. Střed se má ještě mírně třást.",
+        "en": "Pour over the base, lower the oven to 150 °C and bake for 60 minutes until just wobbly in the centre."
+      },
+      {
+        "ru": "Выключите духовку и оставьте чизкейк внутри с приоткрытой дверцей на час, затем охладите в холодильнике минимум 4 часа.",
+        "cs": "Troubu vypneme a cheesecake v ní necháme hodinu s pootevřenými dvířky, pak ho dáme aspoň na 4 hodiny do lednice.",
+        "en": "Turn off the oven and leave the cheesecake inside with the door ajar for an hour, then chill for at least 4 hours."
+      },
+      {
+        "ru": "Подавайте с нарезанной клубникой.",
+        "cs": "Podáváme s nakrájenými jahodami.",
+        "en": "Serve with sliced strawberries."
+      }
+    ],
+    "minutes": 360,
+    "servings": 12,
+    "ingredients": [
+      {
+        "productId": "butter_biscuits",
+        "quantity": 200
+      },
+      {
+        "productId": "butter",
+        "quantity": 80
+      },
+      {
+        "productId": "cream_cheese",
+        "quantity": 600
+      },
+      {
+        "productId": "sour_cream",
+        "quantity": 200
+      },
+      {
+        "productId": "sugar",
+        "quantity": 180
+      },
+      {
+        "productId": "eggs",
+        "quantity": 3
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 20
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 8
+      },
+      {
+        "productId": "lemon",
+        "quantity": 50
+      },
+      {
+        "productId": "strawberries",
+        "quantity": 250
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "birthday",
+      "guests",
+      "holiday"
+    ],
+    "mealTypes": [
+      "dessert"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_tiramisu",
+    "name": {
+      "ru": "Тирамису",
+      "cs": "Tiramisu",
+      "en": "Tiramisu"
+    },
+    "steps": [
+      {
+        "ru": "Сварите 400 мл крепкого кофе и остудите.",
+        "cs": "Uvaříme 400 ml silné kávy a necháme ji vychladnout.",
+        "en": "Brew 400 ml of strong coffee and let it cool."
+      },
+      {
+        "ru": "Отделите желтки от белков. Желтки взбейте с сахаром до светлой массы, затем вмешайте маскарпоне.",
+        "cs": "Oddělíme žloutky od bílků. Žloutky vyšleháme s cukrem do světlé pěny a vmícháme mascarpone.",
+        "en": "Separate the eggs. Whisk the yolks with the sugar until pale, then beat in the mascarpone."
+      },
+      {
+        "ru": "Белки взбейте в крепкую пену и аккуратно вмешайте в крем в два приёма.",
+        "cs": "Z bílků ušleháme tuhý sníh a ve dvou dávkách ho opatrně vmícháme do krému.",
+        "en": "Whisk the whites to stiff peaks and fold gently into the cream in two batches."
+      },
+      {
+        "ru": "Быстро обмакивайте савоярди в кофе и выкладывайте слоем в форму, сверху половину крема. Повторите слои.",
+        "cs": "Piškoty krátce namáčíme v kávě a skládáme do formy, navrch rozetřeme polovinu krému. Vrstvy zopakujeme.",
+        "en": "Dip the ladyfingers briefly in the coffee and layer in a dish, then spread over half the cream. Repeat."
+      },
+      {
+        "ru": "Уберите в холодильник минимум на 4 часа, перед подачей посыпьте какао через ситечко.",
+        "cs": "Necháme v lednici ztuhnout alespoň 4 hodiny a před podáváním poprášíme kakaem přes sítko.",
+        "en": "Chill for at least 4 hours and dust with cocoa through a sieve before serving."
+      }
+    ],
+    "minutes": 270,
+    "servings": 8,
+    "ingredients": [
+      {
+        "productId": "mascarpone",
+        "quantity": 500
+      },
+      {
+        "productId": "eggs",
+        "quantity": 4
+      },
+      {
+        "productId": "sugar",
+        "quantity": 100
+      },
+      {
+        "productId": "ladyfingers",
+        "quantity": 300
+      },
+      {
+        "productId": "ground_coffee",
+        "quantity": 30
+      },
+      {
+        "productId": "cocoa_powder",
+        "quantity": 15
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "romantic_dinner",
+      "guests",
+      "birthday"
+    ],
+    "mealTypes": [
+      "dessert"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_banana_bread",
+    "name": {
+      "ru": "Банановый хлеб",
+      "cs": "Banánový chlebíček",
+      "en": "Banana bread"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 175 °C, застелите форму для кекса пергаментом.",
+        "cs": "Troubu předehřejeme na 175 °C a formu na biskupský chlebíček vyložíme pečicím papírem.",
+        "en": "Heat the oven to 175 °C and line a loaf tin with baking paper."
+      },
+      {
+        "ru": "Очень спелые бананы разомните вилкой, вмешайте растопленное масло, сахар, яйца и ванильный сахар.",
+        "cs": "Přezrálé banány rozmačkáme vidličkou a vmícháme rozpuštěné máslo, cukr, vejce a vanilkový cukr.",
+        "en": "Mash the very ripe bananas and stir in the melted butter, sugar, eggs and vanilla sugar."
+      },
+      {
+        "ru": "Добавьте муку с содой, солью и корицей и рубленые орехи, перемешайте только до однородности.",
+        "cs": "Přidáme mouku se sodou, solí a skořicí a nasekané ořechy a mícháme jen do spojení.",
+        "en": "Add the flour with the soda, salt and cinnamon and the chopped walnuts and mix until just combined."
+      },
+      {
+        "ru": "Выпекайте 55–60 минут до сухой шпажки, остудите в форме 10 минут, затем на решётке.",
+        "cs": "Pečeme 55–60 minut, dokud špejle nevyjde suchá. Necháme 10 minut ve formě a pak dochladit na mřížce.",
+        "en": "Bake for 55–60 minutes until a skewer comes out clean, cool in the tin for 10 minutes, then on a rack."
+      }
+    ],
+    "minutes": 75,
+    "servings": 10,
+    "ingredients": [
+      {
+        "productId": "banana",
+        "quantity": 400
+      },
+      {
+        "productId": "butter",
+        "quantity": 100
+      },
+      {
+        "productId": "brown_sugar",
+        "quantity": 120
+      },
+      {
+        "productId": "eggs",
+        "quantity": 2
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 8
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 250
+      },
+      {
+        "productId": "baking_soda",
+        "quantity": 5
+      },
+      {
+        "productId": "salt",
+        "quantity": 1
+      },
+      {
+        "productId": "cinnamon",
+        "quantity": 2
+      },
+      {
+        "productId": "walnuts",
+        "quantity": 60
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "breakfast_in_bed",
+      "picnic"
+    ],
+    "mealTypes": [
+      "breakfast",
+      "dessert",
+      "snack"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_apple_crumble",
+    "name": {
+      "ru": "Яблочный крамбл",
+      "cs": "Jablečný crumble",
+      "en": "Apple crumble"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 190 °C. Яблоки очистите, нарежьте дольками и перемешайте с сахаром, корицей и соком лимона в форме.",
+        "cs": "Troubu předehřejeme na 190 °C. Jablka oloupeme, nakrájíme na plátky a přímo v zapékací míse promícháme s cukrem, skořicí a citronovou šťávou.",
+        "en": "Heat the oven to 190 °C. Peel and slice the apples and toss with the sugar, cinnamon and lemon juice in a baking dish."
+      },
+      {
+        "ru": "Перетрите пальцами муку, овсяные хлопья, тростниковый сахар и холодное масло кубиками до состояния крупной крошки.",
+        "cs": "Mouku, ovesné vločky, třtinový cukr a studené máslo na kostičky rozmělníme prsty na hrubou drobenku.",
+        "en": "Rub the flour, oats, cane sugar and cold diced butter together with your fingertips to a coarse crumble."
+      },
+      {
+        "ru": "Посыпьте крошкой яблоки и выпекайте 35 минут до золотистой корочки и пузырящегося сока.",
+        "cs": "Drobenkou posypeme jablka a pečeme 35 minut, až zezlátne a šťáva začne probublávat.",
+        "en": "Scatter over the apples and bake for 35 minutes until golden and bubbling."
+      },
+      {
+        "ru": "Подавайте тёплым с шариком ванильного мороженого.",
+        "cs": "Podáváme teplé s kopečkem vanilkové zmrzliny.",
+        "en": "Serve warm with a scoop of vanilla ice cream."
+      }
+    ],
+    "minutes": 50,
+    "servings": 6,
+    "ingredients": [
+      {
+        "productId": "apple",
+        "quantity": 1000
+      },
+      {
+        "productId": "sugar",
+        "quantity": 40
+      },
+      {
+        "productId": "cinnamon",
+        "quantity": 3
+      },
+      {
+        "productId": "lemon",
+        "quantity": 30
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 150
+      },
+      {
+        "productId": "rolled_oats",
+        "quantity": 50
+      },
+      {
+        "productId": "brown_sugar",
+        "quantity": 80
+      },
+      {
+        "productId": "butter",
+        "quantity": 120
+      },
+      {
+        "productId": "ice_cream",
+        "quantity": 300
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "guests",
+      "holiday"
+    ],
+    "mealTypes": [
+      "dessert"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_panna_cotta_raspberry",
+    "name": {
+      "ru": "Панна-котта с малиновым соусом",
+      "cs": "Panna cotta s malinovou omáčkou",
+      "en": "Panna cotta with raspberry sauce"
+    },
+    "steps": [
+      {
+        "ru": "Замочите желатин в 3 ложках холодной воды на 10 минут.",
+        "cs": "Želatinu namočíme na 10 minut do 3 lžic studené vody.",
+        "en": "Soak the gelatine in 3 tablespoons of cold water for 10 minutes."
+      },
+      {
+        "ru": "Прогрейте сливки с молоком, сахаром и ванильным сахаром почти до кипения, снимите с огня и растворите в них желатин.",
+        "cs": "Smetanu s mlékem, cukrem a vanilkovým cukrem zahřejeme téměř k varu, odstavíme a rozpustíme v ní želatinu.",
+        "en": "Heat the cream with the milk, sugar and vanilla sugar until almost boiling, take off the heat and dissolve the gelatine in it."
+      },
+      {
+        "ru": "Разлейте по 4 формочкам или стаканам, остудите и уберите в холодильник минимум на 4 часа.",
+        "cs": "Rozlijeme do 4 formiček nebo skleniček, necháme vychladnout a alespoň 4 hodiny chladíme v lednici.",
+        "en": "Pour into 4 moulds or glasses, cool and chill for at least 4 hours."
+      },
+      {
+        "ru": "Малину прогрейте с сахарной пудрой и соком лимона 3 минуты, протрите через сито и остудите. Полейте панна-котту соусом перед подачей.",
+        "cs": "Maliny povaříme 3 minuty s moučkovým cukrem a citronovou šťávou, propasírujeme přes sítko a necháme vychladnout. Před podáváním panna cottu přelijeme omáčkou.",
+        "en": "Warm the raspberries with the icing sugar and lemon juice for 3 minutes, sieve and cool. Spoon over the panna cotta to serve."
+      }
+    ],
+    "minutes": 260,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "whipping_cream",
+        "quantity": 400
+      },
+      {
+        "productId": "whole_milk",
+        "quantity": 100
+      },
+      {
+        "productId": "sugar",
+        "quantity": 70
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 8
+      },
+      {
+        "productId": "gelatin",
+        "quantity": 8
+      },
+      {
+        "productId": "raspberries",
+        "quantity": 200
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 30
+      },
+      {
+        "productId": "lemon",
+        "quantity": 15
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "romantic_dinner",
+      "guests"
+    ],
+    "mealTypes": [
+      "dessert"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_tropical_fruit_salad",
+    "name": {
+      "ru": "Тропический фруктовый салат с лаймом и мятой",
+      "cs": "Tropický ovocný salát s limetkou a mátou",
+      "en": "Tropical fruit salad with lime and mint"
+    },
+    "steps": [
+      {
+        "ru": "Апельсины очистите и нарежьте дольками без плёнок, бананы и киви — кружками, виноград разрежьте пополам, ананас откиньте.",
+        "cs": "Pomeranče oloupeme a nakrájíme na dílky bez blanek, banány a kiwi na kolečka, hroznové víno rozpůlíme a ananas slijeme.",
+        "en": "Peel the oranges and cut into segments, slice the bananas and kiwis, halve the grapes and drain the pineapple."
+      },
+      {
+        "ru": "Смешайте сок лайма с мёдом и мелко нарезанной мятой.",
+        "cs": "Limetkovou šťávu smícháme s medem a najemno nasekanou mátou.",
+        "en": "Mix the lime juice with the honey and finely chopped mint."
+      },
+      {
+        "ru": "Полейте фрукты заправкой, аккуратно перемешайте и посыпьте кокосовой стружкой. Подавайте сразу или охладите 15 минут.",
+        "cs": "Ovoce přelijeme zálivkou, opatrně promícháme a posypeme kokosem. Podáváme hned nebo po 15 minutách v lednici.",
+        "en": "Pour the dressing over the fruit, toss gently and sprinkle with coconut. Serve straight away or after 15 minutes in the fridge."
+      }
+    ],
+    "minutes": 15,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "canned_pineapple",
+        "quantity": 230
+      },
+      {
+        "productId": "banana",
+        "quantity": 250
+      },
+      {
+        "productId": "kiwi",
+        "quantity": 3
+      },
+      {
+        "productId": "orange",
+        "quantity": 300
+      },
+      {
+        "productId": "grapes",
+        "quantity": 200
+      },
+      {
+        "productId": "lime",
+        "quantity": 1
+      },
+      {
+        "productId": "honey",
+        "quantity": 20
+      },
+      {
+        "productId": "mint",
+        "quantity": 5
+      },
+      {
+        "productId": "coconut_flakes",
+        "quantity": 15
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "picnic",
+      "kids_party",
+      "breakfast_in_bed"
+    ],
+    "mealTypes": [
+      "dessert",
+      "breakfast",
+      "snack"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_birthday_chocolate_cake",
+    "name": {
+      "ru": "Шоколадный торт на день рождения",
+      "cs": "Čokoládový narozeninový dort",
+      "en": "Chocolate birthday layer cake"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 175 °C, застелите две формы диаметром 22 см пергаментом.",
+        "cs": "Troubu předehřejeme na 175 °C a dvě dortové formy o průměru 22 cm vyložíme pečicím papírem.",
+        "en": "Heat the oven to 175 °C and line two 22 cm cake tins."
+      },
+      {
+        "ru": "Смешайте муку, сахар, 50 г какао, разрыхлитель, соду и соль. Добавьте яйца, молоко, масло, ванильный сахар и 200 мл горячей воды и перемешайте до гладкого жидкого теста.",
+        "cs": "Smícháme mouku, cukr, 50 g kakaa, prášek do pečiva, sodu a sůl. Přidáme vejce, mléko, olej, vanilkový cukr a 200 ml horké vody a mícháme na hladké řídké těsto.",
+        "en": "Mix the flour, sugar, 50 g of the cocoa, baking powder, soda and salt. Add the eggs, milk, oil, vanilla sugar and 200 ml hot water and whisk to a smooth, runny batter."
+      },
+      {
+        "ru": "Разлейте по формам и выпекайте 30–35 минут до сухой шпажки. Полностью остудите на решётке.",
+        "cs": "Rozlijeme do forem a pečeme 30–35 minut, dokud špejle nevyjde suchá. Necháme úplně vychladnout na mřížce.",
+        "en": "Divide between the tins and bake for 30–35 minutes until a skewer comes out clean. Cool completely on a rack."
+      },
+      {
+        "ru": "Для крема взбейте мягкое масло с сахарной пудрой и оставшимся какао 3 минуты, добавьте сливочный сыр и растопленный остывший шоколад.",
+        "cs": "Na krém vyšleháme změklé máslo s moučkovým cukrem a zbytkem kakaa 3 minuty, přidáme smetanový sýr a rozpuštěnou vychladlou čokoládu.",
+        "en": "For the frosting, beat the soft butter with the icing sugar and remaining cocoa for 3 minutes, then add the cream cheese and the melted, cooled chocolate."
+      },
+      {
+        "ru": "Промажьте коржи кремом, обмажьте верх и бока и охладите 30 минут перед тем, как ставить свечи.",
+        "cs": "Korpusy promažeme krémem, potřeme vrch i boky a před ozdobením svíčkami necháme 30 minut ztuhnout v lednici.",
+        "en": "Sandwich the layers with frosting, cover the top and sides and chill for 30 minutes before adding the candles."
+      }
+    ],
+    "minutes": 120,
+    "servings": 12,
+    "ingredients": [
+      {
+        "productId": "wheat_flour",
+        "quantity": 300
+      },
+      {
+        "productId": "sugar",
+        "quantity": 300
+      },
+      {
+        "productId": "cocoa_powder",
+        "quantity": 70
+      },
+      {
+        "productId": "baking_powder",
+        "quantity": 10
+      },
+      {
+        "productId": "baking_soda",
+        "quantity": 5
+      },
+      {
+        "productId": "salt",
+        "quantity": 2
+      },
+      {
+        "productId": "eggs",
+        "quantity": 3
+      },
+      {
+        "productId": "milk",
+        "quantity": 250
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 120
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 8
+      },
+      {
+        "productId": "butter",
+        "quantity": 200
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 250
+      },
+      {
+        "productId": "cream_cheese",
+        "quantity": 200
+      },
+      {
+        "productId": "dark_chocolate",
+        "quantity": 100
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "birthday",
+      "kids_party",
+      "holiday"
+    ],
+    "mealTypes": [
+      "dessert"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_carrot_cake",
+    "name": {
+      "ru": "Морковный торт с кремом из сливочного сыра",
+      "cs": "Mrkvový dort se smetanovým krémem",
+      "en": "Carrot cake with cream cheese frosting"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 175 °C и застелите форму 24 см пергаментом. Морковь мелко натрите.",
+        "cs": "Troubu předehřejeme na 175 °C a formu o průměru 24 cm vyložíme pečicím papírem. Mrkev nastrouháme najemno.",
+        "en": "Heat the oven to 175 °C and line a 24 cm tin. Finely grate the carrots."
+      },
+      {
+        "ru": "Взбейте яйца с сахаром 2 минуты, влейте масло. Вмешайте муку с разрыхлителем, содой, специями и солью, затем морковь, орехи и изюм.",
+        "cs": "Vejce vyšleháme s cukrem 2 minuty a přilijeme olej. Vmícháme mouku s práškem do pečiva, sodou, kořením a solí a nakonec mrkev, ořechy a rozinky.",
+        "en": "Whisk the eggs and sugar for 2 minutes, then the oil. Fold in the flour with the baking powder, soda, spices and salt, then the carrot, walnuts and raisins."
+      },
+      {
+        "ru": "Выпекайте 45–50 минут до сухой шпажки и полностью остудите.",
+        "cs": "Pečeme 45–50 minut, dokud špejle nevyjde suchá, a necháme úplně vychladnout.",
+        "en": "Bake for 45–50 minutes until a skewer comes out clean, then cool completely."
+      },
+      {
+        "ru": "Взбейте мягкое масло с сахарной пудрой, добавьте холодный сливочный сыр и перемешайте до гладкости. Обмажьте торт сверху.",
+        "cs": "Změklé máslo vyšleháme s moučkovým cukrem, přidáme studený smetanový sýr a krátce promícháme dohladka. Krémem potřeme vrch dortu.",
+        "en": "Beat the soft butter with the icing sugar, add the cold cream cheese and mix briefly until smooth. Spread over the top of the cake."
+      }
+    ],
+    "minutes": 90,
+    "servings": 12,
+    "ingredients": [
+      {
+        "productId": "carrot",
+        "quantity": 300
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 250
+      },
+      {
+        "productId": "brown_sugar",
+        "quantity": 200
+      },
+      {
+        "productId": "eggs",
+        "quantity": 3
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 180
+      },
+      {
+        "productId": "baking_powder",
+        "quantity": 8
+      },
+      {
+        "productId": "baking_soda",
+        "quantity": 3
+      },
+      {
+        "productId": "cinnamon",
+        "quantity": 4
+      },
+      {
+        "productId": "nutmeg",
+        "quantity": 1
+      },
+      {
+        "productId": "salt",
+        "quantity": 1
+      },
+      {
+        "productId": "walnuts",
+        "quantity": 80
+      },
+      {
+        "productId": "raisins",
+        "quantity": 60
+      },
+      {
+        "productId": "cream_cheese",
+        "quantity": 300
+      },
+      {
+        "productId": "butter",
+        "quantity": 60
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 120
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "guests",
+      "birthday",
+      "holiday"
+    ],
+    "mealTypes": [
+      "dessert"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_coconut_rice_pudding",
+    "name": {
+      "ru": "Кокосовый рисовый пудинг с ананасом",
+      "cs": "Kokosová rýžová kaše s ananasem",
+      "en": "Coconut rice pudding with pineapple"
+    },
+    "steps": [
+      {
+        "ru": "Рис промойте, залейте кокосовым молоком и 300 мл воды, добавьте сахар, ванильный сахар и соль.",
+        "cs": "Rýži propláchneme, zalijeme kokosovým mlékem a 300 ml vody a přidáme cukr, vanilkový cukr a sůl.",
+        "en": "Rinse the rice and add the coconut milk, 300 ml water, the sugar, vanilla sugar and salt."
+      },
+      {
+        "ru": "Варите на слабом огне 30 минут, часто помешивая, пока рис не станет мягким и кремовым.",
+        "cs": "Vaříme na mírném ohni 30 minut za častého míchání, až je rýže měkká a krémová.",
+        "en": "Simmer gently for 30 minutes, stirring often, until soft and creamy."
+      },
+      {
+        "ru": "Ананас нарежьте мелко и смешайте с цедрой и соком лайма. Кокосовую стружку подрумяньте на сухой сковороде 2 минуты.",
+        "cs": "Ananas nakrájíme nadrobno a smícháme s limetkovou kůrou a šťávou. Kokos opražíme 2 minuty na suché pánvi.",
+        "en": "Chop the pineapple finely and mix with the lime zest and juice. Toast the coconut in a dry pan for 2 minutes."
+      },
+      {
+        "ru": "Подавайте пудинг тёплым или холодным с ананасом и кокосом.",
+        "cs": "Kaši podáváme teplou nebo studenou s ananasem a kokosem.",
+        "en": "Serve the pudding warm or cold, topped with the pineapple and coconut."
+      }
+    ],
+    "minutes": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "rice_round",
+        "quantity": 150
+      },
+      {
+        "productId": "coconut_milk",
+        "quantity": 400
+      },
+      {
+        "productId": "sugar",
+        "quantity": 50
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 8
+      },
+      {
+        "productId": "salt",
+        "quantity": 1
+      },
+      {
+        "productId": "canned_pineapple",
+        "quantity": 230
+      },
+      {
+        "productId": "lime",
+        "quantity": 1
+      },
+      {
+        "productId": "coconut_flakes",
+        "quantity": 15
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "breakfast_in_bed"
+    ],
+    "mealTypes": [
+      "dessert",
+      "breakfast"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_chocolate_lava_cakes",
+    "name": {
+      "ru": "Шоколадный фондан с жидкой серединкой",
+      "cs": "Čokoládový fondant s tekutým středem",
+      "en": "Chocolate lava cakes"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 220 °C. Смажьте две формочки маслом и обсыпьте какао.",
+        "cs": "Troubu předehřejeme na 220 °C. Dvě formičky vymažeme máslem a vysypeme kakaem.",
+        "en": "Heat the oven to 220 °C. Butter two ramekins and dust with cocoa."
+      },
+      {
+        "ru": "Растопите шоколад со сливочным маслом на водяной бане.",
+        "cs": "Čokoládu s máslem rozpustíme ve vodní lázni.",
+        "en": "Melt the chocolate with the butter over a bain-marie."
+      },
+      {
+        "ru": "Взбейте яйца с сахаром до пышности, вмешайте шоколад, затем муку.",
+        "cs": "Vejce vyšleháme s cukrem do pěny, vmícháme čokoládu a pak mouku.",
+        "en": "Whisk the eggs and sugar until fluffy, fold in the chocolate, then the flour."
+      },
+      {
+        "ru": "Разлейте по формочкам и выпекайте ровно 10–11 минут: края должны схватиться, а центр остаться мягким.",
+        "cs": "Rozlijeme do formiček a pečeme přesně 10–11 minut – okraje ztuhnou, střed zůstane měkký.",
+        "en": "Divide between the ramekins and bake for exactly 10–11 minutes until the edges are set and the centres soft."
+      },
+      {
+        "ru": "Дайте постоять 1 минуту, переверните на тарелки, посыпьте сахарной пудрой и подавайте с малиной.",
+        "cs": "Necháme minutu odpočinout, vyklopíme na talíře, poprášíme moučkovým cukrem a podáváme s malinami.",
+        "en": "Rest for 1 minute, turn out onto plates, dust with icing sugar and serve with raspberries."
+      }
+    ],
+    "minutes": 25,
+    "servings": 2,
+    "ingredients": [
+      {
+        "productId": "dark_chocolate",
+        "quantity": 100
+      },
+      {
+        "productId": "butter",
+        "quantity": 70
+      },
+      {
+        "productId": "eggs",
+        "quantity": 2
+      },
+      {
+        "productId": "sugar",
+        "quantity": 50
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 25
+      },
+      {
+        "productId": "cocoa_powder",
+        "quantity": 5
+      },
+      {
+        "productId": "raspberries",
+        "quantity": 80
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 5
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "romantic_dinner"
+    ],
+    "mealTypes": [
+      "dessert"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_eton_mess",
+    "name": {
+      "ru": "Итонский беспорядок (меренги с клубникой и сливками)",
+      "cs": "Eton mess (pusinky s jahodami a šlehačkou)",
+      "en": "Eton mess"
+    },
+    "steps": [
+      {
+        "ru": "Если нет готовых меренг, заранее взбейте 2 белка с сахаром в крепкую глянцевую пену, выложите ложкой на пергамент и сушите при 100 °C 1,5 часа. Остудите.",
+        "cs": "Pokud nemáme hotové pusinky, ušleháme předem 2 bílky s cukrem do tuhého lesklého sněhu, lžící ho rozdělíme na pečicí papír a sušíme na 100 °C 1,5 hodiny. Necháme vychladnout.",
+        "en": "If you have no ready-made meringues, whisk 2 egg whites with the sugar to stiff glossy peaks ahead, spoon onto baking paper and dry at 100 °C for 1½ hours. Cool."
+      },
+      {
+        "ru": "Половину клубники нарежьте, вторую разомните вилкой с ложкой сахарной пудры.",
+        "cs": "Polovinu jahod nakrájíme a druhou rozmačkáme vidličkou se lžící moučkového cukru.",
+        "en": "Slice half the strawberries and crush the rest with a spoon of icing sugar."
+      },
+      {
+        "ru": "Взбейте сливки с оставшейся пудрой и ванильным сахаром до мягких пиков.",
+        "cs": "Smetanu vyšleháme se zbylým moučkovým a vanilkovým cukrem do měkké šlehačky.",
+        "en": "Whip the cream with the remaining icing sugar and vanilla sugar to soft peaks."
+      },
+      {
+        "ru": "Перед подачей поломайте меренги и небрежно перемешайте со сливками, ягодами и пюре. Разложите по бокалам.",
+        "cs": "Těsně před podáváním nalámeme pusinky a volně je promícháme se šlehačkou, jahodami a pyré. Rozdělíme do skleniček.",
+        "en": "Just before serving, break up the meringues and loosely fold with the cream, sliced berries and crush. Spoon into glasses."
+      }
+    ],
+    "minutes": 120,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "whipping_cream",
+        "quantity": 300
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 20
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 8
+      },
+      {
+        "productId": "strawberries",
+        "quantity": 400
+      },
+      {
+        "productId": "eggs",
+        "quantity": 2
+      },
+      {
+        "productId": "sugar",
+        "quantity": 100
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "romantic_dinner",
+      "guests",
+      "picnic"
+    ],
+    "mealTypes": [
+      "dessert"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_peanut_butter_cookies",
+    "name": {
+      "ru": "Печенье из арахисовой пасты без муки",
+      "cs": "Arašídové sušenky bez mouky",
+      "en": "Flourless peanut butter cookies"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 180 °C и застелите противень пергаментом.",
+        "cs": "Troubu předehřejeme na 180 °C a plech vyložíme pečicím papírem.",
+        "en": "Heat the oven to 180 °C and line a baking tray."
+      },
+      {
+        "ru": "Смешайте арахисовую пасту, сахар, яйцо, соду и соль до однородности.",
+        "cs": "Smícháme arašídové máslo, cukr, vejce, sodu a sůl dohladka.",
+        "en": "Mix the peanut butter, sugar, egg, soda and salt until smooth."
+      },
+      {
+        "ru": "Скатайте 16 шариков, выложите на противень и придавите вилкой крест-накрест.",
+        "cs": "Vytvarujeme 16 kuliček, rozložíme je na plech a vidličkou je do kříže zmáčkneme.",
+        "en": "Roll into 16 balls, place on the tray and press with a fork in a criss-cross."
+      },
+      {
+        "ru": "Выпекайте 10 минут. Печенье будет мягким — дайте ему остыть на противне 10 минут, чтобы оно затвердело.",
+        "cs": "Pečeme 10 minut. Sušenky budou měkké, proto je necháme 10 minut ztuhnout na plechu.",
+        "en": "Bake for 10 minutes. They will be soft, so let them firm up on the tray for 10 minutes."
+      }
+    ],
+    "minutes": 20,
+    "servings": 8,
+    "ingredients": [
+      {
+        "productId": "peanut_butter",
+        "quantity": 250
+      },
+      {
+        "productId": "brown_sugar",
+        "quantity": 150
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "baking_soda",
+        "quantity": 2
+      },
+      {
+        "productId": "salt",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "kids_party",
+      "picnic"
+    ],
+    "mealTypes": [
+      "dessert",
+      "snack"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_vegan_chocolate_cake",
+    "name": {
+      "ru": "Постный шоколадный пирог без яиц и молока",
+      "cs": "Veganská čokoládová bábovka bez vajec a mléka",
+      "en": "Vegan chocolate cake (no eggs, no milk)"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 180 °C, застелите форму 20×20 см пергаментом.",
+        "cs": "Troubu předehřejeme na 180 °C a formu 20 × 20 cm vyložíme pečicím papírem.",
+        "en": "Heat the oven to 180 °C and line a 20×20 cm tin."
+      },
+      {
+        "ru": "Смешайте муку, сахар, какао, соду и соль. Добавьте масло, уксус, ванильный сахар и 300 мл холодной воды и перемешайте до гладкости.",
+        "cs": "Smícháme mouku, cukr, kakao, sodu a sůl. Přidáme olej, ocet, vanilkový cukr a 300 ml studené vody a mícháme dohladka.",
+        "en": "Mix the flour, sugar, cocoa, soda and salt. Add the oil, vinegar, vanilla sugar and 300 ml cold water and whisk until smooth."
+      },
+      {
+        "ru": "Сразу выпекайте 30–35 минут до сухой шпажки и остудите.",
+        "cs": "Těsto ihned pečeme 30–35 minut, dokud špejle nevyjde suchá, a necháme vychladnout.",
+        "en": "Bake straight away for 30–35 minutes until a skewer comes out clean, then cool."
+      },
+      {
+        "ru": "Для глазури растопите тёмный шоколад (проверьте, что он без молока) с овсяным напитком и полейте пирог.",
+        "cs": "Na polevu rozpustíme hořkou čokoládu (zkontrolujeme, že neobsahuje mléko) s ovesným nápojem a přelijeme jí dort.",
+        "en": "For the glaze, melt the dark chocolate (check it is dairy-free) with the oat drink and pour over the cake."
+      }
+    ],
+    "minutes": 45,
+    "servings": 10,
+    "ingredients": [
+      {
+        "productId": "wheat_flour",
+        "quantity": 250
+      },
+      {
+        "productId": "sugar",
+        "quantity": 200
+      },
+      {
+        "productId": "cocoa_powder",
+        "quantity": 40
+      },
+      {
+        "productId": "baking_soda",
+        "quantity": 6
+      },
+      {
+        "productId": "salt",
+        "quantity": 1
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 90
+      },
+      {
+        "productId": "vinegar",
+        "quantity": 15
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 8
+      },
+      {
+        "productId": "dark_chocolate",
+        "quantity": 80
+      },
+      {
+        "productId": "oat_drink",
+        "quantity": 60
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "birthday",
+      "kids_party"
+    ],
+    "mealTypes": [
+      "dessert"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_churros_chocolate",
+    "name": {
+      "ru": "Чуррос с шоколадным соусом",
+      "cs": "Churros s čokoládovou omáčkou",
+      "en": "Churros with chocolate sauce"
+    },
+    "steps": [
+      {
+        "ru": "Доведите до кипения 250 мл воды с маслом, солью и 20 г сахара, всыпьте муку и энергично мешайте 1 минуту, пока тесто не отстанет от стенок.",
+        "cs": "Přivedeme k varu 250 ml vody s máslem, solí a 20 g cukru, vsypeme mouku a minutu energicky mícháme, až se těsto oddělí od stěn.",
+        "en": "Bring 250 ml water to the boil with the butter, salt and 20 g sugar, tip in the flour and beat hard for 1 minute until the dough leaves the sides."
+      },
+      {
+        "ru": "Остудите 5 минут и вмешайте яйцо. Переложите тесто в кондитерский мешок с крупной звёздочкой.",
+        "cs": "Necháme 5 minut zchladnout a vmícháme vejce. Těsto naplníme do cukrářského sáčku s velkou hvězdicovou špičkou.",
+        "en": "Cool for 5 minutes, beat in the egg and spoon into a piping bag with a large star nozzle."
+      },
+      {
+        "ru": "Разогрейте масло в сотейнике до 180 °C и отсаживайте полоски по 10 см, срезая ножницами. Жарьте по 2–3 минуты до золотистого цвета.",
+        "cs": "V kastrolu rozpálíme olej na 180 °C a vytlačujeme do něj proužky dlouhé 10 cm, které odstřihneme nůžkami. Smažíme 2–3 minuty dozlatova.",
+        "en": "Heat the oil in a pan to 180 °C and pipe in 10 cm lengths, snipping with scissors. Fry for 2–3 minutes until golden."
+      },
+      {
+        "ru": "Обсушите на бумаге и обваляйте в смеси оставшегося сахара с корицей.",
+        "cs": "Necháme okapat na papíru a obalíme ve zbylém cukru smíchaném se skořicí.",
+        "en": "Drain on paper and roll in the remaining sugar mixed with the cinnamon."
+      },
+      {
+        "ru": "Прогрейте сливки, растопите в них шоколад и подавайте чуррос с соусом для макания.",
+        "cs": "Zahřejeme smetanu, rozpustíme v ní čokoládu a churros podáváme s omáčkou na namáčení.",
+        "en": "Warm the cream, melt the chocolate into it and serve the churros with the sauce for dipping."
+      }
+    ],
+    "minutes": 35,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "wheat_flour",
+        "quantity": 150
+      },
+      {
+        "productId": "butter",
+        "quantity": 30
+      },
+      {
+        "productId": "salt",
+        "quantity": 1
+      },
+      {
+        "productId": "sugar",
+        "quantity": 70
+      },
+      {
+        "productId": "cinnamon",
+        "quantity": 3
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 120
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "dark_chocolate",
+        "quantity": 100
+      },
+      {
+        "productId": "whipping_cream",
+        "quantity": 120
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "kids_party",
+      "movie_night",
+      "birthday"
+    ],
+    "mealTypes": [
+      "dessert",
+      "snack"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_pavlova_berries",
+    "name": {
+      "ru": "Торт «Павлова» с ягодами",
+      "cs": "Pavlova s lesním ovocem",
+      "en": "Pavlova with berries"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 120 °C. Взбейте 4 белка в мягкую пену, затем по ложке добавляйте сахар и взбивайте до плотной глянцевой массы, 8–10 минут.",
+        "cs": "Troubu předehřejeme na 120 °C. Ze 4 bílků ušleháme měkký sníh, pak po lžících přidáváme cukr a šleháme 8–10 minut do tuhé lesklé hmoty.",
+        "en": "Heat the oven to 120 °C. Whisk the 4 whites to soft peaks, then add the sugar a spoonful at a time and whisk for 8–10 minutes until thick and glossy."
+      },
+      {
+        "ru": "Вмешайте крахмал, уксус и ванильный сахар. Выложите меренгу на пергамент кругом диаметром 22 см, сделав по центру углубление.",
+        "cs": "Vmícháme škrob, ocet a vanilkový cukr. Sníh rozetřeme na pečicí papír do kruhu o průměru 22 cm s prohlubní uprostřed.",
+        "en": "Fold in the cornflour, vinegar and vanilla sugar. Spread onto baking paper in a 22 cm circle with a hollow in the middle."
+      },
+      {
+        "ru": "Выпекайте 75 минут, затем выключите духовку и оставьте меренгу внутри до полного остывания.",
+        "cs": "Pečeme 75 minut, pak troubu vypneme a necháme v ní korpus úplně vychladnout.",
+        "en": "Bake for 75 minutes, then switch off the oven and leave the meringue inside until completely cold."
+      },
+      {
+        "ru": "Перед подачей взбейте сливки с сахарной пудрой, выложите на меренгу и украсьте ягодами.",
+        "cs": "Těsně před podáváním vyšleháme smetanu s moučkovým cukrem, rozetřeme ji na korpus a ozdobíme ovocem.",
+        "en": "Just before serving, whip the cream with the icing sugar, spread over the meringue and pile on the berries."
+      }
+    ],
+    "minutes": 150,
+    "servings": 8,
+    "ingredients": [
+      {
+        "productId": "eggs",
+        "quantity": 4
+      },
+      {
+        "productId": "sugar",
+        "quantity": 220
+      },
+      {
+        "productId": "corn_starch",
+        "quantity": 10
+      },
+      {
+        "productId": "vinegar",
+        "quantity": 5
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 8
+      },
+      {
+        "productId": "whipping_cream",
+        "quantity": 300
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 20
+      },
+      {
+        "productId": "strawberries",
+        "quantity": 200
+      },
+      {
+        "productId": "blueberries",
+        "quantity": 125
+      },
+      {
+        "productId": "raspberries",
+        "quantity": 125
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "holiday",
+      "guests",
+      "birthday"
+    ],
+    "mealTypes": [
+      "dessert"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_cinnamon_rolls",
+    "name": {
+      "ru": "Булочки с корицей (синнабоны)",
+      "cs": "Skořicové šneky",
+      "en": "Cinnamon rolls"
+    },
+    "steps": [
+      {
+        "ru": "Тёплое молоко смешайте с дрожжами и ложкой сахара. Добавьте муку, оставшийся сахар, яйцо, 60 г мягкого масла и соль и месите 8 минут до гладкого теста.",
+        "cs": "Do vlažného mléka rozmícháme droždí se lžící cukru. Přidáme mouku, zbytek cukru, vejce, 60 g změklého másla a sůl a hněteme 8 minut do hladkého těsta.",
+        "en": "Mix the warm milk with the yeast and a spoon of sugar. Add the flour, remaining sugar, egg, 60 g soft butter and salt and knead for 8 minutes until smooth."
+      },
+      {
+        "ru": "Накройте и оставьте в тепле на 1 час, пока тесто не увеличится вдвое.",
+        "cs": "Přikryjeme a necháme v teple 1 hodinu kynout, až zdvojnásobí objem.",
+        "en": "Cover and leave somewhere warm for 1 hour until doubled."
+      },
+      {
+        "ru": "Раскатайте тесто в прямоугольник 30×40 см, смажьте 60 г мягкого масла и посыпьте тростниковым сахаром с корицей. Сверните рулетом и нарежьте на 12 частей.",
+        "cs": "Těsto rozválíme na obdélník 30 × 40 cm, potřeme 60 g změklého másla a posypeme třtinovým cukrem se skořicí. Zavineme do rolády a nakrájíme na 12 dílů.",
+        "en": "Roll out to a 30×40 cm rectangle, spread with 60 g soft butter and sprinkle with the cane sugar and cinnamon. Roll up and cut into 12."
+      },
+      {
+        "ru": "Уложите в форму срезом вверх, дайте подойти 30 минут и выпекайте при 180 °C 22–25 минут.",
+        "cs": "Šneky poklademe řeznou stranou nahoru do formy, necháme 30 minut dokynout a pečeme na 180 °C 22–25 minut.",
+        "en": "Place cut-side up in a tin, prove for 30 minutes and bake at 180 °C for 22–25 minutes."
+      },
+      {
+        "ru": "Смешайте сливочный сыр, оставшееся масло и сахарную пудру и смажьте тёплые булочки.",
+        "cs": "Smícháme smetanový sýr, zbylé máslo a moučkový cukr a potřeme tím teplé šneky.",
+        "en": "Beat the cream cheese, remaining butter and icing sugar and spread over the warm rolls."
+      }
+    ],
+    "minutes": 150,
+    "servings": 12,
+    "ingredients": [
+      {
+        "productId": "wheat_flour",
+        "quantity": 500
+      },
+      {
+        "productId": "whole_milk",
+        "quantity": 250
+      },
+      {
+        "productId": "dry_yeast",
+        "quantity": 7
+      },
+      {
+        "productId": "sugar",
+        "quantity": 60
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "butter",
+        "quantity": 140
+      },
+      {
+        "productId": "salt",
+        "quantity": 3
+      },
+      {
+        "productId": "brown_sugar",
+        "quantity": 120
+      },
+      {
+        "productId": "cinnamon",
+        "quantity": 12
+      },
+      {
+        "productId": "cream_cheese",
+        "quantity": 100
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 100
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "breakfast_in_bed",
+      "holiday"
+    ],
+    "mealTypes": [
+      "breakfast",
+      "dessert"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_chocolate_mousse",
+    "name": {
+      "ru": "Шоколадный мусс",
+      "cs": "Čokoládová pěna",
+      "en": "Chocolate mousse"
+    },
+    "steps": [
+      {
+        "ru": "Растопите шоколад на водяной бане и слегка остудите. Отделите желтки от белков.",
+        "cs": "Čokoládu rozpustíme ve vodní lázni a necháme mírně zchladnout. Oddělíme žloutky od bílků.",
+        "en": "Melt the chocolate over a bain-marie and cool slightly. Separate the eggs."
+      },
+      {
+        "ru": "Вмешайте в шоколад по одному желтки. Взбейте сливки до мягких пиков и вмешайте в шоколад.",
+        "cs": "Do čokolády po jednom vmícháme žloutky. Smetanu vyšleháme do měkké šlehačky a vmícháme ji do čokolády.",
+        "en": "Beat the yolks into the chocolate one at a time. Whip the cream to soft peaks and fold it in."
+      },
+      {
+        "ru": "Белки взбейте с солью в пену, добавьте сахар и взбейте до устойчивых пиков. Аккуратно вмешайте в шоколад в три приёма.",
+        "cs": "Bílky ušleháme se solí do pěny, přidáme cukr a šleháme do tuhého sněhu. Opatrně ho ve třech dávkách vmícháme do čokolády.",
+        "en": "Whisk the whites with the salt to soft peaks, add the sugar and whisk until firm. Fold gently into the chocolate in three batches."
+      },
+      {
+        "ru": "Разложите по бокалам и охладите минимум 3 часа. Подавайте с малиной.",
+        "cs": "Rozdělíme do skleniček a necháme alespoň 3 hodiny ztuhnout v lednici. Podáváme s malinami.",
+        "en": "Spoon into glasses and chill for at least 3 hours. Serve with raspberries."
+      }
+    ],
+    "minutes": 200,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "dark_chocolate",
+        "quantity": 150
+      },
+      {
+        "productId": "eggs",
+        "quantity": 4
+      },
+      {
+        "productId": "sugar",
+        "quantity": 30
+      },
+      {
+        "productId": "salt",
+        "quantity": 0.5
+      },
+      {
+        "productId": "whipping_cream",
+        "quantity": 100
+      },
+      {
+        "productId": "raspberries",
+        "quantity": 80
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "romantic_dinner",
+      "guests"
+    ],
+    "mealTypes": [
+      "dessert"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_banana_nice_cream",
+    "name": {
+      "ru": "Банановое мороженое без сливок",
+      "cs": "Banánová zmrzlina bez smetany",
+      "en": "Banana nice cream"
+    },
+    "steps": [
+      {
+        "ru": "Спелые бананы заранее очистите, нарежьте кружками и заморозьте минимум на 4 часа (удобно держать запас в морозилке).",
+        "cs": "Zralé banány předem oloupeme, nakrájíme na kolečka a alespoň na 4 hodiny zmrazíme (zásobu je dobré mít v mrazáku).",
+        "en": "Peel and slice ripe bananas ahead and freeze for at least 4 hours (handy to keep a stash in the freezer)."
+      },
+      {
+        "ru": "Пробейте замороженные бананы в мощном блендере 2–3 минуты, соскребая со стенок, до кремовой консистенции мягкого мороженого.",
+        "cs": "Zmražené banány mixujeme ve výkonném mixéru 2–3 minuty, stěny průběžně stíráme, až vznikne krémová točená zmrzlina.",
+        "en": "Blend the frozen bananas in a powerful blender for 2–3 minutes, scraping down the sides, until creamy like soft-serve."
+      },
+      {
+        "ru": "Добавьте арахисовую пасту и какао, коротко перемешайте и сразу подавайте с черникой.",
+        "cs": "Přidáme arašídové máslo a kakao, krátce promixujeme a hned podáváme s borůvkami.",
+        "en": "Add the peanut butter and cocoa, pulse briefly and serve straight away with blueberries."
+      }
+    ],
+    "minutes": 10,
+    "servings": 2,
+    "ingredients": [
+      {
+        "productId": "banana",
+        "quantity": 300
+      },
+      {
+        "productId": "peanut_butter",
+        "quantity": 20
+      },
+      {
+        "productId": "cocoa_powder",
+        "quantity": 5
+      },
+      {
+        "productId": "blueberries",
+        "quantity": 50
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "kids_party",
+      "picnic"
+    ],
+    "mealTypes": [
+      "dessert",
+      "snack"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_vanilla_cupcakes",
+    "name": {
+      "ru": "Ванильные капкейки с кремом",
+      "cs": "Vanilkové cupcakes s krémem",
+      "en": "Vanilla cupcakes with buttercream"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 180 °C, выложите форму для маффинов бумажными капсулами.",
+        "cs": "Troubu předehřejeme na 180 °C a formu na muffiny vyložíme papírovými košíčky.",
+        "en": "Heat the oven to 180 °C and line a muffin tin with paper cases."
+      },
+      {
+        "ru": "Взбейте 150 г мягкого масла с сахаром 3 минуты, добавьте по одному яйца, затем муку с разрыхлителем и солью попеременно с молоком и половину ванильного сахара.",
+        "cs": "Utřeme 150 g změklého másla s cukrem 3 minuty do pěny, po jednom přidáme vejce, pak střídavě mouku s práškem do pečiva a solí a mléko a polovinu vanilkového cukru.",
+        "en": "Beat 150 g soft butter with the sugar for 3 minutes, add the eggs one at a time, then the flour with the baking powder and salt alternately with the milk, plus half the vanilla sugar."
+      },
+      {
+        "ru": "Разложите по формочкам и выпекайте 18–20 минут. Полностью остудите.",
+        "cs": "Rozdělíme do košíčků a pečeme 18–20 minut. Necháme úplně vychladnout.",
+        "en": "Divide between the cases and bake for 18–20 minutes. Cool completely."
+      },
+      {
+        "ru": "Взбейте оставшееся масло с сахарной пудрой и остатком ванильного сахара 4 минуты до пышности. Отсадите крем на капкейки и украсьте малиной.",
+        "cs": "Zbylé máslo vyšleháme s moučkovým cukrem a zbytkem vanilkového cukru 4 minuty do nadýchanosti. Krém nastříkáme na cupcakes a ozdobíme malinami.",
+        "en": "Beat the remaining butter with the icing sugar and the rest of the vanilla sugar for 4 minutes until fluffy. Pipe onto the cupcakes and top with raspberries."
+      }
+    ],
+    "minutes": 50,
+    "servings": 12,
+    "ingredients": [
+      {
+        "productId": "butter",
+        "quantity": 270
+      },
+      {
+        "productId": "sugar",
+        "quantity": 180
+      },
+      {
+        "productId": "eggs",
+        "quantity": 3
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 200
+      },
+      {
+        "productId": "baking_powder",
+        "quantity": 8
+      },
+      {
+        "productId": "milk",
+        "quantity": 80
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 16
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 250
+      },
+      {
+        "productId": "salt",
+        "quantity": 1
+      },
+      {
+        "productId": "raspberries",
+        "quantity": 60
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "birthday",
+      "kids_party"
+    ],
+    "mealTypes": [
+      "dessert"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_american_apple_pie",
+    "name": {
+      "ru": "Американский яблочный пирог",
+      "cs": "Americký jablečný koláč (apple pie)",
+      "en": "American apple pie"
+    },
+    "steps": [
+      {
+        "ru": "Перетрите муку с холодным маслом кубиками, 20 г сахара и солью в крошку, добавьте 80 мл ледяной воды и быстро соберите тесто. Разделите на 2 части и охладите 30 минут.",
+        "cs": "Mouku rozdrobíme se studeným máslem na kostičky, 20 g cukru a solí, přidáme 80 ml ledové vody a rychle vypracujeme těsto. Rozdělíme na 2 díly a 30 minut chladíme.",
+        "en": "Rub the flour with the cold diced butter, 20 g of the sugar and the salt to crumbs, add 80 ml iced water and quickly bring together. Halve and chill for 30 minutes."
+      },
+      {
+        "ru": "Яблоки очистите, нарежьте тонкими дольками и смешайте с оставшимся сахаром, корицей, соком лимона и крахмалом.",
+        "cs": "Jablka oloupeme, nakrájíme na tenké plátky a smícháme se zbylým cukrem, skořicí, citronovou šťávou a škrobem.",
+        "en": "Peel and thinly slice the apples and toss with the remaining sugar, the cinnamon, lemon juice and cornflour."
+      },
+      {
+        "ru": "Разогрейте духовку до 200 °C. Раскатайте половину теста и выложите в форму 24 см, наполните яблоками и накройте второй частью теста. Защипните края и сделайте надрезы.",
+        "cs": "Troubu předehřejeme na 200 °C. Polovinu těsta rozválíme a vyložíme jím koláčovou formu 24 cm, naplníme jablky a přikryjeme druhou polovinou. Okraje zamačkáme a vrch nařízneme.",
+        "en": "Heat the oven to 200 °C. Roll out half the pastry to line a 24 cm pie dish, fill with the apples and cover with the rest. Crimp the edges and cut steam vents."
+      },
+      {
+        "ru": "Смажьте яйцом и выпекайте 20 минут, затем при 180 °C ещё 35 минут до золотистого цвета. Остудите минимум час, чтобы начинка схватилась.",
+        "cs": "Potřeme vejcem a pečeme 20 minut, pak na 180 °C ještě 35 minut dozlatova. Necháme aspoň hodinu chladnout, aby náplň ztuhla.",
+        "en": "Brush with egg and bake for 20 minutes, then at 180 °C for 35 minutes more until golden. Cool for at least an hour so the filling sets."
+      }
+    ],
+    "minutes": 100,
+    "servings": 10,
+    "ingredients": [
+      {
+        "productId": "wheat_flour",
+        "quantity": 350
+      },
+      {
+        "productId": "butter",
+        "quantity": 220
+      },
+      {
+        "productId": "sugar",
+        "quantity": 120
+      },
+      {
+        "productId": "salt",
+        "quantity": 2
+      },
+      {
+        "productId": "apple",
+        "quantity": 1200
+      },
+      {
+        "productId": "cinnamon",
+        "quantity": 4
+      },
+      {
+        "productId": "lemon",
+        "quantity": 30
+      },
+      {
+        "productId": "corn_starch",
+        "quantity": 25
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "holiday",
+      "guests"
+    ],
+    "mealTypes": [
+      "dessert"
+    ],
+    "cuisine": "international"
+  },
+  {
+    "id": "r_i2_chocolate_dipped_strawberries",
+    "name": {
+      "ru": "Клубника в шоколаде",
+      "cs": "Jahody v čokoládě",
+      "en": "Chocolate-dipped strawberries"
+    },
+    "steps": [
+      {
+        "ru": "Клубнику вымойте, оставив хвостики, и тщательно обсушите — влага помешает шоколаду схватиться.",
+        "cs": "Jahody omyjeme i se stopkami a důkladně osušíme, jinak čokoláda nepřilne.",
+        "en": "Wash the strawberries with their hulls on and dry them thoroughly so the chocolate sticks."
+      },
+      {
+        "ru": "Растопите тёмный шоколад на водяной бане или в микроволновке короткими интервалами по 20 секунд.",
+        "cs": "Hořkou čokoládu rozpustíme ve vodní lázni nebo v mikrovlnce po 20vteřinových intervalech.",
+        "en": "Melt the dark chocolate over a bain-marie or in the microwave in 20-second bursts."
+      },
+      {
+        "ru": "Окуните ягоды в шоколад на две трети и выложите на пергамент.",
+        "cs": "Jahody namáčíme do dvou třetin v čokoládě a klademe na pečicí papír.",
+        "en": "Dip each strawberry two-thirds into the chocolate and lay on baking paper."
+      },
+      {
+        "ru": "Растопите белый шоколад и нанесите тонкие полоски ложкой. Охладите 10 минут до застывания.",
+        "cs": "Rozpustíme bílou čokoládu a lžičkou ji v tenkých proužcích nastříkáme na jahody. Necháme 10 minut ztuhnout v lednici.",
+        "en": "Melt the white chocolate and drizzle over in thin lines. Chill for 10 minutes until set."
+      }
+    ],
+    "minutes": 20,
+    "servings": 2,
+    "ingredients": [
+      {
+        "productId": "strawberries",
+        "quantity": 300
+      },
+      {
+        "productId": "dark_chocolate",
+        "quantity": 80
+      },
+      {
+        "productId": "white_chocolate",
+        "quantity": 30
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "romantic_dinner",
+      "birthday",
+      "guests"
+    ],
+    "mealTypes": [
+      "dessert"
+    ],
+    "cuisine": "international"
+  }
+]
