@@ -206,9 +206,6 @@ select id from k;`,
     tracked("stale products deleted", `delete from public.products p
   where p.id not in (select id from _cprod) and p.id not in (select id from _keep)`),
     tracked("stale allergy groups deleted", "delete from public.allergy_groups g where g.id not in (select id from _cg)"),
-    // Defensive: packs cascade with their product, so this normally deletes nothing.
-    tracked("orphan estimate packs deleted", `delete from public.product_packs k
-  where k.source = 'estimate' and not exists (select 1 from public.products p where p.id = k.product_id)`),
     `insert into _import_changes (step, n, ids)
   select 'skipped recipes', count(*), coalesce(array_agg(id order by id), '{}') from public.recipes
   where id not in (select id from _cr);`,

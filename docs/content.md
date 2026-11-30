@@ -37,7 +37,8 @@ npm run catalog:import           # imports content/ into the live project (Manag
 
 `validateContent` runs core's `validateCatalog` (locales, numbers, packs, macro/kcal agreement, unknown
 ids, component cycles) plus the authored-content rules (id patterns, no `dev_` ids, departments,
-cuisine, meal types, ranges, `pieceGrams`). The content test suite runs in two passes: plain tests with
+cuisine, meal types, ranges, `pieceGrams`, no duplicate pack sizes within a product, no duplicate
+ingredients within a recipe). The content test suite runs in two passes: plain tests with
 no database, then `test/sql.test.ts` (`vitest.db.config.ts`), which applies the import SQL to the
 backend's throwaway PostgreSQL 16 with all migrations.
 
@@ -54,8 +55,8 @@ the Management API. Each chunk is one transaction (`begin; … commit;`) of at m
    columns including `meal_types` and `cuisine`, replace ingredients;
 5. cleanup: delete `dev_` rows and catalog rows absent from the content, **except rows still
    referenced by user data** (`plan_slots`, `shopping_list_items`, `pantry_items`), by a kept recipe,
-   or as a component of a kept product; drop allergy groups absent from the content; drop orphan
-   `estimate` packs.
+   or as a component of a kept product (packs, components and group members cascade with their
+   product); drop allergy groups absent from the content.
 
 Values never enter SQL text directly: each batch travels as JSON inside a dollar-quoted literal whose
 tag is checked not to occur in the data, and is read back with `jsonb_to_recordset`. Updates only touch

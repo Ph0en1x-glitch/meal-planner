@@ -111,6 +111,22 @@ describe("validateContent", () => {
     expect(codes({ ...c, products: [p0, p0] })).toContain("duplicate_id");
   });
 
+  it("flags duplicate pack sizes within a product", () => {
+    const dup = { ...p0, packs: [{ size: 1000, priceCzk: 25 }, { size: 1000, priceCzk: 27 }] };
+    expect(validateContent({ ...c, products: [dup] }))
+      .toContainEqual(expect.objectContaining({ level: "error", code: "duplicate_pack", id: p0.id }));
+    const ok = { ...p0, packs: [{ size: 500, priceCzk: 15 }, { size: 1000, priceCzk: 25 }] };
+    expect(codes({ ...c, products: [ok] })).not.toContain("duplicate_pack");
+  });
+
+  it("flags duplicate productIds within a recipe", () => {
+    const ing = r0.ingredients[0]!;
+    const dup = { ...r0, ingredients: [...r0.ingredients, { ...ing, quantity: ing.quantity + 1 }] };
+    expect(validateContent({ ...c, recipes: [dup] }))
+      .toContainEqual(expect.objectContaining({ level: "error", code: "duplicate_ingredient", id: r0.id }));
+    expect(codes(c)).not.toContain("duplicate_ingredient");
+  });
+
   it("flags bad department and pcs without pieceGrams", () => {
     expect(codes({ ...c, products: [{ ...p0, department: "other" as any }] })).toContain("bad_department");
     const egg = c.products.find((p) => p.id === "egg")!;

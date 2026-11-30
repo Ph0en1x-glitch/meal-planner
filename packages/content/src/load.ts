@@ -81,10 +81,20 @@ export function validateContent(c: Content): CatalogIssue[] {
     if (p.unit === "pcs" && !(Number.isFinite(p.pieceGrams) && p.pieceGrams! > 0)) {
       err("pcs_without_piece_grams", p.id, "pcs product needs pieceGrams > 0");
     }
+    // One row per (product, size) in product_packs: a duplicate would fail the import, so fail here.
+    const sizes = (Array.isArray(p.packs) ? p.packs : []).map((k) => k?.size);
+    for (const size of new Set(sizes.filter((s, i) => sizes.indexOf(s) !== i))) {
+      err("duplicate_pack", p.id, `duplicate pack size ${size}`);
+    }
   }
   for (const r of c.recipes) {
     if (!/^r_[a-z0-9_]{2,60}$/.test(r.id)) err("bad_id", r.id, "recipe id must match ^r_[a-z0-9_]{2,60}$");
     if (!CUISINES.includes(r.cuisine)) err("bad_cuisine", r.id, `unknown cuisine ${r.cuisine}`);
+    // One row per (recipe, product) in recipe_ingredients: a duplicate would fail the import, so fail here.
+    const pids = (Array.isArray(r.ingredients) ? r.ingredients : []).map((i) => i?.productId);
+    for (const pid of new Set(pids.filter((x, i) => pids.indexOf(x) !== i))) {
+      err("duplicate_ingredient", r.id, `ingredient ${pid} is listed more than once`);
+    }
     if (!Array.isArray(r.mealTypes) || r.mealTypes.length === 0 || r.mealTypes.some((m) => !MEAL_TYPES.includes(m))) {
       err("bad_meal_type", r.id, "mealTypes must be a non-empty subset of breakfast, lunch, dinner, snack, dessert");
     }

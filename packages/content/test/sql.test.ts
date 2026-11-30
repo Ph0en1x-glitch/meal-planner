@@ -30,6 +30,9 @@ async function importAll(content: Content, opts?: { purgeDevPlans?: boolean }) {
         { step: string; n: number; ids: string[] | null }[] | undefined;
       results.push(summary ?? []);
     }
+  } catch (e) {
+    await conn.unsafe("rollback"); // leave the reserved connection usable for later tests
+    throw e;
   } finally {
     conn.release();
   }
@@ -51,6 +54,19 @@ async function snapshot(s: Sql) {
 
 const referencedDevRecipe = "dev_chicken_rice";
 
+/** A new user's household (created by the signup trigger). */
+async function newHousehold(): Promise<string> {
+  const user = await createUser(sql);
+  return (await sql<{ household_id: string }[]>`
+    select household_id from household_members where user_id = ${user}`)[0]!.household_id;
+}
+
+async function planIn(household: string): Promise<string> {
+  return (await sql<{ id: string }[]>`
+    insert into plans (household_id, created_on, weekly_budget_czk, total_czk, over_budget_czk)
+    values (${household}, '2026-11-30', 1500, 100, 0) returning id`)[0]!.id;
+}
+
 describe("catalog import (local Postgres)", () => {
   let household: string;
   let devIngredients: string[];
@@ -63,13 +79,8 @@ describe("catalog import (local Postgres)", () => {
     devIngredients = (await sql<{ product_id: string }[]>`
       select product_id from recipe_ingredients where recipe_id = ${referencedDevRecipe} order by product_id`)
       .map((r) => r.product_id);
-    const user = await createUser(sql);
-    // A new auth user gets a household from the signup trigger.
-    household = (await sql<{ household_id: string }[]>`
-      select household_id from household_members where user_id = ${user}`)[0]!.household_id;
-    const plan = (await sql<{ id: string }[]>`
-      insert into plans (household_id, created_on, weekly_budget_czk, total_czk, over_budget_czk)
-      values (${household}, '2026-11-30', 1500, 100, 0) returning id`)[0]!.id;
+    household = await newHousehold();
+    const plan = await planIn(household);
     await sql`insert into plan_slots (plan_id, position, recipe_id, ingredients)
       values (${plan}, 0, ${referencedDevRecipe}, '[]')`;
     await sql`insert into shopping_list_items (plan_id, household_id, product_id, department, needed, packs, cost_czk)
@@ -81,8 +92,8 @@ describe("catalog import (local Postgres)", () => {
     const conn = await sql.reserve();
     for (const chunk of buildImportSql(c)) await conn.unsafe(chunk);
     conn.release();
-    expect((await sql`select count(*)::int n from recipes where id like 'r\_%'`)[0]!.n).toBe(c.recipes.length);
-    expect((await sql`select count(*)::int n from products where id not like 'dev\_%'`)[0]!.n).toBe(c.products.length);
+    expect((await sql`select count(*)::int n from recipes where starts_with(id, 'r_')`)[0]!.n).toBe(c.recipes.length);
+    expect((await sql`select count(*)::int n from products where not starts_with(id, 'dev_')`)[0]!.n).toBe(c.products.length);
     expect((await sql`select count(*)::int n from allergy_groups`)[0]!.n).toBe(c.allergyGroups.length);
     expect((await sql`select meal_types, cuisine from recipes where id = ${c.recipes[0]!.id}`)[0])
       .toEqual({ meal_types: c.recipes[0]!.mealTypes, cuisine: c.recipes[0]!.cuisine });
@@ -100,11 +111,11 @@ describe("catalog import (local Postgres)", () => {
   });
 
   it("keeps referenced dev_ rows, removes unreferenced ones and reports the skipped ids", async () => {
-    expect(await sql`select id from recipes where id like 'dev\_%'`).toEqual([{ id: referencedDevRecipe }]);
+    expect(await sql`select id from recipes where starts_with(id, 'dev_')`).toEqual([{ id: referencedDevRecipe }]);
     const keptProducts = [...new Set([...devIngredients, "dev_salmon", "dev_lentils"])].sort();
-    expect((await sql`select id from products where id like 'dev\_%' order by id`).map((r) => r.id)).toEqual(keptProducts);
+    expect((await sql`select id from products where starts_with(id, 'dev_') order by id`).map((r) => r.id)).toEqual(keptProducts);
     // kept products keep their packs, so the planner still prices them
-    expect((await sql`select count(*)::int n from products p where id like 'dev\_%'
+    expect((await sql`select count(*)::int n from products p where starts_with(id, 'dev_')
       and not exists (select 1 from product_packs k where k.product_id = p.id)`)[0]!.n).toBe(0);
     const cleanup = (await importAll(c)).at(-1)!;
     expect(cleanup).toContainEqual({ step: "skipped recipes", n: 1, ids: [referencedDevRecipe] });
@@ -134,22 +145,71 @@ describe("catalog import (local Postgres)", () => {
         [id, id === edited.products[0]!.id ? { ...p, name: edited.products[0]!.name } : p])),
       recipes: edited.recipes, allergyGroups: edited.allergyGroups,
     };
-    await importAll(edited);
+    // A real (non-dev_) recipe dropped from content while a plan still uses it, and one nobody uses.
+    const removedUnused = edited.recipes.pop()!;
+    const plan = await planIn(await newHousehold());
+    await sql`insert into plan_slots (plan_id, position, recipe_id, ingredients) values (${plan}, 0, ${removed.id}, '[]')`;
+
+    const cleanup = (await importAll(edited)).at(-1)!;
     expect((await sql`select name->>'en' en from products where id = ${edited.products[0]!.id}`)[0]!.en).toBe(tricky);
-    expect(await sql`select id from recipes where id = ${removed.id}`).toEqual([]);
+    expect(await sql`select id from recipes where id = ${removedUnused.id}`).toEqual([]);
     expect(await sql`select id from allergy_groups where id = 'lupin'`).toEqual([]);
-    // restore
+    // the referenced one survives with its ingredients and is reported as skipped
+    expect(await sql`select id from recipes where id = ${removed.id}`).toEqual([{ id: removed.id }]);
+    expect((await sql`select count(*)::int n from recipe_ingredients where recipe_id = ${removed.id}`)[0]!.n)
+      .toBe(removed.ingredients.length);
+    expect(cleanup.find((r) => r.step === "skipped recipes")!.ids).toEqual([referencedDevRecipe, removed.id].sort());
+
+    // restore (the plan goes first so later tests see only the dev_ plan)
+    await sql`delete from plans where id = ${plan}`;
     await importAll(c);
-    expect((await sql`select count(*)::int n from recipes where id like 'r\_%'`)[0]!.n).toBe(c.recipes.length);
+    expect((await sql`select count(*)::int n from recipes where starts_with(id, 'r_')`)[0]!.n).toBe(c.recipes.length);
     expect((await sql`select name from products where id = ${c.products[0]!.id}`)[0]!.name).toEqual(c.products[0]!.name);
+  });
+
+  it("keeps a stale non-dev_ product used by a kept recipe, with its components recursively", async () => {
+    // Stale chain outside content: t_stale_base -> t_stale_mid -> t_stale_leaf (components), used by a
+    // stale recipe a plan still references. Plus an unused stale product with a component: both go.
+    const name = (en: string) => sql.json({ ru: en, cs: en, en });
+    for (const id of ["t_stale_base", "t_stale_mid", "t_stale_leaf", "t_gone", "t_gone_part"]) {
+      await sql`insert into products (id, name, unit, department, protein, fat, carbs, kcal)
+        values (${id}, ${name(id)}, 'g', 'dry', 1, 1, 1, 17)`;
+      await sql`insert into product_packs (product_id, size, price_czk) values (${id}, 100, 10)`;
+    }
+    await sql`insert into product_components (product_id, component_id) values
+      ('t_stale_base', 't_stale_mid'), ('t_stale_mid', 't_stale_leaf'), ('t_gone', 't_gone_part')`;
+    await sql`insert into recipes (id, name, steps, minutes, servings)
+      values ('r_t_stale', ${name("stale")}, ${sql.json([{ ru: "a", cs: "a", en: "a" }, { ru: "b", cs: "b", en: "b" }])}, 10, 2)`;
+    await sql`insert into recipe_ingredients (recipe_id, product_id, quantity) values ('r_t_stale', 't_stale_base', 100)`;
+    const plan = await planIn(await newHousehold());
+    await sql`insert into plan_slots (plan_id, position, recipe_id, ingredients) values (${plan}, 0, 'r_t_stale', '[]')`;
+
+    const cleanup = (await importAll(c)).at(-1)!;
+    const stale = await sql`select id from products where starts_with(id, 't_') order by id`;
+    expect(stale.map((r) => r.id)).toEqual(["t_stale_base", "t_stale_leaf", "t_stale_mid"]);
+    expect(await sql`select product_id, component_id from product_components where starts_with(product_id, 't_')
+      order by product_id`).toEqual([
+      { product_id: "t_stale_base", component_id: "t_stale_mid" },
+      { product_id: "t_stale_mid", component_id: "t_stale_leaf" },
+    ]);
+    expect(cleanup.find((r) => r.step === "skipped recipes")!.ids).toContain("r_t_stale");
+    expect(cleanup.find((r) => r.step === "skipped products")!.ids)
+      .toEqual(expect.arrayContaining(["t_stale_base", "t_stale_leaf", "t_stale_mid"]));
+    expect(cleanup.find((r) => r.step === "skipped products")!.ids).not.toContain("t_gone");
+
+    // once the plan is gone, the next import removes the whole chain
+    await sql`delete from plans where id = ${plan}`;
+    await importAll(c);
+    expect(await sql`select id from products where starts_with(id, 't_')`).toEqual([]);
+    expect(await sql`select id from recipes where id = 'r_t_stale'`).toEqual([]);
   });
 
   it("--purge-dev-plans deletes plans and pantry rows on dev_ rows, then the dev_ rows", async () => {
     const results = await importAll(c, { purgeDevPlans: true });
     expect(results.at(-1)).toContainEqual(expect.objectContaining({ step: "purged plans", n: 1 }));
     expect(results.at(-1)).toContainEqual(expect.objectContaining({ step: "purged pantry items", n: 1 }));
-    expect(await sql`select id from recipes where id like 'dev\_%'`).toEqual([]);
-    expect(await sql`select id from products where id like 'dev\_%'`).toEqual([]);
+    expect(await sql`select id from recipes where starts_with(id, 'dev_')`).toEqual([]);
+    expect(await sql`select id from products where starts_with(id, 'dev_')`).toEqual([]);
     expect(await sql`select id from plans where household_id = ${household}`).toEqual([]);
     expect((await sql`select count(*)::int n from recipes`)[0]!.n).toBe(c.recipes.length);
   });
