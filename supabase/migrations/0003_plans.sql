@@ -12,7 +12,7 @@ create table public.plans (
   leftovers jsonb not null default '[]'
 );
 
-create index plans_household_idx on public.plans (household_id);
+create index plans_household_idx on public.plans (household_id, created_on desc);
 
 create table public.plan_slots (
   plan_id uuid not null references public.plans on delete cascade,

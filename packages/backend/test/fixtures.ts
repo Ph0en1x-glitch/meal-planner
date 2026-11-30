@@ -30,3 +30,33 @@ export async function familyWithPlan(sql: Sql) {
     values (${planId}, ${householdId}, ${riceId}, 'dry', 300, ${sql.json([{ size: 500, count: 1 }])}, 40) returning id`;
   return { owner, joiner, householdId, planId, itemId: item!.id, riceId, recipeId };
 }
+
+/** Idempotent shared catalog with fixed `t_` ids. Assert by id; other tests add rows too. */
+export async function seedCatalog(sql: Sql) {
+  const products: [string, string, string, number[]][] = [
+    ["t_bread", "bread", "g", [9, 3, 49, 265]],
+    ["t_wheat", "wheat", "g", [13, 2, 71, 340]],
+    ["t_milk", "milk", "ml", [3.4, 1.5, 4.8, 46]],
+    ["t_walnut", "walnut", "g", [15, 65, 14, 654]],
+    ["t_hazelnut", "hazelnut", "g", [15, 61, 17, 628]],
+    ["t_rice", "rice", "g", [7, 1, 80, 350]],
+  ];
+  for (const [id, n, unit, [p, f, c, k]] of products) {
+    await sql`insert into products (id, name, unit, department, protein, fat, carbs, kcal)
+      values (${id}, ${sql.json(name(n))}, ${unit}, 'dry', ${p!}, ${f!}, ${c!}, ${k!}) on conflict do nothing`;
+  }
+  await sql`insert into product_components values ('t_bread', 't_wheat') on conflict do nothing`;
+  await sql`insert into product_packs (product_id, size, price_czk, source) values
+    ('t_milk', 1000, 25, 'estimate'), ('t_milk', 500, 16, 'estimate'), ('t_milk', 250, 5, 'scraped'),
+    ('t_rice', 1000, 40, 'estimate') on conflict do nothing`;
+  await sql`insert into allergy_groups (id, name) values ('t_nuts', ${sql.json(name("nuts"))}) on conflict do nothing`;
+  await sql`insert into allergy_group_products values ('t_nuts', 't_walnut'), ('t_nuts', 't_hazelnut') on conflict do nothing`;
+  for (const [i, r] of ["a", "b", "c", "d", "e"].entries()) {
+    const occasions = r === "e" ? ["romantic_dinner"] : [];
+    await sql`insert into recipes (id, name, steps, minutes, servings, kid_friendly, occasions)
+      values (${`t_recipe_${r}`}, ${sql.json(name(`recipe ${r}`))}, ${sql.json([name("cook")])}, ${20 + i}, 4,
+        ${r !== "e"}, ${occasions}) on conflict do nothing`;
+    await sql`insert into recipe_ingredients values (${`t_recipe_${r}`}, 't_rice', 300), (${`t_recipe_${r}`}, 't_milk', 200)
+      on conflict do nothing`;
+  }
+}
