@@ -732,14 +732,14 @@
         "en": "Wrap tightly in foil and bake at 150 °C for 2 hours."
       },
       {
-        "ru": "Параллельно последние 40 минут запекайте рядом картофель дольками с маслом и солью.",
-        "cs": "Posledních 40 minut vedle nich pečeme brambory na měsíčky s olejem a solí.",
-        "en": "For the last 40 minutes roast potato wedges with oil and salt alongside."
+        "ru": "Достаньте рёбра, не разворачивая фольгу, и увеличьте температуру до 200 °C. Картофель дольками перемешайте с маслом и щепоткой соли и запекайте 40 минут.",
+        "cs": "Žebírka vyndáme (necháme je zabalená) a troubu zvýšíme na 200 °C. Brambory nakrájené na měsíčky promícháme s olejem a špetkou soli a pečeme 40 minut.",
+        "en": "Take the ribs out, leaving them wrapped, and raise the oven to 200 °C. Toss the potato wedges with the oil and a pinch of salt and roast for 40 minutes."
       },
       {
-        "ru": "Смешайте соус барбекю с мёдом и уксусом. Разверните рёбра, смажьте глазурью и запекайте при 220 °C 15 минут, смазав ещё раз в середине.",
-        "cs": "BBQ omáčku smícháme s medem a octem. Žebírka rozbalíme, potřeme glazurou a pečeme na 220 °C 15 minut, v polovině potřeme znovu.",
-        "en": "Mix the BBQ sauce with the honey and vinegar. Unwrap the ribs, brush with the glaze and roast at 220 °C for 15 minutes, glazing again halfway."
+        "ru": "Смешайте соус барбекю с мёдом и уксусом. Разверните рёбра, смажьте глазурью, увеличьте температуру до 220 °C и запекайте рядом с картофелем 15 минут, смазав ещё раз в середине.",
+        "cs": "BBQ omáčku smícháme s medem a octem. Žebírka rozbalíme, potřeme glazurou, troubu zvýšíme na 220 °C a pečeme je vedle brambor 15 minut, v polovině je potřeme znovu.",
+        "en": "Mix the BBQ sauce with the honey and vinegar. Unwrap the ribs, brush with the glaze, raise the oven to 220 °C and roast them next to the potatoes for 15 minutes, glazing again halfway."
       },
       {
         "ru": "Нарежьте рёбра между косточками и подавайте с картофелем.",
@@ -747,12 +747,12 @@
         "en": "Cut between the bones and serve with the potatoes."
       }
     ],
-    "minutes": 150,
+    "minutes": 190,
     "servings": 4,
     "ingredients": [
       {
         "productId": "pork_ribs",
-        "quantity": 1400
+        "quantity": 1200
       },
       {
         "productId": "smoked_paprika",
@@ -776,11 +776,11 @@
       },
       {
         "productId": "bbq_sauce",
-        "quantity": 200
+        "quantity": 150
       },
       {
         "productId": "honey",
-        "quantity": 30
+        "quantity": 20
       },
       {
         "productId": "apple_cider_vinegar",
@@ -792,7 +792,7 @@
       },
       {
         "productId": "rapeseed_oil",
-        "quantity": 20
+        "quantity": 10
       }
     ],
     "kidFriendly": false,
@@ -1196,7 +1196,7 @@
     "id": "r_i2_party_skewers",
     "name": {
       "ru": "Мини-шпажки с сыром, ветчиной и виноградом",
-      "cs": "Party jednohubky se sýrem, šunkou a hroznovým vínem",
+      "cs": "Špízy se sýrem, šunkou a hroznem",
       "en": "Cheese, ham and grape party skewers"
     },
     "steps": [
@@ -2389,8 +2389,8 @@
         "en": "Heat the oven to 175 °C. Crush the biscuits, mix with the melted butter and press into a 24 cm springform tin. Bake for 10 minutes."
       },
       {
-        "ru": "Сливочный сыр комнатной температуры перемешайте с сахаром, мукой, ванильным сахаром и цедрой лимона, затем добавьте сметану и по одному яйца, не взбивая сильно.",
-        "cs": "Smetanový sýr pokojové teploty smícháme s cukrem, moukou, vanilkovým cukrem a citronovou kůrou, přidáme zakysanou smetanu a po jednom vejce. Nešleháme, jen mícháme.",
+        "ru": "Сливочный сыр комнатной температуры перемешайте с сахаром, мукой, ванильным сахаром и цедрой лимона, затем добавьте сметану и по одному яйцу, не взбивая сильно.",
+        "cs": "Smetanový sýr pokojové teploty smícháme s cukrem, moukou, vanilkovým cukrem a citronovou kůrou, přidáme zakysanou smetanu a po jednom vejci. Nešleháme, jen mícháme.",
         "en": "Mix the room-temperature cream cheese with the sugar, flour, vanilla sugar and lemon zest, then add the sour cream and the eggs one at a time without over-beating."
       },
       {
@@ -3352,7 +3352,7 @@
     "id": "r_i2_vegan_chocolate_cake",
     "name": {
       "ru": "Постный шоколадный пирог без яиц и молока",
-      "cs": "Veganská čokoládová bábovka bez vajec a mléka",
+      "cs": "Veganský čokoládový koláč",
       "en": "Vegan chocolate cake (no eggs, no milk)"
     },
     "steps": [
@@ -3362,9 +3362,9 @@
         "en": "Heat the oven to 180 °C and line a 20×20 cm tin."
       },
       {
-        "ru": "Смешайте муку, сахар, какао, соду и соль. Добавьте масло, уксус, ванильный сахар и 300 мл холодной воды и перемешайте до гладкости.",
-        "cs": "Smícháme mouku, cukr, kakao, sodu a sůl. Přidáme olej, ocet, vanilkový cukr a 300 ml studené vody a mícháme dohladka.",
-        "en": "Mix the flour, sugar, cocoa, soda and salt. Add the oil, vinegar, vanilla sugar and 300 ml cold water and whisk until smooth."
+        "ru": "Смешайте муку, 200 г сахара, 40 г какао, соду и соль. Добавьте масло, уксус, ванильный сахар и 300 мл холодной воды и перемешайте до гладкости.",
+        "cs": "Smícháme mouku, 200 g cukru, 40 g kakaa, sodu a sůl. Přidáme olej, ocet, vanilkový cukr a 300 ml studené vody a mícháme dohladka.",
+        "en": "Mix the flour, 200 g of the sugar, 40 g of the cocoa, soda and salt. Add the oil, vinegar, vanilla sugar and 300 ml cold water and whisk until smooth."
       },
       {
         "ru": "Сразу выпекайте 30–35 минут до сухой шпажки и остудите.",
@@ -3372,9 +3372,9 @@
         "en": "Bake straight away for 30–35 minutes until a skewer comes out clean, then cool."
       },
       {
-        "ru": "Для глазури растопите тёмный шоколад (проверьте, что он без молока) с овсяным напитком и полейте пирог.",
-        "cs": "Na polevu rozpustíme hořkou čokoládu (zkontrolujeme, že neobsahuje mléko) s ovesným nápojem a přelijeme jí dort.",
-        "en": "For the glaze, melt the dark chocolate (check it is dairy-free) with the oat drink and pour over the cake."
+        "ru": "Для глазури размешайте оставшиеся какао и сахар в овсяном напитке и варите 2–3 минуты, помешивая, пока глазурь не загустеет и не станет глянцевой. Полейте остывший пирог.",
+        "cs": "Na polevu rozšleháme zbylé kakao a cukr v ovesném nápoji a za stálého míchání povaříme 2–3 minuty, až poleva zhoustne a zaleskne se. Přelijeme jí vychladlý koláč.",
+        "en": "For the glaze, whisk the remaining cocoa and sugar into the oat drink and simmer for 2–3 minutes, stirring, until glossy and slightly thick. Pour over the cooled cake."
       }
     ],
     "minutes": 45,
@@ -3386,11 +3386,11 @@
       },
       {
         "productId": "sugar",
-        "quantity": 200
+        "quantity": 260
       },
       {
         "productId": "cocoa_powder",
-        "quantity": 40
+        "quantity": 60
       },
       {
         "productId": "baking_soda",
@@ -3413,12 +3413,8 @@
         "quantity": 8
       },
       {
-        "productId": "dark_chocolate",
-        "quantity": 80
-      },
-      {
         "productId": "oat_drink",
-        "quantity": 60
+        "quantity": 80
       }
     ],
     "kidFriendly": true,
@@ -3610,8 +3606,8 @@
     },
     "steps": [
       {
-        "ru": "Тёплое молоко смешайте с дрожжами и ложкой сахара. Добавьте муку, оставшийся сахар, яйцо, 60 г мягкого масла и соль и месите 8 минут до гладкого теста.",
-        "cs": "Do vlažného mléka rozmícháme droždí se lžící cukru. Přidáme mouku, zbytek cukru, vejce, 60 g změklého másla a sůl a hněteme 8 minut do hladkého těsta.",
+        "ru": "Тёплое молоко смешайте с сухими дрожжами и ложкой сахара. Добавьте муку, оставшийся сахар, яйцо, 60 г мягкого масла и соль и месите 8 минут до гладкого теста.",
+        "cs": "Do vlažného mléka rozmícháme sušené droždí se lžící cukru. Přidáme mouku, zbytek cukru, vejce, 60 g změklého másla a sůl a hněteme 8 minut do hladkého těsta.",
         "en": "Mix the warm milk with the yeast and a spoon of sugar. Add the flour, remaining sugar, egg, 60 g soft butter and salt and knead for 8 minutes until smooth."
       },
       {
@@ -3708,7 +3704,7 @@
         "en": "Melt the chocolate over a bain-marie and cool slightly. Separate the eggs."
       },
       {
-        "ru": "Вмешайте в шоколад по одному желтки. Взбейте сливки до мягких пиков и вмешайте в шоколад.",
+        "ru": "Вмешайте в шоколад по одному желтку. Взбейте сливки до мягких пиков и вмешайте в шоколад.",
         "cs": "Do čokolády po jednom vmícháme žloutky. Smetanu vyšleháme do měkké šlehačky a vmícháme ji do čokolády.",
         "en": "Beat the yolks into the chocolate one at a time. Whip the cream to soft peaks and fold it in."
       },
@@ -3830,7 +3826,7 @@
         "en": "Heat the oven to 180 °C and line a muffin tin with paper cases."
       },
       {
-        "ru": "Взбейте 150 г мягкого масла с сахаром 3 минуты, добавьте по одному яйца, затем муку с разрыхлителем и солью попеременно с молоком и половину ванильного сахара.",
+        "ru": "Взбейте 150 г мягкого масла с сахаром 3 минуты, добавьте по одному яйцу, затем муку с разрыхлителем и солью попеременно с молоком и половину ванильного сахара.",
         "cs": "Utřeme 150 g změklého másla s cukrem 3 minuty do pěny, po jednom přidáme vejce, pak střídavě mouku s práškem do pečiva a solí a mléko a polovinu vanilkového cukru.",
         "en": "Beat 150 g soft butter with the sugar for 3 minutes, add the eggs one at a time, then the flour with the baking powder and salt alternately with the milk, plus half the vanilla sugar."
       },

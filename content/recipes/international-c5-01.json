@@ -8,9 +8,9 @@
     },
     "steps": [
       {
-        "ru": "Нарежьте курицу кусочками по 3 см, смешайте с йогуртом, половиной гарам масалы, куркумой, чили и солью. Оставьте мариноваться минимум на 20 минут.",
-        "cs": "Kuře nakrájíme na kousky asi 3 cm, smícháme s jogurtem, polovinou garam masaly, kurkumou, chilli a solí a necháme alespoň 20 minut marinovat.",
-        "en": "Cut the chicken into 3 cm pieces and mix with the yogurt, half the garam masala, the turmeric, chilli and salt. Marinate for at least 20 minutes."
+        "ru": "Нарежьте курицу кусочками по 3 см, смешайте с йогуртом, половиной гарам масалы, куркумой и солью. Оставьте мариноваться минимум на 20 минут.",
+        "cs": "Kuře nakrájíme na kousky asi 3 cm, smícháme s jogurtem, polovinou garam masaly, kurkumou a solí a necháme alespoň 20 minut marinovat.",
+        "en": "Cut the chicken into 3 cm pieces and mix with the yogurt, half the garam masala, the turmeric and salt. Marinate for at least 20 minutes."
       },
       {
         "ru": "Промойте рис басмати до прозрачной воды и отварите под крышкой 12 минут, затем дайте постоять 5 минут.",
@@ -51,10 +51,6 @@
       {
         "productId": "turmeric",
         "quantity": 2
-      },
-      {
-        "productId": "chili_flakes",
-        "quantity": 1
       },
       {
         "productId": "garlic",
@@ -225,9 +221,9 @@
         "en": "Meanwhile cook the basmati rice."
       },
       {
-        "ru": "Для тадки растопите гхи, обжарьте кумин 30 секунд, затем лук 6 минут, чеснок, имбирь и чили ещё минуту, добавьте нарезанные помидоры и готовьте 4 минуты.",
-        "cs": "Na tadku rozehřejeme ghí, opražíme kmín římský, přidáme cibuli a smažíme 6 minut, pak česnek, zázvor a chilli ještě minutu a nakonec nakrájená rajčata na 4 minuty.",
-        "en": "For the tadka, heat the ghee, fry the cumin for 30 seconds, then the onion for 6 minutes, the garlic, ginger and chilli for a minute more, and the chopped tomatoes for 4 minutes."
+        "ru": "Для тадки растопите гхи, обжарьте кумин 30 секунд, затем лук 6 минут, чеснок и имбирь ещё минуту, добавьте нарезанные помидоры и готовьте 4 минуты.",
+        "cs": "Na tadku rozehřejeme ghí, opražíme kmín římský, přidáme cibuli a smažíme 6 minut, pak česnek a zázvor ještě minutu a nakonec nakrájená rajčata na 4 minuty.",
+        "en": "For the tadka, heat the ghee, fry the cumin for 30 seconds, then the onion for 6 minutes, the garlic and ginger for a minute more, and the chopped tomatoes for 4 minutes."
       },
       {
         "ru": "Влейте тадку в чечевицу, посолите, добавьте гарам масалу и проварите 3 минуты. Подавайте с рисом и кинзой.",
@@ -265,10 +261,6 @@
       {
         "productId": "cumin",
         "quantity": 3
-      },
-      {
-        "productId": "chili_flakes",
-        "quantity": 1
       },
       {
         "productId": "garam_masala",
@@ -2322,9 +2314,9 @@
         "en": "Halve the onions and split the ginger, then char them in a dry pan for 5 minutes until blackened."
       },
       {
-        "ru": "Переложите в кастрюлю, добавьте корицу, гвоздику, бульонные кубики и 2 л воды и варите на слабом огне 40 минут. Процедите и приправьте рыбным соусом.",
-        "cs": "Přendáme do hrnce, přidáme skořici, hřebíček, bujony a 2 l vody a na mírném ohni vaříme 40 minut. Vývar scedíme a dochutíme rybí omáčkou.",
-        "en": "Transfer to a pot with the cinnamon, cloves, stock cubes and 2 litres of water and simmer for 40 minutes. Strain and season with fish sauce."
+        "ru": "Переложите в кастрюлю, добавьте корицу, гвоздику, говяжьи бульонные кубики и 2 л воды и варите на слабом огне 40 минут. Процедите и приправьте рыбным соусом.",
+        "cs": "Přendáme do hrnce, přidáme skořici, hřebíček, hovězí bujony a 2 l vody a na mírném ohni vaříme 40 minut. Vývar scedíme a dochutíme rybí omáčkou.",
+        "en": "Transfer to a pot with the cinnamon, cloves, beef stock cubes and 2 litres of water and simmer for 40 minutes. Strain and season with fish sauce."
       },
       {
         "ru": "Говядину подморозьте 15 минут и нарежьте тончайшими ломтиками. Лапшу залейте кипятком на 8 минут и откиньте.",
@@ -2370,7 +2362,7 @@
         "quantity": 1
       },
       {
-        "productId": "bouillon_veg",
+        "productId": "bouillon_beef",
         "quantity": 20
       },
       {
