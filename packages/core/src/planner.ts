@@ -278,3 +278,36 @@ export function generatePlan(input: PlanInput): PlanResult {
     warnings: [...new Set(warnings)],
   };
 }
+
+/**
+ * "Another option" for one slot: the best eligible recipe for that slot's occasion that is not
+ * already in the plan, with the same recency fallback and tie-break as `generatePlan`. There is no
+ * budget swap afterwards (the user asked for this slot); shopping and overrun are recomputed.
+ */
+export function replaceSlot(input: PlanInput, plan: PlanResult, slot: number): PlanResult {
+  if (!Number.isInteger(slot) || slot < 0 || slot >= plan.slots.length) {
+    throw new Error(`Invalid slot ${slot} (plan has ${plan.slots.length})`);
+  }
+  const ctx = createContext(input);
+  const current = plan.slots[slot] as PlanSlot;
+  const pick = pickForSlot(ctx, current.occasion, new Set(plan.slots.map((s) => s.recipeId)));
+
+  const added: PlanWarning[] = [];
+  let slots = plan.slots;
+  let shopping = plan.shopping;
+  let overBudgetCzk = plan.overBudgetCzk;
+  if (!pick) {
+    added.push("not_enough_recipes");
+  } else {
+    if (pick.allowRecent) added.push("repeats_allowed");
+    slots = plan.slots.map((s, i) => (i === slot
+      ? { recipeId: pick.recipe.id, ...(current.occasion !== undefined ? { occasion: current.occasion } : {}),
+          ingredients: ctx.scaled(pick.recipe) }
+      : s));
+    shopping = buildShoppingList(slots.flatMap((s) => s.ingredients), input.pantry, ctx.products);
+    overBudgetCzk = round2(Math.max(0, shopping.totalCzk - input.profile.weeklyBudgetCzk));
+  }
+
+  const warnings = [...plan.warnings.filter((w) => w !== "missing_price"), ...added, ...shopping.warnings];
+  return { slots, shopping, overBudgetCzk, warnings: [...new Set(warnings)] };
+}

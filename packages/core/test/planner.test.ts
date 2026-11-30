@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { generatePlan, rankCandidates, type PlanInput } from "../src/planner";
+import { generatePlan, rankCandidates, replaceSlot, type PlanInput } from "../src/planner";
 import { householdServings, scaleIngredients } from "../src/portions";
 import { buildShoppingList } from "../src/shopping";
 import type { Catalog, Product, Recipe } from "../src/types";
@@ -206,5 +206,99 @@ describe("generatePlan (rulings)", () => {
       expect(new Set(p.slots.map((s) => s.recipeId)).size).toBe(14);
       expect(ms).toBeLessThan(300);
     });
+  });
+});
+
+describe("replaceSlot (brief)", () => {
+  it("swaps one slot for a different recipe and leaves the rest untouched", () => {
+    const p = generatePlan(input());
+    const q = replaceSlot(input(), p, 0);
+    expect(q.slots[0]!.recipeId).not.toBe(p.slots[0]!.recipeId);
+    expect(q.slots.slice(1)).toEqual(p.slots.slice(1));
+    expect(new Set(q.slots.map((s) => s.recipeId)).size).toBe(q.slots.length);
+  });
+  it("warns not_enough_recipes when no alternative exists", () => {
+    const tiny = { ...catalog, recipes: catalog.recipes.slice(0, 3) };
+    const pt = generatePlan(input({ catalog: tiny }));
+    expect(replaceSlot(input({ catalog: tiny }), pt, 0).warnings).toContain("not_enough_recipes");
+  });
+});
+
+describe("replaceSlot (rulings)", () => {
+  it.each([-1, 3, 0.5, Number.NaN])("throws on slot %s", (slot) => {
+    expect(() => replaceSlot(input(), generatePlan(input()), slot)).toThrow(/slot/);
+  });
+
+  it("keeps the slot's occasion and picks an eligible recipe for it", () => {
+    const occasions = [{ slot: 1, occasion: "romantic_dinner" as const }];
+    const p = generatePlan(input({ occasions }));
+    const q = replaceSlot(input({ occasions }), p, 1);
+    const romantic = catalog.recipes.filter((r) => r.occasions.includes("romantic_dinner")).map((r) => r.id);
+    if (romantic.length > 1) {
+      expect(q.slots[1]!.recipeId).not.toBe(p.slots[1]!.recipeId);
+      expect(romantic).toContain(q.slots[1]!.recipeId);
+    } else {
+      expect(q.slots).toEqual(p.slots);
+      expect(q.warnings).toContain("not_enough_recipes");
+    }
+    expect(q.slots[1]!.occasion).toBe("romantic_dinner");
+  });
+
+  it("returns slots, shopping and overBudget unchanged when nothing else fits", () => {
+    const tiny = { ...catalog, recipes: catalog.recipes.slice(0, 3) };
+    const pt = generatePlan(input({ catalog: tiny, profile: { ...baseProfile(), weeklyBudgetCzk: 1 } }));
+    const q = replaceSlot(input({ catalog: tiny, profile: { ...baseProfile(), weeklyBudgetCzk: 1 } }), pt, 1);
+    expect(q.slots).toEqual(pt.slots);
+    expect(q.shopping).toEqual(pt.shopping);
+    expect(q.overBudgetCzk).toBe(pt.overBudgetCzk);
+    expect(q.warnings).toEqual([...new Set([...pt.warnings, "not_enough_recipes"])]);
+  });
+
+  it("rebuilds shopping over all slots and recomputes overBudgetCzk", () => {
+    const profile = { ...baseProfile(), weeklyBudgetCzk: 1 };
+    const p = generatePlan(input({ profile }));
+    const q = replaceSlot(input({ profile }), p, 2);
+    const expected = buildShoppingList(q.slots.flatMap((s) => s.ingredients), [], catalog.products);
+    expect(q.shopping).toEqual(expected);
+    expect(q.overBudgetCzk).toBe(Math.round((expected.totalCzk - 1) * 100) / 100);
+  });
+
+  it("allows recent recipes with repeats_allowed when only recent ones remain", () => {
+    const p = generatePlan(input());
+    const history = catalog.recipes.filter((r) => !p.slots.some((s) => s.recipeId === r.id))
+      .map((r) => ({ recipeId: r.id, cookedOn: "2026-11-25" }));
+    const q = replaceSlot(input({ history }), p, 0);
+    expect(q.slots[0]!.recipeId).not.toBe(p.slots[0]!.recipeId);
+    expect(q.warnings).toContain("repeats_allowed");
+  });
+
+  it("ranks a lower-scoring non-recent recipe above recent ones", () => {
+    const recipes = [recipe([["rice", 100]], { id: "cur" }), recipe([["rice", 100]], { id: "recent1" }),
+      recipe([["rice", 100]], { id: "recent2" }), recipe([["rice", 100]], { id: "fresh" })];
+    const tiny: Catalog = { ...catalog, recipes };
+    // favourites score higher; the only non-recent alternative is not a favourite
+    const profile = { ...baseProfile(), cooksPerWeek: 1, favoriteRecipeIds: ["recent1", "recent2"] };
+    const history = ["recent1", "recent2"].map((recipeId) => ({ recipeId, cookedOn: "2026-11-25" }));
+    const base = input({ catalog: tiny, profile, history });
+    const cur = { slots: [{ recipeId: "cur", ingredients: [{ productId: "rice", quantity: 100 }] }],
+      shopping: buildShoppingList([{ productId: "rice", quantity: 100 }], [], tiny.products),
+      overBudgetCzk: 0, warnings: [] } as ReturnType<typeof generatePlan>;
+    const q = replaceSlot(base, cur, 0);
+    expect(q.slots[0]!.recipeId).toBe("fresh");
+    expect(q.warnings).not.toContain("repeats_allowed");
+  });
+
+  it("drops a stale missing_price when the new shopping has none, and dedupes", () => {
+    const free = prod("herbs", [], []);
+    const cat = withProducts(catalog, [free]);
+    const recipes = [recipe([["herbs", 10]], { id: "herb_tea" }), recipe([["rice", 100]], { id: "rice_only" })];
+    const tiny = { ...cat, recipes };
+    const profile = { ...baseProfile(), cooksPerWeek: 1, favoriteRecipeIds: ["herb_tea"] };
+    const p = generatePlan(input({ catalog: tiny, profile }));
+    expect(p.slots[0]!.recipeId).toBe("herb_tea");
+    expect(p.warnings).toContain("missing_price");
+    const q = replaceSlot(input({ catalog: tiny, profile }), p, 0);
+    expect(q.slots[0]!.recipeId).toBe("rice_only");
+    expect(q.warnings).not.toContain("missing_price");
   });
 });
