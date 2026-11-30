@@ -51,6 +51,17 @@ describe("catalog coverage", () => {
 
 describe("planner simulations on the real catalog", () => {
   const c = loadContent(CONTENT_DIR);
+  const mealTypes = new Map(c.recipes.map((r) => [r.id, r.mealTypes]));
+  const expectMains = (result: ReturnType<typeof plan>) => {
+    for (const s of result.slots) {
+      const t = mealTypes.get(s.recipeId)!;
+      expect(t.includes("lunch") || t.includes("dinner"), `${s.recipeId} (${t.join("/")})`).toBe(true);
+    }
+  };
+
+  it("loadContent carries mealTypes into the planner catalog", () => {
+    expect(c.catalog.recipes.every((r) => r.mealTypes && r.mealTypes.length > 0)).toBe(true);
+  });
 
   it("fills a kid-mode week for a family avoiding gluten and milk", () => {
     const result = plan(c, {
@@ -58,15 +69,19 @@ describe("planner simulations on the real catalog", () => {
       cooksPerWeek: 7, weeklyBudgetCzk: 2500,
     });
     expect(result.warnings).not.toContain("not_enough_recipes");
+    expectMains(result);
   });
 
   it("feeds a family of four for a week on 1500 CZK", () => {
     const budget = plan(c, { adults: 2, children: ["3-7", "8-12"], cooksPerWeek: 7, weeklyBudgetCzk: 1500 });
     expect(budget.slots).toHaveLength(7);
     expect(budget.overBudgetCzk).toBe(0);
+    expectMains(budget);
   });
 
   it.each(["high_protein", "low_carb", "low_fat"] satisfies MacroPreference[])("fills 7 slots for %s", (pref) => {
-    expect(plan(c, { macroPreference: pref, cooksPerWeek: 7 }).slots).toHaveLength(7);
+    const result = plan(c, { macroPreference: pref, cooksPerWeek: 7 });
+    expect(result.slots).toHaveLength(7);
+    expectMains(result);
   });
 });

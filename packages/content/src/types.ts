@@ -1,11 +1,11 @@
 import type {
-  AllergyGroup, BaseUnit, Catalog, LocalizedText, Macros, PackOption, Recipe,
+  AllergyGroup, BaseUnit, Catalog, LocalizedText, Macros, MealType, PackOption, Recipe,
 } from "@meal-planner/core";
 
 export type Department = "produce" | "dairy" | "meat" | "fish" | "bakery" | "dry" | "canned" | "frozen"
   | "spices" | "sauces" | "sweets" | "drinks";
 export type Cuisine = "international" | "slavic" | "czech" | "ukrainian";
-export type MealType = "breakfast" | "lunch" | "dinner" | "snack" | "dessert";
+export type { MealType };
 
 /** As authored in JSON: macros are per 100 g (or 100 ml); pcs products also give pieceGrams. */
 export interface ProductRecord {

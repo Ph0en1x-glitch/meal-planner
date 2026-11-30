@@ -196,9 +196,15 @@ function buildShoppingList(ingredients, pantry, products) {
 // packages/core/src/eligibility.ts
 var RECENT_DAYS = 21;
 var MS_PER_DAY = 864e5;
+function fitsSlot(r, occasion) {
+  if (!r.mealTypes || r.mealTypes.length === 0) return true;
+  if (occasion === void 0) return r.mealTypes.includes("lunch") || r.mealTypes.includes("dinner");
+  if (occasion === "breakfast_in_bed") return r.mealTypes.includes("breakfast");
+  return true;
+}
 function eligibleRecipes(catalog, profile, opts) {
   const blocked = resolveBlocked(profile, catalog);
-  return catalog.recipes.filter((r) => isRecipeSafe(r, blocked) && (!profile.kidMode || r.kidFriendly) && (!opts.occasion || r.occasions.includes(opts.occasion)));
+  return catalog.recipes.filter((r) => isRecipeSafe(r, blocked) && (!profile.kidMode || r.kidFriendly) && (!opts.occasion || r.occasions.includes(opts.occasion)) && fitsSlot(r, opts.occasion));
 }
 function parseIsoDay(value) {
   const ms = /^\d{4}-\d{2}-\d{2}$/.test(value) ? Date.parse(`${value}T00:00:00Z`) : NaN;
@@ -495,7 +501,7 @@ async function loadCatalog(tx) {
     tx`
       select group_id, product_id from allergy_group_products order by product_id`,
     tx`
-      select id, name, minutes, servings, kid_friendly, occasions from recipes order by id`,
+      select id, name, minutes, servings, kid_friendly, occasions, meal_types from recipes order by id`,
     tx`
       select recipe_id, product_id, quantity from recipe_ingredients order by product_id`
   ]);
@@ -528,6 +534,7 @@ async function loadCatalog(tx) {
     servings: r.servings,
     kidFriendly: r.kid_friendly,
     occasions: r.occasions,
+    mealTypes: r.meal_types,
     ingredients: ingredients.get(r.id) ?? []
   }));
   return { products, recipes, allergyGroups };

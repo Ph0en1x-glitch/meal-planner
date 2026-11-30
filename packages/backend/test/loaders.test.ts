@@ -22,6 +22,8 @@ describe("loadCatalog", () => {
     // Planning never needs steps; the app reads them from `recipes` directly.
     expect(a.steps).toEqual([]);
     expect(c.recipes.find((r) => r.id === "t_recipe_e")!.occasions).toEqual(["romantic_dinner"]);
+    expect(a.mealTypes).toEqual(["breakfast", "snack"]);
+    expect(c.recipes.find((r) => r.id === "t_recipe_b")!.mealTypes).toEqual(["lunch", "dinner"]);
   });
 });
 

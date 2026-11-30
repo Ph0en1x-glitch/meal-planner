@@ -1,4 +1,4 @@
-import type { Catalog, LocalizedText, Occasion, Product, Recipe, RecipeIngredient } from "@meal-planner/core";
+import type { Catalog, LocalizedText, MealType, Occasion, Product, Recipe, RecipeIngredient } from "@meal-planner/core";
 import type { TransactionSql } from "postgres";
 
 export type Tx = TransactionSql;
@@ -30,8 +30,9 @@ export async function loadCatalog(tx: Tx): Promise<Catalog> {
     tx<{ id: string; name: LocalizedText }[]>`select id, name from allergy_groups order by id`,
     tx<{ group_id: string; product_id: string }[]>`
       select group_id, product_id from allergy_group_products order by product_id`,
-    tx<{ id: string; name: LocalizedText; minutes: number; servings: number; kid_friendly: boolean; occasions: Occasion[] }[]>`
-      select id, name, minutes, servings, kid_friendly, occasions from recipes order by id`,
+    tx<{ id: string; name: LocalizedText; minutes: number; servings: number; kid_friendly: boolean; occasions: Occasion[];
+      meal_types: MealType[] }[]>`
+      select id, name, minutes, servings, kid_friendly, occasions, meal_types from recipes order by id`,
     tx<{ recipe_id: string; product_id: string; quantity: string }[]>`
       select recipe_id, product_id, quantity from recipe_ingredients order by product_id`,
   ]);
@@ -56,7 +57,7 @@ export async function loadCatalog(tx: Tx): Promise<Catalog> {
 
   const recipes: Recipe[] = recipeRows.map((r) => ({
     id: r.id, name: r.name, steps: [], minutes: r.minutes, servings: r.servings,
-    kidFriendly: r.kid_friendly, occasions: r.occasions, ingredients: ingredients.get(r.id) ?? [],
+    kidFriendly: r.kid_friendly, occasions: r.occasions, mealTypes: r.meal_types, ingredients: ingredients.get(r.id) ?? [],
   }));
 
   return { products, recipes, allergyGroups };
