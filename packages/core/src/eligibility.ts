@@ -17,12 +17,18 @@ export function eligibleRecipes(
     && (!opts.occasion || r.occasions.includes(opts.occasion)));
 }
 
-/** Calendar days between two ISO dates, both read as UTC days. */
-function daysBetween(from: string, to: string): number {
-  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / MS_PER_DAY);
+/** Strict YYYY-MM-DD real calendar date, as UTC midnight ms; throws otherwise. */
+function parseIsoDay(value: string): number {
+  const ms = /^\d{4}-\d{2}-\d{2}$/.test(value) ? Date.parse(`${value}T00:00:00Z`) : NaN;
+  if (Number.isNaN(ms) || new Date(ms).toISOString().slice(0, 10) !== value) {
+    throw new Error(`Invalid ISO date (expected YYYY-MM-DD): ${JSON.stringify(value)}`);
+  }
+  return ms;
 }
 
-/** Cooked within the last 21 days; entries dated after `today` count as recent. */
+/** Cooked within the last 21 days; entries dated after `today` count as recent. Throws on malformed dates. */
 export function isRecent(recipeId: RecipeId, history: HistoryEntry[], today: string): boolean {
-  return history.some((h) => h.recipeId === recipeId && daysBetween(h.cookedOn, today) < RECENT_DAYS);
+  const todayMs = parseIsoDay(today);
+  return history.some((h) =>
+    h.recipeId === recipeId && Math.round((todayMs - parseIsoDay(h.cookedOn)) / MS_PER_DAY) < RECENT_DAYS);
 }

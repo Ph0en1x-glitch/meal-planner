@@ -16,6 +16,7 @@ export function scoreRecipe(recipe: Recipe, ctx: {
     if (favorites.has(id)) score += 1;
     if (disliked.has(id)) score -= 2;
   }
+  // Pantry share counts ingredient lines (not distinct products).
   if (recipe.ingredients.length > 0) {
     const covered = recipe.ingredients.filter((i) => inPantry.has(i.productId)).length;
     score += 1.5 * (covered / recipe.ingredients.length);

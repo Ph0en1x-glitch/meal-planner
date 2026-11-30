@@ -55,4 +55,12 @@ describe("isRecent", () => {
     expect(isRecent("r1", h("2025-12-20"), "2026-01-09")).toBe(true);
   });
   it("empty history is not recent", () => expect(isRecent("r1", [], "2026-11-30")).toBe(false));
+  it.each(["", "2026-02-30", "2026-11-30T10:00:00Z", "2026-1-5", "garbage"])(
+    "throws on malformed cookedOn %j", (bad) => {
+      expect(() => isRecent("r1", h(bad), "2026-11-30")).toThrow(JSON.stringify(bad));
+    });
+  it.each(["", "2026-02-30", "2026-11-30T10:00:00Z"])("throws on malformed today %j", (bad) => {
+    expect(() => isRecent("r1", h("2026-11-10"), bad)).toThrow(/Invalid ISO date/);
+    expect(() => isRecent("r1", [], bad)).toThrow(/Invalid ISO date/);
+  });
 });
