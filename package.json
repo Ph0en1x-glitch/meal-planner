@@ -1,5 +1,14 @@
 {
   "name": "meal-planner",
   "private": true,
-  "workspaces": ["packages/*"]
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "bundle": "node scripts/bundle.mjs",
+    "db:migrate": "NODE_USE_ENV_PROXY=1 node --no-warnings=UNDICI-EHPA scripts/apply-migrations.mjs",
+    "fn:deploy": "NODE_USE_ENV_PROXY=1 node --no-warnings=UNDICI-EHPA scripts/deploy-function.mjs",
+    "auth:configure": "NODE_USE_ENV_PROXY=1 node --no-warnings=UNDICI-EHPA scripts/configure-auth.mjs",
+    "smoke": "NODE_USE_ENV_PROXY=1 node --no-warnings=UNDICI-EHPA scripts/smoke.mjs"
+  }
 }
