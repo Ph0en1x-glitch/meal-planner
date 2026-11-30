@@ -170,38 +170,74 @@ describe("households", () => {
   it("a join racing with the last member leaving never strands the joiner", async () => {
     const owner = await createUser(sql), joiner = await createUser(sql);
     const { create_invite: code } = first(await asUser(sql, owner, (tx) => tx`select create_invite()`));
-    let release!: () => void;
-    const gate = new Promise<void>((r) => (release = r));
-    let held!: () => void;
-    const holding = new Promise<void>((r) => (held = r));
-    // A: the last member leaves and keeps the transaction open (household lock held).
-    const a = sql.begin(async (tx) => {
-      await tx`select set_config('request.jwt.claims', ${JSON.stringify({ sub: owner, role: "authenticated" })}, true)`;
-      await tx.unsafe("set local role authenticated");
-      await tx`select leave_household()`;
-      held();
-      await gate;
-    });
-    await holding;
-    // C: joins through the invite while A holds the lock.
-    const c = asUser(sql, joiner, (tx) => tx`select accept_invite(${code})`).then(
-      () => "joined",
-      (e: Error) => e.message,
-    );
-    for (let i = 0; i < 100; i++) {
-      const [w] = await sql`select count(*)::int as n from pg_stat_activity
-        where wait_event_type = 'Lock' and query like '%accept_invite%' and pid <> pg_backend_pid()`;
-      if (w!.n > 0) break;
-      await new Promise((r) => setTimeout(r, 20));
+    const held = await holdLeave(owner);
+    let outcome: string;
+    try {
+      // C joins through the invite while A holds the household lock.
+      const c = asUser(sql, joiner, (tx) => tx`select accept_invite(${code})`).then(
+        () => "joined",
+        (e: Error) => e.message,
+      );
+      await waitBlocked("accept_invite");
+      held.release();
+      await held.done;
+      outcome = await c;
+    } finally {
+      held.release();
     }
-    release();
-    await a;
-    const outcome = await c;
     expect(["joined", "invite_not_found"]).toContain(outcome);
     expect(await sql`select 1 from household_members where user_id = ${joiner}`).toHaveLength(1);
     expect(await sql`select 1 from household_members where user_id = ${owner}`).toHaveLength(1);
-    expect(
-      await sql`select 1 from households h where not exists (select 1 from household_members m where m.household_id = h.id)`,
-    ).toEqual([]);
+    expect(await emptyHouseholds()).toEqual([]);
+  });
+
+  it("a user deletion racing with a leave never leaves an empty household", async () => {
+    const owner = await createUser(sql), joiner = await createUser(sql);
+    const { create_invite: code } = first(await asUser(sql, owner, (tx) => tx`select create_invite()`));
+    const famH = first(await asUser(sql, joiner, (tx) => tx`select accept_invite(${code}) as h`)).h;
+    const held = await holdLeave(owner);
+    try {
+      const d = sql`delete from auth.users where id = ${joiner}`.then(() => "deleted");
+      await waitBlocked("delete from auth.users");
+      held.release();
+      await held.done;
+      await d;
+    } finally {
+      held.release();
+    }
+    expect(await sql`select 1 from households where id = ${famH}`).toEqual([]);
+    expect(await emptyHouseholds()).toEqual([]);
   });
 });
+
+/** Runs leave_household as `user` in a transaction that stays open until `release()`. */
+async function holdLeave(user: string) {
+  let release!: () => void;
+  const gate = new Promise<void>((r) => (release = r));
+  let signal!: () => void;
+  let fail!: (e: unknown) => void;
+  const ready = new Promise<void>((res, rej) => ((signal = res), (fail = rej)));
+  const done = sql.begin(async (tx) => {
+    await tx`select set_config('request.jwt.claims', ${JSON.stringify({ sub: user, role: "authenticated" })}, true)`;
+    await tx.unsafe("set local role authenticated");
+    await tx`select leave_household()`;
+    signal();
+    await gate;
+  });
+  done.catch(fail);
+  await ready;
+  return { release, done };
+}
+
+async function waitBlocked(fragment: string) {
+  for (let i = 0; i < 150; i++) {
+    const [w] = await sql`select count(*)::int as n from pg_stat_activity
+      where wait_event_type = 'Lock' and query like ${"%" + fragment + "%"} and pid <> pg_backend_pid()`;
+    if (w!.n > 0) return;
+    await new Promise((r) => setTimeout(r, 20));
+  }
+  throw new Error(`statement "${fragment}" never blocked on a lock`);
+}
+
+const emptyHouseholds = () =>
+  sql`select 1 from households h where not exists (select 1 from household_members m where m.household_id = h.id)`;

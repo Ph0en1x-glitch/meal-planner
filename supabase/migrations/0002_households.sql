@@ -97,9 +97,11 @@ create function public.drop_empty_household() returns trigger
 language plpgsql security definer set search_path = ''
 as $$
 begin
-  delete from public.households h
-    where h.id = old.household_id
-      and not exists (select 1 from public.household_members m where m.household_id = h.id);
+  -- Lock first, then check in a separate statement so it sees a fresh snapshot.
+  perform 1 from public.households where id = old.household_id for update;
+  if found and not exists (select 1 from public.household_members where household_id = old.household_id) then
+    delete from public.households where id = old.household_id;
+  end if;
   return null;
 end $$;
 
