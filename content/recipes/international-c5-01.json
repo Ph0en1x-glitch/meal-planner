@@ -1927,7 +1927,7 @@
         "quantity": 15
       }
     ],
-    "kidFriendly": false,
+    "kidFriendly": true,
     "occasions": [],
     "mealTypes": [
       "lunch",
@@ -2127,7 +2127,7 @@
         "quantity": 250
       }
     ],
-    "kidFriendly": false,
+    "kidFriendly": true,
     "occasions": [
       "guests"
     ],
@@ -2288,7 +2288,7 @@
         "quantity": 10
       }
     ],
-    "kidFriendly": false,
+    "kidFriendly": true,
     "occasions": [
       "guests",
       "picnic",
@@ -2976,7 +2976,7 @@
         "quantity": 30
       }
     ],
-    "kidFriendly": false,
+    "kidFriendly": true,
     "occasions": [
       "picnic"
     ],
@@ -3295,7 +3295,7 @@
         "quantity": 6
       }
     ],
-    "kidFriendly": false,
+    "kidFriendly": true,
     "occasions": [
       "movie_night",
       "picnic"
@@ -3459,7 +3459,7 @@
         "quantity": 4
       }
     ],
-    "kidFriendly": false,
+    "kidFriendly": true,
     "occasions": [
       "picnic",
       "guests"
@@ -3727,7 +3727,7 @@
         "quantity": 200
       }
     ],
-    "kidFriendly": false,
+    "kidFriendly": true,
     "occasions": [
       "picnic",
       "guests"

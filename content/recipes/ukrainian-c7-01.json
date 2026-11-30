@@ -212,7 +212,8 @@
     "kidFriendly": false,
     "occasions": [],
     "mealTypes": [
-      "lunch"
+      "lunch",
+      "dinner"
     ],
     "cuisine": "ukrainian"
   },
@@ -412,7 +413,8 @@
     "kidFriendly": false,
     "occasions": [],
     "mealTypes": [
-      "lunch"
+      "lunch",
+      "dinner"
     ],
     "cuisine": "ukrainian"
   },
@@ -2099,7 +2101,8 @@
     "kidFriendly": false,
     "occasions": [],
     "mealTypes": [
-      "lunch"
+      "lunch",
+      "dinner"
     ],
     "cuisine": "ukrainian"
   },
@@ -3510,7 +3513,8 @@
     "kidFriendly": true,
     "occasions": [],
     "mealTypes": [
-      "lunch"
+      "lunch",
+      "dinner"
     ],
     "cuisine": "ukrainian"
   },

@@ -92,7 +92,8 @@
     "kidFriendly": false,
     "occasions": [],
     "mealTypes": [
-      "lunch"
+      "lunch",
+      "dinner"
     ],
     "cuisine": "czech"
   },
@@ -195,7 +196,8 @@
       "guests"
     ],
     "mealTypes": [
-      "lunch"
+      "lunch",
+      "dinner"
     ],
     "cuisine": "czech"
   },
@@ -471,7 +473,8 @@
       "holiday"
     ],
     "mealTypes": [
-      "lunch"
+      "lunch",
+      "dinner"
     ],
     "cuisine": "czech"
   },
@@ -555,7 +558,8 @@
     "kidFriendly": false,
     "occasions": [],
     "mealTypes": [
-      "lunch"
+      "lunch",
+      "dinner"
     ],
     "cuisine": "czech"
   },
@@ -640,7 +644,8 @@
     "kidFriendly": false,
     "occasions": [],
     "mealTypes": [
-      "lunch"
+      "lunch",
+      "dinner"
     ],
     "cuisine": "czech"
   },
@@ -817,7 +822,8 @@
     "kidFriendly": false,
     "occasions": [],
     "mealTypes": [
-      "lunch"
+      "lunch",
+      "dinner"
     ],
     "cuisine": "czech"
   },
@@ -897,7 +903,8 @@
     "kidFriendly": true,
     "occasions": [],
     "mealTypes": [
-      "lunch"
+      "lunch",
+      "dinner"
     ],
     "cuisine": "czech"
   },
@@ -985,7 +992,8 @@
     "kidFriendly": false,
     "occasions": [],
     "mealTypes": [
-      "lunch"
+      "lunch",
+      "dinner"
     ],
     "cuisine": "czech"
   },
@@ -2269,7 +2277,7 @@
         "quantity": 1
       }
     ],
-    "kidFriendly": false,
+    "kidFriendly": true,
     "occasions": [
       "movie_night"
     ],
