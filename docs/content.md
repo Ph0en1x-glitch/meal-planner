@@ -1,0 +1,106 @@
+# Content catalog
+
+The real catalog (products, allergen groups, recipes) lives as JSON in the repo under `content/`. It is
+validated by tests, measured by a coverage report and imported into the live Supabase project by an
+idempotent script. Backend contract: [backend.md](backend.md).
+
+## Layout
+
+```
+content/
+  allergy-groups.json   the 14 EU allergen groups: [{ id, name, productIds }]
+  products/*.json       products by department (plus extra-*.json top-ups); each file is an array
+  recipes/*.json        recipes by cuisine and authoring batch; each file is an array
+```
+
+Files in a directory are read in name order and concatenated, so splitting or renaming files changes
+nothing. `packages/content` (`src/load.ts`) exports `loadContent(dir)` and `validateContent(content)`;
+types are in `src/types.ts`.
+
+- **Product:** `id`, `name` `{ru, cs, en}`, `unit` (`g`, `ml` or `pcs`), `department` (fixed enum),
+  `per100` macros per 100 g or 100 ml, `pieceGrams` for `pcs` products, `packs` `[{size, priceCzk}]`
+  (integer size in the base unit), optional `components` (product ids, so blocking propagates). The
+  loader converts `pcs` macros to core's "per 100 base units" (= per 100 pieces).
+- **Recipe:** `id` (`r_…`), `name` and every step in ru/cs/en, `minutes`, `servings`, `kidFriendly`,
+  `occasions`, `mealTypes` (non-empty subset of breakfast, lunch, dinner, snack, dessert), `cuisine`
+  (international, slavic, czech, ukrainian), `ingredients` `[{productId, quantity}]` in base units.
+- **Allergy group:** `id` (one of the 14 EU ids), `name`, `productIds`.
+
+## Validate, coverage, import
+
+```sh
+npm test -w packages/content     # validation of content/, coverage targets, planner simulations, import SQL
+npm run typecheck -w packages/content
+npm run content:coverage         # prints shares by cuisine, meal type, occasion, allergen-free counts
+npm run catalog:import           # imports content/ into the live project (Management API)
+```
+
+`validateContent` runs core's `validateCatalog` (locales, numbers, packs, macro/kcal agreement, unknown
+ids, component cycles) plus the authored-content rules (id patterns, no `dev_` ids, departments,
+cuisine, meal types, ranges, `pieceGrams`). The content test suite runs in two passes: plain tests with
+no database, then `test/sql.test.ts` (`vitest.db.config.ts`), which applies the import SQL to the
+backend's throwaway PostgreSQL 16 with all migrations.
+
+### `npm run catalog:import [-- --purge-dev-plans]`
+
+`scripts/import-catalog.mjs` loads `content/`, **refuses to run if `validateContent` reports any
+error**, then applies the chunks from `buildImportSql` (`packages/content/src/sql.ts`) in order through
+the Management API. Each chunk is one transaction (`begin; … commit;`) of at most 300 KB:
+
+1. products: upsert, replace their `estimate` packs;
+2. product components (after all products exist);
+3. allergy groups: upsert, replace members;
+4. recipes (at most 100 per chunk, fewer when the chunk would exceed the size budget): upsert all
+   columns including `meal_types` and `cuisine`, replace ingredients;
+5. cleanup: delete `dev_` rows and catalog rows absent from the content, **except rows still
+   referenced by user data** (`plan_slots`, `shopping_list_items`, `pantry_items`), by a kept recipe,
+   or as a component of a kept product; drop allergy groups absent from the content; drop orphan
+   `estimate` packs.
+
+Values never enter SQL text directly: each batch travels as JSON inside a dollar-quoted literal whose
+tag is checked not to occur in the data, and is read back with `jsonb_to_recordset`. Updates only touch
+rows whose values differ, so a re-run reports 0 changed rows.
+
+The script prints each chunk's counts (rows upserted/deleted, and the **skipped** stale ids that are
+still referenced), the total rows changed, the final catalog counts and any remaining `dev_` ids. A
+failed chunk rolls back on its own; earlier chunks stay applied and a re-run finishes the job.
+
+`--purge-dev-plans` first deletes plans that use a `dev_` recipe or list a `dev_` product, and pantry
+rows on `dev_` products, so the `dev_` rows can go too. It is the only escape hatch and touches `dev_`
+rows only. It deletes user data: use it only while the project has no real users. Catalog rows that real
+plans reference are never deleted; rename or retire them in content instead and let old plans keep them.
+
+The first live import ran on 2026-11-30 (373 products, 14 allergen groups, 480 recipes). It removed all
+20 `dev_` products and 10 `dev_` recipes; no purge was needed.
+
+## Allergen rules (conservative)
+
+- **"May contain" counts.** Processed products whose Czech labels list an allergen as a possible trace
+  (sausages, bouillon, chocolate, biscuits, toast bread, dry pasta with "může obsahovat vejce", breads
+  with sesame traces, chips…) are listed directly in that allergen's group. Over-blocking is the safe
+  side; the cost is fewer processed-food recipes for allergic users.
+- Allergens are listed in the group's `productIds` directly; composite products also list their
+  `components` (e.g. a pizza made with salami), so blocking an allergen blocks every product that
+  contains a member.
+- `gluten_free_flour` is in `lupin` (it may contain lupin flour).
+- **Naturally gluten-free grains are not in `gluten`** (buckwheat/pohanka, millet, rice, rice cakes),
+  even though Czech packs often carry a "may contain gluten" trace warning. Listing them would leave too
+  few gluten-free recipes. **People with coeliac disease must check the labels of what they buy**; the
+  app must say so next to gluten filtering.
+- Recipe steps never mention foods that are not in the ingredient list, so allergen filtering by
+  ingredients is complete.
+
+## Prices
+
+Pack prices are **estimates** of typical 2026 prices at Albert, Lidl, Kaufland, Billa and Penny in
+Czechia (`product_packs.source = 'estimate'`). They are good enough for a weekly budget, not for exact
+receipts. Real prices may later be stored under another `source`; the importer only replaces `estimate`
+packs.
+
+## Open Food Facts
+
+Product data is cross-checked against Open Food Facts. Only numbers and OFF product codes are cached,
+never OFF text.
+
+**Attribution:** «Data from Open Food Facts (ODbL)». The app must show this attribution (noted for
+Plan 4).

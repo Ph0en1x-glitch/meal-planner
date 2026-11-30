@@ -20,6 +20,7 @@ logic lives in `packages/backend/src` (web-standard APIs only) and is bundled in
 ```sh
 npm test -w packages/core       # planner (pure TypeScript)
 npm test -w packages/backend    # migrations, RLS, loaders, handler, bundle, dev seed
+npm test -w packages/content    # content validation, coverage, import SQL (its DB part uses this harness)
 npm run typecheck -w packages/backend
 ```
 
@@ -35,7 +36,8 @@ replacement.
 | Command | What it does |
 | --- | --- |
 | `npm run bundle` | esbuild `packages/backend/src/index.ts` → `supabase/functions/plan/backend.js` (ESM, platform neutral, `postgres` external). Fails if the bundle imports `postgres` or a Node built-in. Commit the result. |
-| `npm run db:migrate [-- --seed]` | Applies pending migrations in name order, each in one request with its tracking row and sha256 checksum; `--seed` also runs `supabase/seed/dev_seed.sql`. Re-running applies nothing. Exits 1 if an applied file's checksum changed. |
+| `npm run db:migrate [-- --seed]` | Applies pending migrations in name order, each in one request with its tracking row and sha256 checksum. Re-running applies nothing. Exits 1 if an applied file's checksum changed. `--seed` also runs `supabase/seed/dev_seed.sql`: **dev only**, never on the live project (the next `catalog:import` deletes those rows again). |
+| `npm run catalog:import [-- --purge-dev-plans]` | Imports the real catalog from `content/` (see [content.md](content.md)). Refuses to run if the content has validation errors. Idempotent: a re-run changes 0 rows. |
 | `npm run auth:configure` | Enables email and anonymous sign-ins. |
 | `npm run fn:deploy` | Runs the bundle, then deploys `plan` with `verify_jwt: true`. Exits 1 unless the response has status `ACTIVE` **and** `verify_jwt === true`. |
 | `npm run smoke` | Fresh anonymous user → `generate` → `replace` slot 0; prints status codes, slot count, warnings and total; then deletes the throwaway user (`-- --keep-user` keeps it). Exits non-zero unless both calls return 200 and slot 0 changed or `not_enough_recipes` was returned. |
@@ -222,5 +224,7 @@ returned `PlanDto` (or refetch the plan) rather than patching local state.
 ## Dev seed
 
 `supabase/seed/dev_seed.sql` holds 20 products and 10 recipes with `dev_` ids, names in cs/en/ru and
-typical Czech supermarket pack prices. It is idempotent (`on conflict do nothing`). The real catalog
-(Plan 3) replaces it and deletes the `dev_` rows.
+typical Czech supermarket pack prices. It is idempotent (`on conflict do nothing`). It is for local
+development and the backend tests only. The live catalog comes from `npm run catalog:import`, which
+deletes every `dev_` row that no plan, shopping list or pantry references (see [content.md](content.md)).
+The live project has had no `dev_` rows since the first import (2026-11-30).
