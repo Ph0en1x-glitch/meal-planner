@@ -1,0 +1,7 @@
+# Supabase CLI configuration (the repo deploys through scripts/, but keep this in sync for CLI users).
+
+[functions.plan]
+# SECURITY-CRITICAL: the plan function trusts the JWT's `sub` claim without verifying the signature and
+# runs SQL as `postgres` with those claims. The gateway's JWT verification is the only auth check.
+# Never set this to false. scripts/deploy-function.mjs also refuses a deploy without verify_jwt = true.
+verify_jwt = true
