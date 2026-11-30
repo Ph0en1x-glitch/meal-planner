@@ -1,6 +1,9 @@
 import type { Macros, MacroPreference, Product, ProductId, Recipe } from "./types";
 
 export function macrosPerServing(recipe: Recipe, products: Map<ProductId, Product>): Macros {
+  if (!Number.isFinite(recipe.servings) || recipe.servings <= 0) {
+    throw new Error(`Invalid recipe servings for ${recipe.id}: ${recipe.servings}`);
+  }
   const total: Macros = { protein: 0, fat: 0, carbs: 0, kcal: 0 };
   for (const { productId, quantity } of recipe.ingredients) {
     const product = products.get(productId);

@@ -13,11 +13,16 @@ export function scaleIngredients(
   servings: number,
   products: Map<ProductId, Product>,
 ): RecipeIngredient[] {
+  if (!Number.isFinite(recipe.servings) || recipe.servings <= 0) {
+    throw new Error(`Invalid recipe servings for ${recipe.id}: ${recipe.servings}`);
+  }
+  if (!Number.isFinite(servings) || servings < 0) throw new Error(`Invalid servings: ${servings}`);
   return recipe.ingredients.map(({ productId, quantity }) => {
     const product = products.get(productId);
     if (!product) throw new Error(`Unknown product: ${productId}`);
     const scaled = (quantity * servings) / recipe.servings;
+    // epsilon absorbs float noise (e.g. 3.0000000001 pcs) so it does not round up to 4
     const q = product.unit === "pcs" ? Math.ceil(scaled - 1e-9) : Math.round(scaled * 10) / 10;
-    return { productId, quantity: q };
+    return { productId, quantity: q || 0 }; // `|| 0` normalizes -0
   });
 }

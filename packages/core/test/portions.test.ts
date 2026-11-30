@@ -21,4 +21,22 @@ describe("scaleIngredients", () => {
   it("rounds g to 1 decimal", () => {
     expect(scaleIngredients(recipe([["rice", 100]], { servings: 3 }), 1, products)[0]?.quantity).toBe(33.3);
   });
+  it("returns exact 0 (never -0) for 0 servings", () => {
+    const out = scaleIngredients(recipe([["egg", 3], ["rice", 100]], { servings: 2 }), 0, products);
+    expect(out).toEqual([{ productId: "egg", quantity: 0 }, { productId: "rice", quantity: 0 }]);
+    expect(Object.is(out[0]?.quantity, 0)).toBe(true);
+  });
+  it("throws on invalid recipe servings", () => {
+    for (const s of [0, -1, NaN, Infinity]) {
+      expect(() => scaleIngredients(recipe([["rice", 1]], { servings: s }), 2, products)).toThrow(/servings/);
+    }
+  });
+  it("throws on invalid servings argument", () => {
+    for (const s of [-1, NaN, Infinity]) {
+      expect(() => scaleIngredients(recipe([["rice", 1]]), s, products)).toThrow(/servings/);
+    }
+  });
+  it("throws on unknown product", () => {
+    expect(() => scaleIngredients(recipe([["ghost", 1]]), 2, products)).toThrow(/ghost/);
+  });
 });

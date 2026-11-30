@@ -6,6 +6,15 @@ describe("macrosPerServing", () => {
   it("sums ingredient macros per serving", () => {
     expect(macrosPerServing(recipe([["chicken", 400]], { servings: 2 }), catalog.products).protein).toBe(46);
   });
+  it("sums kcal across ingredients", () => {
+    // chicken 200g = 220, rice 100g = 350 -> 570 / 2 servings
+    expect(macrosPerServing(recipe([["chicken", 200], ["rice", 100]], { servings: 2 }), catalog.products).kcal).toBe(285);
+  });
+  it("throws on invalid recipe servings", () => {
+    for (const s of [0, -1, NaN]) {
+      expect(() => macrosPerServing(recipe([["chicken", 100]], { servings: s }), catalog.products)).toThrow(/servings/);
+    }
+  });
   it("throws naming a missing product", () => {
     expect(() => macrosPerServing(recipe([["ghost", 100]]), catalog.products)).toThrow(/ghost/);
   });
