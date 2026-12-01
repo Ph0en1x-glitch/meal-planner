@@ -60,7 +60,7 @@
     "verdict": "ok"
   },
   "r_cz_hovezi_vyvar": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_cz_hrachova_polevka": {
@@ -252,7 +252,7 @@
     "verdict": "ok"
   },
   "r_cz_vdolky": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_cz_vepove_rizoto": {
@@ -376,7 +376,7 @@
     "verdict": "ok"
   },
   "r_i1_cottage_pie": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_i1_cream_of_mushroom_soup": {
@@ -720,9 +720,8 @@
     "verdict": "ok"
   },
   "r_i2_bbq_chicken_drumsticks": {
-    "pass": 1,
-    "verdict": "reject",
-    "reason": "bad_cutout:touches_edge"
+    "pass": 2,
+    "verdict": "ok"
   },
   "r_i2_bbq_pork_ribs": {
     "pass": 1,
@@ -781,7 +780,7 @@
     "verdict": "ok"
   },
   "r_i2_chicken_burrito": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_i2_chicken_caesar_salad": {
@@ -889,7 +888,7 @@
     "verdict": "ok"
   },
   "r_i2_ham_cheese_quesadillas": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_i2_huevos_rancheros": {
@@ -917,7 +916,7 @@
     "verdict": "ok"
   },
   "r_i2_mapo_tofu": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_i2_mujaddara": {
@@ -965,7 +964,7 @@
     "verdict": "ok"
   },
   "r_i2_peanut_butter_cookies": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_i2_pigs_in_puff_pastry": {
@@ -1009,7 +1008,7 @@
     "verdict": "ok"
   },
   "r_i2_shakshuka": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_i2_sloppy_joes": {
@@ -1101,7 +1100,7 @@
     "verdict": "ok"
   },
   "r_s_belyashi": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_s_blini_buckwheat": {
@@ -1209,7 +1208,7 @@
     "verdict": "ok"
   },
   "r_s_kasha_druzhba": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_s_kholodets": {
@@ -1261,7 +1260,7 @@
     "verdict": "ok"
   },
   "r_s_kulich": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_s_kurinaya_lapsha": {
@@ -1285,7 +1284,7 @@
     "verdict": "ok"
   },
   "r_s_lenivye_vareniki": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_s_machanka": {
@@ -1305,11 +1304,11 @@
     "verdict": "ok"
   },
   "r_s_medovik": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_s_molochny_sup": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_s_morkov_po_koreyski": {
@@ -1345,7 +1344,7 @@
     "verdict": "ok"
   },
   "r_s_omlet_detsad": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_s_ovoshchnoe_ragu": {
@@ -1397,7 +1396,7 @@
     "verdict": "ok"
   },
   "r_s_pirozhnoe_kartoshka": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_s_placki_po_wegiersku": {
@@ -1457,7 +1456,7 @@
     "verdict": "ok"
   },
   "r_s_salat_vitaminny": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_s_seledka_s_kartoshkoy": {
@@ -1565,9 +1564,8 @@
     "verdict": "ok"
   },
   "r_s_vareniki_chernika": {
-    "pass": 1,
-    "verdict": "reject",
-    "reason": "bad_cutout:touches_edge"
+    "pass": 2,
+    "verdict": "ok"
   },
   "r_s_vareniki_tvorog": {
     "pass": 1,
@@ -1586,7 +1584,7 @@
     "verdict": "ok"
   },
   "r_s_yozhiki": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_s_zalivnaya_ryba": {
@@ -1766,7 +1764,7 @@
     "verdict": "ok"
   },
   "r_ua_deruny_miaso": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_ua_holubtsi_hrechka": {
@@ -1898,7 +1896,7 @@
     "verdict": "ok"
   },
   "r_ua_varenyky_kapusta": {
-    "pass": 1,
+    "pass": 2,
     "verdict": "ok"
   },
   "r_ua_varenyky_kartoplia": {

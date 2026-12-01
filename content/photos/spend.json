@@ -3227,6 +3227,138 @@
       "model": "fal-ai/flux-2-pro",
       "usd": 0.035,
       "note": "r_ua_banosh"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_cz_hovezi_vyvar"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_cz_vdolky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_i1_cottage_pie"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_i2_bbq_chicken_drumsticks"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_i2_chicken_burrito"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_i2_ham_cheese_quesadillas"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_i2_mapo_tofu"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_i2_peanut_butter_cookies"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_i2_shakshuka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_belyashi"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_kasha_druzhba"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_kulich"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_lenivye_vareniki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_medovik"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_molochny_sup"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_omlet_detsad"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_pirozhnoe_kartoshka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_salat_vitaminny"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_vareniki_chernika"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_yozhiki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_ua_deruny_miaso"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_ua_varenyky_kapusta"
     }
   ]
 }
