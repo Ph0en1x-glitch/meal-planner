@@ -77,6 +77,24 @@ describe("falGenerate", () => {
   });
 });
 
+describe("note and Retry-After", () => {
+  it("passes note to the ledger", async () => {
+    const { p, l } = ledger();
+    await falGenerate(M, {}, l, (async () => img()) as any, noSleep, "recipe-42");
+    expect(JSON.parse(readFileSync(p, "utf8")).entries[0].note).toBe("recipe-42");
+    await falRemoveBackground(Buffer.from("x"), l, (async () => ok({ image: { url: `data:image/png;base64,${b64}` } })) as any, noSleep, "recipe-42");
+    expect(JSON.parse(readFileSync(p, "utf8")).entries[1].note).toBe("recipe-42");
+  });
+  it("honors Retry-After seconds", async () => {
+    const sleep = vi.fn(async () => {});
+    const f = vi.fn()
+      .mockResolvedValueOnce(new Response("slow", { status: 429, headers: { "retry-after": "7" } }))
+      .mockResolvedValueOnce(img());
+    await falGenerate(M, {}, ledger().l, f as any, { sleep });
+    expect(sleep).toHaveBeenCalledWith(7000);
+  });
+});
+
 describe("falRemoveBackground", () => {
   it("posts a data URI to birefnet and handles the image.url shape", async () => {
     const { p, l } = ledger();

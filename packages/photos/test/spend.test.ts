@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -37,5 +37,17 @@ describe("SpendLedger", () => {
     const l2 = new SpendLedger(p);
     expect(l2.total()).toBeCloseTo(1.08, 6);
     expect(JSON.parse(readFileSync(p, "utf8")).entries).toHaveLength(2);
+  });
+  it("prototype-chain model names are unknown prices", () => {
+    const l = new SpendLedger(tmp());
+    for (const m of ["toString", "constructor", "__proto__"]) expect(() => l.reserve(m, "x")).toThrow(UnknownPrice);
+  });
+  it("missing ledger file fails closed", () => {
+    expect(() => new SpendLedger(join(mkdtempSync(join(tmpdir(), "spend-")), "nope.json"))).toThrow();
+  });
+  it("leaves no temp file behind", () => {
+    const p = tmp();
+    new SpendLedger(p).reserve("fal-ai/flux-2-pro", "x");
+    expect(existsSync(p + ".tmp")).toBe(false);
   });
 });

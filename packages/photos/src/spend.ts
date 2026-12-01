@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, renameSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { BUDGET_CAP_USD, PRICES } from "./prices.js";
 
@@ -14,9 +14,8 @@ export class UnknownPrice extends Error {
 export class SpendLedger {
   private entries: SpendEntry[];
   constructor(private path: string, private capUsd = BUDGET_CAP_USD) {
-    this.entries = existsSync(path)
-      ? (JSON.parse(readFileSync(path, "utf8")) as { entries: SpendEntry[] }).entries
-      : [];
+    // Fail closed: a missing/corrupt ledger must never silently restart the budget at $0.
+    this.entries = (JSON.parse(readFileSync(path, "utf8")) as { entries: SpendEntry[] }).entries;
   }
   total(): number {
     // integer micro-dollars avoid float drift
@@ -24,8 +23,8 @@ export class SpendLedger {
   }
   /** Appends and saves synchronously; call BEFORE the network request. */
   reserve(model: string, note: string): void {
-    const price = PRICES[model];
-    if (price === undefined) throw new UnknownPrice(model);
+    if (!Object.hasOwn(PRICES, model)) throw new UnknownPrice(model);
+    const price = PRICES[model]!;
     if (Math.round((this.total() + price) * 1e6) > Math.round(this.capUsd * 1e6)) {
       throw new BudgetExceeded(
         `Budget exceeded: spent $${this.total().toFixed(3)} + $${price} for ${model} > cap $${this.capUsd}`,
@@ -33,6 +32,8 @@ export class SpendLedger {
     }
     this.entries.push({ at: new Date().toISOString().slice(0, 10), model, usd: price, note });
     mkdirSync(dirname(this.path), { recursive: true });
-    writeFileSync(this.path, JSON.stringify({ entries: this.entries }, null, 2) + "\n");
+    const tmp = `${this.path}.tmp`;
+    writeFileSync(tmp, JSON.stringify({ entries: this.entries }, null, 2) + "\n");
+    renameSync(tmp, this.path);
   }
 }

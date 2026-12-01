@@ -28,7 +28,9 @@ async function post(model: string, body: unknown, fetchImpl: FetchLike, opts: Fa
       throw new FalBalanceError(`fal ${res.status}: ${text.slice(0, 200)}`);
     }
     if (res.status === 429 && attempt < MAX_RETRIES) {
-      await sleep(1000 * 2 ** attempt);
+      // ASSUMPTION: fal does not bill 429 responses, so retries reuse the single reservation.
+      const ra = Number(res.headers.get("retry-after"));
+      await sleep(Number.isFinite(ra) && ra > 0 ? ra * 1000 : 1000 * 2 ** attempt);
       continue;
     }
     throw new FalError(`fal ${res.status}: ${text.slice(0, 200)}`, res.status);
@@ -45,9 +47,9 @@ function decode(json: any): { bytes: Buffer; mime: string } {
 /** Reserves spend first (written before the request), then generates. */
 export async function falGenerate(
   model: string, input: Record<string, unknown>, ledger: SpendLedger,
-  fetchImpl: FetchLike = fetch, opts: FalOpts = {},
+  fetchImpl: FetchLike = fetch, opts: FalOpts = {}, note = "generate",
 ): Promise<{ bytes: Buffer; mime: string }> {
-  ledger.reserve(model, "generate");
+  ledger.reserve(model, note);
   const body = {
     ...(model === FLUX ? { image_size: { width: 960, height: 960 } } : {}),
     ...input,
@@ -57,10 +59,10 @@ export async function falGenerate(
 }
 
 export async function falRemoveBackground(
-  png: Buffer, ledger: SpendLedger, fetchImpl: FetchLike = fetch, opts: FalOpts = {},
+  png: Buffer, ledger: SpendLedger, fetchImpl: FetchLike = fetch, opts: FalOpts = {}, note = "remove-background",
 ): Promise<Buffer> {
   const model = "fal-ai/birefnet/v2";
-  ledger.reserve(model, "remove-background");
+  ledger.reserve(model, note);
   const body = { image_url: `data:image/png;base64,${png.toString("base64")}`, sync_mode: true };
   return decode(await post(model, body, fetchImpl, opts)).bytes;
 }

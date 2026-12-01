@@ -1,4 +1,4 @@
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
@@ -17,8 +17,9 @@ describe("RunState", () => {
     const s2 = new RunState(d);
     const todo = s2.pending(1, ["a", "b"]);
     expect(todo).toEqual(["b"]);
-    for (const id of todo) if (id === "a") fetchSpy();
-    expect(fetchSpy).not.toHaveBeenCalled();
+    for (const id of todo) fetchSpy(id);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(fetchSpy).toHaveBeenCalledWith("b");
     expect(s2.entry("a")).toEqual({ status: "ok", ...rec });
   });
   it("markReject moves the id to the next pass, persisted", () => {
@@ -33,5 +34,15 @@ describe("RunState", () => {
     s2.record("a", { ...rec, pass: 2 });
     expect(s2.pending(2, ["a"])).toEqual([]);
     expect(s2.pending(3, ["a"])).toEqual([]);
+  });
+  it("manifest ok without run record (crash between writes) is not pending", () => {
+    const d = dir();
+    writeFileSync(join(d, "manifest.json"), JSON.stringify({ a: { status: "ok", ...rec } }));
+    expect(new RunState(d).pending(1, ["a", "b"])).toEqual(["b"]);
+  });
+  it("leaves no temp files", () => {
+    const d = dir();
+    new RunState(d).record("a", rec);
+    expect(readdirSync(d).sort()).toEqual(["manifest.json", "run-state.json"]);
   });
 });
