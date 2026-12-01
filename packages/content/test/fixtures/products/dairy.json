@@ -1,0 +1,10 @@
+[
+  {
+    "id": "milk", "name": { "ru": "Молоко", "cs": "Mléko", "en": "Milk" }, "unit": "ml", "department": "dairy",
+    "per100": { "protein": 3.4, "fat": 1.5, "carbs": 4.8, "kcal": 46 }, "packs": [{ "size": 1000, "priceCzk": 25 }]
+  },
+  {
+    "id": "egg", "name": { "ru": "Яйцо", "cs": "Vejce", "en": "Egg" }, "unit": "pcs", "department": "dairy",
+    "per100": { "protein": 13, "fat": 11, "carbs": 1, "kcal": 155 }, "pieceGrams": 60, "packs": [{ "size": 10, "priceCzk": 55 }]
+  }
+]

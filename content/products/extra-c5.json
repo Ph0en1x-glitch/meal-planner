@@ -1,0 +1,18 @@
+[
+  {
+    "id": "rice_paper",
+    "name": { "ru": "Рисовая бумага", "cs": "Rýžový papír", "en": "Rice paper wrappers" },
+    "unit": "g",
+    "department": "dry",
+    "per100": { "protein": 6, "fat": 0.5, "carbs": 80, "kcal": 345 },
+    "packs": [{ "size": 200, "priceCzk": 49 }]
+  },
+  {
+    "id": "garam_masala",
+    "name": { "ru": "Гарам масала", "cs": "Garam masala", "en": "Garam masala" },
+    "unit": "g",
+    "department": "spices",
+    "per100": { "protein": 12, "fat": 15, "carbs": 45, "kcal": 365 },
+    "packs": [{ "size": 30, "priceCzk": 35 }]
+  }
+]

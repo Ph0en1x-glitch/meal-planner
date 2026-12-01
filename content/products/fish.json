@@ -1,0 +1,10 @@
+[
+  {"id":"salmon_fillet","name":{"ru":"Филе лосося","cs":"Losos filet","en":"Salmon fillet"},"unit":"g","department":"fish","per100":{"protein":20,"fat":13,"carbs":0,"kcal":200},"packs":[{"size":250,"priceCzk":129}]},
+  {"id":"smoked_salmon","name":{"ru":"Лосось копчёный","cs":"Uzený losos","en":"Smoked salmon"},"unit":"g","department":"fish","per100":{"protein":22,"fat":10,"carbs":0,"kcal":180},"packs":[{"size":100,"priceCzk":69}],"components":["salmon_fillet"]},
+  {"id":"trout","name":{"ru":"Форель","cs":"Pstruh duhový","en":"Rainbow trout"},"unit":"g","department":"fish","per100":{"protein":20,"fat":4,"carbs":0,"kcal":120},"packs":[{"size":300,"priceCzk":89}]},
+  {"id":"carp","name":{"ru":"Карп","cs":"Kapr porce","en":"Carp"},"unit":"g","department":"fish","per100":{"protein":18,"fat":5,"carbs":0,"kcal":125},"packs":[{"size":500,"priceCzk":119}]},
+  {"id":"smoked_mackerel","name":{"ru":"Скумбрия копчёная","cs":"Uzená makrela","en":"Smoked mackerel"},"unit":"g","department":"fish","per100":{"protein":20,"fat":22,"carbs":0,"kcal":285},"packs":[{"size":250,"priceCzk":59}]},
+  {"id":"rollmops","name":{"ru":"Рольмопсы (маринованная сельдь)","cs":"Zavináče","en":"Rollmops (pickled herring)"},"unit":"g","department":"fish","per100":{"protein":13,"fat":12,"carbs":6,"kcal":180},"packs":[{"size":300,"priceCzk":49}]},
+  {"id":"matjes","name":{"ru":"Сельдь филе","cs":"Sleďové filety matjes","en":"Matjes herring fillets"},"unit":"g","department":"fish","per100":{"protein":16,"fat":20,"carbs":1,"kcal":245},"packs":[{"size":200,"priceCzk":59}]},
+  {"id":"crab_sticks","name":{"ru":"Крабовые палочки","cs":"Krabí tyčinky","en":"Crab sticks (surimi)"},"unit":"g","department":"fish","per100":{"protein":7,"fat":1,"carbs":14,"kcal":95},"packs":[{"size":250,"priceCzk":39}],"components":["pollock_fillet","eggs","wheat_flour"]}
+]

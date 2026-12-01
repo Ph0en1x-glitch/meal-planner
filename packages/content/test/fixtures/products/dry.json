@@ -1,0 +1,6 @@
+[
+  {
+    "id": "rice", "name": { "ru": "Рис", "cs": "Rýže", "en": "Rice" }, "unit": "g", "department": "dry",
+    "per100": { "protein": 7, "fat": 1, "carbs": 78, "kcal": 350 }, "packs": [{ "size": 1000, "priceCzk": 45 }]
+  }
+]

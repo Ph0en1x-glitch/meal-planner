@@ -18,9 +18,12 @@ export interface AllergyGroup { id: string; name: LocalizedText; productIds: Pro
 export interface RecipeIngredient { productId: ProductId; quantity: number }
 export type Occasion = "birthday" | "guests" | "holiday" | "kids_party" | "romantic_dinner"
   | "movie_night" | "picnic" | "breakfast_in_bed";
+export type MealType = "breakfast" | "lunch" | "dinner" | "snack" | "dessert";
 export interface Recipe {
   id: RecipeId; name: LocalizedText; steps: LocalizedText[]; minutes: number;
   servings: number; ingredients: RecipeIngredient[]; kidFriendly: boolean; occasions: Occasion[];
+  /** Absent or empty means unknown: eligible in every slot (old fixtures and data). */
+  mealTypes?: MealType[];
 }
 export type AgeGroup = "under3" | "3-7" | "8-12" | "13+";
 export type MacroPreference = "balanced" | "high_protein" | "low_fat" | "low_carb";

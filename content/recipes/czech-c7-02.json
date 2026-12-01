@@ -1,0 +1,3063 @@
+[
+  {
+    "id": "r_cz_pecena_kachna",
+    "name": {
+      "ru": "Запечённая утка с капустой и кнедликами",
+      "cs": "Pečená kachna se zelím a knedlíkem",
+      "en": "Roast duck with red cabbage and dumplings"
+    },
+    "steps": [
+      {
+        "ru": "Утку промойте, обсушите и натрите снаружи и внутри солью и тмином. Внутрь положите четвертинки яблока и лука.",
+        "cs": "Kachnu omyjte, osušte a zevnitř i zvenku potřete solí a kmínem. Dovnitř vložte čtvrtky jablka a cibule.",
+        "en": "Rinse and dry the duck, rub it inside and out with salt and caraway and stuff it with quartered apple and onion."
+      },
+      {
+        "ru": "Положите утку грудкой вниз в противень, подлейте 300 мл воды и запекайте под крышкой при 160 °C 1,5 часа.",
+        "cs": "Kachnu položte prsy dolů do pekáče, podlijte 300 ml vody a pečte přikrytou při 160 °C 1,5 hodiny.",
+        "en": "Place the duck breast-side down in a roasting tin, add 300 ml of water and roast covered at 160 °C for 1.5 hours."
+      },
+      {
+        "ru": "Переверните, полейте жиром и допекайте без крышки при 200 °C 50 минут до хрустящей кожи.",
+        "cs": "Obraťte, přelijte výpekem a dopékejte odkrytou při 200 °C 50 minut, až kůže zkřupne.",
+        "en": "Turn it over, baste with the fat and roast uncovered at 200 °C for 50 minutes until the skin is crisp."
+      },
+      {
+        "ru": "Красную капусту нашинкуйте и тушите на смальце с оставшимся яблоком, сахаром, уксусом и тмином 45 минут.",
+        "cs": "Červené zelí nakrouhejte a duste na sádle se zbylým jablkem, cukrem, octem a kmínem 45 minut.",
+        "en": "Shred the red cabbage and braise in lard with the remaining apple, sugar, vinegar and caraway for 45 minutes."
+      },
+      {
+        "ru": "Приготовьте картофельные кнедлики из смеси по инструкции на упаковке и варите 20 минут.",
+        "cs": "Ze směsi připravte bramborové knedlíky podle návodu na obalu a vařte 20 minut.",
+        "en": "Make the potato dumplings from the mix as directed on the pack and simmer for 20 minutes."
+      },
+      {
+        "ru": "Разделите утку на четвертинки и подавайте с капустой, кнедликами и соком из противня.",
+        "cs": "Kachnu rozporcujte na čtvrtky a podávejte se zelím, knedlíky a výpekem.",
+        "en": "Cut the duck into quarters and serve with the cabbage, dumplings and pan juices."
+      }
+    ],
+    "minutes": 210,
+    "servings": 6,
+    "ingredients": [
+      {
+        "productId": "whole_duck",
+        "quantity": 2000
+      },
+      {
+        "productId": "caraway",
+        "quantity": 6
+      },
+      {
+        "productId": "apple",
+        "quantity": 300
+      },
+      {
+        "productId": "onion",
+        "quantity": 150
+      },
+      {
+        "productId": "red_cabbage",
+        "quantity": 1000
+      },
+      {
+        "productId": "sugar",
+        "quantity": 30
+      },
+      {
+        "productId": "vinegar",
+        "quantity": 25
+      },
+      {
+        "productId": "lard",
+        "quantity": 20
+      },
+      {
+        "productId": "potato_dumpling_mix",
+        "quantity": 500
+      },
+      {
+        "productId": "salt",
+        "quantity": 16
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "holiday",
+      "guests"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_smazeny_kapr",
+    "name": {
+      "ru": "Жареный карп с картофельным салатом",
+      "cs": "Smažený kapr s bramborovým salátem",
+      "en": "Fried carp with potato salad"
+    },
+    "steps": [
+      {
+        "ru": "Отварите картофель в мундире 25 минут, морковь и сельдерей — 12 минут, остудите и нарежьте кубиками.",
+        "cs": "Brambory uvařte ve slupce 25 minut, mrkev a celer 12 minut, nechte vychladnout a nakrájejte na kostičky.",
+        "en": "Boil the potatoes in their skins for 25 minutes and the carrot and celeriac for 12; cool and dice."
+      },
+      {
+        "ru": "Два яйца варите 10 минут, остудите в холодной воде и очистите.",
+        "cs": "Dvě vejce vařte 10 minut, zchlaďte ve studené vodě a oloupejte.",
+        "en": "Boil 2 of the eggs for 10 minutes, cool them in cold water and peel."
+      },
+      {
+        "ru": "Смешайте овощи с луком, огурцами, 2 рублеными яйцами, майонезом и горчицей. Оставьте в холоде на ночь или хотя бы на 2 часа.",
+        "cs": "Zeleninu smíchejte s cibulí, okurkami, 2 nasekanými vejci, majonézou a hořčicí. Nechte v chladu přes noc nebo alespoň 2 hodiny.",
+        "en": "Mix the vegetables with the onion, pickles, 2 chopped eggs, mayonnaise and mustard. Chill overnight or at least 2 hours."
+      },
+      {
+        "ru": "Порции карпа посолите, сбрызните лимоном и оставьте на 20 минут.",
+        "cs": "Porce kapra osolte, pokapejte citronem a nechte 20 minut odležet.",
+        "en": "Salt the carp portions, sprinkle with lemon and leave for 20 minutes."
+      },
+      {
+        "ru": "Обваляйте в муке, взбитых яйцах и сухарях и жарьте в масле при 170 °C по 4–5 минут с каждой стороны.",
+        "cs": "Obalte v mouce, rozšlehaných vejcích a strouhance a smažte na oleji při 170 °C 4–5 minut z každé strany.",
+        "en": "Coat in flour, beaten eggs and breadcrumbs and fry in oil at 170 °C for 4–5 minutes per side."
+      },
+      {
+        "ru": "Подавайте карпа с картофельным салатом и дольками лимона.",
+        "cs": "Kapra podávejte s bramborovým salátem a citronem.",
+        "en": "Serve the carp with the potato salad and lemon wedges."
+      }
+    ],
+    "minutes": 80,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "carp",
+        "quantity": 800
+      },
+      {
+        "productId": "eggs",
+        "quantity": 4
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 60
+      },
+      {
+        "productId": "breadcrumbs",
+        "quantity": 150
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 150
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 800
+      },
+      {
+        "productId": "carrot",
+        "quantity": 120
+      },
+      {
+        "productId": "celeriac",
+        "quantity": 60
+      },
+      {
+        "productId": "onion",
+        "quantity": 80
+      },
+      {
+        "productId": "pickles",
+        "quantity": 150
+      },
+      {
+        "productId": "mayonnaise",
+        "quantity": 150
+      },
+      {
+        "productId": "mustard",
+        "quantity": 15
+      },
+      {
+        "productId": "lemon",
+        "quantity": 60
+      },
+      {
+        "productId": "salt",
+        "quantity": 12
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "holiday"
+    ],
+    "mealTypes": [
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_karbanatky",
+    "name": {
+      "ru": "Чешские котлеты (карбанатки) с картофельным пюре",
+      "cs": "Karbanátky s bramborovou kaší",
+      "en": "Czech pork patties with mashed potatoes"
+    },
+    "steps": [
+      {
+        "ru": "Рогалики замочите в 100 мл молока и отожмите. Смешайте с фаршем, яйцом, мелко нарезанным луком, чесноком, майораном, солью и перцем.",
+        "cs": "Rohlíky namočte do 100 ml mléka a vymačkejte. Smíchejte s masem, vejcem, najemno nakrájenou cibulí, česnekem, majoránkou, solí a pepřem.",
+        "en": "Soak the rolls in 100 ml of milk and squeeze. Mix with the mince, egg, finely chopped onion, garlic, marjoram, salt and pepper."
+      },
+      {
+        "ru": "Сформуйте 8 плоских котлет и обваляйте в сухарях.",
+        "cs": "Vytvarujte 8 placatých karbanátků a obalte je ve strouhance.",
+        "en": "Shape 8 flat patties and coat them in breadcrumbs."
+      },
+      {
+        "ru": "Жарьте на масле на среднем огне по 5 минут с каждой стороны.",
+        "cs": "Smažte na oleji na středním ohni 5 minut z každé strany.",
+        "en": "Fry in oil over medium heat for 5 minutes per side."
+      },
+      {
+        "ru": "Картофель отварите 20 минут, разомните с маслом и оставшимся горячим молоком.",
+        "cs": "Brambory uvařte 20 minut a rozšťouchejte s máslem a zbylým horkým mlékem.",
+        "en": "Boil the potatoes for 20 minutes and mash with the butter and the rest of the milk, heated."
+      }
+    ],
+    "minutes": 45,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "minced_pork",
+        "quantity": 600
+      },
+      {
+        "productId": "rohlik",
+        "quantity": 2
+      },
+      {
+        "productId": "milk",
+        "quantity": 300
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "onion",
+        "quantity": 80
+      },
+      {
+        "productId": "garlic",
+        "quantity": 5
+      },
+      {
+        "productId": "marjoram",
+        "quantity": 1
+      },
+      {
+        "productId": "breadcrumbs",
+        "quantity": 80
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 60
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 1000
+      },
+      {
+        "productId": "butter",
+        "quantity": 40
+      },
+      {
+        "productId": "salt",
+        "quantity": 10
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "picnic"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_znojemska_pecene",
+    "name": {
+      "ru": "Говядина по-зноемски с огурцами",
+      "cs": "Znojemská pečeně",
+      "en": "Znojmo beef with pickled cucumbers"
+    },
+    "steps": [
+      {
+        "ru": "Говядину нарежьте ломтиками, слегка отбейте, посолите и поперчите.",
+        "cs": "Hovězí nakrájejte na plátky, lehce naklepejte, osolte a opepřete.",
+        "en": "Slice the beef, pound lightly and season with salt and pepper."
+      },
+      {
+        "ru": "Обжарьте мясо на смальце с двух сторон, выньте, обжарьте лук до золотистого цвета.",
+        "cs": "Maso zprudka opečte na sádle z obou stran, vyjměte a na výpeku osmahněte cibuli dozlatova.",
+        "en": "Sear the beef in lard on both sides, remove, then fry the onion in the fat until golden."
+      },
+      {
+        "ru": "Верните мясо, добавьте томатную пасту, лавровый лист, 500 мл воды и немного огуречного рассола. Тушите 80 минут.",
+        "cs": "Vraťte maso, přidejte protlak, bobkový list, 500 ml vody a trochu nálevu z okurek a duste 80 minut.",
+        "en": "Return the meat, add the tomato paste, bay leaf, 500 ml of water and a splash of pickle brine and braise for 80 minutes."
+      },
+      {
+        "ru": "Загустите соус мукой, добавьте огурцы соломкой и проварите 5 минут. Подавайте с рисом.",
+        "cs": "Omáčku zahustěte moukou, přidejte okurky nakrájené na nudličky a povařte 5 minut. Podávejte s rýží.",
+        "en": "Thicken the sauce with flour, add the pickles cut into strips and simmer for 5 minutes. Serve with rice."
+      }
+    ],
+    "minutes": 120,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "beef_round",
+        "quantity": 700
+      },
+      {
+        "productId": "onion",
+        "quantity": 200
+      },
+      {
+        "productId": "pickles",
+        "quantity": 200
+      },
+      {
+        "productId": "lard",
+        "quantity": 30
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 30
+      },
+      {
+        "productId": "tomato_paste",
+        "quantity": 20
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 2
+      },
+      {
+        "productId": "bay_leaves",
+        "quantity": 1
+      },
+      {
+        "productId": "rice_long_grain",
+        "quantity": 280
+      },
+      {
+        "productId": "salt",
+        "quantity": 8
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_plnene_knedliky_uzene",
+    "name": {
+      "ru": "Картофельные кнедлики с копчёностями и капустой",
+      "cs": "Plněné bramborové knedlíky s uzeným a zelím",
+      "en": "Potato dumplings stuffed with smoked pork, with sauerkraut"
+    },
+    "steps": [
+      {
+        "ru": "Картофель отварите в мундире накануне, очистите и натрите. Смешайте с мукой, яйцом и солью в эластичное тесто.",
+        "cs": "Brambory uvařte ve slupce den předem, oloupejte a nastrouhejte. Smíchejte s moukou, vejcem a solí na vláčné těsto.",
+        "en": "Boil the potatoes in their skins the day before, peel and grate them, then mix with the flour, egg and salt into a smooth dough."
+      },
+      {
+        "ru": "Копчёное мясо нарежьте мелкими кубиками и смешайте с половиной обжаренного лука.",
+        "cs": "Uzené maso nakrájejte na drobné kostičky a smíchejte s polovinou osmažené cibule.",
+        "en": "Finely dice the smoked pork and mix with half of the fried onion."
+      },
+      {
+        "ru": "Разделите тесто на 12 частей, расплющите, положите начинку и сформируйте шарики.",
+        "cs": "Těsto rozdělte na 12 dílů, rozmáčkněte, naplňte masem a vytvarujte knedlíky.",
+        "en": "Divide the dough into 12 pieces, flatten each, fill with the meat and roll into balls."
+      },
+      {
+        "ru": "Варите в подсоленной воде 12–15 минут после всплытия.",
+        "cs": "Vařte v osolené vodě 12–15 minut od vyplavání.",
+        "en": "Simmer in salted water for 12–15 minutes after they float."
+      },
+      {
+        "ru": "Капусту тушите на смальце с оставшимся луком, тмином и сахаром 20 минут. Подавайте кнедлики с капустой и луком.",
+        "cs": "Zelí duste na sádle se zbylou cibulí, kmínem a cukrem 20 minut. Knedlíky podávejte se zelím a osmaženou cibulkou.",
+        "en": "Braise the sauerkraut in lard with the remaining onion, caraway and sugar for 20 minutes. Serve the dumplings with the sauerkraut and fried onion."
+      }
+    ],
+    "minutes": 70,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "potatoes",
+        "quantity": 800
+      },
+      {
+        "productId": "wheat_flour_coarse",
+        "quantity": 250
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "smoked_pork",
+        "quantity": 300
+      },
+      {
+        "productId": "onion",
+        "quantity": 150
+      },
+      {
+        "productId": "lard",
+        "quantity": 30
+      },
+      {
+        "productId": "sauerkraut",
+        "quantity": 500
+      },
+      {
+        "productId": "caraway",
+        "quantity": 2
+      },
+      {
+        "productId": "sugar",
+        "quantity": 15
+      },
+      {
+        "productId": "salt",
+        "quantity": 10
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_sunkofleky",
+    "name": {
+      "ru": "Запечённые флеки с ветчиной",
+      "cs": "Šunkofleky",
+      "en": "Šunkofleky (baked ham and pasta squares)"
+    },
+    "steps": [
+      {
+        "ru": "Флеки отварите в подсоленной воде 8 минут и откиньте.",
+        "cs": "Fleky uvařte v osolené vodě 8 minut a sceďte.",
+        "en": "Cook the pasta squares in salted water for 8 minutes and drain."
+      },
+      {
+        "ru": "Смешайте с нарезанной кубиками ветчиной и выложите в смазанную маслом форму.",
+        "cs": "Smíchejte se šunkou nakrájenou na kostičky a dejte do máslem vymazaného pekáčku.",
+        "en": "Mix with the diced ham and spread in a buttered baking dish."
+      },
+      {
+        "ru": "Взбейте яйца с молоком, сметаной, мускатным орехом, солью и перцем и залейте флеки.",
+        "cs": "Vejce rozšlehejte s mlékem, zakysanou smetanou, muškátovým oříškem, solí a pepřem a zalijte fleky.",
+        "en": "Whisk the eggs with the milk, sour cream, nutmeg, salt and pepper and pour over the pasta."
+      },
+      {
+        "ru": "Посыпьте тёртым эдамом и запекайте при 180 °C 25 минут до золотистой корочки. Подавайте с огурцами.",
+        "cs": "Posypte strouhaným eidamem a pečte při 180 °C 25 minut dozlatova. Podávejte s okurkou.",
+        "en": "Sprinkle with grated Edam and bake at 180 °C for 25 minutes until golden. Serve with pickles."
+      }
+    ],
+    "minutes": 50,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "fleky",
+        "quantity": 400
+      },
+      {
+        "productId": "ham",
+        "quantity": 300
+      },
+      {
+        "productId": "eggs",
+        "quantity": 4
+      },
+      {
+        "productId": "milk",
+        "quantity": 250
+      },
+      {
+        "productId": "sour_cream",
+        "quantity": 150
+      },
+      {
+        "productId": "butter",
+        "quantity": 30
+      },
+      {
+        "productId": "edam",
+        "quantity": 80
+      },
+      {
+        "productId": "nutmeg",
+        "quantity": 0.5
+      },
+      {
+        "productId": "pickles",
+        "quantity": 120
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_francouzske_brambory",
+    "name": {
+      "ru": "Картофельная запеканка по-чешски («французский картофель»)",
+      "cs": "Francouzské brambory",
+      "en": "Czech potato bake with sausage and egg"
+    },
+    "steps": [
+      {
+        "ru": "Картофель отварите в мундире до полуготовности 15 минут, очистите и нарежьте кружками.",
+        "cs": "Brambory uvařte ve slupce napůl doměkka, asi 15 minut, oloupejte a nakrájejte na kolečka.",
+        "en": "Par-boil the potatoes in their skins for 15 minutes, then peel and slice."
+      },
+      {
+        "ru": "Сосиски нарежьте кружками и обжарьте с луком на масле 4 минуты.",
+        "cs": "Párky nakrájejte na kolečka a opečte s cibulí na másle 4 minuty.",
+        "en": "Slice the frankfurters and fry with the onion in butter for 4 minutes."
+      },
+      {
+        "ru": "Выкладывайте слоями картофель и сосиски в смазанную форму, первым и последним слоем — картофель.",
+        "cs": "Do vymazaného pekáčku vrstvěte brambory a párky, první a poslední vrstva jsou brambory.",
+        "en": "Layer the potatoes and sausage in a greased dish, starting and finishing with potatoes."
+      },
+      {
+        "ru": "Залейте яйцами, взбитыми с молоком, сметаной, солью и перцем, посыпьте сыром.",
+        "cs": "Zalijte vejci rozšlehanými s mlékem, zakysanou smetanou, solí a pepřem a posypte sýrem.",
+        "en": "Pour over the eggs whisked with the milk, sour cream, salt and pepper and top with cheese."
+      },
+      {
+        "ru": "Запекайте при 190 °C 30 минут.",
+        "cs": "Pečte při 190 °C 30 minut.",
+        "en": "Bake at 190 °C for 30 minutes."
+      }
+    ],
+    "minutes": 60,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "potatoes",
+        "quantity": 1000
+      },
+      {
+        "productId": "frankfurters",
+        "quantity": 300
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "eggs",
+        "quantity": 4
+      },
+      {
+        "productId": "milk",
+        "quantity": 250
+      },
+      {
+        "productId": "sour_cream",
+        "quantity": 150
+      },
+      {
+        "productId": "butter",
+        "quantity": 30
+      },
+      {
+        "productId": "edam",
+        "quantity": 80
+      },
+      {
+        "productId": "salt",
+        "quantity": 8
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_smazeny_kvetak",
+    "name": {
+      "ru": "Жареная цветная капуста с картофелем",
+      "cs": "Smažený květák s bramborem",
+      "en": "Fried cauliflower with potatoes"
+    },
+    "steps": [
+      {
+        "ru": "Цветную капусту разберите на соцветия и отварите в подсоленной воде 5 минут, обсушите.",
+        "cs": "Květák rozeberte na růžičky a povařte v osolené vodě 5 minut, nechte okapat.",
+        "en": "Break the cauliflower into florets, boil in salted water for 5 minutes and drain well."
+      },
+      {
+        "ru": "Картофель отварите 20 минут, смешайте с маслом и петрушкой.",
+        "cs": "Brambory uvařte 20 minut a promíchejte s máslem a petrželkou.",
+        "en": "Boil the potatoes for 20 minutes and toss with butter and parsley."
+      },
+      {
+        "ru": "Обваляйте соцветия в муке, яйце и сухарях.",
+        "cs": "Růžičky obalte v mouce, vejci a strouhance.",
+        "en": "Coat the florets in flour, egg and breadcrumbs."
+      },
+      {
+        "ru": "Обжарьте в масле 3–4 минуты до золотистого цвета. Подавайте с картофелем и тартарским соусом.",
+        "cs": "Smažte na oleji 3–4 minuty dozlatova. Podávejte s bramborem a tatarkou.",
+        "en": "Fry in oil for 3–4 minutes until golden. Serve with the potatoes and tartar sauce."
+      }
+    ],
+    "minutes": 35,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "cauliflower",
+        "quantity": 900
+      },
+      {
+        "productId": "eggs",
+        "quantity": 3
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 60
+      },
+      {
+        "productId": "breadcrumbs",
+        "quantity": 150
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 150
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 800
+      },
+      {
+        "productId": "butter",
+        "quantity": 20
+      },
+      {
+        "productId": "parsley",
+        "quantity": 10
+      },
+      {
+        "productId": "tartar_sauce",
+        "quantity": 100
+      },
+      {
+        "productId": "salt",
+        "quantity": 10
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "movie_night"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_kureci_jatra_na_cibulce",
+    "name": {
+      "ru": "Куриная печень с луком и рисом",
+      "cs": "Kuřecí játra na cibulce s rýží",
+      "en": "Chicken livers with onions and rice"
+    },
+    "steps": [
+      {
+        "ru": "Рис отварите в 560 мл подсоленной воды под крышкой 15 минут.",
+        "cs": "Rýži uvařte v 560 ml osolené vody pod pokličkou 15 minut.",
+        "en": "Cook the rice in 560 ml of salted water, covered, for 15 minutes."
+      },
+      {
+        "ru": "Лук нарежьте полукольцами и обжарьте на масле до мягкости и золотистого цвета, 8 минут.",
+        "cs": "Cibuli nakrájejte na půlkolečka a osmahněte na oleji doměkka a dozlatova, asi 8 minut.",
+        "en": "Slice the onion into half-rings and fry in oil until soft and golden, about 8 minutes."
+      },
+      {
+        "ru": "Добавьте очищенную печень и жарьте на сильном огне 4–5 минут, чтобы внутри она осталась розоватой.",
+        "cs": "Přidejte očištěná játra a zprudka opékejte 4–5 minut, aby uvnitř zůstala lehce růžová.",
+        "en": "Add the trimmed livers and fry over high heat for 4–5 minutes so they stay slightly pink inside."
+      },
+      {
+        "ru": "Посолите только в конце, добавьте масло, майоран и перец. Подавайте с рисом.",
+        "cs": "Osolte až na konci, přidejte máslo, majoránku a pepř. Podávejte s rýží.",
+        "en": "Salt only at the end, add the butter, marjoram and pepper. Serve with the rice."
+      }
+    ],
+    "minutes": 25,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "chicken_liver",
+        "quantity": 500
+      },
+      {
+        "productId": "onion",
+        "quantity": 250
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 30
+      },
+      {
+        "productId": "butter",
+        "quantity": 20
+      },
+      {
+        "productId": "marjoram",
+        "quantity": 2
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      },
+      {
+        "productId": "rice_long_grain",
+        "quantity": 280
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_uzene_se_spenatem",
+    "name": {
+      "ru": "Копчёное мясо со шпинатом и картофелем",
+      "cs": "Uzené maso se špenátem a bramborem",
+      "en": "Smoked pork with creamed spinach and potatoes"
+    },
+    "steps": [
+      {
+        "ru": "Копчёное мясо варите в воде 50 минут до мягкости.",
+        "cs": "Uzené maso vařte ve vodě 50 minut doměkka.",
+        "en": "Simmer the smoked pork in water for 50 minutes until tender."
+      },
+      {
+        "ru": "Картофель отварите 20 минут.",
+        "cs": "Brambory uvařte 20 minut.",
+        "en": "Boil the potatoes for 20 minutes."
+      },
+      {
+        "ru": "На масле обжарьте лук, добавьте муку, затем шпинат и молоко. Тушите 10 минут, приправьте чесноком и солью.",
+        "cs": "Na másle osmahněte cibuli, zaprašte moukou, přidejte špenát a mléko a duste 10 minut. Dochuťte česnekem a solí.",
+        "en": "Fry the onion in butter, dust with flour, then add the spinach and milk and simmer for 10 minutes. Season with garlic and salt."
+      },
+      {
+        "ru": "Подавайте нарезанное мясо со шпинатом и картофелем.",
+        "cs": "Podávejte nakrájené maso se špenátem a bramborem.",
+        "en": "Serve the sliced pork with the spinach and potatoes."
+      }
+    ],
+    "minutes": 70,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "smoked_pork",
+        "quantity": 600
+      },
+      {
+        "productId": "frozen_spinach",
+        "quantity": 600
+      },
+      {
+        "productId": "garlic",
+        "quantity": 15
+      },
+      {
+        "productId": "milk",
+        "quantity": 150
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 20
+      },
+      {
+        "productId": "butter",
+        "quantity": 30
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 1000
+      },
+      {
+        "productId": "onion",
+        "quantity": 80
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_pecene_koleno",
+    "name": {
+      "ru": "Запечённая свиная рулька по-чешски",
+      "cs": "Pečené vepřové koleno",
+      "en": "Czech roast pork knuckle"
+    },
+    "steps": [
+      {
+        "ru": "Рульки варите в воде с солью, перцем горошком, лавровым листом и луком 90 минут.",
+        "cs": "Kolena vařte ve vodě se solí, celým pepřem, bobkovým listem a cibulí 90 minut.",
+        "en": "Simmer the knuckles in water with salt, peppercorns, bay leaves and onion for 90 minutes."
+      },
+      {
+        "ru": "Надрежьте кожу сеточкой, натрите чесноком, тмином и солью.",
+        "cs": "Kůži nařízněte do mřížky a potřete česnekem, kmínem a solí.",
+        "en": "Score the skin in a crisscross pattern and rub with garlic, caraway and salt."
+      },
+      {
+        "ru": "Выложите в противень, подлейте 300 мл отвара и запекайте при 200 °C 70 минут, поливая соком, пока кожа не станет хрустящей.",
+        "cs": "Dejte do pekáče, podlijte 300 ml vývaru a pečte při 200 °C 70 minut za častého přelévání, až kůže zkřupne.",
+        "en": "Place in a roasting tin with 300 ml of the cooking liquid and roast at 200 °C for 70 minutes, basting often, until the skin crackles."
+      },
+      {
+        "ru": "Подавайте с горчицей, хреном, маринованными огурцами и хлебом.",
+        "cs": "Podávejte s hořčicí, křenem, okurkami a chlebem.",
+        "en": "Serve with mustard, horseradish, pickles and bread."
+      }
+    ],
+    "minutes": 180,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "pork_knuckle",
+        "quantity": 2000
+      },
+      {
+        "productId": "garlic",
+        "quantity": 25
+      },
+      {
+        "productId": "caraway",
+        "quantity": 6
+      },
+      {
+        "productId": "black_pepper_whole",
+        "quantity": 3
+      },
+      {
+        "productId": "bay_leaves",
+        "quantity": 2
+      },
+      {
+        "productId": "onion",
+        "quantity": 200
+      },
+      {
+        "productId": "mustard",
+        "quantity": 80
+      },
+      {
+        "productId": "horseradish",
+        "quantity": 80
+      },
+      {
+        "productId": "pickles",
+        "quantity": 200
+      },
+      {
+        "productId": "bread_rye_wheat",
+        "quantity": 200
+      },
+      {
+        "productId": "salt",
+        "quantity": 20
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "guests"
+    ],
+    "mealTypes": [
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_pecena_zebra",
+    "name": {
+      "ru": "Запечённые свиные рёбрышки по-чешски",
+      "cs": "Pečená vepřová žebra",
+      "en": "Czech roast pork ribs"
+    },
+    "steps": [
+      {
+        "ru": "Смешайте чеснок, мёд, кетчуп, горчицу, паприку, тмин и соль, обмажьте рёбра и оставьте на 2 часа или на ночь.",
+        "cs": "Smíchejte česnek, med, kečup, hořčici, papriku, kmín a sůl, potřete žebra a nechte 2 hodiny nebo přes noc marinovat.",
+        "en": "Mix the garlic, honey, ketchup, mustard, paprika, caraway and salt, coat the ribs and marinate for 2 hours or overnight."
+      },
+      {
+        "ru": "Выложите на лук в противень, подлейте 200 мл воды, накройте фольгой и запекайте при 160 °C 90 минут.",
+        "cs": "Položte na cibuli do pekáče, podlijte 200 ml vody, přikryjte alobalem a pečte při 160 °C 90 minut.",
+        "en": "Lay them on the onion in a roasting tin, add 200 ml of water, cover with foil and bake at 160 °C for 90 minutes."
+      },
+      {
+        "ru": "Снимите фольгу и допекайте при 210 °C 25 минут, смазывая соком, до карамельной корочки.",
+        "cs": "Odkryjte a dopékejte při 210 °C 25 minut, potírejte výpekem, až se karamelizují.",
+        "en": "Uncover and roast at 210 °C for 25 minutes, brushing with the juices, until sticky and caramelised."
+      },
+      {
+        "ru": "Подавайте с хлебом и хреном.",
+        "cs": "Podávejte s chlebem a křenem.",
+        "en": "Serve with bread and horseradish."
+      }
+    ],
+    "minutes": 150,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "pork_ribs",
+        "quantity": 1600
+      },
+      {
+        "productId": "garlic",
+        "quantity": 20
+      },
+      {
+        "productId": "honey",
+        "quantity": 40
+      },
+      {
+        "productId": "ketchup",
+        "quantity": 80
+      },
+      {
+        "productId": "mustard",
+        "quantity": 30
+      },
+      {
+        "productId": "sweet_paprika",
+        "quantity": 10
+      },
+      {
+        "productId": "caraway",
+        "quantity": 3
+      },
+      {
+        "productId": "onion",
+        "quantity": 150
+      },
+      {
+        "productId": "bread_rye_wheat",
+        "quantity": 400
+      },
+      {
+        "productId": "horseradish",
+        "quantity": 60
+      },
+      {
+        "productId": "salt",
+        "quantity": 14
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "guests",
+      "movie_night"
+    ],
+    "mealTypes": [
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_bramborovy_gulas",
+    "name": {
+      "ru": "Картофельный гуляш с сосисками",
+      "cs": "Bramborový guláš s párkem",
+      "en": "Potato goulash with frankfurters"
+    },
+    "steps": [
+      {
+        "ru": "Лук обжарьте на масле до золотистого цвета, вмешайте паприку и томатную пасту.",
+        "cs": "Cibuli osmahněte na oleji dozlatova, vmíchejte papriku a protlak.",
+        "en": "Fry the onion in oil until golden and stir in the paprika and tomato paste."
+      },
+      {
+        "ru": "Добавьте картофель кубиками, тмин и 800 мл воды, варите 20 минут.",
+        "cs": "Přidejte brambory na kostky, kmín a 800 ml vody a vařte 20 minut.",
+        "en": "Add the diced potatoes, caraway and 800 ml of water and simmer for 20 minutes."
+      },
+      {
+        "ru": "Положите сосиски кружками, загустите мукой, разведённой водой, и проварите 5 минут.",
+        "cs": "Přidejte párky nakrájené na kolečka, zahustěte moukou rozmíchanou ve vodě a povařte 5 minut.",
+        "en": "Add the sliced frankfurters, thicken with flour mixed with water and simmer for 5 minutes."
+      },
+      {
+        "ru": "Приправьте чесноком и майораном, подавайте с хлебом.",
+        "cs": "Dochuťte česnekem a majoránkou a podávejte s chlebem.",
+        "en": "Season with garlic and marjoram and serve with bread."
+      }
+    ],
+    "minutes": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "potatoes",
+        "quantity": 1000
+      },
+      {
+        "productId": "frankfurters",
+        "quantity": 300
+      },
+      {
+        "productId": "onion",
+        "quantity": 200
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 30
+      },
+      {
+        "productId": "sweet_paprika",
+        "quantity": 12
+      },
+      {
+        "productId": "tomato_paste",
+        "quantity": 30
+      },
+      {
+        "productId": "caraway",
+        "quantity": 2
+      },
+      {
+        "productId": "marjoram",
+        "quantity": 3
+      },
+      {
+        "productId": "garlic",
+        "quantity": 10
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 20
+      },
+      {
+        "productId": "bread_rye_wheat",
+        "quantity": 200
+      },
+      {
+        "productId": "salt",
+        "quantity": 8
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_pstruh_na_masle",
+    "name": {
+      "ru": "Форель на сливочном масле с картофелем",
+      "cs": "Pstruh na másle s bramborem",
+      "en": "Trout in butter with potatoes"
+    },
+    "steps": [
+      {
+        "ru": "Молодой картофель отварите с тмином в подсоленной воде 18 минут.",
+        "cs": "Nové brambory uvařte v osolené vodě s kmínem 18 minut.",
+        "en": "Boil the new potatoes with caraway in salted water for 18 minutes."
+      },
+      {
+        "ru": "Форель промойте, обсушите, посолите и поперчите внутри и снаружи, внутрь положите ломтик лимона и петрушку.",
+        "cs": "Pstruhy omyjte, osušte, osolte a opepřete zevnitř i zvenku a do břicha vložte plátek citronu a petrželku.",
+        "en": "Rinse and dry the trout, season inside and out and tuck a slice of lemon and some parsley into the cavity."
+      },
+      {
+        "ru": "Жарьте на сливочном масле по 5–6 минут с каждой стороны, поливая растопленным маслом.",
+        "cs": "Opékejte na másle 5–6 minut z každé strany a přelévejte rozpuštěným máslem.",
+        "en": "Fry in butter for 5–6 minutes per side, basting with the melted butter."
+      },
+      {
+        "ru": "Подавайте с картофелем, полив маслом со сковороды и лимонным соком.",
+        "cs": "Podávejte s bramborem, přelité máslem z pánve a pokapané citronem.",
+        "en": "Serve with the potatoes, drizzled with the pan butter and lemon juice."
+      }
+    ],
+    "minutes": 30,
+    "servings": 2,
+    "ingredients": [
+      {
+        "productId": "trout",
+        "quantity": 600
+      },
+      {
+        "productId": "butter",
+        "quantity": 50
+      },
+      {
+        "productId": "lemon",
+        "quantity": 40
+      },
+      {
+        "productId": "parsley",
+        "quantity": 10
+      },
+      {
+        "productId": "new_potatoes",
+        "quantity": 500
+      },
+      {
+        "productId": "caraway",
+        "quantity": 1
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "romantic_dinner"
+    ],
+    "mealTypes": [
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_leco_s_vejci",
+    "name": {
+      "ru": "Лечо с яйцами",
+      "cs": "Lečo s vejci",
+      "en": "Lečo with eggs"
+    },
+    "steps": [
+      {
+        "ru": "Бекон нарежьте кубиками и вытопите на масле, добавьте лук полукольцами и обжарьте 4 минуты.",
+        "cs": "Slaninu nakrájejte na kostičky a rozpusťte na oleji, přidejte cibuli na půlkolečka a osmahněte 4 minuty.",
+        "en": "Dice the bacon and render it in the oil, add the onion in half-rings and fry for 4 minutes."
+      },
+      {
+        "ru": "Добавьте перец полосками и тушите 8 минут, затем помидоры кубиками и паприку — ещё 5 минут.",
+        "cs": "Přidejte papriky na nudličky a duste 8 minut, pak rajčata na kostky a papriku a duste dalších 5 minut.",
+        "en": "Add the peppers cut into strips and cook for 8 minutes, then the diced tomatoes and paprika for another 5."
+      },
+      {
+        "ru": "Влейте взбитые с солью и перцем яйца и аккуратно помешивайте 2 минуты, пока они не схватятся.",
+        "cs": "Vlijte vejce rozšlehaná se solí a pepřem a zlehka míchejte 2 minuty, až se srazí.",
+        "en": "Pour in the eggs beaten with salt and pepper and stir gently for 2 minutes until just set."
+      },
+      {
+        "ru": "Подавайте сразу, пока лечо горячее.",
+        "cs": "Podávejte ihned, dokud je lečo horké.",
+        "en": "Serve straight away, while hot."
+      }
+    ],
+    "minutes": 25,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "bell_pepper",
+        "quantity": 600
+      },
+      {
+        "productId": "tomato",
+        "quantity": 400
+      },
+      {
+        "productId": "onion",
+        "quantity": 150
+      },
+      {
+        "productId": "bacon",
+        "quantity": 80
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 20
+      },
+      {
+        "productId": "sweet_paprika",
+        "quantity": 5
+      },
+      {
+        "productId": "eggs",
+        "quantity": 6
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [],
+    "mealTypes": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_kapustove_karbanatky",
+    "name": {
+      "ru": "Котлеты из савойской капусты",
+      "cs": "Kapustové karbanátky",
+      "en": "Savoy cabbage patties"
+    },
+    "steps": [
+      {
+        "ru": "Капусту мелко нашинкуйте и отварите в подсоленной воде 6 минут, откиньте и отожмите.",
+        "cs": "Kapustu najemno nakrouhejte, povařte v osolené vodě 6 minut, sceďte a vymačkejte.",
+        "en": "Finely shred the cabbage, blanch in salted water for 6 minutes, drain and squeeze dry."
+      },
+      {
+        "ru": "Сырой картофель натрите и смешайте с капустой, луком, яйцами, хлопьями, мукой, чесноком, майораном, солью и перцем. Дайте постоять 10 минут.",
+        "cs": "Syrové brambory nastrouhejte a smíchejte s kapustou, cibulí, vejci, vločkami, moukou, česnekem, majoránkou, solí a pepřem. Nechte 10 minut odpočinout.",
+        "en": "Grate the raw potatoes and mix with the cabbage, onion, eggs, oats, flour, garlic, marjoram, salt and pepper. Let it stand for 10 minutes."
+      },
+      {
+        "ru": "Сформуйте котлеты и обваляйте в сухарях.",
+        "cs": "Tvarujte karbanátky a obalte je ve strouhance.",
+        "en": "Shape into patties and coat in breadcrumbs."
+      },
+      {
+        "ru": "Жарьте на масле по 4 минуты с каждой стороны до золотистой корочки.",
+        "cs": "Smažte na oleji 4 minuty z každé strany dozlatova.",
+        "en": "Fry in oil for 4 minutes per side until golden."
+      }
+    ],
+    "minutes": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "savoy_cabbage",
+        "quantity": 600
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 300
+      },
+      {
+        "productId": "onion",
+        "quantity": 80
+      },
+      {
+        "productId": "eggs",
+        "quantity": 2
+      },
+      {
+        "productId": "rolled_oats",
+        "quantity": 80
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 40
+      },
+      {
+        "productId": "garlic",
+        "quantity": 10
+      },
+      {
+        "productId": "marjoram",
+        "quantity": 2
+      },
+      {
+        "productId": "breadcrumbs",
+        "quantity": 60
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 60
+      },
+      {
+        "productId": "salt",
+        "quantity": 8
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_peceny_hermelin",
+    "name": {
+      "ru": "Запечённый эрмелин с брусникой",
+      "cs": "Pečený hermelín s brusinkami",
+      "en": "Baked Hermelín with cranberries"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 200 °C. Эрмелин надрежьте сверху крест-накрест.",
+        "cs": "Troubu předehřejte na 200 °C. Hermelín shora nařízněte do kříže.",
+        "en": "Heat the oven to 200 °C. Score the top of the Hermelín in a cross."
+      },
+      {
+        "ru": "Вложите в надрезы ломтики чеснока, посыпьте тимьяном и хлопьями чили, сбрызните маслом.",
+        "cs": "Do zářezů zastrčte plátky česneku, posypte tymiánem a chilli a pokapejte olejem.",
+        "en": "Push slices of garlic into the cuts, sprinkle with thyme and chili flakes and drizzle with oil."
+      },
+      {
+        "ru": "Запекайте в фольге или маленькой форме 12 минут, пока сыр не станет мягким внутри.",
+        "cs": "Pečte v alobalu nebo malé zapékací misce 12 minut, až sýr uvnitř změkne.",
+        "en": "Bake in foil or a small dish for 12 minutes until soft inside."
+      },
+      {
+        "ru": "Подавайте с брусничным соусом и поджаренным багетом.",
+        "cs": "Podávejte s brusinkami a opečenou bagetou.",
+        "en": "Serve with lingonberry sauce and toasted baguette."
+      }
+    ],
+    "minutes": 20,
+    "servings": 2,
+    "ingredients": [
+      {
+        "productId": "hermelin",
+        "quantity": 200
+      },
+      {
+        "productId": "garlic",
+        "quantity": 5
+      },
+      {
+        "productId": "chili_flakes",
+        "quantity": 0.5
+      },
+      {
+        "productId": "olive_oil",
+        "quantity": 10
+      },
+      {
+        "productId": "lingonberry_sauce",
+        "quantity": 60
+      },
+      {
+        "productId": "baguette",
+        "quantity": 250
+      },
+      {
+        "productId": "thyme",
+        "quantity": 0.5
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "romantic_dinner",
+      "movie_night",
+      "guests"
+    ],
+    "mealTypes": [
+      "snack",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_pecene_spekacky",
+    "name": {
+      "ru": "Печёные шпекачки с луком",
+      "cs": "Pečené špekáčky s cibulí",
+      "en": "Baked špekáčky sausages with onions"
+    },
+    "steps": [
+      {
+        "ru": "Надрежьте шпекачки с обоих концов крест-накрест и сделайте пару надрезов по бокам.",
+        "cs": "Špekáčky nařízněte na obou koncích do kříže a po stranách udělejte pár zářezů.",
+        "en": "Cut a cross into both ends of each sausage and make a few slits along the sides."
+      },
+      {
+        "ru": "Выложите в форму на лук полукольцами и запекайте при 200 °C 18 минут, пока концы не раскроются. На природе их можно жарить на костре.",
+        "cs": "Položte do pekáčku na cibuli nakrájenou na půlkolečka a pečte při 200 °C 18 minut, až se konce rozevřou. Venku je můžete opékat na ohni.",
+        "en": "Lay them on sliced onion in a dish and bake at 200 °C for 18 minutes until the ends open up. Outdoors, roast them over a campfire."
+      },
+      {
+        "ru": "Подавайте с горчицей, кетчупом, хлебом и огурцами.",
+        "cs": "Podávejte s hořčicí, kečupem, chlebem a okurkami.",
+        "en": "Serve with mustard, ketchup, bread and pickles."
+      }
+    ],
+    "minutes": 25,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "spekacky",
+        "quantity": 600
+      },
+      {
+        "productId": "onion",
+        "quantity": 250
+      },
+      {
+        "productId": "mustard",
+        "quantity": 60
+      },
+      {
+        "productId": "ketchup",
+        "quantity": 60
+      },
+      {
+        "productId": "bread_rye_wheat",
+        "quantity": 300
+      },
+      {
+        "productId": "pickles",
+        "quantity": 150
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "picnic",
+      "movie_night"
+    ],
+    "mealTypes": [
+      "dinner",
+      "snack"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_chlebicky",
+    "name": {
+      "ru": "Чешские праздничные бутерброды (хлебички)",
+      "cs": "Obložené chlebíčky",
+      "en": "Chlebíčky (Czech open sandwiches)"
+    },
+    "steps": [
+      {
+        "ru": "Отварите картофель и морковь, нарежьте кубиками и смешайте с огурцами и майонезом — получится быстрый картофельный салат.",
+        "cs": "Uvařte brambory a mrkev, nakrájejte na kostičky a smíchejte s okurkami a majonézou – vznikne rychlý bramborový salát.",
+        "en": "Boil the potatoes and carrot, dice them and mix with the pickles and mayonnaise for a quick potato salad."
+      },
+      {
+        "ru": "Яйца сварите вкрутую 10 минут и нарежьте кружками.",
+        "cs": "Vejce uvařte natvrdo 10 minut a nakrájejte na plátky.",
+        "en": "Hard-boil the eggs for 10 minutes and slice."
+      },
+      {
+        "ru": "Багет нарежьте наискосок ломтиками по 1,5 см и смажьте маслом.",
+        "cs": "Bagetu nakrájejte šikmo na plátky silné 1,5 cm a potřete máslem.",
+        "en": "Slice the baguette diagonally 1.5 cm thick and butter the slices."
+      },
+      {
+        "ru": "Выложите горкой салат, сверху сложенную ветчину, ломтик сыра, яйцо, помидор, огурец и петрушку.",
+        "cs": "Navrch dejte kopeček salátu, přeloženou šunku, plátek sýra, vejce, rajče, okurku a petrželku.",
+        "en": "Top with a mound of salad, folded ham, a slice of cheese, egg, tomato, cucumber and parsley."
+      },
+      {
+        "ru": "Охладите 20 минут перед подачей.",
+        "cs": "Před podáváním nechte 20 minut vychladit.",
+        "en": "Chill for 20 minutes before serving."
+      }
+    ],
+    "minutes": 30,
+    "servings": 6,
+    "ingredients": [
+      {
+        "productId": "baguette",
+        "quantity": 500
+      },
+      {
+        "productId": "butter",
+        "quantity": 60
+      },
+      {
+        "productId": "ham",
+        "quantity": 200
+      },
+      {
+        "productId": "edam",
+        "quantity": 150
+      },
+      {
+        "productId": "eggs",
+        "quantity": 4
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 300
+      },
+      {
+        "productId": "carrot",
+        "quantity": 60
+      },
+      {
+        "productId": "pickles",
+        "quantity": 100
+      },
+      {
+        "productId": "mayonnaise",
+        "quantity": 100
+      },
+      {
+        "productId": "tomato",
+        "quantity": 150
+      },
+      {
+        "productId": "cucumber",
+        "quantity": 200
+      },
+      {
+        "productId": "parsley",
+        "quantity": 10
+      },
+      {
+        "productId": "salt",
+        "quantity": 3
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "birthday",
+      "guests",
+      "holiday",
+      "picnic"
+    ],
+    "mealTypes": [
+      "snack"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_topinky",
+    "name": {
+      "ru": "Чешские гренки с чесноком (топинки)",
+      "cs": "Topinky s česnekem",
+      "en": "Topinky (fried garlic toast)"
+    },
+    "steps": [
+      {
+        "ru": "Хлеб нарежьте ломтиками толщиной 1 см.",
+        "cs": "Chléb nakrájejte na plátky silné 1 cm.",
+        "en": "Cut the bread into 1 cm slices."
+      },
+      {
+        "ru": "Обжарьте на смальце на среднем огне по 2 минуты с каждой стороны до хрустящей корочки.",
+        "cs": "Smažte na sádle na středním ohni 2 minuty z každé strany do křupava.",
+        "en": "Fry in lard over medium heat for 2 minutes per side until crisp."
+      },
+      {
+        "ru": "Горячие ломтики натрите разрезанными зубчиками чеснока и слегка посолите.",
+        "cs": "Horké topinky potřete rozpůlenými stroužky česneku a lehce osolte.",
+        "en": "Rub the hot toast with halved garlic cloves and sprinkle with a little salt."
+      }
+    ],
+    "minutes": 15,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "bread_rye_wheat",
+        "quantity": 400
+      },
+      {
+        "productId": "garlic",
+        "quantity": 20
+      },
+      {
+        "productId": "lard",
+        "quantity": 60
+      },
+      {
+        "productId": "salt",
+        "quantity": 3
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "movie_night"
+    ],
+    "mealTypes": [
+      "snack",
+      "breakfast"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_vajickova_pomazanka",
+    "name": {
+      "ru": "Чешская яичная намазка",
+      "cs": "Vajíčková pomazánka",
+      "en": "Czech egg spread"
+    },
+    "steps": [
+      {
+        "ru": "Яйца сварите вкрутую 10 минут, остудите в холодной воде и очистите.",
+        "cs": "Vejce uvařte natvrdo 10 minut, zchlaďte ve studené vodě a oloupejte.",
+        "en": "Hard-boil the eggs for 10 minutes, cool in cold water and peel."
+      },
+      {
+        "ru": "Мелко порубите или натрите яйца, смешайте с мягким маслом, майонезом, горчицей и очень мелко нарезанным луком.",
+        "cs": "Vejce najemno nasekejte nebo nastrouhejte a smíchejte s měkkým máslem, majonézou, hořčicí a nadrobno nakrájenou cibulí.",
+        "en": "Finely chop or grate the eggs and mix with the soft butter, mayonnaise, mustard and very finely chopped onion."
+      },
+      {
+        "ru": "Приправьте солью и перцем, вмешайте шнитт-лук и намажьте на рогалики.",
+        "cs": "Dochuťte solí a pepřem, vmíchejte pažitku a mažte na rohlíky.",
+        "en": "Season with salt and pepper, fold in the chives and spread on the rolls."
+      }
+    ],
+    "minutes": 20,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "eggs",
+        "quantity": 6
+      },
+      {
+        "productId": "butter",
+        "quantity": 50
+      },
+      {
+        "productId": "mayonnaise",
+        "quantity": 40
+      },
+      {
+        "productId": "mustard",
+        "quantity": 10
+      },
+      {
+        "productId": "chives",
+        "quantity": 10
+      },
+      {
+        "productId": "onion",
+        "quantity": 30
+      },
+      {
+        "productId": "rohlik",
+        "quantity": 6
+      },
+      {
+        "productId": "salt",
+        "quantity": 3
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "picnic"
+    ],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_tvarohova_pomazanka",
+    "name": {
+      "ru": "Творожная намазка с зелёным луком",
+      "cs": "Tvarohová pomazánka s pažitkou",
+      "en": "Quark spread with chives"
+    },
+    "steps": [
+      {
+        "ru": "Творог разотрите вилкой с мягким маслом и сметаной до гладкости.",
+        "cs": "Tvaroh utřete vidličkou s měkkým máslem a zakysanou smetanou dohladka.",
+        "en": "Mash the quark with the soft butter and sour cream until smooth."
+      },
+      {
+        "ru": "Вмешайте рубленый шнитт-лук, посолите и посыпьте паприкой.",
+        "cs": "Vmíchejte nasekanou pažitku, osolte a posypte paprikou.",
+        "en": "Stir in the chopped chives, season with salt and dust with paprika."
+      },
+      {
+        "ru": "Намажьте на хлеб и украсьте ломтиками редиса.",
+        "cs": "Namažte na chléb a ozdobte plátky ředkviček.",
+        "en": "Spread on bread and top with sliced radishes."
+      }
+    ],
+    "minutes": 10,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "tvaroh_half_fat",
+        "quantity": 250
+      },
+      {
+        "productId": "butter",
+        "quantity": 30
+      },
+      {
+        "productId": "sour_cream",
+        "quantity": 50
+      },
+      {
+        "productId": "chives",
+        "quantity": 15
+      },
+      {
+        "productId": "radish",
+        "quantity": 100
+      },
+      {
+        "productId": "sweet_paprika",
+        "quantity": 1
+      },
+      {
+        "productId": "wholegrain_bread",
+        "quantity": 300
+      },
+      {
+        "productId": "salt",
+        "quantity": 3
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_svestkove_knedliky",
+    "name": {
+      "ru": "Творожные кнедлики со сливами",
+      "cs": "Švestkové knedlíky z tvarohového těsta",
+      "en": "Plum dumplings in quark dough"
+    },
+    "steps": [
+      {
+        "ru": "Смешайте 250 г творога, муку, яйцо, 30 г мягкого масла и щепотку соли, замесите мягкое тесто и дайте ему отдохнуть 15 минут.",
+        "cs": "Smíchejte 250 g tvarohu, mouku, vejce, 30 g měkkého másla a špetku soli, zpracujte vláčné těsto a nechte 15 minut odpočinout.",
+        "en": "Combine 250 g of quark, the flour, egg, 30 g of soft butter and a pinch of salt into a soft dough and rest it for 15 minutes."
+      },
+      {
+        "ru": "Раскатайте тесто в колбаску, нарежьте на 16 частей, каждую расплющите и заверните в неё сливу.",
+        "cs": "Těsto vyválejte do válečku, rozkrájejte na 16 dílů, každý rozmáčkněte a zabalte do něj švestku.",
+        "en": "Roll the dough into a log, cut into 16 pieces, flatten each and wrap it around a plum."
+      },
+      {
+        "ru": "Варите в слабо кипящей подсоленной воде 8–10 минут.",
+        "cs": "Vařte v mírně vroucí osolené vodě 8–10 minut.",
+        "en": "Simmer in lightly salted water for 8–10 minutes."
+      },
+      {
+        "ru": "Подавайте, посыпав тёртым творогом и сахарной пудрой и полив растопленным маслом.",
+        "cs": "Podávejte posypané strouhaným tvarohem a moučkovým cukrem a přelité rozpuštěným máslem.",
+        "en": "Serve sprinkled with crumbled quark and icing sugar and drizzled with melted butter."
+      }
+    ],
+    "minutes": 50,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "tvaroh_half_fat",
+        "quantity": 250
+      },
+      {
+        "productId": "wheat_flour_semi",
+        "quantity": 250
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "butter",
+        "quantity": 80
+      },
+      {
+        "productId": "plums",
+        "quantity": 500
+      },
+      {
+        "productId": "tvaroh_low_fat",
+        "quantity": 150
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 80
+      },
+      {
+        "productId": "salt",
+        "quantity": 2
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "kids_party"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dessert"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_jahodove_knedliky",
+    "name": {
+      "ru": "Кнедлики с клубникой",
+      "cs": "Jahodové knedlíky",
+      "en": "Strawberry dumplings"
+    },
+    "steps": [
+      {
+        "ru": "Замесите тесто из творога, муки, яйца, 20 г масла и щепотки соли, оставьте на 15 минут.",
+        "cs": "Z tvarohu, mouky, vejce, 20 g másla a špetky soli zpracujte těsto a nechte 15 minut odpočinout.",
+        "en": "Knead a dough from the quark, flour, egg, 20 g of butter and a pinch of salt and rest for 15 minutes."
+      },
+      {
+        "ru": "Заверните в кусочки теста по 1–2 ягоды клубники и сформируйте шарики.",
+        "cs": "Do kousků těsta zabalte po 1–2 jahodách a vytvarujte knedlíky.",
+        "en": "Wrap 1–2 strawberries in each piece of dough and roll into balls."
+      },
+      {
+        "ru": "Варите в подсоленной воде 7–8 минут.",
+        "cs": "Vařte v osolené vodě 7–8 minut.",
+        "en": "Simmer in salted water for 7–8 minutes."
+      },
+      {
+        "ru": "Сметану смешайте с ванильным сахаром. Подавайте кнедлики с растопленным маслом, сахарной пудрой и сметаной.",
+        "cs": "Zakysanou smetanu smíchejte s vanilkovým cukrem. Knedlíky podávejte s rozpuštěným máslem, moučkovým cukrem a smetanou.",
+        "en": "Mix the sour cream with the vanilla sugar. Serve the dumplings with melted butter, icing sugar and the sweet cream."
+      }
+    ],
+    "minutes": 45,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "tvaroh_half_fat",
+        "quantity": 250
+      },
+      {
+        "productId": "wheat_flour_semi",
+        "quantity": 250
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "butter",
+        "quantity": 60
+      },
+      {
+        "productId": "strawberries",
+        "quantity": 400
+      },
+      {
+        "productId": "sour_cream",
+        "quantity": 150
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 60
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 10
+      },
+      {
+        "productId": "salt",
+        "quantity": 2
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "kids_party"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dessert"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_buchty",
+    "name": {
+      "ru": "Чешские булочки с повидлом и творогом (бухты)",
+      "cs": "Buchty s povidly a tvarohem",
+      "en": "Buchty (Czech sweet buns with plum jam and quark)"
+    },
+    "steps": [
+      {
+        "ru": "Дрожжи разведите в 100 мл тёплого молока с ложкой сахара и оставьте на 10 минут.",
+        "cs": "Droždí rozmíchejte ve 100 ml vlažného mléka s lžičkou cukru a nechte 10 minut vzejít kvásek.",
+        "en": "Dissolve the yeast in 100 ml of warm milk with a spoonful of sugar and leave for 10 minutes."
+      },
+      {
+        "ru": "Замесите тесто из муки, опары, оставшегося молока, сахара, 1 яйца, 80 г растопленного масла и соли. Оставьте подниматься в тепле на час.",
+        "cs": "Z mouky, kvásku, zbylého mléka, cukru, 1 vejce, 80 g rozpuštěného másla a soli vypracujte těsto a nechte hodinu kynout v teple.",
+        "en": "Knead the flour, starter, remaining milk, sugar, 1 egg, 80 g of melted butter and salt into a dough and let it rise somewhere warm for an hour."
+      },
+      {
+        "ru": "Для творожной начинки смешайте творог с яйцом, ванильным сахаром и цедрой лимона.",
+        "cs": "Na tvarohovou náplň smíchejte tvaroh s vejcem, vanilkovým cukrem a citronovou kůrou.",
+        "en": "For the quark filling, mix the quark with the egg, vanilla sugar and lemon zest."
+      },
+      {
+        "ru": "Разделите тесто на 20 частей, наполните половину повидлом, половину творогом, защипните и плотно уложите в форму швом вниз, смазывая бока маслом.",
+        "cs": "Těsto rozdělte na 20 dílů, polovinu naplňte povidly a polovinu tvarohem, zabalte a skládejte švem dolů těsně vedle sebe do pekáče, boky potírejte máslem.",
+        "en": "Divide the dough into 20 pieces, fill half with plum jam and half with quark, seal and pack them seam-side down in a tin, brushing the sides with butter."
+      },
+      {
+        "ru": "Дайте подойти 20 минут и выпекайте при 180 °C 30 минут. Посыпьте сахарной пудрой.",
+        "cs": "Nechte 20 minut dokynout a pečte při 180 °C 30 minut. Posypte moučkovým cukrem.",
+        "en": "Prove for 20 minutes and bake at 180 °C for 30 minutes. Dust with icing sugar."
+      }
+    ],
+    "minutes": 150,
+    "servings": 10,
+    "ingredients": [
+      {
+        "productId": "wheat_flour_semi",
+        "quantity": 500
+      },
+      {
+        "productId": "fresh_yeast",
+        "quantity": 25
+      },
+      {
+        "productId": "whole_milk",
+        "quantity": 250
+      },
+      {
+        "productId": "sugar",
+        "quantity": 100
+      },
+      {
+        "productId": "eggs",
+        "quantity": 2
+      },
+      {
+        "productId": "butter",
+        "quantity": 120
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 10
+      },
+      {
+        "productId": "plum_butter",
+        "quantity": 200
+      },
+      {
+        "productId": "tvaroh_full_fat",
+        "quantity": 250
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 20
+      },
+      {
+        "productId": "lemon",
+        "quantity": 20
+      },
+      {
+        "productId": "salt",
+        "quantity": 3
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "picnic",
+      "breakfast_in_bed",
+      "kids_party"
+    ],
+    "mealTypes": [
+      "breakfast",
+      "dessert",
+      "snack"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_palacinky",
+    "name": {
+      "ru": "Чешские блинчики с джемом (палачинки)",
+      "cs": "Palačinky s marmeládou",
+      "en": "Palačinky (Czech crêpes with jam)"
+    },
+    "steps": [
+      {
+        "ru": "Взбейте молоко, яйца, сахар и соль, постепенно вмешайте муку до жидкого гладкого теста. Дайте постоять 10 минут.",
+        "cs": "Mléko rozšlehejte s vejci, cukrem a solí a postupně zašlehejte mouku na řídké hladké těsto. Nechte 10 minut odpočinout.",
+        "en": "Whisk the milk, eggs, sugar and salt, then gradually whisk in the flour to a thin, smooth batter. Let it rest for 10 minutes."
+      },
+      {
+        "ru": "Разогрейте сковороду, смажьте маслом и жарьте тонкие блинчики по минуте с каждой стороны.",
+        "cs": "Rozpalte pánev, potřete ji olejem a smažte tenké palačinky asi minutu z každé strany.",
+        "en": "Heat a pan, brush with oil and fry thin crêpes for about a minute per side."
+      },
+      {
+        "ru": "Сливки взбейте с сахарной пудрой.",
+        "cs": "Smetanu vyšlehejte s moučkovým cukrem.",
+        "en": "Whip the cream with the icing sugar."
+      },
+      {
+        "ru": "Намажьте блинчики джемом, сверните рулетом и подавайте со взбитыми сливками.",
+        "cs": "Palačinky potřete marmeládou, srolujte a podávejte se šlehačkou.",
+        "en": "Spread the crêpes with jam, roll them up and serve with the whipped cream."
+      }
+    ],
+    "minutes": 30,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "wheat_flour",
+        "quantity": 200
+      },
+      {
+        "productId": "milk",
+        "quantity": 500
+      },
+      {
+        "productId": "eggs",
+        "quantity": 2
+      },
+      {
+        "productId": "sugar",
+        "quantity": 15
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 30
+      },
+      {
+        "productId": "strawberry_jam",
+        "quantity": 200
+      },
+      {
+        "productId": "whipping_cream",
+        "quantity": 100
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 15
+      },
+      {
+        "productId": "salt",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "breakfast_in_bed",
+      "kids_party"
+    ],
+    "mealTypes": [
+      "breakfast",
+      "dessert"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_livance",
+    "name": {
+      "ru": "Ливанцы (чешские оладьи)",
+      "cs": "Lívance s borůvkami",
+      "en": "Lívance (Czech yeast pancakes) with blueberries"
+    },
+    "steps": [
+      {
+        "ru": "Тёплое молоко смешайте с дрожжами и сахаром, добавьте яйцо, растопленное масло, муку и соль. Взбейте густое тесто и оставьте подниматься на 15–20 минут.",
+        "cs": "Do vlažného mléka rozmíchejte droždí s cukrem, přidejte vejce, rozpuštěné máslo, mouku a sůl a vyšlehejte husté těsto. Nechte 15–20 minut kynout.",
+        "en": "Mix warm milk with the yeast and sugar, add the egg, melted butter, flour and salt and beat into a thick batter. Let it rise for 15–20 minutes."
+      },
+      {
+        "ru": "Разогрейте сковороду для ливанце или обычную, слегка смажьте маслом.",
+        "cs": "Rozehřejte lívanečník nebo pánev a lehce ji potřete olejem.",
+        "en": "Heat a lívance pan or ordinary frying pan and brush lightly with oil."
+      },
+      {
+        "ru": "Выкладывайте по ложке теста и жарьте по 1–2 минуты с каждой стороны до золотистого цвета.",
+        "cs": "Dávejte po lžíci těsta a pečte 1–2 minuty z každé strany dozlatova.",
+        "en": "Spoon in the batter and cook for 1–2 minutes per side until golden."
+      },
+      {
+        "ru": "Подавайте со сметаной, черникой и сахарной пудрой.",
+        "cs": "Podávejte se zakysanou smetanou, borůvkami a moučkovým cukrem.",
+        "en": "Serve with sour cream, blueberries and icing sugar."
+      }
+    ],
+    "minutes": 30,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "wheat_flour_semi",
+        "quantity": 250
+      },
+      {
+        "productId": "milk",
+        "quantity": 300
+      },
+      {
+        "productId": "dry_yeast",
+        "quantity": 7
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "sugar",
+        "quantity": 25
+      },
+      {
+        "productId": "butter",
+        "quantity": 30
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 20
+      },
+      {
+        "productId": "blueberries",
+        "quantity": 200
+      },
+      {
+        "productId": "sour_cream",
+        "quantity": 150
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 15
+      },
+      {
+        "productId": "salt",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "breakfast_in_bed"
+    ],
+    "mealTypes": [
+      "breakfast",
+      "dessert"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_zemlovka",
+    "name": {
+      "ru": "Земловка (хлебный пудинг с яблоками и творогом)",
+      "cs": "Žemlovka",
+      "en": "Žemlovka (bread pudding with apples and quark)"
+    },
+    "steps": [
+      {
+        "ru": "Рогалики нарежьте кружками. Молоко взбейте с 2 яйцами, половиной сахара и ванильным сахаром, залейте хлеб.",
+        "cs": "Rohlíky nakrájejte na kolečka. Mléko rozšlehejte se 2 vejci, polovinou cukru a vanilkovým cukrem a zalijte pečivo.",
+        "en": "Slice the rolls. Whisk the milk with 2 eggs, half the sugar and the vanilla sugar and pour over the bread."
+      },
+      {
+        "ru": "Яблоки натрите и смешайте с корицей и изюмом. Творог разотрите с оставшимся яйцом и сахаром.",
+        "cs": "Jablka nastrouhejte a smíchejte se skořicí a rozinkami. Tvaroh utřete se zbylým vejcem a cukrem.",
+        "en": "Grate the apples and mix with the cinnamon and raisins. Beat the quark with the remaining egg and sugar."
+      },
+      {
+        "ru": "В смазанную форму выложите слоями хлеб, яблоки, творог и снова хлеб, сверху кусочки масла.",
+        "cs": "Do vymazaného pekáčku vrstvěte pečivo, jablka, tvaroh a znovu pečivo, navrch dejte kousky másla.",
+        "en": "Layer the bread, apples, quark and more bread in a greased dish and dot with butter."
+      },
+      {
+        "ru": "Запекайте при 180 °C 40 минут до золотистой корочки. Посыпьте сахарной пудрой.",
+        "cs": "Pečte při 180 °C 40 minut dozlatova. Posypte moučkovým cukrem.",
+        "en": "Bake at 180 °C for 40 minutes until golden. Dust with icing sugar."
+      }
+    ],
+    "minutes": 60,
+    "servings": 6,
+    "ingredients": [
+      {
+        "productId": "rohlik",
+        "quantity": 8
+      },
+      {
+        "productId": "whole_milk",
+        "quantity": 400
+      },
+      {
+        "productId": "eggs",
+        "quantity": 3
+      },
+      {
+        "productId": "sugar",
+        "quantity": 80
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 10
+      },
+      {
+        "productId": "apple",
+        "quantity": 500
+      },
+      {
+        "productId": "cinnamon",
+        "quantity": 3
+      },
+      {
+        "productId": "tvaroh_half_fat",
+        "quantity": 250
+      },
+      {
+        "productId": "raisins",
+        "quantity": 50
+      },
+      {
+        "productId": "butter",
+        "quantity": 40
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 20
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "dessert",
+      "lunch"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_bublanina",
+    "name": {
+      "ru": "Бубланина (бисквит с ягодами)",
+      "cs": "Bublanina",
+      "en": "Bublanina (fruit sponge cake)"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 180 °C, противень застелите бумагой.",
+        "cs": "Troubu předehřejte na 180 °C a plech vyložte pečicím papírem.",
+        "en": "Heat the oven to 180 °C and line a baking tray with parchment."
+      },
+      {
+        "ru": "Взбейте яйца с сахаром и ванильным сахаром до пышной светлой массы, около 5 минут.",
+        "cs": "Vejce vyšlehejte s cukrem a vanilkovým cukrem do světlé pěny, asi 5 minut.",
+        "en": "Beat the eggs with the sugar and vanilla sugar until pale and fluffy, about 5 minutes."
+      },
+      {
+        "ru": "Влейте растопленное масло и молоко, аккуратно вмешайте муку с разрыхлителем.",
+        "cs": "Vlijte rozpuštěné máslo a mléko a zlehka vmíchejte mouku s kypřicím práškem.",
+        "en": "Pour in the melted butter and milk and gently fold in the flour and baking powder."
+      },
+      {
+        "ru": "Вылейте тесто на противень, сверху разложите ягоды.",
+        "cs": "Těsto rozetřete na plech a posypte ovocem.",
+        "en": "Spread the batter on the tray and scatter the fruit over it."
+      },
+      {
+        "ru": "Выпекайте 30 минут до золотистого цвета, остудите и посыпьте сахарной пудрой.",
+        "cs": "Pečte 30 minut dozlatova, nechte vychladnout a posypte moučkovým cukrem.",
+        "en": "Bake for 30 minutes until golden, cool and dust with icing sugar."
+      }
+    ],
+    "minutes": 50,
+    "servings": 8,
+    "ingredients": [
+      {
+        "productId": "eggs",
+        "quantity": 4
+      },
+      {
+        "productId": "sugar",
+        "quantity": 150
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 10
+      },
+      {
+        "productId": "butter",
+        "quantity": 100
+      },
+      {
+        "productId": "milk",
+        "quantity": 100
+      },
+      {
+        "productId": "wheat_flour_semi",
+        "quantity": 250
+      },
+      {
+        "productId": "baking_powder",
+        "quantity": 10
+      },
+      {
+        "productId": "strawberries",
+        "quantity": 300
+      },
+      {
+        "productId": "blueberries",
+        "quantity": 150
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 20
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "kids_party",
+      "picnic",
+      "birthday"
+    ],
+    "mealTypes": [
+      "dessert",
+      "snack"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_jablecny_zavin",
+    "name": {
+      "ru": "Чешский яблочный штрудель",
+      "cs": "Jablečný závin",
+      "en": "Czech apple strudel"
+    },
+    "steps": [
+      {
+        "ru": "Яблоки очистите, натрите крупно, сбрызните лимоном и смешайте с сахаром, корицей, изюмом и рублеными орехами.",
+        "cs": "Jablka oloupejte, nahrubo nastrouhejte, pokapejte citronem a smíchejte s cukrem, skořicí, rozinkami a nasekanými ořechy.",
+        "en": "Peel and coarsely grate the apples, sprinkle with lemon and mix with the sugar, cinnamon, raisins and chopped walnuts."
+      },
+      {
+        "ru": "Сухари обжарьте на масле до золотистого цвета.",
+        "cs": "Strouhanku opražte na másle dozlatova.",
+        "en": "Toast the breadcrumbs in butter until golden."
+      },
+      {
+        "ru": "Раскатайте тесто в два прямоугольника, посыпьте сухарями и разложите начинку, отступив от краёв. Сверните рулетом.",
+        "cs": "Těsto rozválejte na dva obdélníky, posypte strouhankou, rozložte náplň s okrajem a zaviňte.",
+        "en": "Roll the pastry into two rectangles, sprinkle with the breadcrumbs, spread the filling leaving a border and roll up."
+      },
+      {
+        "ru": "Смажьте взбитым яйцом и выпекайте при 200 °C 30–35 минут. Остывший штрудель посыпьте сахарной пудрой.",
+        "cs": "Potřete rozšlehaným vejcem a pečte při 200 °C 30–35 minut. Vychladlý závin pocukrujte.",
+        "en": "Brush with beaten egg and bake at 200 °C for 30–35 minutes. Dust the cooled strudel with icing sugar."
+      }
+    ],
+    "minutes": 60,
+    "servings": 8,
+    "ingredients": [
+      {
+        "productId": "puff_pastry",
+        "quantity": 500
+      },
+      {
+        "productId": "apple",
+        "quantity": 800
+      },
+      {
+        "productId": "sugar",
+        "quantity": 80
+      },
+      {
+        "productId": "cinnamon",
+        "quantity": 4
+      },
+      {
+        "productId": "raisins",
+        "quantity": 60
+      },
+      {
+        "productId": "walnuts",
+        "quantity": 60
+      },
+      {
+        "productId": "breadcrumbs",
+        "quantity": 40
+      },
+      {
+        "productId": "butter",
+        "quantity": 40
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 20
+      },
+      {
+        "productId": "lemon",
+        "quantity": 20
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "guests",
+      "holiday"
+    ],
+    "mealTypes": [
+      "dessert"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_mramorova_babovka",
+    "name": {
+      "ru": "Мраморная бабовка",
+      "cs": "Mramorová bábovka",
+      "en": "Marble bábovka (Czech bundt cake)"
+    },
+    "steps": [
+      {
+        "ru": "Форму для бабовки смажьте маслом и обсыпьте сухарями. Разогрейте духовку до 170 °C.",
+        "cs": "Formu na bábovku vymažte máslem a vysypte strouhankou. Troubu předehřejte na 170 °C.",
+        "en": "Butter a bundt tin and dust with breadcrumbs. Heat the oven to 170 °C."
+      },
+      {
+        "ru": "Взбейте мягкое масло с сахаром до пышности, по одному добавьте яйца.",
+        "cs": "Měkké máslo vyšlehejte s cukry do pěny a postupně zašlehejte vejce.",
+        "en": "Cream the soft butter with the sugars until fluffy and beat in the eggs one at a time."
+      },
+      {
+        "ru": "Попеременно вмешайте муку с разрыхлителем и солью и молоко.",
+        "cs": "Střídavě vmíchejte mouku s kypřicím práškem a solí a mléko.",
+        "en": "Fold in the flour, baking powder and salt alternately with the milk."
+      },
+      {
+        "ru": "Половину теста выложите в форму, в другую половину вмешайте какао и выложите сверху. Проведите вилкой спираль для мраморного узора.",
+        "cs": "Polovinu těsta nalijte do formy, do druhé vmíchejte kakao a nalijte navrch. Vidličkou udělejte spirálu pro mramorování.",
+        "en": "Pour half the batter into the tin, stir the cocoa into the rest and pour it on top. Swirl with a fork for the marble pattern."
+      },
+      {
+        "ru": "Выпекайте 50 минут, проверьте шпажкой. Остудите и посыпьте сахарной пудрой.",
+        "cs": "Pečte 50 minut, propečení ověřte špejlí. Vychladlou bábovku pocukrujte.",
+        "en": "Bake for 50 minutes, testing with a skewer. Cool and dust with icing sugar."
+      }
+    ],
+    "minutes": 70,
+    "servings": 12,
+    "ingredients": [
+      {
+        "productId": "butter",
+        "quantity": 200
+      },
+      {
+        "productId": "sugar",
+        "quantity": 200
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 10
+      },
+      {
+        "productId": "eggs",
+        "quantity": 4
+      },
+      {
+        "productId": "wheat_flour_semi",
+        "quantity": 350
+      },
+      {
+        "productId": "baking_powder",
+        "quantity": 12
+      },
+      {
+        "productId": "milk",
+        "quantity": 200
+      },
+      {
+        "productId": "cocoa_powder",
+        "quantity": 25
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 20
+      },
+      {
+        "productId": "breadcrumbs",
+        "quantity": 10
+      },
+      {
+        "productId": "salt",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "birthday",
+      "kids_party",
+      "picnic"
+    ],
+    "mealTypes": [
+      "dessert",
+      "breakfast",
+      "snack"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_hrnkovy_pernik",
+    "name": {
+      "ru": "Пряничный пирог «в кружках» (грнковый перник)",
+      "cs": "Hrnkový perník",
+      "en": "Hrnkový perník (cup-measured gingerbread cake)"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 180 °C, противень смажьте маслом и присыпьте мукой.",
+        "cs": "Troubu předehřejte na 180 °C a plech vymažte a vysypte moukou.",
+        "en": "Heat the oven to 180 °C and grease and flour a baking tray."
+      },
+      {
+        "ru": "Смешайте муку, сахар, какао, разрыхлитель, корицу, молотую гвоздику и соль. Всё отмеряется обычной кружкой — отсюда и название.",
+        "cs": "Smíchejte mouku, cukr, kakao, kypřicí prášek, skořici, mletý hřebíček a sůl. Vše se dá odměřit hrnkem – odtud název.",
+        "en": "Mix the flour, sugar, cocoa, baking powder, cinnamon, ground cloves and salt. Everything can be measured with a mug, hence the name."
+      },
+      {
+        "ru": "Добавьте яйца, молоко, масло и мёд и размешайте венчиком до гладкости.",
+        "cs": "Přidejte vejce, mléko, olej a med a metlou promíchejte dohladka.",
+        "en": "Add the eggs, milk, oil and honey and whisk until smooth."
+      },
+      {
+        "ru": "Вылейте на противень и выпекайте 25 минут.",
+        "cs": "Těsto vlijte na plech a pečte 25 minut.",
+        "en": "Pour onto the tray and bake for 25 minutes."
+      },
+      {
+        "ru": "Тёплый пирог смажьте повидлом и полейте растопленным шоколадом.",
+        "cs": "Teplý perník potřete povidly a polijte rozpuštěnou čokoládou.",
+        "en": "Spread the warm cake with plum jam and pour over the melted chocolate."
+      }
+    ],
+    "minutes": 45,
+    "servings": 12,
+    "ingredients": [
+      {
+        "productId": "wheat_flour_semi",
+        "quantity": 350
+      },
+      {
+        "productId": "sugar",
+        "quantity": 200
+      },
+      {
+        "productId": "eggs",
+        "quantity": 2
+      },
+      {
+        "productId": "milk",
+        "quantity": 250
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 120
+      },
+      {
+        "productId": "cocoa_powder",
+        "quantity": 20
+      },
+      {
+        "productId": "baking_powder",
+        "quantity": 12
+      },
+      {
+        "productId": "cinnamon",
+        "quantity": 4
+      },
+      {
+        "productId": "cloves",
+        "quantity": 1
+      },
+      {
+        "productId": "honey",
+        "quantity": 40
+      },
+      {
+        "productId": "plum_butter",
+        "quantity": 100
+      },
+      {
+        "productId": "cooking_chocolate",
+        "quantity": 100
+      },
+      {
+        "productId": "salt",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "birthday",
+      "kids_party",
+      "picnic"
+    ],
+    "mealTypes": [
+      "dessert",
+      "snack"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_vanilkove_rohlicky",
+    "name": {
+      "ru": "Ванильные рогалики (рождественское печенье)",
+      "cs": "Vanilkové rohlíčky",
+      "en": "Vanilkové rohlíčky (Czech vanilla crescents)"
+    },
+    "steps": [
+      {
+        "ru": "Орехи мелко смелите. Замесите муку, холодное масло кубиками, орехи и 70 г сахарной пудры в гладкое тесто.",
+        "cs": "Ořechy umelte najemno. Z mouky, studeného másla na kostičky, ořechů a 70 g moučkového cukru vypracujte hladké těsto.",
+        "en": "Finely grind the walnuts. Work the flour, cold diced butter, walnuts and 70 g of icing sugar into a smooth dough."
+      },
+      {
+        "ru": "Заверните в плёнку и охладите 30 минут.",
+        "cs": "Zabalte do fólie a nechte 30 minut chladit.",
+        "en": "Wrap in cling film and chill for 30 minutes."
+      },
+      {
+        "ru": "Скатайте небольшие колбаски и согните их в рогалики. Выложите на противень с бумагой.",
+        "cs": "Tvarujte malé válečky a ohněte je do rohlíčků. Skládejte na plech s pečicím papírem.",
+        "en": "Roll small sausages and bend them into crescents. Place on a lined baking tray."
+      },
+      {
+        "ru": "Выпекайте при 170 °C 10–12 минут, пока края только начнут золотиться.",
+        "cs": "Pečte při 170 °C 10–12 minut, až začnou okraje lehce zlátnout.",
+        "en": "Bake at 170 °C for 10–12 minutes until the edges just start to colour."
+      },
+      {
+        "ru": "Ещё тёплые обваляйте в смеси оставшейся сахарной пудры и ванильного сахара.",
+        "cs": "Ještě teplé obalte ve směsi zbylého moučkového a vanilkového cukru.",
+        "en": "While still warm, roll them in the remaining icing sugar mixed with the vanilla sugar."
+      }
+    ],
+    "minutes": 60,
+    "servings": 12,
+    "ingredients": [
+      {
+        "productId": "wheat_flour",
+        "quantity": 280
+      },
+      {
+        "productId": "butter",
+        "quantity": 210
+      },
+      {
+        "productId": "walnuts",
+        "quantity": 100
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 150
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 30
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "holiday",
+      "guests"
+    ],
+    "mealTypes": [
+      "dessert",
+      "snack"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_krupicova_kase",
+    "name": {
+      "ru": "Манная каша по-чешски с какао и маслом",
+      "cs": "Krupicová kaše",
+      "en": "Czech semolina porridge with cocoa and butter"
+    },
+    "steps": [
+      {
+        "ru": "Доведите молоко с сахаром и щепоткой соли до кипения.",
+        "cs": "Mléko s cukrem a špetkou soli přiveďte k varu.",
+        "en": "Bring the milk with the sugar and a pinch of salt to the boil."
+      },
+      {
+        "ru": "Тонкой струйкой всыпьте манку, постоянно помешивая, и варите 3–4 минуты до загустения.",
+        "cs": "Za stálého míchání pomalu sypte krupici a vařte 3–4 minuty, až zhoustne.",
+        "en": "Pour in the semolina in a thin stream, stirring constantly, and cook for 3–4 minutes until thick."
+      },
+      {
+        "ru": "Разложите по тарелкам, полейте растопленным маслом и посыпьте какао с сахарной пудрой.",
+        "cs": "Rozdělte do talířů, přelijte rozpuštěným máslem a posypte kakaem smíchaným s moučkovým cukrem.",
+        "en": "Divide between bowls, drizzle with melted butter and dust with cocoa mixed with icing sugar."
+      }
+    ],
+    "minutes": 10,
+    "servings": 2,
+    "ingredients": [
+      {
+        "productId": "whole_milk",
+        "quantity": 500
+      },
+      {
+        "productId": "semolina",
+        "quantity": 60
+      },
+      {
+        "productId": "sugar",
+        "quantity": 15
+      },
+      {
+        "productId": "butter",
+        "quantity": 20
+      },
+      {
+        "productId": "cocoa_powder",
+        "quantity": 5
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 10
+      },
+      {
+        "productId": "salt",
+        "quantity": 0.5
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "breakfast_in_bed"
+    ],
+    "mealTypes": [
+      "breakfast"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_sisky_s_makem",
+    "name": {
+      "ru": "Картофельные шишки с маком",
+      "cs": "Bramborové šišky s mákem",
+      "en": "Potato šišky with poppy seeds"
+    },
+    "steps": [
+      {
+        "ru": "Картофель отварите в мундире, очистите, натрите и остудите.",
+        "cs": "Brambory uvařte ve slupce, oloupejte, nastrouhejte a nechte vychladnout.",
+        "en": "Boil the potatoes in their skins, peel, grate and let cool."
+      },
+      {
+        "ru": "Замесите с мукой, яйцом и солью мягкое тесто, скатайте колбаски толщиной с палец и нарежьте по 5 см, заострив концы.",
+        "cs": "S moukou, vejcem a solí vypracujte vláčné těsto, vyválejte válečky silné jako prst, nakrájejte na 5 cm a konce zašpičatěte.",
+        "en": "Knead with the flour, egg and salt into a soft dough, roll finger-thick ropes, cut into 5 cm lengths and taper the ends."
+      },
+      {
+        "ru": "Варите в подсоленной воде 5 минут после всплытия, откиньте.",
+        "cs": "Vařte v osolené vodě 5 minut od vyplavání a sceďte.",
+        "en": "Cook in salted water for 5 minutes after they float and drain."
+      },
+      {
+        "ru": "Полейте растопленным маслом и посыпьте маком, смешанным с сахарной пудрой.",
+        "cs": "Přelijte rozpuštěným máslem a posypte mákem smíchaným s moučkovým cukrem.",
+        "en": "Drizzle with melted butter and sprinkle with poppy seeds mixed with icing sugar."
+      }
+    ],
+    "minutes": 50,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "potatoes",
+        "quantity": 800
+      },
+      {
+        "productId": "wheat_flour_coarse",
+        "quantity": 220
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "butter",
+        "quantity": 80
+      },
+      {
+        "productId": "poppy_seeds",
+        "quantity": 80
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 80
+      },
+      {
+        "productId": "salt",
+        "quantity": 4
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dessert"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_ryzovy_nakyp",
+    "name": {
+      "ru": "Рисовая запеканка с яблоками по-чешски",
+      "cs": "Rýžový nákyp s jablky",
+      "en": "Czech baked rice pudding with apples"
+    },
+    "steps": [
+      {
+        "ru": "Рис варите в молоке со щепоткой соли на слабом огне 25 минут до густоты, остудите.",
+        "cs": "Rýži vařte v mléce se špetkou soli na mírném ohni 25 minut dohusta a nechte zchladnout.",
+        "en": "Simmer the rice in the milk with a pinch of salt over low heat for 25 minutes until thick, then cool."
+      },
+      {
+        "ru": "Желтки разотрите с маслом и сахаром, вмешайте в рис вместе с изюмом. Белки взбейте и аккуратно добавьте.",
+        "cs": "Žloutky utřete s máslem a cukry, vmíchejte do rýže spolu s rozinkami. Z bílků ušlehejte sníh a zlehka vmíchejte.",
+        "en": "Beat the yolks with the butter and sugars and stir into the rice with the raisins. Whip the whites and fold them in gently."
+      },
+      {
+        "ru": "Выложите половину риса в смазанную форму, затем яблоки дольками с корицей, сверху оставшийся рис.",
+        "cs": "Polovinu rýže dejte do vymazané formy, navrch jablka na plátky se skořicí a zbytek rýže.",
+        "en": "Spread half the rice in a greased dish, top with sliced apples and cinnamon, then the rest of the rice."
+      },
+      {
+        "ru": "Запекайте при 180 °C 35 минут до золотистой корочки.",
+        "cs": "Pečte při 180 °C 35 minut dozlatova.",
+        "en": "Bake at 180 °C for 35 minutes until golden."
+      }
+    ],
+    "minutes": 75,
+    "servings": 6,
+    "ingredients": [
+      {
+        "productId": "rice_round",
+        "quantity": 250
+      },
+      {
+        "productId": "whole_milk",
+        "quantity": 800
+      },
+      {
+        "productId": "sugar",
+        "quantity": 80
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 10
+      },
+      {
+        "productId": "butter",
+        "quantity": 50
+      },
+      {
+        "productId": "eggs",
+        "quantity": 3
+      },
+      {
+        "productId": "apple",
+        "quantity": 400
+      },
+      {
+        "productId": "cinnamon",
+        "quantity": 3
+      },
+      {
+        "productId": "raisins",
+        "quantity": 50
+      },
+      {
+        "productId": "salt",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "dessert",
+      "lunch"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_vdolky",
+    "name": {
+      "ru": "Ходские вдолки (пышки с повидлом и творогом)",
+      "cs": "Chodské vdolky",
+      "en": "Chodské vdolky (Chod yeast cakes with plum jam and quark)"
+    },
+    "steps": [
+      {
+        "ru": "Приготовьте опару из дрожжей, тёплого молока и ложки сахара, через 10 минут замесите тесто с мукой, яйцами, растопленным маслом, сахаром и солью.",
+        "cs": "Z droždí, vlažného mléka a lžíce cukru připravte kvásek a po 10 minutách vypracujte těsto s moukou, vejci, rozpuštěným máslem, cukrem a solí.",
+        "en": "Make a starter from the yeast, warm milk and a spoonful of sugar; after 10 minutes knead it into a dough with the flour, eggs, melted butter, sugar and salt."
+      },
+      {
+        "ru": "Оставьте подниматься на час, затем раскатайте в пласт 1,5 см и вырежьте кружки стаканом. Дайте подойти ещё 20 минут.",
+        "cs": "Nechte hodinu kynout, pak těsto rozválejte na 1,5 cm, vykrajujte skleničkou kolečka a nechte je 20 minut dokynout.",
+        "en": "Let it rise for an hour, roll out 1.5 cm thick, cut rounds with a glass and prove for another 20 minutes."
+      },
+      {
+        "ru": "Жарьте в масле при 170 °C по 2 минуты с каждой стороны до золотистого цвета.",
+        "cs": "Smažte v oleji při 170 °C 2 minuty z každé strany dozlatova.",
+        "en": "Fry in oil at 170 °C for 2 minutes per side until golden."
+      },
+      {
+        "ru": "Сверху каждой пышки положите повидло, творог, взбитый со сметаной и сахаром, и посыпьте сахарной пудрой.",
+        "cs": "Každý vdolek potřete povidly, navrch dejte tvaroh vyšlehaný se smetanou a cukrem a pocukrujte.",
+        "en": "Top each doughnut with plum jam and quark whipped with sour cream and sugar, then dust with icing sugar."
+      }
+    ],
+    "minutes": 120,
+    "servings": 8,
+    "ingredients": [
+      {
+        "productId": "wheat_flour_semi",
+        "quantity": 500
+      },
+      {
+        "productId": "fresh_yeast",
+        "quantity": 25
+      },
+      {
+        "productId": "whole_milk",
+        "quantity": 250
+      },
+      {
+        "productId": "sugar",
+        "quantity": 60
+      },
+      {
+        "productId": "eggs",
+        "quantity": 2
+      },
+      {
+        "productId": "butter",
+        "quantity": 60
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 250
+      },
+      {
+        "productId": "plum_butter",
+        "quantity": 200
+      },
+      {
+        "productId": "tvaroh_half_fat",
+        "quantity": 200
+      },
+      {
+        "productId": "sour_cream",
+        "quantity": 100
+      },
+      {
+        "productId": "powdered_sugar",
+        "quantity": 30
+      },
+      {
+        "productId": "salt",
+        "quantity": 3
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "kids_party",
+      "breakfast_in_bed",
+      "birthday"
+    ],
+    "mealTypes": [
+      "breakfast",
+      "dessert"
+    ],
+    "cuisine": "czech"
+  }
+]

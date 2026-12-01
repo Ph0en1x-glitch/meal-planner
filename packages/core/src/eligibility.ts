@@ -6,7 +6,15 @@ export interface HistoryEntry { recipeId: RecipeId; cookedOn: string } // ISO da
 const RECENT_DAYS = 21;
 const MS_PER_DAY = 86_400_000;
 
-/** Safe, kid-friendly when kidMode, tagged with the occasion when given. */
+/** Meal-type rule: regular slots take lunch/dinner, breakfast_in_bed takes breakfast, other occasions are unfiltered. */
+function fitsSlot(r: Recipe, occasion: Occasion | undefined): boolean {
+  if (!r.mealTypes || r.mealTypes.length === 0) return true;
+  if (occasion === undefined) return r.mealTypes.includes("lunch") || r.mealTypes.includes("dinner");
+  if (occasion === "breakfast_in_bed") return r.mealTypes.includes("breakfast");
+  return true;
+}
+
+/** Safe, kid-friendly when kidMode, tagged with the occasion when given, and fitting the slot's meal type. */
 export function eligibleRecipes(
   catalog: Catalog, profile: HouseholdProfile, opts: { occasion?: Occasion },
 ): Recipe[] {
@@ -14,7 +22,8 @@ export function eligibleRecipes(
   return catalog.recipes.filter((r) =>
     isRecipeSafe(r, blocked)
     && (!profile.kidMode || r.kidFriendly)
-    && (!opts.occasion || r.occasions.includes(opts.occasion)));
+    && (!opts.occasion || r.occasions.includes(opts.occasion))
+    && fitsSlot(r, opts.occasion));
 }
 
 /** Strict YYYY-MM-DD real calendar date, as UTC midnight ms; throws otherwise. */

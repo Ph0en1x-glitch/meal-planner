@@ -20,6 +20,7 @@ logic lives in `packages/backend/src` (web-standard APIs only) and is bundled in
 ```sh
 npm test -w packages/core       # planner (pure TypeScript)
 npm test -w packages/backend    # migrations, RLS, loaders, handler, bundle, dev seed
+npm test -w packages/content    # content validation, coverage, import SQL (its DB part uses this harness)
 npm run typecheck -w packages/backend
 ```
 
@@ -35,7 +36,8 @@ replacement.
 | Command | What it does |
 | --- | --- |
 | `npm run bundle` | esbuild `packages/backend/src/index.ts` → `supabase/functions/plan/backend.js` (ESM, platform neutral, `postgres` external). Fails if the bundle imports `postgres` or a Node built-in. Commit the result. |
-| `npm run db:migrate [-- --seed]` | Applies pending migrations in name order, each in one request with its tracking row and sha256 checksum; `--seed` also runs `supabase/seed/dev_seed.sql`. Re-running applies nothing. Exits 1 if an applied file's checksum changed. |
+| `npm run db:migrate [-- --seed]` | Applies pending migrations in name order, each in one request with its tracking row and sha256 checksum. Re-running applies nothing. Exits 1 if an applied file's checksum changed. `--seed` also runs `supabase/seed/dev_seed.sql`: **dev only**, never on the live project (the next `catalog:import` deletes those rows again). |
+| `npm run catalog:import [-- --purge-dev-plans]` | Imports the real catalog from `content/` (see [content.md](content.md)). Refuses to run if the content has validation errors. Idempotent: a re-run changes 0 rows. |
 | `npm run auth:configure` | Enables email and anonymous sign-ins. |
 | `npm run fn:deploy` | Runs the bundle, then deploys `plan` with `verify_jwt: true`. Exits 1 unless the response has status `ACTIVE` **and** `verify_jwt === true`. |
 | `npm run smoke` | Fresh anonymous user → `generate` → `replace` slot 0; prints status codes, slot count, warnings and total; then deletes the throwaway user (`-- --keep-user` keeps it). Exits non-zero unless both calls return 200 and slot 0 changed or `not_enough_recipes` was returned. |
@@ -126,7 +128,7 @@ Occasions: `birthday`, `guests`, `holiday`, `kids_party`, `romantic_dinner`, `mo
 ```jsonc
 {
   "id": "<uuid>", "createdOn": "YYYY-MM-DD",              // Prague date
-  "slots": [{ "position": 0, "recipeId": "dev_pancakes", "occasion": null }],
+  "slots": [{ "position": 0, "recipeId": "r_cz_bramboracka", "occasion": null }],
   "shopping": { "items": [/* productId, department, needed, packs, costCzk, checked */],
                 "totalCzk": 526.7, "leftovers": [], "warnings": [] },
   "overBudgetCzk": 0,
@@ -166,6 +168,37 @@ role `authenticated`; every row is scoped to the caller's household (`my_househo
 | `plans` | all columns; the shopping-list leftovers are `plans.leftovers` | normally written by the `plan` function |
 | `plan_slots` | `plan_id, position, recipe_id, occasion, ingredients` (with `recipes` for recipe views) | normally written by the `plan` function |
 | `recipes`, `recipe_ingredients`, `products`, `product_packs`, `allergy_groups`, `allergy_group_products`, `stores` | all columns (catalog; also readable by `anon`); recipe steps come from `recipes.steps` | none |
+
+### Catalog columns
+
+- `recipes.meal_types`: `text[]`, a subset of `breakfast`, `lunch`, `dinner`, `snack`, `dessert`. Every
+  imported recipe has at least one; `'{}'` only on rows written outside the importer. Regular plan slots
+  use `lunch`/`dinner` recipes, `breakfast_in_bed` uses `breakfast`, other occasions are unfiltered.
+- `recipes.cuisine`: `international`, `slavic`, `czech` or `ukrainian` (null only outside the importer).
+- `recipes.retired` (`0006_recipe_retired.sql`): `true` for a recipe that was dropped from the content but
+  is kept because old plans still reference it. The planner never picks it. The app must hide retired
+  recipes from browsing, search and favourites (`.eq("retired", false)`), but still show one when an old
+  plan's slot points to it.
+- `products.protein, fat, carbs, kcal` are **per 100 base units** of `products.unit`: per 100 g for `g`,
+  per 100 ml for `ml`, and **per 100 pieces** for `pcs` (divide by 100 for one piece). The piece weight
+  (`pieceGrams` in the content) is not stored. Quantities in `recipe_ingredients`, `plan_slots.ingredients`,
+  `pantry_items` and `shopping_list_items` use the same base unit.
+
+### App obligations (Plan 4)
+
+- **Open Food Facts attribution:** show «Data from Open Food Facts (ODbL)» with links to
+  [openfoodfacts.org](https://world.openfoodfacts.org) and the licence,
+  [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), e.g. on the about or nutrition screen.
+- **Coeliac notice:** next to gluten filtering, tell users with coeliac disease to check the labels of what
+  they buy: naturally gluten-free grains (buckwheat, millet, rice) are not in the `gluten` group although
+  Czech packs often carry a gluten trace warning.
+- **May-contain policy:** allergen groups also list processed products whose labels warn of traces, so
+  blocking a group over-blocks on purpose. Say so where users pick allergens.
+- **Groups before single products:** offer allergen groups first and single products second. Blocking a
+  group covers its trace products and everything made from them; blocking one product only reaches the
+  products that list it as a component (`product_components`), not traces.
+
+### Notes
 
 - **Pantry upsert does not work**: `product_id` has no UPDATE grant, and PostgREST's upsert
   (`insert ... on conflict do update`) updates every inserted column. Insert, and on a unique violation
@@ -222,5 +255,7 @@ returned `PlanDto` (or refetch the plan) rather than patching local state.
 ## Dev seed
 
 `supabase/seed/dev_seed.sql` holds 20 products and 10 recipes with `dev_` ids, names in cs/en/ru and
-typical Czech supermarket pack prices. It is idempotent (`on conflict do nothing`). The real catalog
-(Plan 3) replaces it and deletes the `dev_` rows.
+typical Czech supermarket pack prices. It is idempotent (`on conflict do nothing`). It is for local
+development and the backend tests only. The live catalog comes from `npm run catalog:import`, which
+deletes every `dev_` row that no plan, shopping list or pantry references (see [content.md](content.md)).
+The live project has had no `dev_` rows since the first import (2026-11-30).

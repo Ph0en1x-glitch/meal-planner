@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { eligibleRecipes, isRecent } from "../src/eligibility";
-import { catalog, baseProfile } from "./fixtures";
+import { catalog, baseProfile, recipe, withProducts, prod } from "./fixtures";
+import { generatePlan, replaceSlot } from "../src/planner";
+import type { Recipe } from "../src/types";
 
 const WHEAT = ["bread", "pasta", "toast", "wheat"];
 
@@ -62,5 +64,50 @@ describe("isRecent", () => {
   it.each(["", "2026-02-30", "2026-11-30T10:00:00Z"])("throws on malformed today %j", (bad) => {
     expect(() => isRecent("r1", h("2026-11-10"), bad)).toThrow(/Invalid ISO date/);
     expect(() => isRecent("r1", [], bad)).toThrow(/Invalid ISO date/);
+  });
+});
+
+describe("meal types", () => {
+  const cheap = (id: string, mealTypes?: Recipe["mealTypes"], occasions: Recipe["occasions"] = []) =>
+    recipe([["mt_cheap", 100]], { id, mealTypes, occasions });
+  const main = (id: string) => recipe([["mt_pricey", 500]], { id, mealTypes: ["lunch", "dinner"] });
+  const base = withProducts(catalog, [
+    prod("mt_cheap", [], [{ size: 1000, priceCzk: 10 }]), prod("mt_pricey", [], [{ size: 1000, priceCzk: 300 }]),
+  ]);
+  const mk = (rs: Recipe[]) => ({ ...base, recipes: rs });
+  const cat = mk([
+    cheap("dessert", ["dessert"]), cheap("porridge", ["breakfast"]), cheap("snack", ["snack"]),
+    main("m1"), main("m2"), main("m3"), main("m4"),
+  ]);
+  const ids = (rs: Recipe[]) => rs.map((r) => r.id).sort();
+
+  it("regular slots accept only lunch/dinner recipes", () => {
+    expect(ids(eligibleRecipes(cat, baseProfile(), {}))).toEqual(["m1", "m2", "m3", "m4"]);
+  });
+
+  it("a tight budget never puts dessert, porridge or snack into a regular slot", () => {
+    const input = { catalog: cat, profile: { ...baseProfile(), cooksPerWeek: 3, weeklyBudgetCzk: 1 }, pantry: [],
+      history: [], today: "2026-12-07", occasions: [], rng: () => 0.5 };
+    const plan = generatePlan(input);
+    expect(plan.slots).toHaveLength(3);
+    for (const s of plan.slots) expect(["m1", "m2", "m3", "m4"]).toContain(s.recipeId);
+    const swapped = replaceSlot(input, plan, 0, []);
+    expect(["m1", "m2", "m3", "m4"]).toContain(swapped.slots[0]!.recipeId);
+  });
+
+  it("breakfast_in_bed accepts only breakfast recipes", () => {
+    const c = mk([cheap("porridge", ["breakfast"], ["breakfast_in_bed"]), cheap("dinner_bib", ["dinner"], ["breakfast_in_bed"]), main("m1")]);
+    expect(ids(eligibleRecipes(c, baseProfile(), { occasion: "breakfast_in_bed" }))).toEqual(["porridge"]);
+  });
+
+  it("other occasions have no meal-type filter", () => {
+    const c = mk([cheap("cake", ["dessert"], ["birthday"]), main("m1")]);
+    expect(ids(eligibleRecipes(c, baseProfile(), { occasion: "birthday" }))).toEqual(["cake"]);
+  });
+
+  it("recipes without mealTypes (undefined or empty) stay eligible everywhere", () => {
+    const c = mk([cheap("legacy", undefined, ["breakfast_in_bed"]), cheap("empty", [], ["breakfast_in_bed"])]);
+    expect(ids(eligibleRecipes(c, baseProfile(), {}))).toEqual(["empty", "legacy"]);
+    expect(ids(eligibleRecipes(c, baseProfile(), { occasion: "breakfast_in_bed" }))).toEqual(["empty", "legacy"]);
   });
 });

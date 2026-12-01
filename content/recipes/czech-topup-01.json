@@ -1,0 +1,407 @@
+[
+  {
+    "id": "r_t_kureci_prsa_na_kmine",
+    "name": {
+      "ru": "Куриная грудка с тмином и отварным картофелем",
+      "cs": "Kuřecí prsa na kmíně s vařeným bramborem",
+      "en": "Caraway chicken breast with boiled potatoes"
+    },
+    "steps": [
+      {
+        "ru": "Картофель очистите и отварите в подсоленной воде 20 минут.",
+        "cs": "Brambory oloupejte a vařte v osolené vodě 20 minut.",
+        "en": "Peel the potatoes and boil them in salted water for 20 minutes."
+      },
+      {
+        "ru": "Грудку разрежьте на 4 части, натрите солью и толчёным тмином и обжарьте на масле по 3 минуты с каждой стороны.",
+        "cs": "Prsa rozkrojte na 4 kusy, osolte, posypte drceným kmínem a opečte na oleji 3 minuty z každé strany.",
+        "en": "Cut the breast into 4 pieces, season with salt and crushed caraway and sear in the oil for 3 minutes per side."
+      },
+      {
+        "ru": "Добавьте лук, жарьте 3 минуты, присыпьте мукой и влейте 250 мл воды с бульонным кубиком. Тушите под крышкой 10 минут.",
+        "cs": "Přidejte cibuli, 3 minuty opékejte, zaprašte moukou a podlijte 250 ml vody s bujónem. Duste pod pokličkou 10 minut.",
+        "en": "Add the onion and cook for 3 minutes, dust with the flour and pour in 250 ml of water with the stock cube. Cover and simmer for 10 minutes."
+      },
+      {
+        "ru": "Подавайте с картофелем, посыпанным петрушкой.",
+        "cs": "Podávejte s brambory posypanými petrželkou.",
+        "en": "Serve with the potatoes sprinkled with parsley."
+      }
+    ],
+    "minutes": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "chicken_breast",
+        "quantity": 600
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "caraway",
+        "quantity": 4
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 15
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 10
+      },
+      {
+        "productId": "bouillon_chicken",
+        "quantity": 8
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 800
+      },
+      {
+        "productId": "parsley",
+        "quantity": 15
+      },
+      {
+        "productId": "salt",
+        "quantity": 5
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_t_rybi_file_korenova_zelenina",
+    "name": {
+      "ru": "Минтай, запечённый на корнеплодах",
+      "cs": "Rybí filé pečené na kořenové zelenině",
+      "en": "Pollock baked on root vegetables"
+    },
+    "steps": [
+      {
+        "ru": "Разогрейте духовку до 200 °C. Морковь, корень петрушки, сельдерей и картофель нарежьте брусочками, лук — дольками.",
+        "cs": "Troubu předehřejte na 200 °C. Mrkev, petržel, celer a brambory nakrájejte na hranolky, cibuli na měsíčky.",
+        "en": "Heat the oven to 200 °C. Cut the carrot, parsley root, celeriac and potatoes into batons and the onion into wedges."
+      },
+      {
+        "ru": "Посолите овощи, выложите в форму, влейте 100 мл воды, накройте фольгой и запекайте 25 минут.",
+        "cs": "Zeleninu osolte, rozložte do pekáčku, podlijte 100 ml vody, zakryjte alobalem a pečte 25 minut.",
+        "en": "Salt the vegetables, spread them in a roasting dish, add 100 ml of water, cover with foil and bake for 25 minutes."
+      },
+      {
+        "ru": "Рыбу посолите, поперчите, сбрызните лимонным соком, выложите на овощи и положите сверху кусочки масла.",
+        "cs": "Rybu osolte, opepřete, pokapejte citronovou šťávou, položte na zeleninu a navrch dejte kousky másla.",
+        "en": "Season the fish with salt, pepper and lemon juice, lay it on the vegetables and dot with the butter."
+      },
+      {
+        "ru": "Запекайте без фольги 12–15 минут и посыпьте петрушкой.",
+        "cs": "Pečte bez alobalu 12–15 minut a posypte petrželkou.",
+        "en": "Bake uncovered for 12–15 minutes and sprinkle with parsley."
+      }
+    ],
+    "minutes": 45,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "pollock_fillet",
+        "quantity": 600
+      },
+      {
+        "productId": "carrot",
+        "quantity": 200
+      },
+      {
+        "productId": "parsley_root",
+        "quantity": 150
+      },
+      {
+        "productId": "celeriac",
+        "quantity": 150
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 600
+      },
+      {
+        "productId": "lemon",
+        "quantity": 50
+      },
+      {
+        "productId": "butter",
+        "quantity": 15
+      },
+      {
+        "productId": "parsley",
+        "quantity": 15
+      },
+      {
+        "productId": "salt",
+        "quantity": 7
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_t_kureci_rizoto_hrasek",
+    "name": {
+      "ru": "Куриное ризото с горошком по-чешски",
+      "cs": "Kuřecí rizoto s hráškem",
+      "en": "Czech chicken rizoto with peas"
+    },
+    "steps": [
+      {
+        "ru": "Курицу нарежьте кубиками. Обжарьте лук на масле 3 минуты, добавьте курицу и жарьте 5 минут.",
+        "cs": "Kuře nakrájejte na kostky. Na oleji osmahněte 3 minuty cibuli, přidejte maso a opékejte 5 minut.",
+        "en": "Dice the chicken. Fry the onion in the oil for 3 minutes, add the chicken and cook for 5 minutes."
+      },
+      {
+        "ru": "Добавьте морковь кубиками и рис, перемешайте и влейте 650 мл горячей воды с бульонным кубиком.",
+        "cs": "Přidejte mrkev na kostičky a rýži, promíchejte a zalijte 650 ml horké vody s bujónem.",
+        "en": "Add the diced carrot and the rice, stir, and pour in 650 ml of hot water with the stock cube."
+      },
+      {
+        "ru": "Накройте крышкой и варите на слабом огне 15 минут; за 5 минут до конца добавьте горошек.",
+        "cs": "Přikryjte a vařte na mírném ohni 15 minut; 5 minut před koncem přidejte hrášek.",
+        "en": "Cover and cook over low heat for 15 minutes, adding the peas for the last 5 minutes."
+      },
+      {
+        "ru": "Подавайте, посыпав тёртым эдамом и петрушкой.",
+        "cs": "Podávejte posypané strouhaným eidamem a petrželkou.",
+        "en": "Serve sprinkled with grated Edam and parsley."
+      }
+    ],
+    "minutes": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "chicken_breast",
+        "quantity": 600
+      },
+      {
+        "productId": "rice_long_grain",
+        "quantity": 300
+      },
+      {
+        "productId": "frozen_peas",
+        "quantity": 200
+      },
+      {
+        "productId": "carrot",
+        "quantity": 150
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 15
+      },
+      {
+        "productId": "bouillon_chicken",
+        "quantity": 10
+      },
+      {
+        "productId": "edam",
+        "quantity": 40
+      },
+      {
+        "productId": "parsley",
+        "quantity": 15
+      },
+      {
+        "productId": "salt",
+        "quantity": 3
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_t_kureci_nudlicky_zelenina",
+    "name": {
+      "ru": "Куриные полоски с овощами и рисом",
+      "cs": "Kuřecí nudličky se zeleninou a rýží",
+      "en": "Chicken strips with vegetables and rice"
+    },
+    "steps": [
+      {
+        "ru": "Сварите рис в 480 мл подсоленной воды под крышкой за 12 минут.",
+        "cs": "Rýži uvařte pod pokličkou v 480 ml osolené vody za 12 minut.",
+        "en": "Cook the rice, covered, in 480 ml of salted water for 12 minutes."
+      },
+      {
+        "ru": "Курицу нарежьте полосками, перемешайте с соевым соусом и крахмалом и обжарьте на сильном огне 5 минут, затем выньте.",
+        "cs": "Kuře nakrájejte na nudličky, promíchejte se sójovou omáčkou a škrobem a na prudkém ohni opékejte 5 minut, pak vyndejte.",
+        "en": "Cut the chicken into strips, toss with the soy sauce and starch, fry over high heat for 5 minutes and set aside."
+      },
+      {
+        "ru": "Обжарьте лук, морковь, перец и цукини соломкой 5 минут.",
+        "cs": "Osmahněte 5 minut cibuli, mrkev, papriku a cuketu na nudličky.",
+        "en": "Stir-fry the onion, carrot, pepper and zucchini, cut into strips, for 5 minutes."
+      },
+      {
+        "ru": "Верните курицу, влейте 100 мл воды и прогрейте 2 минуты, пока соус не станет глянцевым. Подавайте с рисом.",
+        "cs": "Vraťte maso, podlijte 100 ml vody a 2 minuty prohřejte, až omáčka zesklovatí. Podávejte s rýží.",
+        "en": "Return the chicken, add 100 ml of water and heat for 2 minutes until glossy. Serve with the rice."
+      }
+    ],
+    "minutes": 30,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "chicken_breast",
+        "quantity": 600
+      },
+      {
+        "productId": "bell_pepper",
+        "quantity": 200
+      },
+      {
+        "productId": "zucchini",
+        "quantity": 250
+      },
+      {
+        "productId": "carrot",
+        "quantity": 100
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "soy_sauce",
+        "quantity": 30
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 15
+      },
+      {
+        "productId": "corn_starch",
+        "quantity": 10
+      },
+      {
+        "productId": "rice_long_grain",
+        "quantity": 240
+      },
+      {
+        "productId": "salt",
+        "quantity": 2
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_t_treska_koprova_omacka",
+    "name": {
+      "ru": "Треска в укропном соусе с картофелем",
+      "cs": "Treska s koprovou omáčkou a vařeným bramborem",
+      "en": "Cod with Czech dill sauce and boiled potatoes"
+    },
+    "steps": [
+      {
+        "ru": "Картофель очистите и отварите в подсоленной воде 20 минут.",
+        "cs": "Brambory oloupejte a uvařte v osolené vodě 20 minut.",
+        "en": "Peel the potatoes and boil them in salted water for 20 minutes."
+      },
+      {
+        "ru": "Треску припускайте в 300 мл подсоленной воды с лавровым листом 8 минут, затем выньте; бульон сохраните.",
+        "cs": "Tresku pošírujte 8 minut ve 300 ml osolené vody s bobkovým listem, vyndejte ji a vývar si nechte.",
+        "en": "Poach the cod in 300 ml of salted water with the bay leaf for 8 minutes, lift it out and keep the liquid."
+      },
+      {
+        "ru": "Растопите масло, обжарьте в нём муку 1 минуту, влейте молоко и 200 мл рыбного бульона, взбивая венчиком, и варите 10 минут.",
+        "cs": "Rozpusťte máslo, osmahněte na něm minutu mouku, za stálého šlehání přilijte mléko a 200 ml rybího vývaru a vařte 10 minut.",
+        "en": "Melt the butter, cook the flour in it for 1 minute, whisk in the milk and 200 ml of the poaching liquid and simmer for 10 minutes."
+      },
+      {
+        "ru": "Добавьте рубленый укроп, уксус, сахар и соль по вкусу. Подавайте рыбу с соусом и картофелем.",
+        "cs": "Přidejte nasekaný kopr, ocet, cukr a sůl podle chuti. Rybu podávejte s omáčkou a brambory.",
+        "en": "Stir in the chopped dill, vinegar, sugar and salt to taste. Serve the fish with the sauce and the potatoes."
+      }
+    ],
+    "minutes": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "cod_fillet",
+        "quantity": 600
+      },
+      {
+        "productId": "milk",
+        "quantity": 500
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 40
+      },
+      {
+        "productId": "butter",
+        "quantity": 10
+      },
+      {
+        "productId": "dill",
+        "quantity": 30
+      },
+      {
+        "productId": "vinegar",
+        "quantity": 15
+      },
+      {
+        "productId": "sugar",
+        "quantity": 10
+      },
+      {
+        "productId": "bay_leaves",
+        "quantity": 1
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 800
+      },
+      {
+        "productId": "salt",
+        "quantity": 7
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  }
+]

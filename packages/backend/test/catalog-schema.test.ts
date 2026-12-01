@@ -80,4 +80,23 @@ describe("catalog schema", () => {
     await product(pid);
     await expect(run(sql, pid)).rejects.toThrow(constraint);
   });
+
+  it("stores recipe meal types and cuisine, rejecting unknown values", async () => {
+    const id = `r-${uid()}`;
+    await sql`insert into recipes (id, name, steps, minutes, servings, meal_types, cuisine)
+      values (${id}, ${sql.json(loc("x"))}, ${sql.json([loc("a"), loc("b")])}, 10, 2, '{lunch,dinner}', 'czech')`;
+    const [row] = await sql`select meal_types, cuisine from recipes where id = ${id}`;
+    expect(row).toEqual({ meal_types: ["lunch", "dinner"], cuisine: "czech" });
+    const legacy = `r-${uid()}`;
+    await sql`insert into recipes values (${legacy}, ${sql.json(loc("x"))}, '[]', 10, 2, false, '{}')`;
+    expect((await sql`select meal_types, cuisine from recipes where id = ${legacy}`)[0]).toEqual({ meal_types: [], cuisine: null });
+    await expect(
+      sql`insert into recipes (id, name, steps, minutes, servings, meal_types)
+        values (${`r-${uid()}`}, ${sql.json(loc("x"))}, '[]', 10, 2, '{brunch}')`,
+    ).rejects.toThrow(/recipes_meal_types_check/);
+    await expect(
+      sql`insert into recipes (id, name, steps, minutes, servings, cuisine)
+        values (${`r-${uid()}`}, ${sql.json(loc("x"))}, '[]', 10, 2, 'french')`,
+    ).rejects.toThrow(/recipes_cuisine_check/);
+  });
 });

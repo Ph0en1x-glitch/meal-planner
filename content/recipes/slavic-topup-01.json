@@ -1,0 +1,587 @@
+[
+  {
+    "id": "r_t_parovye_kotlety_grechka",
+    "name": {
+      "ru": "Паровые куриные котлеты с гречкой",
+      "cs": "Kuřecí karbanátky na páře s pohankou",
+      "en": "Steamed chicken patties with buckwheat"
+    },
+    "steps": [
+      {
+        "ru": "Измельчите курицу с луком в блендере, вмешайте яйцо, манку, рубленый укроп и соль и оставьте на 10 минут.",
+        "cs": "Kuřecí maso umelte s cibulí v mixéru, vmíchejte vejce, krupici, nasekaný kopr a sůl a nechte 10 minut odpočinout.",
+        "en": "Mince the chicken with the onion in a food processor, mix in the egg, semolina, chopped dill and salt and rest for 10 minutes."
+      },
+      {
+        "ru": "Гречку залейте 480 мл подсоленной воды и варите под крышкой 15 минут, затем дайте постоять.",
+        "cs": "Pohanku zalijte 480 ml osolené vody a vařte pod pokličkou 15 minut, pak nechte dojít.",
+        "en": "Cover the buckwheat with 480 ml of salted water and cook covered for 15 minutes, then let it stand."
+      },
+      {
+        "ru": "Мокрыми руками сформуйте 12 котлет и готовьте на пару 20 минут (или в духовке при 180 °C в форме со 100 мл воды под фольгой).",
+        "cs": "Navlhčenýma rukama vytvarujte 12 karbanátků a vařte je 20 minut v páře (nebo v troubě při 180 °C ve formě se 100 ml vody pod alobalem).",
+        "en": "With wet hands shape 12 patties and steam them for 20 minutes (or bake at 180 °C in a dish with 100 ml of water, covered with foil)."
+      },
+      {
+        "ru": "Подавайте котлеты с гречкой.",
+        "cs": "Karbanátky podávejte s pohankou.",
+        "en": "Serve the patties with the buckwheat."
+      }
+    ],
+    "minutes": 45,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "chicken_breast",
+        "quantity": 600
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "semolina",
+        "quantity": 20
+      },
+      {
+        "productId": "dill",
+        "quantity": 10
+      },
+      {
+        "productId": "salt",
+        "quantity": 7
+      },
+      {
+        "productId": "buckwheat",
+        "quantity": 240
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "slavic"
+  },
+  {
+    "id": "r_t_tvorozhnoe_sufle",
+    "name": {
+      "ru": "Творожное суфле",
+      "cs": "Tvarohové suflé",
+      "en": "Baked tvorog soufflé"
+    },
+    "steps": [
+      {
+        "ru": "Разделите яйца на белки и желтки. Творог взбейте блендером с желтками, манкой, сахаром, ванильным сахаром и молоком и оставьте на 15 минут.",
+        "cs": "Oddělte bílky od žloutků. Tvaroh rozmixujte se žloutky, krupicí, cukrem, vanilkovým cukrem a mlékem a nechte 15 minut odpočinout.",
+        "en": "Separate the eggs. Blend the tvaroh with the yolks, semolina, sugar, vanilla sugar and milk, and leave for 15 minutes."
+      },
+      {
+        "ru": "Взбейте белки в крепкую пену и аккуратно вмешайте в творожную массу.",
+        "cs": "Z bílků ušlehejte tuhý sníh a opatrně ho vmíchejte do tvarohové hmoty.",
+        "en": "Whisk the whites to stiff peaks and gently fold them into the tvaroh mixture."
+      },
+      {
+        "ru": "Переложите в форму, застеленную бумагой, и выпекайте при 180 °C 30 минут до золотистого верха.",
+        "cs": "Přelijte do formy vyložené pečicím papírem a pečte při 180 °C 30 minut dozlatova.",
+        "en": "Pour into a paper-lined dish and bake at 180 °C for 30 minutes until golden on top."
+      },
+      {
+        "ru": "Подавайте тёплым или охлаждённым.",
+        "cs": "Podávejte teplé nebo vychlazené.",
+        "en": "Serve warm or chilled."
+      }
+    ],
+    "minutes": 50,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "tvaroh_low_fat",
+        "quantity": 500
+      },
+      {
+        "productId": "eggs",
+        "quantity": 2
+      },
+      {
+        "productId": "semolina",
+        "quantity": 30
+      },
+      {
+        "productId": "sugar",
+        "quantity": 40
+      },
+      {
+        "productId": "milk",
+        "quantity": 50
+      },
+      {
+        "productId": "vanilla_sugar",
+        "quantity": 8
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "breakfast_in_bed"
+    ],
+    "mealTypes": [
+      "breakfast",
+      "dessert"
+    ],
+    "cuisine": "slavic"
+  },
+  {
+    "id": "r_t_rybnye_tefteli_tomat",
+    "name": {
+      "ru": "Рыбные тефтели в томатном соусе с картофелем",
+      "cs": "Rybí kuličky v rajčatové omáčce s bramborem",
+      "en": "Fish meatballs in tomato sauce with potatoes"
+    },
+    "steps": [
+      {
+        "ru": "Отварите рис 10 минут и остудите. Рыбу измельчите с половиной лука, смешайте с рисом, яйцом, солью и перцем и сформуйте 16 тефтелей.",
+        "cs": "Rýži vařte 10 minut a nechte vychladnout. Rybu umelte s polovinou cibule, smíchejte s rýží, vejcem, solí a pepřem a vytvarujte 16 kuliček.",
+        "en": "Boil the rice for 10 minutes and cool it. Mince the fish with half the onion, mix with the rice, egg, salt and pepper and shape 16 balls."
+      },
+      {
+        "ru": "Оставшийся лук и тёртую морковь обжарьте на масле 5 минут, добавьте пассату, 200 мл воды и лавровый лист.",
+        "cs": "Zbylou cibuli a nastrouhanou mrkev osmahněte na oleji 5 minut, přidejte passatu, 200 ml vody a bobkový list.",
+        "en": "Fry the remaining onion and the grated carrot in the oil for 5 minutes, then add the passata, 200 ml of water and the bay leaf."
+      },
+      {
+        "ru": "Выложите тефтели в соус, накройте и тушите 20 минут.",
+        "cs": "Kuličky vložte do omáčky, přikryjte a duste 20 minut.",
+        "en": "Lay the balls in the sauce, cover and simmer for 20 minutes."
+      },
+      {
+        "ru": "Тем временем отварите картофель в подсоленной воде 20 минут и подавайте с тефтелями.",
+        "cs": "Mezitím uvařte brambory v osolené vodě 20 minut a podávejte je s kuličkami.",
+        "en": "Meanwhile boil the potatoes in salted water for 20 minutes and serve them with the fish balls."
+      }
+    ],
+    "minutes": 50,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "pollock_fillet",
+        "quantity": 600
+      },
+      {
+        "productId": "rice_round",
+        "quantity": 60
+      },
+      {
+        "productId": "onion",
+        "quantity": 150
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "carrot",
+        "quantity": 150
+      },
+      {
+        "productId": "passata",
+        "quantity": 500
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 10
+      },
+      {
+        "productId": "bay_leaves",
+        "quantity": 1
+      },
+      {
+        "productId": "salt",
+        "quantity": 7
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 800
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "slavic"
+  },
+  {
+    "id": "r_t_grechotto_kuritsa_griby",
+    "name": {
+      "ru": "Гречотто с курицей и грибами",
+      "cs": "Pohankové rizoto s kuřetem a houbami",
+      "en": "Grechotto (buckwheat risotto) with chicken and mushrooms"
+    },
+    "steps": [
+      {
+        "ru": "Курицу нарежьте кубиками и обжарьте на масле 5 минут, затем выньте.",
+        "cs": "Kuře nakrájejte na kostky, opečte na oleji 5 minut a vyndejte.",
+        "en": "Dice the chicken, brown it in the oil for 5 minutes and set aside."
+      },
+      {
+        "ru": "В той же сковороде обжарьте лук, тёртую морковь и нарезанные грибы 7 минут.",
+        "cs": "Na stejné pánvi osmahněte 7 minut cibuli, nastrouhanou mrkev a nakrájené houby.",
+        "en": "In the same pan fry the onion, grated carrot and sliced mushrooms for 7 minutes."
+      },
+      {
+        "ru": "Всыпьте гречку, прогрейте 2 минуты и постепенно, в 3–4 приёма, влейте 700 мл горячей воды с бульонным кубиком, помешивая, около 20 минут.",
+        "cs": "Přisypte pohanku, 2 minuty opékejte a postupně, ve 3–4 dávkách, přilévejte 700 ml horké vody s bujónem; za občasného míchání vařte asi 20 minut.",
+        "en": "Add the buckwheat, toast for 2 minutes, then add 700 ml of hot water with the stock cube in 3–4 batches, stirring now and then, for about 20 minutes."
+      },
+      {
+        "ru": "За 5 минут до готовности верните курицу, посолите и посыпьте петрушкой.",
+        "cs": "5 minut před koncem vraťte kuře, osolte a posypte petrželkou.",
+        "en": "Return the chicken for the last 5 minutes, season with salt and sprinkle with parsley."
+      }
+    ],
+    "minutes": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "chicken_breast",
+        "quantity": 450
+      },
+      {
+        "productId": "buckwheat",
+        "quantity": 280
+      },
+      {
+        "productId": "mushrooms",
+        "quantity": 250
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "carrot",
+        "quantity": 100
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 10
+      },
+      {
+        "productId": "bouillon_chicken",
+        "quantity": 10
+      },
+      {
+        "productId": "parsley",
+        "quantity": 15
+      },
+      {
+        "productId": "salt",
+        "quantity": 3
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "slavic"
+  },
+  {
+    "id": "r_t_manny_muss_yagody",
+    "name": {
+      "ru": "Манный мусс с ягодами",
+      "cs": "Krupicová pěna s lesním ovocem",
+      "en": "Berry semolina mousse"
+    },
+    "steps": [
+      {
+        "ru": "Ягоды залейте 600 мл воды, варите 5 минут, процедите и отожмите мякоть через сито.",
+        "cs": "Ovoce zalijte 600 ml vody, vařte 5 minut, sceďte a dužinu protlačte sítem.",
+        "en": "Simmer the berries in 600 ml of water for 5 minutes, then strain, pressing the pulp through a sieve."
+      },
+      {
+        "ru": "В морс добавьте сахар и лимонный сок, доведите до кипения и тонкой струйкой всыпьте манку, помешивая. Варите 10 минут.",
+        "cs": "Do šťávy přidejte cukr a citronovou šťávu, přiveďte k varu a za stálého míchání vsypte krupici. Vařte 10 minut.",
+        "en": "Add the sugar and lemon juice to the juice, bring to the boil and whisk in the semolina in a thin stream. Cook for 10 minutes."
+      },
+      {
+        "ru": "Остудите до тёплого состояния и взбивайте миксером 7–10 минут, пока масса не посветлеет и не увеличится вдвое.",
+        "cs": "Nechte zchladnout na vlažnou teplotu a šlehejte mixérem 7–10 minut, až hmota zesvětlá a zdvojnásobí objem.",
+        "en": "Cool until lukewarm, then beat with a mixer for 7–10 minutes until pale and doubled in volume."
+      },
+      {
+        "ru": "Разложите по креманкам и охладите 1 час.",
+        "cs": "Rozdělte do misek a nechte hodinu vychladit.",
+        "en": "Spoon into bowls and chill for 1 hour."
+      }
+    ],
+    "minutes": 90,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "frozen_berries",
+        "quantity": 300
+      },
+      {
+        "productId": "semolina",
+        "quantity": 60
+      },
+      {
+        "productId": "sugar",
+        "quantity": 80
+      },
+      {
+        "productId": "lemon",
+        "quantity": 20
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "kids_party"
+    ],
+    "mealTypes": [
+      "dessert"
+    ],
+    "cuisine": "slavic"
+  },
+  {
+    "id": "r_t_kapusta_tushenaya_kuritsa",
+    "name": {
+      "ru": "Капуста, тушённая с куриной грудкой",
+      "cs": "Dušené zelí s kuřecími prsy",
+      "en": "Braised cabbage with chicken breast"
+    },
+    "steps": [
+      {
+        "ru": "Капусту нашинкуйте, курицу нарежьте кубиками.",
+        "cs": "Zelí nakrouhejte, kuřecí prsa nakrájejte na kostky.",
+        "en": "Shred the cabbage and dice the chicken."
+      },
+      {
+        "ru": "Обжарьте курицу на масле 5 минут, добавьте лук и тёртую морковь и жарьте ещё 5 минут.",
+        "cs": "Kuře opečte na oleji 5 minut, přidejte cibuli a nastrouhanou mrkev a opékejte dalších 5 minut.",
+        "en": "Brown the chicken in the oil for 5 minutes, add the onion and grated carrot and cook for 5 more minutes."
+      },
+      {
+        "ru": "Добавьте капусту, томатную пасту, 150 мл воды, лавровый лист, перец горошком и соль.",
+        "cs": "Přidejte zelí, rajčatový protlak, 150 ml vody, bobkový list, celý pepř a sůl.",
+        "en": "Add the cabbage, tomato paste, 150 ml of water, the bay leaf, peppercorns and salt."
+      },
+      {
+        "ru": "Тушите под крышкой 30 минут, время от времени помешивая.",
+        "cs": "Duste pod pokličkou 30 minut a občas promíchejte.",
+        "en": "Cover and braise for 30 minutes, stirring from time to time."
+      }
+    ],
+    "minutes": 50,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "cabbage",
+        "quantity": 1000
+      },
+      {
+        "productId": "chicken_breast",
+        "quantity": 500
+      },
+      {
+        "productId": "carrot",
+        "quantity": 150
+      },
+      {
+        "productId": "onion",
+        "quantity": 150
+      },
+      {
+        "productId": "tomato_paste",
+        "quantity": 40
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 10
+      },
+      {
+        "productId": "bay_leaves",
+        "quantity": 1
+      },
+      {
+        "productId": "black_pepper_whole",
+        "quantity": 1
+      },
+      {
+        "productId": "salt",
+        "quantity": 8
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "slavic"
+  },
+  {
+    "id": "r_t_kurinyi_shashlyk_kefir",
+    "name": {
+      "ru": "Куриный шашлык на кефире",
+      "cs": "Kuřecí šašlik v kefírové marinádě",
+      "en": "Kefir-marinated chicken shashlik"
+    },
+    "steps": [
+      {
+        "ru": "Курицу нарежьте кусками по 4 см.",
+        "cs": "Kuřecí prsa nakrájejte na kousky asi 4 cm.",
+        "en": "Cut the chicken into 4 cm chunks."
+      },
+      {
+        "ru": "Смешайте кефир с тёртым чесноком, паприкой, солью, перцем и половиной лука кольцами, залейте курицу и маринуйте в холодильнике 1 час.",
+        "cs": "Kefír smíchejte s nastrouhaným česnekem, paprikou, solí, pepřem a polovinou cibule na kroužky, zalijte jím maso a nechte hodinu marinovat v lednici.",
+        "en": "Mix the kefir with the grated garlic, paprika, salt, pepper and half the onion in rings, pour over the chicken and marinate in the fridge for 1 hour."
+      },
+      {
+        "ru": "Нанижите курицу на шампуры, чередуя с оставшимся луком, и жарьте на гриле или в духовке при 220 °C 15–18 минут, перевернув один раз.",
+        "cs": "Maso napíchejte na špízy střídavě se zbylou cibulí a grilujte nebo pečte v troubě při 220 °C 15–18 minut, jednou obraťte.",
+        "en": "Thread the chicken onto skewers, alternating with the remaining onion, and grill or roast at 220 °C for 15–18 minutes, turning once."
+      },
+      {
+        "ru": "Подавайте с нарезанными помидорами, огурцами и укропом.",
+        "cs": "Podávejte s nakrájenými rajčaty, okurkami a koprem.",
+        "en": "Serve with sliced tomatoes, cucumbers and dill."
+      }
+    ],
+    "minutes": 90,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "chicken_breast",
+        "quantity": 800
+      },
+      {
+        "productId": "kefir",
+        "quantity": 250
+      },
+      {
+        "productId": "onion",
+        "quantity": 200
+      },
+      {
+        "productId": "garlic",
+        "quantity": 10
+      },
+      {
+        "productId": "sweet_paprika",
+        "quantity": 4
+      },
+      {
+        "productId": "salt",
+        "quantity": 8
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      },
+      {
+        "productId": "tomato",
+        "quantity": 300
+      },
+      {
+        "productId": "cucumber",
+        "quantity": 300
+      },
+      {
+        "productId": "dill",
+        "quantity": 15
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "picnic"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "slavic"
+  },
+  {
+    "id": "r_t_tvorog_rediska_zelen",
+    "name": {
+      "ru": "Творог с редиской, огурцом и зеленью",
+      "cs": "Tvaroh s ředkvičkami, okurkou a bylinkami",
+      "en": "Savoury tvorog with radish, cucumber and herbs"
+    },
+    "steps": [
+      {
+        "ru": "Редиску и огурец нарежьте мелкими кубиками, укроп и зелёный лук порубите.",
+        "cs": "Ředkvičky a okurku nakrájejte na drobné kostičky, kopr a jarní cibulku nasekejte.",
+        "en": "Finely dice the radishes and cucumber; chop the dill and spring onion."
+      },
+      {
+        "ru": "Разотрите творог с кефиром и солью до кремовой консистенции и вмешайте овощи и зелень.",
+        "cs": "Tvaroh rozmíchejte s kefírem a solí do krémova a vmíchejte zeleninu a bylinky.",
+        "en": "Beat the tvaroh with the kefir and salt until creamy, then fold in the vegetables and herbs."
+      },
+      {
+        "ru": "Подавайте с ржаным хлебом.",
+        "cs": "Podávejte s žitným chlebem.",
+        "en": "Serve with rye bread."
+      }
+    ],
+    "minutes": 10,
+    "servings": 3,
+    "ingredients": [
+      {
+        "productId": "tvaroh_low_fat",
+        "quantity": 500
+      },
+      {
+        "productId": "kefir",
+        "quantity": 100
+      },
+      {
+        "productId": "radish",
+        "quantity": 200
+      },
+      {
+        "productId": "cucumber",
+        "quantity": 200
+      },
+      {
+        "productId": "dill",
+        "quantity": 15
+      },
+      {
+        "productId": "spring_onion",
+        "quantity": 30
+      },
+      {
+        "productId": "salt",
+        "quantity": 3
+      },
+      {
+        "productId": "rye_bread_dark",
+        "quantity": 150
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "breakfast",
+      "snack",
+      "dinner"
+    ],
+    "cuisine": "slavic"
+  }
+]

@@ -54,9 +54,10 @@ export async function seedCatalog(sql: Sql) {
   await sql`insert into allergy_group_products values ('t_nuts', 't_walnut'), ('t_nuts', 't_hazelnut') on conflict do nothing`;
   for (const [i, r] of ["a", "b", "c", "d", "e"].entries()) {
     const occasions = r === "e" ? ["romantic_dinner"] : [];
-    await sql`insert into recipes (id, name, steps, minutes, servings, kid_friendly, occasions)
+    const mealTypes = r === "a" ? ["breakfast", "snack"] : r === "e" ? [] : ["lunch", "dinner"];
+    await sql`insert into recipes (id, name, steps, minutes, servings, kid_friendly, occasions, meal_types)
       values (${`t_recipe_${r}`}, ${sql.json(name(`recipe ${r}`))}, ${sql.json([name("cook")])}, ${20 + i}, 4,
-        ${r !== "e"}, ${occasions}) on conflict do nothing`;
+        ${r !== "e"}, ${occasions}, ${mealTypes}) on conflict do nothing`;
     await sql`insert into recipe_ingredients values (${`t_recipe_${r}`}, 't_rice', 300), (${`t_recipe_${r}`}, 't_milk', 200)
       on conflict do nothing`;
   }

@@ -21,11 +21,15 @@ export function withProducts(base: Catalog, products: Product[]): Catalog {
   return { ...base, products: map };
 }
 
+export function withRecipe(base: Catalog, r: Recipe): Catalog {
+  return { ...base, recipes: [...base.recipes.filter((x) => x.id !== r.id), r] };
+}
+
 let recipeSeq = 0;
 export function recipe(ingredients: [ProductId, number][], overrides: Partial<Recipe> = {}): Recipe {
   const id = overrides.id ?? `r_test_${++recipeSeq}`;
   return {
-    id, name: txt(id), steps: [txt("Cook.")], minutes: 30, servings: 2,
+    id, name: txt(id), steps: [txt("Prep."), txt("Cook.")], minutes: 30, servings: 2,
     ingredients: ingredients.map(([productId, quantity]) => ({ productId, quantity })),
     kidFriendly: false, occasions: [], ...overrides,
   };

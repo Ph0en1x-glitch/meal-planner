@@ -1,0 +1,3048 @@
+[
+  {
+    "id": "r_cz_bramboracka",
+    "name": {
+      "ru": "Чешский картофельный суп (брамборачка)",
+      "cs": "Bramboračka",
+      "en": "Bramboračka (Czech potato soup)"
+    },
+    "steps": [
+      {
+        "ru": "Сушёные грибы залейте 200 мл тёплой воды и оставьте на 20 минут.",
+        "cs": "Sušené houby namočte na 20 minut do 200 ml vlažné vody.",
+        "en": "Soak the dried mushrooms in 200 ml of warm water for 20 minutes."
+      },
+      {
+        "ru": "Картофель и корнеплоды нарежьте кубиками, залейте 1,5 л воды, добавьте тмин и соль и варите 15 минут.",
+        "cs": "Brambory a kořenovou zeleninu nakrájejte na kostičky, zalijte 1,5 l vody, přidejte kmín a sůl a vařte 15 minut.",
+        "en": "Dice the potatoes and root vegetables, cover with 1.5 l of water, add caraway and salt, and simmer for 15 minutes."
+      },
+      {
+        "ru": "На сливочном масле обжарьте лук до золотистого цвета, всыпьте муку и пассеруйте 2 минуты.",
+        "cs": "Na másle osmahněte cibuli dozlatova, zasypte moukou a 2 minuty opékejte na světlou jíšku.",
+        "en": "Fry the onion in butter until golden, stir in the flour and cook for 2 minutes to make a light roux."
+      },
+      {
+        "ru": "Разведите зажарку холодной водой, влейте в суп вместе с грибами и их настоем и варите ещё 10 минут.",
+        "cs": "Jíšku rozmíchejte ve studené vodě, vlijte do polévky spolu s houbami i vodou z nich a vařte dalších 10 minut.",
+        "en": "Whisk the roux with cold water, add it to the soup with the mushrooms and their liquid, and simmer for 10 more minutes."
+      },
+      {
+        "ru": "Добавьте раздавленный чеснок, майоран и перец, дайте постоять 5 минут.",
+        "cs": "Nakonec vmíchejte prolisovaný česnek, majoránku a pepř a nechte 5 minut odstát.",
+        "en": "Finish with crushed garlic, marjoram and pepper and let it rest for 5 minutes."
+      }
+    ],
+    "minutes": 50,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "potatoes",
+        "quantity": 600
+      },
+      {
+        "productId": "carrot",
+        "quantity": 120
+      },
+      {
+        "productId": "parsley_root",
+        "quantity": 80
+      },
+      {
+        "productId": "celeriac",
+        "quantity": 90
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "dried_mushrooms",
+        "quantity": 15
+      },
+      {
+        "productId": "butter",
+        "quantity": 30
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 30
+      },
+      {
+        "productId": "garlic",
+        "quantity": 10
+      },
+      {
+        "productId": "marjoram",
+        "quantity": 2
+      },
+      {
+        "productId": "caraway",
+        "quantity": 2
+      },
+      {
+        "productId": "salt",
+        "quantity": 8
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_kulajda",
+    "name": {
+      "ru": "Кулайда",
+      "cs": "Kulajda",
+      "en": "Kulajda (creamy dill and mushroom soup)"
+    },
+    "steps": [
+      {
+        "ru": "Залейте сушёные грибы водой на 20 минут. Картофель нарежьте кубиками и варите с тмином, лавровым листом и душистым перцем в 1,2 л воды 12 минут.",
+        "cs": "Sušené houby namočte na 20 minut. Brambory nakrájejte na kostky a vařte s kmínem, bobkovým listem a novým kořením v 1,2 l vody 12 minut.",
+        "en": "Soak the dried mushrooms for 20 minutes. Dice the potatoes and simmer them with caraway, bay leaf and allspice in 1.2 l of water for 12 minutes."
+      },
+      {
+        "ru": "Добавьте нарезанные шампиньоны и размоченные грибы вместе с водой, варите 8 минут.",
+        "cs": "Přidejte nakrájené žampiony a namočené houby i s vodou a vařte 8 minut.",
+        "en": "Add the sliced button mushrooms and the soaked mushrooms with their water and cook for 8 minutes."
+      },
+      {
+        "ru": "Сливки и сметану взбейте с мукой, тонкой струйкой влейте в суп и проварите 5 минут, помешивая.",
+        "cs": "Smetanu na vaření a zakysanou smetanu rozšlehejte s moukou, za stálého míchání vlijte do polévky a povařte 5 minut.",
+        "en": "Whisk the cream and sour cream with the flour, pour into the soup in a thin stream and simmer for 5 minutes, stirring."
+      },
+      {
+        "ru": "Приправьте уксусом, сахаром и солью до приятной кисло-сладкой нотки.",
+        "cs": "Dochuťte octem, cukrem a solí do příjemně nakyslé chuti.",
+        "en": "Season with vinegar, sugar and salt until pleasantly tangy."
+      },
+      {
+        "ru": "В слабо кипящий суп по одному выпустите яйца и варите 3–4 минуты до готовности белка. Посыпьте рубленым укропом.",
+        "cs": "Do mírně vroucí polévky opatrně vklepněte vejce a nechte je 3–4 minuty ztuhnout. Posypte nasekaným koprem.",
+        "en": "Gently crack the eggs into the barely simmering soup and poach for 3–4 minutes. Scatter with chopped dill."
+      }
+    ],
+    "minutes": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "potatoes",
+        "quantity": 400
+      },
+      {
+        "productId": "dried_mushrooms",
+        "quantity": 20
+      },
+      {
+        "productId": "mushrooms",
+        "quantity": 150
+      },
+      {
+        "productId": "cooking_cream",
+        "quantity": 250
+      },
+      {
+        "productId": "sour_cream",
+        "quantity": 100
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 30
+      },
+      {
+        "productId": "eggs",
+        "quantity": 4
+      },
+      {
+        "productId": "dill",
+        "quantity": 20
+      },
+      {
+        "productId": "vinegar",
+        "quantity": 20
+      },
+      {
+        "productId": "caraway",
+        "quantity": 1
+      },
+      {
+        "productId": "bay_leaves",
+        "quantity": 1
+      },
+      {
+        "productId": "allspice",
+        "quantity": 1
+      },
+      {
+        "productId": "salt",
+        "quantity": 8
+      },
+      {
+        "productId": "sugar",
+        "quantity": 5
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "guests"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_cesnecka",
+    "name": {
+      "ru": "Чесночный суп (чеснечка)",
+      "cs": "Česnečka",
+      "en": "Česnečka (Czech garlic soup)"
+    },
+    "steps": [
+      {
+        "ru": "Картофель нарежьте мелкими кубиками и варите в 1,2 л воды с бульонным кубиком и тмином 15 минут.",
+        "cs": "Brambory nakrájejte na drobné kostičky a vařte v 1,2 l vody s bujónem a kmínem 15 minut.",
+        "en": "Cut the potatoes into small cubes and simmer in 1.2 l of water with the stock cube and caraway for 15 minutes."
+      },
+      {
+        "ru": "Хлеб нарежьте кубиками и подсушите на сухой сковороде или в духовке при 200 °C 8 минут.",
+        "cs": "Chléb nakrájejte na kostičky a opečte nasucho na pánvi nebo v troubě při 200 °C asi 8 minut.",
+        "en": "Cube the bread and toast it in a dry pan or in the oven at 200 °C for about 8 minutes."
+      },
+      {
+        "ru": "Снимите суп с огня, добавьте раздавленный чеснок, масло, майоран и перец. Чеснок не кипятите, чтобы он остался ароматным.",
+        "cs": "Polévku stáhněte z plotny a vmíchejte prolisovaný česnek, máslo, majoránku a pepř. Česnek už nevařte, ať zůstane voňavý.",
+        "en": "Take the soup off the heat and stir in the crushed garlic, butter, marjoram and pepper. Don't boil the garlic, so it stays fragrant."
+      },
+      {
+        "ru": "Разложите по тарелкам гренки и тёртый эдам, залейте горячим супом.",
+        "cs": "Do talířů dejte krutony a strouhaný eidam a zalijte horkou polévkou.",
+        "en": "Put the croutons and grated Edam into bowls and ladle the hot soup over them."
+      }
+    ],
+    "minutes": 30,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "potatoes",
+        "quantity": 400
+      },
+      {
+        "productId": "garlic",
+        "quantity": 25
+      },
+      {
+        "productId": "butter",
+        "quantity": 20
+      },
+      {
+        "productId": "bouillon_chicken",
+        "quantity": 10
+      },
+      {
+        "productId": "caraway",
+        "quantity": 2
+      },
+      {
+        "productId": "marjoram",
+        "quantity": 2
+      },
+      {
+        "productId": "edam",
+        "quantity": 100
+      },
+      {
+        "productId": "bread_rye_wheat",
+        "quantity": 200
+      },
+      {
+        "productId": "salt",
+        "quantity": 5
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_gulasova_polevka",
+    "name": {
+      "ru": "Гуляшовый суп по-чешски",
+      "cs": "Gulášová polévka",
+      "en": "Czech goulash soup"
+    },
+    "steps": [
+      {
+        "ru": "Мелко нарезанный лук обжарьте на смальце до тёмно-золотистого цвета, около 12 минут.",
+        "cs": "Najemno nakrájenou cibuli osmahněte na sádle do tmavě zlatové barvy, asi 12 minut.",
+        "en": "Fry the finely chopped onion in lard until deep golden, about 12 minutes."
+      },
+      {
+        "ru": "Добавьте говядину кубиками 1,5 см и обжарьте со всех сторон, затем всыпьте паприку и томатную пасту и сразу влейте немного воды.",
+        "cs": "Přidejte hovězí na kostky 1,5 cm, opečte ze všech stran, zasypte paprikou, přidejte protlak a hned podlijte trochou vody.",
+        "en": "Add the beef cut into 1.5 cm cubes and brown on all sides, then stir in the paprika and tomato paste and immediately add a splash of water."
+      },
+      {
+        "ru": "Влейте 1,5 л воды, добавьте бульон и тмин и тушите под крышкой 60 минут.",
+        "cs": "Zalijte 1,5 l vody, přidejte bujón a kmín a pod pokličkou vařte 60 minut.",
+        "en": "Pour in 1.5 l of water, add the stock and caraway, and simmer covered for 60 minutes."
+      },
+      {
+        "ru": "Положите картофель кубиками и варите ещё 20 минут. Муку слегка подрумяньте на сухой сковороде, разведите водой и загустите суп.",
+        "cs": "Přidejte brambory na kostičky a vařte dalších 20 minut. Mouku opražte nasucho, rozmíchejte ve vodě a polévku jí zahustěte.",
+        "en": "Add the diced potatoes and cook for 20 more minutes. Toast the flour in a dry pan, whisk with water and use it to thicken the soup."
+      },
+      {
+        "ru": "В конце добавьте чеснок и майоран, посолите и подавайте с хлебом.",
+        "cs": "Nakonec přidejte česnek a majoránku, osolte a podávejte s chlebem.",
+        "en": "Finish with garlic and marjoram, season with salt and serve with rye bread."
+      }
+    ],
+    "minutes": 100,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "beef_chuck",
+        "quantity": 400
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 400
+      },
+      {
+        "productId": "onion",
+        "quantity": 250
+      },
+      {
+        "productId": "lard",
+        "quantity": 30
+      },
+      {
+        "productId": "sweet_paprika",
+        "quantity": 15
+      },
+      {
+        "productId": "hot_paprika",
+        "quantity": 2
+      },
+      {
+        "productId": "tomato_paste",
+        "quantity": 30
+      },
+      {
+        "productId": "garlic",
+        "quantity": 15
+      },
+      {
+        "productId": "caraway",
+        "quantity": 3
+      },
+      {
+        "productId": "marjoram",
+        "quantity": 3
+      },
+      {
+        "productId": "bouillon_beef",
+        "quantity": 10
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 20
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      },
+      {
+        "productId": "bread_rye_wheat",
+        "quantity": 200
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "guests"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_hovezi_vyvar",
+    "name": {
+      "ru": "Говяжий бульон с лапшой по-чешски",
+      "cs": "Hovězí vývar s nudlemi",
+      "en": "Czech beef broth with noodles"
+    },
+    "steps": [
+      {
+        "ru": "Говядину залейте 2,5 л холодной воды, доведите до кипения и снимите пену.",
+        "cs": "Hovězí zalijte 2,5 l studené vody, přiveďte k varu a sesbírejte pěnu.",
+        "en": "Cover the beef with 2.5 l of cold water, bring to the boil and skim off the foam."
+      },
+      {
+        "ru": "Добавьте разрезанную пополам луковицу, обжаренную срезом на сухой сковороде, перец горошком, душистый перец и лавровый лист. Томите на минимальном огне 2 часа.",
+        "cs": "Přidejte cibuli rozpůlenou a opálenou řeznou stranou na suché pánvi, celý pepř, nové koření a bobkový list. Táhněte na mírném ohni 2 hodiny.",
+        "en": "Add the halved onion charred cut-side down in a dry pan, peppercorns, allspice and bay leaf. Simmer very gently for 2 hours."
+      },
+      {
+        "ru": "Положите очищенные корнеплоды целиком и варите ещё 40 минут.",
+        "cs": "Vložte celou očištěnou kořenovou zeleninu a vařte dalších 40 minut.",
+        "en": "Add the whole peeled root vegetables and cook for 40 more minutes."
+      },
+      {
+        "ru": "Процедите бульон, мясо и овощи нарежьте. Лапшу отварите отдельно в подсоленной воде 5 минут.",
+        "cs": "Vývar přeceďte, maso a zeleninu nakrájejte. Nudle uvařte zvlášť v osolené vodě asi 5 minut.",
+        "en": "Strain the broth and slice the meat and vegetables. Cook the noodles separately in salted water for about 5 minutes."
+      },
+      {
+        "ru": "Разложите лапшу, мясо и овощи по тарелкам, залейте горячим бульоном и посыпьте петрушкой.",
+        "cs": "Do talířů rozdělte nudle, maso a zeleninu, zalijte horkým vývarem a posypte petrželkou.",
+        "en": "Divide the noodles, meat and vegetables between bowls, pour over the hot broth and sprinkle with parsley."
+      }
+    ],
+    "minutes": 180,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "beef_chuck",
+        "quantity": 500
+      },
+      {
+        "productId": "carrot",
+        "quantity": 150
+      },
+      {
+        "productId": "parsley_root",
+        "quantity": 100
+      },
+      {
+        "productId": "celeriac",
+        "quantity": 120
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "soup_noodles",
+        "quantity": 120
+      },
+      {
+        "productId": "black_pepper_whole",
+        "quantity": 2
+      },
+      {
+        "productId": "allspice",
+        "quantity": 1
+      },
+      {
+        "productId": "bay_leaves",
+        "quantity": 1
+      },
+      {
+        "productId": "parsley",
+        "quantity": 10
+      },
+      {
+        "productId": "salt",
+        "quantity": 10
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "holiday"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_cockova_polevka",
+    "name": {
+      "ru": "Чешский чечевичный суп",
+      "cs": "Čočková polévka",
+      "en": "Czech lentil soup"
+    },
+    "steps": [
+      {
+        "ru": "Чечевицу промойте и варите с лавровым листом в 1,5 л воды 25 минут.",
+        "cs": "Čočku propláchněte a vařte s bobkovým listem v 1,5 l vody 25 minut.",
+        "en": "Rinse the lentils and simmer them with the bay leaf in 1.5 l of water for 25 minutes."
+      },
+      {
+        "ru": "Добавьте картофель кубиками и варите ещё 15 минут.",
+        "cs": "Přidejte brambory na kostičky a vařte dalších 15 minut.",
+        "en": "Add the diced potatoes and cook for 15 more minutes."
+      },
+      {
+        "ru": "На масле обжарьте лук, всыпьте муку и пассеруйте 2 минуты, разведите водой и влейте в суп.",
+        "cs": "Na oleji osmahněte cibuli, přidejte mouku a 2 minuty opékejte na jíšku, pak ji rozmíchejte ve vodě a vlijte do polévky.",
+        "en": "Fry the onion in oil, add the flour and cook for 2 minutes, then whisk with water and stir into the soup."
+      },
+      {
+        "ru": "Проварите 5 минут, приправьте чесноком, майораном, уксусом, солью и перцем.",
+        "cs": "Povařte 5 minut a dochuťte česnekem, majoránkou, octem, solí a pepřem.",
+        "en": "Simmer for 5 minutes and season with garlic, marjoram, vinegar, salt and pepper."
+      }
+    ],
+    "minutes": 50,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "brown_lentils",
+        "quantity": 250
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 200
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "garlic",
+        "quantity": 10
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 25
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 20
+      },
+      {
+        "productId": "bay_leaves",
+        "quantity": 1
+      },
+      {
+        "productId": "marjoram",
+        "quantity": 2
+      },
+      {
+        "productId": "vinegar",
+        "quantity": 15
+      },
+      {
+        "productId": "salt",
+        "quantity": 8
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_hrachova_polevka",
+    "name": {
+      "ru": "Чешский гороховый суп с копчёностями",
+      "cs": "Hrachová polévka s uzeným",
+      "en": "Split pea soup with smoked pork"
+    },
+    "steps": [
+      {
+        "ru": "Горох замочите на ночь или минимум на 4 часа, затем слейте воду.",
+        "cs": "Hrách namočte přes noc nebo alespoň na 4 hodiny a vodu slijte.",
+        "en": "Soak the peas overnight or for at least 4 hours, then drain."
+      },
+      {
+        "ru": "Горох и копчёное мясо залейте 1,6 л воды и варите 50 минут до мягкости гороха.",
+        "cs": "Hrách s uzeným masem zalijte 1,6 l vody a vařte 50 minut, až hrách změkne.",
+        "en": "Cover the peas and smoked pork with 1.6 l of water and simmer for 50 minutes until the peas are soft."
+      },
+      {
+        "ru": "Добавьте тёртую морковь и варите 10 минут. Мясо выньте, нарежьте кубиками, суп разомните или пюрируйте.",
+        "cs": "Přidejte nastrouhanou mrkev a vařte 10 minut. Maso vyjměte a nakrájejte, polévku rozmixujte nebo prošlehejte.",
+        "en": "Add the grated carrot and cook for 10 minutes. Remove and dice the meat; mash or blend the soup."
+      },
+      {
+        "ru": "На смальце обжарьте лук до золотистого цвета, добавьте в суп вместе с мясом, чесноком и майораном.",
+        "cs": "Na sádle osmahněte cibuli dozlatova a vmíchejte ji do polévky spolu s masem, česnekem a majoránkou.",
+        "en": "Fry the onion in lard until golden and stir it into the soup with the meat, garlic and marjoram."
+      },
+      {
+        "ru": "Подавайте с поджаренными кубиками хлеба.",
+        "cs": "Podávejte s opečenými kostičkami chleba.",
+        "en": "Serve with toasted bread cubes."
+      }
+    ],
+    "minutes": 80,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "split_peas",
+        "quantity": 300
+      },
+      {
+        "productId": "smoked_pork",
+        "quantity": 200
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "carrot",
+        "quantity": 100
+      },
+      {
+        "productId": "garlic",
+        "quantity": 10
+      },
+      {
+        "productId": "lard",
+        "quantity": 20
+      },
+      {
+        "productId": "marjoram",
+        "quantity": 3
+      },
+      {
+        "productId": "bread_rye_wheat",
+        "quantity": 120
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_zelnacka",
+    "name": {
+      "ru": "Капустный суп с колбасками (зельначка)",
+      "cs": "Zelňačka",
+      "en": "Zelňačka (sauerkraut soup with sausage)"
+    },
+    "steps": [
+      {
+        "ru": "Лук обжарьте на смальце, добавьте паприку и тмин и сразу влейте 1,4 л воды.",
+        "cs": "Na sádle osmahněte cibuli, přidejte papriku a kmín a hned zalijte 1,4 l vody.",
+        "en": "Fry the onion in lard, add the paprika and caraway, and immediately pour in 1.4 l of water."
+      },
+      {
+        "ru": "Положите квашеную капусту, картофель кубиками и лавровый лист, варите 25 минут.",
+        "cs": "Přidejte kysané zelí, brambory na kostičky a bobkový list a vařte 25 minut.",
+        "en": "Add the sauerkraut, diced potatoes and bay leaf and simmer for 25 minutes."
+      },
+      {
+        "ru": "Сметану взбейте с мукой и небольшим количеством супа, влейте в кастрюлю и проварите 5 минут.",
+        "cs": "Zakysanou smetanu rozšlehejte s moukou a trochou polévky, vlijte do hrnce a povařte 5 minut.",
+        "en": "Whisk the sour cream with the flour and a little of the soup, stir into the pot and simmer for 5 minutes."
+      },
+      {
+        "ru": "Добавьте нарезанные кружками шпекачки и прогрейте 5 минут.",
+        "cs": "Přidejte na kolečka nakrájené špekáčky a prohřejte 5 minut.",
+        "en": "Add the sliced špekáčky sausages and heat through for 5 minutes."
+      }
+    ],
+    "minutes": 50,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "sauerkraut",
+        "quantity": 400
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 300
+      },
+      {
+        "productId": "spekacky",
+        "quantity": 200
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "lard",
+        "quantity": 20
+      },
+      {
+        "productId": "sweet_paprika",
+        "quantity": 8
+      },
+      {
+        "productId": "caraway",
+        "quantity": 2
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 25
+      },
+      {
+        "productId": "sour_cream",
+        "quantity": 150
+      },
+      {
+        "productId": "bay_leaves",
+        "quantity": 1
+      },
+      {
+        "productId": "salt",
+        "quantity": 5
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_polevka_jatrove_knedlicky",
+    "name": {
+      "ru": "Суп с печёночными кнедликами",
+      "cs": "Polévka s játrovými knedlíčky",
+      "en": "Soup with liver dumplings"
+    },
+    "steps": [
+      {
+        "ru": "Куриную печень измельчите блендером, смешайте с яйцом, панировочными сухарями, чесноком, майораном, мускатным орехом, солью и перцем. Дайте постоять 15 минут.",
+        "cs": "Kuřecí játra rozmixujte a smíchejte s vejcem, strouhankou, česnekem, majoránkou, muškátovým oříškem, solí a pepřem. Nechte 15 minut odpočinout.",
+        "en": "Blend the chicken livers and mix with the egg, breadcrumbs, garlic, marjoram, nutmeg, salt and pepper. Let rest for 15 minutes."
+      },
+      {
+        "ru": "Морковь и петрушку нарежьте кружками, обжарьте на масле и залейте 1,5 л воды с бульоном. Варите 10 минут.",
+        "cs": "Mrkev a petržel nakrájejte na kolečka, krátce osmahněte na másle a zalijte 1,5 l vody s bujónem. Vařte 10 minut.",
+        "en": "Slice the carrot and parsley root, sauté briefly in butter and add 1.5 l of water with the stock. Simmer for 10 minutes."
+      },
+      {
+        "ru": "Мокрой ложкой формируйте небольшие кнедлики и опускайте в слабо кипящий суп.",
+        "cs": "Mokrou lžičkou tvarujte malé knedlíčky a zavářejte je do mírně vroucí polévky.",
+        "en": "Shape small dumplings with a wet teaspoon and drop them into the gently simmering soup."
+      },
+      {
+        "ru": "Варите 6–8 минут, пока кнедлики не всплывут. Посыпьте петрушкой.",
+        "cs": "Vařte 6–8 minut, dokud knedlíčky nevyplavou. Posypte petrželkou.",
+        "en": "Cook for 6–8 minutes until the dumplings float. Sprinkle with parsley."
+      }
+    ],
+    "minutes": 45,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "chicken_liver",
+        "quantity": 200
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "breadcrumbs",
+        "quantity": 80
+      },
+      {
+        "productId": "garlic",
+        "quantity": 5
+      },
+      {
+        "productId": "marjoram",
+        "quantity": 1
+      },
+      {
+        "productId": "bouillon_beef",
+        "quantity": 15
+      },
+      {
+        "productId": "carrot",
+        "quantity": 120
+      },
+      {
+        "productId": "parsley_root",
+        "quantity": 60
+      },
+      {
+        "productId": "butter",
+        "quantity": 20
+      },
+      {
+        "productId": "parsley",
+        "quantity": 10
+      },
+      {
+        "productId": "salt",
+        "quantity": 4
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      },
+      {
+        "productId": "nutmeg",
+        "quantity": 0.5
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_kvetakova_polevka",
+    "name": {
+      "ru": "Суп из цветной капусты по-чешски",
+      "cs": "Květáková polévka",
+      "en": "Czech cauliflower soup"
+    },
+    "steps": [
+      {
+        "ru": "Цветную капусту разберите на мелкие соцветия, картофель и морковь нарежьте кубиками.",
+        "cs": "Květák rozeberte na malé růžičky, brambory a mrkev nakrájejte na kostičky.",
+        "en": "Break the cauliflower into small florets and dice the potatoes and carrot."
+      },
+      {
+        "ru": "Залейте овощи 1,2 л воды с бульоном и варите 15 минут.",
+        "cs": "Zeleninu zalijte 1,2 l vody s bujónem a vařte 15 minut.",
+        "en": "Cover the vegetables with 1.2 l of water and stock and simmer for 15 minutes."
+      },
+      {
+        "ru": "Из масла и муки приготовьте светлую зажарку, разведите молоком и влейте в суп.",
+        "cs": "Z másla a mouky připravte světlou jíšku, rozmíchejte ji s mlékem a vlijte do polévky.",
+        "en": "Make a pale roux with the butter and flour, whisk in the milk and pour into the soup."
+      },
+      {
+        "ru": "Проварите 5 минут, приправьте мускатным орехом и солью, посыпьте петрушкой.",
+        "cs": "Povařte 5 minut, dochuťte muškátovým oříškem a solí a posypte petrželkou.",
+        "en": "Simmer for 5 minutes, season with nutmeg and salt, and sprinkle with parsley."
+      }
+    ],
+    "minutes": 30,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "cauliflower",
+        "quantity": 600
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 250
+      },
+      {
+        "productId": "carrot",
+        "quantity": 80
+      },
+      {
+        "productId": "butter",
+        "quantity": 30
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 30
+      },
+      {
+        "productId": "milk",
+        "quantity": 200
+      },
+      {
+        "productId": "bouillon_veg",
+        "quantity": 10
+      },
+      {
+        "productId": "nutmeg",
+        "quantity": 0.5
+      },
+      {
+        "productId": "parsley",
+        "quantity": 10
+      },
+      {
+        "productId": "salt",
+        "quantity": 5
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_houbova_polevka",
+    "name": {
+      "ru": "Чешский грибной суп с перловкой",
+      "cs": "Houbová polévka s kroupami",
+      "en": "Czech mushroom soup with pearl barley"
+    },
+    "steps": [
+      {
+        "ru": "Перловку промойте и варите в 600 мл воды 30 минут. Сушёные грибы замочите в 300 мл тёплой воды.",
+        "cs": "Kroupy propláchněte a vařte v 600 ml vody 30 minut. Sušené houby namočte do 300 ml vlažné vody.",
+        "en": "Rinse the barley and cook it in 600 ml of water for 30 minutes. Soak the dried mushrooms in 300 ml of warm water."
+      },
+      {
+        "ru": "На масле обжарьте лук и нарезанные шампиньоны 6 минут, посыпьте тмином.",
+        "cs": "Na másle osmahněte cibuli a nakrájené žampiony asi 6 minut a okořeňte kmínem.",
+        "en": "Sauté the onion and sliced button mushrooms in butter for 6 minutes and season with caraway."
+      },
+      {
+        "ru": "Добавьте картофель кубиками, размоченные грибы с водой и 800 мл воды, варите 15 минут.",
+        "cs": "Přidejte brambory na kostičky, namočené houby i s vodou a 800 ml vody a vařte 15 minut.",
+        "en": "Add the diced potatoes, the soaked mushrooms with their water and 800 ml of water, and simmer for 15 minutes."
+      },
+      {
+        "ru": "Вмешайте сваренную перловку и сливки, приправьте чесноком, майораном, солью и перцем.",
+        "cs": "Vmíchejte uvařené kroupy a smetanu a dochuťte česnekem, majoránkou, solí a pepřem.",
+        "en": "Stir in the cooked barley and cream and season with garlic, marjoram, salt and pepper."
+      }
+    ],
+    "minutes": 60,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "dried_mushrooms",
+        "quantity": 25
+      },
+      {
+        "productId": "mushrooms",
+        "quantity": 250
+      },
+      {
+        "productId": "pearl_barley",
+        "quantity": 80
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 250
+      },
+      {
+        "productId": "onion",
+        "quantity": 80
+      },
+      {
+        "productId": "butter",
+        "quantity": 30
+      },
+      {
+        "productId": "caraway",
+        "quantity": 2
+      },
+      {
+        "productId": "marjoram",
+        "quantity": 2
+      },
+      {
+        "productId": "garlic",
+        "quantity": 5
+      },
+      {
+        "productId": "cooking_cream",
+        "quantity": 100
+      },
+      {
+        "productId": "salt",
+        "quantity": 7
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_svickova",
+    "name": {
+      "ru": "Свичкова на сметане",
+      "cs": "Svíčková na smetaně",
+      "en": "Svíčková (beef in cream sauce)"
+    },
+    "steps": [
+      {
+        "ru": "Говядину нашпигуйте полосками бекона, посолите и обжарьте на масле со всех сторон.",
+        "cs": "Hovězí prošpikujte proužky slaniny, osolte a zprudka opečte na másle ze všech stran.",
+        "en": "Lard the beef with strips of bacon, season with salt and sear in butter on all sides."
+      },
+      {
+        "ru": "Морковь, петрушку, сельдерей и лук нарежьте и обжарьте в том же жиру 10 минут до золотистого цвета.",
+        "cs": "Mrkev, petržel, celer a cibuli nakrájejte a na stejném tuku opékejte 10 minut dozlatova.",
+        "en": "Chop the carrot, parsley root, celeriac and onion and fry them in the same fat for 10 minutes until golden."
+      },
+      {
+        "ru": "Добавьте пряности, уксус, сахар и 500 мл воды, положите мясо и запекайте под крышкой при 160 °C 2,5 часа, периодически переворачивая.",
+        "cs": "Přidejte koření, ocet, cukr a 500 ml vody, vložte maso a pečte přikryté při 160 °C 2,5 hodiny, maso občas obraťte.",
+        "en": "Add the spices, vinegar, sugar and 500 ml of water, put the meat back in and braise covered at 160 °C for 2.5 hours, turning occasionally."
+      },
+      {
+        "ru": "Мясо выньте, удалите лавровый лист и пряности, овощи с соком пюрируйте. Вмешайте сливки, взбитые с мукой, и варите 10 минут.",
+        "cs": "Maso vyjměte, odstraňte bobkový list a celé koření a zeleninu i se šťávou rozmixujte. Vmíchejte smetanu rozšlehanou s moukou a povařte 10 minut.",
+        "en": "Lift out the meat, remove the bay leaf and whole spices, and blend the vegetables with the juices. Stir in the cream whisked with the flour and simmer for 10 minutes."
+      },
+      {
+        "ru": "Приправьте соус горчицей, лимонным соком, солью и сахаром до сливочно-кисло-сладкого вкуса.",
+        "cs": "Omáčku dochuťte hořčicí, citronovou šťávou, solí a cukrem do sametově sladkokyselé chuti.",
+        "en": "Season the sauce with mustard, lemon juice, salt and sugar until silky and sweet-sour."
+      },
+      {
+        "ru": "Мясо нарежьте ломтиками, подавайте с соусом, кнедликами и брусничным соусом.",
+        "cs": "Maso nakrájejte na plátky a podávejte s omáčkou, houskovým knedlíkem a brusinkami.",
+        "en": "Slice the meat and serve with the sauce, bread dumplings and lingonberry sauce."
+      }
+    ],
+    "minutes": 210,
+    "servings": 6,
+    "ingredients": [
+      {
+        "productId": "beef_round",
+        "quantity": 1000
+      },
+      {
+        "productId": "bacon",
+        "quantity": 80
+      },
+      {
+        "productId": "carrot",
+        "quantity": 300
+      },
+      {
+        "productId": "parsley_root",
+        "quantity": 200
+      },
+      {
+        "productId": "celeriac",
+        "quantity": 240
+      },
+      {
+        "productId": "onion",
+        "quantity": 200
+      },
+      {
+        "productId": "butter",
+        "quantity": 50
+      },
+      {
+        "productId": "whipping_cream",
+        "quantity": 250
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 40
+      },
+      {
+        "productId": "mustard",
+        "quantity": 20
+      },
+      {
+        "productId": "lemon",
+        "quantity": 40
+      },
+      {
+        "productId": "sugar",
+        "quantity": 15
+      },
+      {
+        "productId": "vinegar",
+        "quantity": 30
+      },
+      {
+        "productId": "bay_leaves",
+        "quantity": 1
+      },
+      {
+        "productId": "allspice",
+        "quantity": 2
+      },
+      {
+        "productId": "black_pepper_whole",
+        "quantity": 2
+      },
+      {
+        "productId": "thyme",
+        "quantity": 1
+      },
+      {
+        "productId": "lingonberry_sauce",
+        "quantity": 120
+      },
+      {
+        "productId": "bread_dumpling",
+        "quantity": 900
+      },
+      {
+        "productId": "salt",
+        "quantity": 12
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "holiday",
+      "guests",
+      "birthday",
+      "romantic_dinner"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_hovezi_gulas",
+    "name": {
+      "ru": "Чешский говяжий гуляш",
+      "cs": "Hovězí guláš",
+      "en": "Czech beef goulash"
+    },
+    "steps": [
+      {
+        "ru": "Лук нарежьте мелко и медленно обжарьте на смальце до тёмно-коричневого цвета, около 20 минут. От этого зависит вкус гуляша.",
+        "cs": "Cibuli nakrájejte najemno a pomalu ji opékejte na sádle do tmavě hnědé barvy, asi 20 minut. Na tom guláš stojí.",
+        "en": "Finely chop the onion and fry it slowly in lard until dark brown, about 20 minutes. This is what makes the goulash."
+      },
+      {
+        "ru": "Добавьте говядину кубиками по 3 см и обжарьте со всех сторон.",
+        "cs": "Přidejte hovězí nakrájené na kostky 3 cm a opečte ze všech stran.",
+        "en": "Add the beef cut into 3 cm cubes and brown on all sides."
+      },
+      {
+        "ru": "Снимите с огня, вмешайте паприку и томатную пасту, сразу влейте 300 мл воды, добавьте тмин и лавровый лист.",
+        "cs": "Stáhněte z ohně, vmíchejte papriku a protlak, hned podlijte 300 ml vody a přidejte kmín a bobkový list.",
+        "en": "Take off the heat, stir in the paprika and tomato paste, add 300 ml of water straight away, then the caraway and bay leaf."
+      },
+      {
+        "ru": "Тушите под крышкой на слабом огне 2 часа, подливая воду по мере надобности.",
+        "cs": "Duste pod pokličkou na mírném ohni 2 hodiny a podle potřeby podlévejte vodou.",
+        "en": "Braise covered over low heat for 2 hours, topping up with water as needed."
+      },
+      {
+        "ru": "Загустите поджаренной мукой, разведённой водой, приправьте чесноком, майораном и перцем. Подавайте с кнедликами и свежим луком.",
+        "cs": "Zahustěte opraženou moukou rozmíchanou ve vodě, dochuťte česnekem, majoránkou a pepřem. Podávejte s knedlíkem a čerstvou cibulí.",
+        "en": "Thicken with toasted flour whisked in water and season with garlic, marjoram and pepper. Serve with bread dumplings and fresh onion."
+      }
+    ],
+    "minutes": 150,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "beef_chuck",
+        "quantity": 800
+      },
+      {
+        "productId": "onion",
+        "quantity": 600
+      },
+      {
+        "productId": "lard",
+        "quantity": 40
+      },
+      {
+        "productId": "sweet_paprika",
+        "quantity": 20
+      },
+      {
+        "productId": "hot_paprika",
+        "quantity": 3
+      },
+      {
+        "productId": "tomato_paste",
+        "quantity": 40
+      },
+      {
+        "productId": "garlic",
+        "quantity": 20
+      },
+      {
+        "productId": "caraway",
+        "quantity": 3
+      },
+      {
+        "productId": "marjoram",
+        "quantity": 3
+      },
+      {
+        "productId": "bay_leaves",
+        "quantity": 1
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 20
+      },
+      {
+        "productId": "bread_dumpling",
+        "quantity": 600
+      },
+      {
+        "productId": "salt",
+        "quantity": 10
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 2
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "guests"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_veprovy_gulas",
+    "name": {
+      "ru": "Свиной гуляш по-чешски",
+      "cs": "Vepřový guláš",
+      "en": "Czech pork goulash"
+    },
+    "steps": [
+      {
+        "ru": "Лук обжарьте на смальце до золотисто-коричневого цвета, около 15 минут.",
+        "cs": "Cibuli opékejte na sádle do zlatohněda, asi 15 minut.",
+        "en": "Fry the onion in lard until golden brown, about 15 minutes."
+      },
+      {
+        "ru": "Добавьте свинину кубиками и обжарьте до румяности.",
+        "cs": "Přidejte vepřové maso na kostky a opečte ho dozlatova.",
+        "en": "Add the cubed pork and brown it well."
+      },
+      {
+        "ru": "Вмешайте паприку и томатную пасту, влейте 300 мл воды, добавьте тмин и тушите под крышкой 70 минут.",
+        "cs": "Vmíchejte papriku a protlak, podlijte 300 ml vody, přidejte kmín a duste pod pokličkou 70 minut.",
+        "en": "Stir in the paprika and tomato paste, add 300 ml of water and the caraway, and braise covered for 70 minutes."
+      },
+      {
+        "ru": "Загустите мукой, проварите 5 минут, приправьте чесноком и майораном. Подавайте с хлебом.",
+        "cs": "Zahustěte moukou, povařte 5 minut a dochuťte česnekem a majoránkou. Podávejte s chlebem.",
+        "en": "Thicken with flour, simmer for 5 minutes and season with garlic and marjoram. Serve with bread."
+      }
+    ],
+    "minutes": 100,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "pork_shoulder",
+        "quantity": 800
+      },
+      {
+        "productId": "onion",
+        "quantity": 500
+      },
+      {
+        "productId": "lard",
+        "quantity": 30
+      },
+      {
+        "productId": "sweet_paprika",
+        "quantity": 20
+      },
+      {
+        "productId": "tomato_paste",
+        "quantity": 30
+      },
+      {
+        "productId": "garlic",
+        "quantity": 15
+      },
+      {
+        "productId": "caraway",
+        "quantity": 3
+      },
+      {
+        "productId": "marjoram",
+        "quantity": 3
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 20
+      },
+      {
+        "productId": "bread_rye_wheat",
+        "quantity": 400
+      },
+      {
+        "productId": "salt",
+        "quantity": 10
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 2
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "guests"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_segedinsky_gulas",
+    "name": {
+      "ru": "Сегединский гуляш",
+      "cs": "Segedínský guláš",
+      "en": "Szeged goulash (pork with sauerkraut)"
+    },
+    "steps": [
+      {
+        "ru": "Лук обжарьте на смальце, добавьте свинину кубиками и обжарьте со всех сторон.",
+        "cs": "Na sádle osmahněte cibuli, přidejte vepřové na kostky a opečte ze všech stran.",
+        "en": "Fry the onion in lard, add the cubed pork and brown on all sides."
+      },
+      {
+        "ru": "Посыпьте паприкой и тмином, влейте 300 мл воды и тушите 45 минут.",
+        "cs": "Zasypte paprikou a kmínem, podlijte 300 ml vody a duste 45 minut.",
+        "en": "Sprinkle with paprika and caraway, add 300 ml of water and braise for 45 minutes."
+      },
+      {
+        "ru": "Добавьте отжатую квашеную капусту и лавровый лист, тушите ещё 30 минут.",
+        "cs": "Přidejte vymačkané kysané zelí a bobkový list a duste dalších 30 minut.",
+        "en": "Add the squeezed sauerkraut and bay leaf and braise for 30 more minutes."
+      },
+      {
+        "ru": "Сметану взбейте с мукой, вмешайте в гуляш и проварите 5 минут. Подавайте с кнедликами.",
+        "cs": "Zakysanou smetanu rozšlehejte s moukou, vmíchejte do guláše a povařte 5 minut. Podávejte s knedlíkem.",
+        "en": "Whisk the sour cream with the flour, stir into the goulash and simmer for 5 minutes. Serve with bread dumplings."
+      }
+    ],
+    "minutes": 100,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "pork_shoulder",
+        "quantity": 700
+      },
+      {
+        "productId": "sauerkraut",
+        "quantity": 600
+      },
+      {
+        "productId": "onion",
+        "quantity": 200
+      },
+      {
+        "productId": "lard",
+        "quantity": 30
+      },
+      {
+        "productId": "sweet_paprika",
+        "quantity": 15
+      },
+      {
+        "productId": "caraway",
+        "quantity": 3
+      },
+      {
+        "productId": "bay_leaves",
+        "quantity": 1
+      },
+      {
+        "productId": "sour_cream",
+        "quantity": 200
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 30
+      },
+      {
+        "productId": "bread_dumpling",
+        "quantity": 600
+      },
+      {
+        "productId": "salt",
+        "quantity": 8
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_smazeny_syr",
+    "name": {
+      "ru": "Жареный сыр с картофелем фри",
+      "cs": "Smažený sýr s hranolky",
+      "en": "Fried cheese with chips"
+    },
+    "steps": [
+      {
+        "ru": "Эдам нарежьте брусками толщиной 1,5 см.",
+        "cs": "Eidam nakrájejte na plátky silné 1,5 cm.",
+        "en": "Cut the Edam into slabs 1.5 cm thick."
+      },
+      {
+        "ru": "Обваляйте сыр в муке, взбитом яйце и сухарях, затем ещё раз в яйце и сухарях, чтобы сыр не вытек.",
+        "cs": "Sýr obalte v mouce, rozšlehaném vejci a strouhance a pak ještě jednou ve vejci a strouhance, aby nevytekl.",
+        "en": "Coat the cheese in flour, beaten egg and breadcrumbs, then once more in egg and crumbs so it doesn't leak."
+      },
+      {
+        "ru": "Картофель фри запекайте при 220 °C 20 минут, перевернув в середине.",
+        "cs": "Hranolky pečte v troubě při 220 °C 20 minut, v polovině je obraťte.",
+        "en": "Bake the chips at 220 °C for 20 minutes, turning halfway."
+      },
+      {
+        "ru": "Обжарьте сыр в разогретом масле по 1,5–2 минуты с каждой стороны до золотистой корочки, выложите на бумажное полотенце.",
+        "cs": "Sýr smažte v rozpáleném oleji 1,5–2 minuty z každé strany dozlatova a nechte okapat na papírové utěrce.",
+        "en": "Fry the cheese in hot oil for 1.5–2 minutes per side until golden and drain on paper towels."
+      },
+      {
+        "ru": "Подавайте сразу с картофелем фри и тартарским соусом.",
+        "cs": "Podávejte ihned s hranolky a tatarskou omáčkou.",
+        "en": "Serve straight away with the chips and tartar sauce."
+      }
+    ],
+    "minutes": 25,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "edam",
+        "quantity": 400
+      },
+      {
+        "productId": "eggs",
+        "quantity": 2
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 60
+      },
+      {
+        "productId": "breadcrumbs",
+        "quantity": 120
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 150
+      },
+      {
+        "productId": "frozen_fries",
+        "quantity": 600
+      },
+      {
+        "productId": "tartar_sauce",
+        "quantity": 100
+      },
+      {
+        "productId": "salt",
+        "quantity": 4
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "kids_party",
+      "movie_night"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_vepro_knedlo_zelo",
+    "name": {
+      "ru": "Свинина с кнедликами и капустой",
+      "cs": "Vepřo knedlo zelo",
+      "en": "Roast pork with dumplings and sauerkraut"
+    },
+    "steps": [
+      {
+        "ru": "Свинину натрите солью, тмином и чесноком, выложите в противень на нарезанный лук и подлейте 200 мл воды.",
+        "cs": "Vepřové potřete solí, kmínem a česnekem, položte do pekáče na nakrájenou cibuli a podlijte 200 ml vody.",
+        "en": "Rub the pork with salt, caraway and garlic, set it on the sliced onion in a roasting tin and add 200 ml of water."
+      },
+      {
+        "ru": "Запекайте при 170 °C около 2 часов, поливая соком; последние 20 минут — без крышки при 200 °C для корочки.",
+        "cs": "Pečte při 170 °C asi 2 hodiny a přelévejte výpekem; posledních 20 minut odkryté při 200 °C, aby se maso opeklo.",
+        "en": "Roast at 170 °C for about 2 hours, basting with the juices; finish uncovered at 200 °C for the last 20 minutes to brown."
+      },
+      {
+        "ru": "Квашеную капусту тушите на смальце с тмином и водой 30 минут, приправьте сахаром и уксусом, загустите мукой.",
+        "cs": "Kysané zelí duste na sádle s kmínem a trochou vody 30 minut, dochuťte cukrem a octem a zahustěte moukou.",
+        "en": "Braise the sauerkraut in lard with caraway and a little water for 30 minutes, season with sugar and vinegar, and thicken with flour."
+      },
+      {
+        "ru": "Кнедлики прогрейте на пару 10 минут и нарежьте ломтиками.",
+        "cs": "Knedlík ohřejte 10 minut v páře a nakrájejte na plátky.",
+        "en": "Steam the dumplings for 10 minutes and slice them."
+      },
+      {
+        "ru": "Подавайте мясо ломтиками с капустой, кнедликами и соком из противня.",
+        "cs": "Maso nakrájejte a podávejte se zelím, knedlíkem a výpekem.",
+        "en": "Slice the pork and serve with the sauerkraut, dumplings and pan juices."
+      }
+    ],
+    "minutes": 150,
+    "servings": 6,
+    "ingredients": [
+      {
+        "productId": "pork_shoulder",
+        "quantity": 1200
+      },
+      {
+        "productId": "lard",
+        "quantity": 30
+      },
+      {
+        "productId": "caraway",
+        "quantity": 6
+      },
+      {
+        "productId": "garlic",
+        "quantity": 20
+      },
+      {
+        "productId": "onion",
+        "quantity": 250
+      },
+      {
+        "productId": "sauerkraut",
+        "quantity": 800
+      },
+      {
+        "productId": "sugar",
+        "quantity": 25
+      },
+      {
+        "productId": "vinegar",
+        "quantity": 15
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 20
+      },
+      {
+        "productId": "bread_dumpling",
+        "quantity": 900
+      },
+      {
+        "productId": "salt",
+        "quantity": 14
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "guests",
+      "holiday"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_rizek_bramborovy_salat",
+    "name": {
+      "ru": "Шницель с картофельным салатом по-чешски",
+      "cs": "Řízek s bramborovým salátem",
+      "en": "Schnitzel with Czech potato salad"
+    },
+    "steps": [
+      {
+        "ru": "Картофель отварите в мундире 25 минут, морковь, петрушку и сельдерей — 12 минут. Остудите, очистите и нарежьте кубиками.",
+        "cs": "Brambory uvařte ve slupce asi 25 minut, mrkev, petržel a celer 12 minut. Vychladlé oloupejte a nakrájejte na kostičky.",
+        "en": "Boil the potatoes in their skins for about 25 minutes and the carrot, parsley root and celeriac for 12. Cool, peel and dice."
+      },
+      {
+        "ru": "Два яйца варите 10 минут, остудите в холодной воде и очистите.",
+        "cs": "Dvě vejce vařte 10 minut, zchlaďte ve studené vodě a oloupejte.",
+        "en": "Boil 2 of the eggs for 10 minutes, cool them in cold water and peel."
+      },
+      {
+        "ru": "Смешайте овощи с луком, огурцами, горошком, 2 рублеными варёными яйцами, майонезом, горчицей и уксусом. Оставьте в холодильнике минимум на час.",
+        "cs": "Zeleninu smíchejte s cibulí, okurkami, hráškem, 2 nasekanými vařenými vejci, majonézou, hořčicí a octem. Nechte alespoň hodinu odležet v lednici.",
+        "en": "Mix the vegetables with the onion, pickles, peas, 2 chopped hard-boiled eggs, mayonnaise, mustard and vinegar. Chill for at least an hour."
+      },
+      {
+        "ru": "Свиные отбивные отбейте до толщины 5 мм, посолите и поперчите.",
+        "cs": "Plátky vepřového naklepejte na 5 mm, osolte a opepřete.",
+        "en": "Pound the pork slices to 5 mm, season with salt and pepper."
+      },
+      {
+        "ru": "Обваляйте в муке, взбитых яйцах и сухарях, жарьте в масле по 3 минуты с каждой стороны.",
+        "cs": "Obalte v mouce, rozšlehaných vejcích a strouhance a smažte na oleji asi 3 minuty z každé strany.",
+        "en": "Coat in flour, beaten eggs and breadcrumbs and fry in oil for about 3 minutes per side."
+      },
+      {
+        "ru": "Подавайте с салатом и дольками лимона.",
+        "cs": "Podávejte se salátem a měsíčky citronu.",
+        "en": "Serve with the salad and lemon wedges."
+      }
+    ],
+    "minutes": 70,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "pork_loin",
+        "quantity": 600
+      },
+      {
+        "productId": "eggs",
+        "quantity": 4
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 60
+      },
+      {
+        "productId": "breadcrumbs",
+        "quantity": 150
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 150
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 800
+      },
+      {
+        "productId": "carrot",
+        "quantity": 120
+      },
+      {
+        "productId": "parsley_root",
+        "quantity": 60
+      },
+      {
+        "productId": "celeriac",
+        "quantity": 60
+      },
+      {
+        "productId": "onion",
+        "quantity": 80
+      },
+      {
+        "productId": "pickles",
+        "quantity": 150
+      },
+      {
+        "productId": "canned_peas",
+        "quantity": 100
+      },
+      {
+        "productId": "mayonnaise",
+        "quantity": 150
+      },
+      {
+        "productId": "mustard",
+        "quantity": 15
+      },
+      {
+        "productId": "vinegar",
+        "quantity": 15
+      },
+      {
+        "productId": "salt",
+        "quantity": 10
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 2
+      },
+      {
+        "productId": "lemon",
+        "quantity": 40
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "holiday",
+      "picnic",
+      "guests"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_kureci_prirodni_rizek",
+    "name": {
+      "ru": "Куриный шницель без панировки с рисом",
+      "cs": "Kuřecí přírodní řízek s rýží",
+      "en": "Natural chicken escalope with rice"
+    },
+    "steps": [
+      {
+        "ru": "Рис промойте и варите в 560 мл подсоленной воды под крышкой 15 минут.",
+        "cs": "Rýži propláchněte a vařte pod pokličkou v 560 ml osolené vody 15 minut.",
+        "en": "Rinse the rice and cook it covered in 560 ml of salted water for 15 minutes."
+      },
+      {
+        "ru": "Куриную грудку отбейте через плёнку до 1 см, посолите, поперчите и посыпьте паприкой.",
+        "cs": "Kuřecí prsa naklepejte přes fólii na 1 cm, osolte, opepřete a posypte paprikou.",
+        "en": "Pound the chicken through cling film to 1 cm and season with salt, pepper and paprika."
+      },
+      {
+        "ru": "Обжарьте на сливочном масле по 4 минуты с каждой стороны.",
+        "cs": "Opečte na másle 4 minuty z každé strany.",
+        "en": "Fry in butter for 4 minutes per side."
+      },
+      {
+        "ru": "Влейте в сковороду 100 мл воды и лимонный сок, соскребите пригар — получится соус. Подавайте с рисом и петрушкой.",
+        "cs": "Výpek zalijte 100 ml vody a citronovou šťávou a seškrábněte, vznikne šťáva. Podávejte s rýží a petrželkou.",
+        "en": "Deglaze the pan with 100 ml of water and the lemon juice, scraping up the bits for a quick jus. Serve with the rice and parsley."
+      }
+    ],
+    "minutes": 30,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "chicken_breast",
+        "quantity": 600
+      },
+      {
+        "productId": "butter",
+        "quantity": 35
+      },
+      {
+        "productId": "rice_long_grain",
+        "quantity": 280
+      },
+      {
+        "productId": "lemon",
+        "quantity": 20
+      },
+      {
+        "productId": "parsley",
+        "quantity": 10
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      },
+      {
+        "productId": "sweet_paprika",
+        "quantity": 2
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_rajska_omacka",
+    "name": {
+      "ru": "Говядина в томатном соусе по-чешски (райска)",
+      "cs": "Rajská omáčka s hovězím",
+      "en": "Beef in Czech tomato sauce (rajská)"
+    },
+    "steps": [
+      {
+        "ru": "Говядину залейте 1,5 л воды с лавровым листом, душистым перцем и солью и варите 1,5 часа до мягкости.",
+        "cs": "Hovězí zalijte 1,5 l vody s bobkovým listem, novým kořením a solí a vařte 1,5 hodiny doměkka.",
+        "en": "Cover the beef with 1.5 l of water with the bay leaf, allspice and salt and simmer for 1.5 hours until tender."
+      },
+      {
+        "ru": "На масле обжарьте лук и тёртые корнеплоды, всыпьте муку и пассеруйте до светлой зажарки.",
+        "cs": "Na másle osmahněte cibuli a nastrouhanou kořenovou zeleninu, zaprašte moukou a udělejte světlou jíšku.",
+        "en": "Fry the onion and grated root vegetables in butter, dust with flour and cook to a pale roux."
+      },
+      {
+        "ru": "Добавьте томатную пасту, пассату и 600 мл мясного бульона, корицу и гвоздику, варите 20 минут.",
+        "cs": "Přidejte protlak, pasírovaná rajčata, 600 ml vývaru z masa, skořici a hřebíček a vařte 20 minut.",
+        "en": "Add the tomato paste, passata, 600 ml of the beef broth, the cinnamon and cloves, and simmer for 20 minutes."
+      },
+      {
+        "ru": "Протрите соус через сито или пюрируйте, приправьте сахаром, уксусом и солью — он должен быть сладковато-кислым.",
+        "cs": "Omáčku propasírujte nebo rozmixujte a dochuťte cukrem, octem a solí – má být nasládle kyselá.",
+        "en": "Pass the sauce through a sieve or blend it and season with sugar, vinegar and salt; it should be sweet and tangy."
+      },
+      {
+        "ru": "Подавайте нарезанное мясо в соусе с кнедликами.",
+        "cs": "Podávejte nakrájené maso v omáčce s houskovým knedlíkem.",
+        "en": "Serve the sliced beef in the sauce with bread dumplings."
+      }
+    ],
+    "minutes": 150,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "beef_round",
+        "quantity": 700
+      },
+      {
+        "productId": "passata",
+        "quantity": 700
+      },
+      {
+        "productId": "tomato_paste",
+        "quantity": 70
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "carrot",
+        "quantity": 100
+      },
+      {
+        "productId": "parsley_root",
+        "quantity": 60
+      },
+      {
+        "productId": "celeriac",
+        "quantity": 60
+      },
+      {
+        "productId": "butter",
+        "quantity": 40
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 40
+      },
+      {
+        "productId": "sugar",
+        "quantity": 40
+      },
+      {
+        "productId": "vinegar",
+        "quantity": 10
+      },
+      {
+        "productId": "bay_leaves",
+        "quantity": 1
+      },
+      {
+        "productId": "allspice",
+        "quantity": 1
+      },
+      {
+        "productId": "cinnamon",
+        "quantity": 1
+      },
+      {
+        "productId": "cloves",
+        "quantity": 0.5
+      },
+      {
+        "productId": "bread_dumpling",
+        "quantity": 600
+      },
+      {
+        "productId": "salt",
+        "quantity": 10
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_koprovka",
+    "name": {
+      "ru": "Укропный соус с яйцом и картофелем (копровка)",
+      "cs": "Koprová omáčka s vejcem",
+      "en": "Dill sauce with eggs and potatoes"
+    },
+    "steps": [
+      {
+        "ru": "Картофель отварите в подсоленной воде 20 минут. Яйца сварите вкрутую (10 минут) и очистите.",
+        "cs": "Brambory uvařte v osolené vodě 20 minut. Vejce uvařte natvrdo (10 minut) a oloupejte.",
+        "en": "Boil the potatoes in salted water for 20 minutes. Hard-boil the eggs (10 minutes) and peel them."
+      },
+      {
+        "ru": "Растопите масло, всыпьте муку и пассеруйте 1 минуту, не давая потемнеть.",
+        "cs": "Rozpusťte máslo, přidejte mouku a minutu pražte, ať nezhnědne.",
+        "en": "Melt the butter, add the flour and cook for a minute without letting it colour."
+      },
+      {
+        "ru": "Постепенно влейте молоко и 200 мл воды, добавьте лавровый лист и душистый перец, варите 15 минут на слабом огне.",
+        "cs": "Postupně přilévejte mléko a 200 ml vody, přidejte bobkový list a nové koření a 15 minut provařte na mírném ohni.",
+        "en": "Gradually whisk in the milk and 200 ml of water, add the bay leaf and allspice and simmer gently for 15 minutes."
+      },
+      {
+        "ru": "Удалите пряности, влейте сливки, приправьте уксусом, сахаром и солью и вмешайте рубленый укроп.",
+        "cs": "Vyjměte koření, vlijte smetanu, dochuťte octem, cukrem a solí a vmíchejte nasekaný kopr.",
+        "en": "Remove the whole spices, pour in the cream, season with vinegar, sugar and salt and stir in the chopped dill."
+      },
+      {
+        "ru": "Подавайте соус с картофелем и половинками яиц.",
+        "cs": "Omáčku podávejte s brambory a rozpůlenými vejci.",
+        "en": "Serve the sauce with the potatoes and halved eggs."
+      }
+    ],
+    "minutes": 35,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "potatoes",
+        "quantity": 800
+      },
+      {
+        "productId": "eggs",
+        "quantity": 6
+      },
+      {
+        "productId": "milk",
+        "quantity": 400
+      },
+      {
+        "productId": "cooking_cream",
+        "quantity": 200
+      },
+      {
+        "productId": "butter",
+        "quantity": 40
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 45
+      },
+      {
+        "productId": "dill",
+        "quantity": 30
+      },
+      {
+        "productId": "vinegar",
+        "quantity": 15
+      },
+      {
+        "productId": "sugar",
+        "quantity": 10
+      },
+      {
+        "productId": "bay_leaves",
+        "quantity": 1
+      },
+      {
+        "productId": "allspice",
+        "quantity": 1
+      },
+      {
+        "productId": "salt",
+        "quantity": 8
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_spanelsky_ptacek",
+    "name": {
+      "ru": "Говяжьи рулетики «испанская птичка»",
+      "cs": "Španělský ptáček",
+      "en": "Španělský ptáček (Czech beef roulades)"
+    },
+    "steps": [
+      {
+        "ru": "Яйца варите 10 минут, остудите в холодной воде, очистите и разрежьте на четвертинки.",
+        "cs": "Vejce vařte 10 minut, zchlaďte ve studené vodě, oloupejte a nakrájejte na čtvrtky.",
+        "en": "Boil the eggs for 10 minutes, cool them in cold water, peel and quarter."
+      },
+      {
+        "ru": "Нарежьте говядину на 8 тонких ломтиков, отбейте, посолите, поперчите и смажьте горчицей.",
+        "cs": "Hovězí nakrájejte na 8 tenkých plátků, naklepejte, osolte, opepřete a potřete hořčicí.",
+        "en": "Cut the beef into 8 thin slices, pound them, season and spread with mustard."
+      },
+      {
+        "ru": "На каждый ломтик положите бекон, половинку сосиски, четвертинку варёного яйца, огурец и немного лука. Сверните рулетом и закрепите зубочисткой.",
+        "cs": "Na každý plátek položte slaninu, půlku párku, čtvrtku vařeného vejce, okurku a trochu cibule, zaviňte a sepněte párátkem.",
+        "en": "Top each slice with bacon, half a frankfurter, a quarter of a boiled egg, pickle and a little onion, roll up and secure with a toothpick."
+      },
+      {
+        "ru": "Обжарьте рулетики на смальце со всех сторон, добавьте оставшийся лук и томатную пасту.",
+        "cs": "Závitky opečte ze všech stran na sádle, přidejte zbylou cibuli a protlak.",
+        "en": "Brown the roulades in lard on all sides, then add the remaining onion and the tomato paste."
+      },
+      {
+        "ru": "Влейте 500 мл воды и тушите под крышкой 80 минут.",
+        "cs": "Podlijte 500 ml vody a duste pod pokličkou 80 minut.",
+        "en": "Add 500 ml of water and braise covered for 80 minutes."
+      },
+      {
+        "ru": "Выньте рулетики, соус загустите мукой и проварите 5 минут. Подавайте с рисом.",
+        "cs": "Závitky vyjměte, omáčku zahustěte moukou a povařte 5 minut. Podávejte s rýží.",
+        "en": "Remove the roulades, thicken the sauce with flour and simmer for 5 minutes. Serve with rice."
+      }
+    ],
+    "minutes": 120,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "beef_round",
+        "quantity": 700
+      },
+      {
+        "productId": "bacon",
+        "quantity": 100
+      },
+      {
+        "productId": "frankfurters",
+        "quantity": 200
+      },
+      {
+        "productId": "eggs",
+        "quantity": 2
+      },
+      {
+        "productId": "pickles",
+        "quantity": 120
+      },
+      {
+        "productId": "onion",
+        "quantity": 200
+      },
+      {
+        "productId": "mustard",
+        "quantity": 30
+      },
+      {
+        "productId": "lard",
+        "quantity": 30
+      },
+      {
+        "productId": "tomato_paste",
+        "quantity": 20
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 30
+      },
+      {
+        "productId": "rice_long_grain",
+        "quantity": 280
+      },
+      {
+        "productId": "salt",
+        "quantity": 8
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 2
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "guests"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_sekana",
+    "name": {
+      "ru": "Чешский мясной хлеб (секана)",
+      "cs": "Sekaná",
+      "en": "Czech meatloaf (sekaná)"
+    },
+    "steps": [
+      {
+        "ru": "Рогалики нарежьте и замочите в молоке. Лук мелко нарежьте и слегка обжарьте.",
+        "cs": "Rohlíky nakrájejte a namočte do mléka. Cibuli najemno nakrájejte a krátce osmahněte.",
+        "en": "Cube the rolls and soak them in milk. Finely chop the onion and fry it briefly."
+      },
+      {
+        "ru": "Смешайте фарш с отжатыми рогаликами, луком, яйцами, чесноком, майораном, горчицей, солью и перцем. Хорошо вымесите.",
+        "cs": "Mleté maso smíchejte s vymačkaným pečivem, cibulí, vejci, česnekem, majoránkou, hořčicí, solí a pepřem a dobře propracujte.",
+        "en": "Mix the mince with the squeezed bread, onion, eggs, garlic, marjoram, mustard, salt and pepper and knead well."
+      },
+      {
+        "ru": "Сформуйте батон, обваляйте в сухарях, выложите на смазанный смальцем противень.",
+        "cs": "Vytvarujte šišku, obalte ve strouhance a položte do pekáče vymazaného sádlem.",
+        "en": "Shape into a loaf, roll in breadcrumbs and place in a roasting tin greased with lard."
+      },
+      {
+        "ru": "Запекайте при 180 °C 60 минут, подливая немного воды.",
+        "cs": "Pečte při 180 °C 60 minut a podlévejte trochou vody.",
+        "en": "Bake at 180 °C for 60 minutes, adding a little water as it roasts."
+      },
+      {
+        "ru": "Картофель отварите и разомните с маслом. Подавайте секану ломтиками с пюре и огурцами.",
+        "cs": "Brambory uvařte a rozšťouchejte s máslem. Sekanou podávejte nakrájenou s bramborem a okurkou.",
+        "en": "Boil the potatoes and mash them with butter. Serve the meatloaf sliced with the mash and pickles."
+      }
+    ],
+    "minutes": 80,
+    "servings": 6,
+    "ingredients": [
+      {
+        "productId": "minced_mixed",
+        "quantity": 800
+      },
+      {
+        "productId": "rohlik",
+        "quantity": 2
+      },
+      {
+        "productId": "milk",
+        "quantity": 150
+      },
+      {
+        "productId": "eggs",
+        "quantity": 2
+      },
+      {
+        "productId": "onion",
+        "quantity": 120
+      },
+      {
+        "productId": "garlic",
+        "quantity": 10
+      },
+      {
+        "productId": "marjoram",
+        "quantity": 2
+      },
+      {
+        "productId": "mustard",
+        "quantity": 15
+      },
+      {
+        "productId": "breadcrumbs",
+        "quantity": 40
+      },
+      {
+        "productId": "lard",
+        "quantity": 20
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 1200
+      },
+      {
+        "productId": "pickles",
+        "quantity": 150
+      },
+      {
+        "productId": "butter",
+        "quantity": 40
+      },
+      {
+        "productId": "salt",
+        "quantity": 12
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 2
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "picnic"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_bramboraky",
+    "name": {
+      "ru": "Брамбораки (чешские картофельные оладьи)",
+      "cs": "Bramboráky",
+      "en": "Bramboráky (Czech potato pancakes)"
+    },
+    "steps": [
+      {
+        "ru": "Картофель натрите на мелкой тёрке и слегка отожмите.",
+        "cs": "Brambory nastrouhejte najemno a lehce vymačkejte.",
+        "en": "Grate the potatoes finely and squeeze out some of the liquid."
+      },
+      {
+        "ru": "Добавьте яйца, муку, раздавленный чеснок, майоран, тмин, соль и перец и перемешайте в густое тесто.",
+        "cs": "Přidejte vejce, mouku, prolisovaný česnek, majoránku, kmín, sůl a pepř a promíchejte na husté těsto.",
+        "en": "Add the eggs, flour, crushed garlic, marjoram, caraway, salt and pepper and mix into a thick batter."
+      },
+      {
+        "ru": "Разогрейте смалец и выкладывайте тонкие лепёшки ложкой.",
+        "cs": "Na pánvi rozpalte sádlo a lžící tvořte tenké placky.",
+        "en": "Heat the lard in a pan and spoon in thin pancakes."
+      },
+      {
+        "ru": "Жарьте по 3–4 минуты с каждой стороны до хрустящей корочки, выложите на бумагу.",
+        "cs": "Smažte 3–4 minuty z každé strany do křupava a nechte okapat na papíře.",
+        "en": "Fry for 3–4 minutes per side until crisp and drain on paper."
+      }
+    ],
+    "minutes": 30,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "potatoes",
+        "quantity": 1000
+      },
+      {
+        "productId": "eggs",
+        "quantity": 2
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 120
+      },
+      {
+        "productId": "garlic",
+        "quantity": 20
+      },
+      {
+        "productId": "marjoram",
+        "quantity": 4
+      },
+      {
+        "productId": "caraway",
+        "quantity": 2
+      },
+      {
+        "productId": "lard",
+        "quantity": 120
+      },
+      {
+        "productId": "salt",
+        "quantity": 8
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "movie_night"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner",
+      "snack"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_bryndzove_halusky",
+    "name": {
+      "ru": "Брынзовые галушки",
+      "cs": "Bryndzové halušky",
+      "en": "Bryndzové halušky (potato dumplings with sheep's cheese)"
+    },
+    "steps": [
+      {
+        "ru": "Картофель натрите на мелкой тёрке, смешайте с мукой, яйцом и солью в мягкое липкое тесто.",
+        "cs": "Brambory nastrouhejte najemno a smíchejte s moukou, vejcem a solí na měkké lepivé těsto.",
+        "en": "Finely grate the potatoes and mix with the flour, egg and salt into a soft, sticky dough."
+      },
+      {
+        "ru": "Через дуршлаг или с доски ножом сбрасывайте маленькие кусочки теста в кипящую подсоленную воду. Варите 3 минуты после всплытия.",
+        "cs": "Přes haluškovač nebo z prkénka nožem házejte malé kousky těsta do vroucí osolené vody. Po vyplavání vařte 3 minuty.",
+        "en": "Press small pieces of dough through a spaetzle maker, or scrape them off a board, into boiling salted water. Cook for 3 minutes after they float."
+      },
+      {
+        "ru": "Бекон нарежьте кубиками и вытопите на сковороде до хруста.",
+        "cs": "Slaninu nakrájejte na kostičky a vyškvařte do křupava.",
+        "en": "Dice the bacon and fry until crisp."
+      },
+      {
+        "ru": "Горячие галушки смешайте с брынзой, размятой со сметаной.",
+        "cs": "Horké halušky promíchejte s bryndzou rozmíchanou se zakysanou smetanou.",
+        "en": "Toss the hot dumplings with the bryndza mixed with sour cream."
+      },
+      {
+        "ru": "Полейте жиром со шкварками бекона и посыпьте шнитт-луком.",
+        "cs": "Přelijte výpekem se slaninou a posypte pažitkou.",
+        "en": "Top with the bacon and its fat and sprinkle with chives."
+      }
+    ],
+    "minutes": 35,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "potatoes",
+        "quantity": 800
+      },
+      {
+        "productId": "wheat_flour_coarse",
+        "quantity": 300
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "bryndza",
+        "quantity": 300
+      },
+      {
+        "productId": "bacon",
+        "quantity": 150
+      },
+      {
+        "productId": "sour_cream",
+        "quantity": 100
+      },
+      {
+        "productId": "chives",
+        "quantity": 10
+      },
+      {
+        "productId": "salt",
+        "quantity": 10
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_strapacky",
+    "name": {
+      "ru": "Галушки с квашеной капустой (страпачки)",
+      "cs": "Strapačky se zelím",
+      "en": "Strapačky (potato dumplings with sauerkraut)"
+    },
+    "steps": [
+      {
+        "ru": "Приготовьте тесто из тёртого картофеля, муки, яйца и соли, отварите галушки в кипящей воде 3 минуты после всплытия.",
+        "cs": "Z nastrouhaných brambor, mouky, vejce a soli připravte těsto a halušky vařte ve vroucí vodě 3 minuty po vyplavání.",
+        "en": "Make a dough from grated potato, flour, egg and salt and cook the dumplings in boiling water for 3 minutes after they float."
+      },
+      {
+        "ru": "Бекон и лук обжарьте до золотистого цвета.",
+        "cs": "Slaninu s cibulí opečte dozlatova.",
+        "en": "Fry the bacon and onion until golden."
+      },
+      {
+        "ru": "Добавьте отжатую квашеную капусту и тмин и тушите 10 минут.",
+        "cs": "Přidejte vymačkané kysané zelí a kmín a duste 10 minut.",
+        "en": "Add the squeezed sauerkraut and caraway and braise for 10 minutes."
+      },
+      {
+        "ru": "Вмешайте галушки и прогрейте вместе 3 минуты.",
+        "cs": "Vmíchejte halušky a 3 minuty společně prohřejte.",
+        "en": "Fold in the dumplings and heat everything together for 3 minutes."
+      }
+    ],
+    "minutes": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "potatoes",
+        "quantity": 800
+      },
+      {
+        "productId": "wheat_flour_coarse",
+        "quantity": 300
+      },
+      {
+        "productId": "eggs",
+        "quantity": 1
+      },
+      {
+        "productId": "sauerkraut",
+        "quantity": 400
+      },
+      {
+        "productId": "bacon",
+        "quantity": 150
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "caraway",
+        "quantity": 2
+      },
+      {
+        "productId": "salt",
+        "quantity": 10
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_kuba",
+    "name": {
+      "ru": "Куба (перловая каша с грибами)",
+      "cs": "Kuba",
+      "en": "Kuba (barley with mushrooms)"
+    },
+    "steps": [
+      {
+        "ru": "Перловку замочите на ночь, затем варите в 900 мл воды с бульоном 30 минут. Сушёные грибы залейте 300 мл горячей воды на 30 минут.",
+        "cs": "Kroupy namočte přes noc a pak vařte v 900 ml vody s bujónem 30 minut. Sušené houby zalijte na 30 minut 300 ml horké vody.",
+        "en": "Soak the barley overnight, then cook it in 900 ml of water with stock for 30 minutes. Cover the dried mushrooms with 300 ml of hot water for 30 minutes."
+      },
+      {
+        "ru": "Грибы отварите в той же воде 10 минут и порубите.",
+        "cs": "Houby povařte ve stejné vodě 10 minut a nasekejte.",
+        "en": "Simmer the mushrooms in their soaking water for 10 minutes and chop them."
+      },
+      {
+        "ru": "На смальце обжарьте лук до золотистого цвета.",
+        "cs": "Na sádle osmahněte cibuli dozlatova.",
+        "en": "Fry the onion in lard until golden."
+      },
+      {
+        "ru": "Смешайте перловку, грибы с отваром, лук, чеснок, тмин, майоран, соль и перец, выложите в смазанную форму.",
+        "cs": "Smíchejte kroupy, houby i s vývarem, cibuli, česnek, kmín, majoránku, sůl a pepř a dejte do vymazaného pekáčku.",
+        "en": "Mix the barley, mushrooms and their liquid, onion, garlic, caraway, marjoram, salt and pepper and spread in a greased dish."
+      },
+      {
+        "ru": "Запекайте при 180 °C 25 минут до румяной корочки.",
+        "cs": "Pečte při 180 °C 25 minut, až se povrch opeče.",
+        "en": "Bake at 180 °C for 25 minutes until browned on top."
+      }
+    ],
+    "minutes": 60,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "pearl_barley",
+        "quantity": 300
+      },
+      {
+        "productId": "dried_mushrooms",
+        "quantity": 30
+      },
+      {
+        "productId": "onion",
+        "quantity": 150
+      },
+      {
+        "productId": "garlic",
+        "quantity": 15
+      },
+      {
+        "productId": "lard",
+        "quantity": 40
+      },
+      {
+        "productId": "caraway",
+        "quantity": 3
+      },
+      {
+        "productId": "marjoram",
+        "quantity": 4
+      },
+      {
+        "productId": "bouillon_veg",
+        "quantity": 10
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "holiday"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_cocka_na_kyselo",
+    "name": {
+      "ru": "Чечевица по-чешски с яйцом",
+      "cs": "Čočka na kyselo s vejcem",
+      "en": "Sour lentils with fried egg"
+    },
+    "steps": [
+      {
+        "ru": "Чечевицу промойте и варите с лавровым листом в 1 л воды 30 минут до мягкости.",
+        "cs": "Čočku propláchněte a vařte s bobkovým listem v 1 l vody 30 minut doměkka.",
+        "en": "Rinse the lentils and simmer them with the bay leaf in 1 l of water for 30 minutes until tender."
+      },
+      {
+        "ru": "На масле обжарьте половину лука, всыпьте муку, пассеруйте, разведите водой и вмешайте в чечевицу.",
+        "cs": "Na másle osmahněte polovinu cibule, přidejte mouku, udělejte jíšku, rozmíchejte ji ve vodě a vmíchejte do čočky.",
+        "en": "Fry half the onion in butter, add the flour, cook into a roux, whisk with water and stir into the lentils."
+      },
+      {
+        "ru": "Проварите 5 минут и приправьте уксусом, сахаром и солью до кисловатого вкуса.",
+        "cs": "Povařte 5 minut a dochuťte octem, cukrem a solí do nakyslé chuti.",
+        "en": "Simmer for 5 minutes and season with vinegar, sugar and salt until pleasantly sour."
+      },
+      {
+        "ru": "Пожарьте яйца-глазунью на масле.",
+        "cs": "Na oleji usmažte volská oka.",
+        "en": "Fry the eggs sunny side up in oil."
+      },
+      {
+        "ru": "Подавайте чечевицу с яйцом, маринованными огурцами и оставшимся луком кольцами.",
+        "cs": "Podávejte čočku s volským okem, okurkou a zbylou cibulí nakrájenou na kroužky.",
+        "en": "Serve the lentils with the egg, pickles and the remaining onion cut into rings."
+      }
+    ],
+    "minutes": 45,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "brown_lentils",
+        "quantity": 350
+      },
+      {
+        "productId": "onion",
+        "quantity": 150
+      },
+      {
+        "productId": "butter",
+        "quantity": 30
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 25
+      },
+      {
+        "productId": "vinegar",
+        "quantity": 25
+      },
+      {
+        "productId": "sugar",
+        "quantity": 10
+      },
+      {
+        "productId": "bay_leaves",
+        "quantity": 1
+      },
+      {
+        "productId": "eggs",
+        "quantity": 4
+      },
+      {
+        "productId": "pickles",
+        "quantity": 150
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 15
+      },
+      {
+        "productId": "salt",
+        "quantity": 8
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_vepove_rizoto",
+    "name": {
+      "ru": "Чешское ризото со свининой",
+      "cs": "Vepřové rizoto se sýrem a okurkou",
+      "en": "Czech pork rizoto with cheese and pickles"
+    },
+    "steps": [
+      {
+        "ru": "Свинину нарежьте кубиками и обжарьте на масле с луком 6 минут, посыпьте паприкой.",
+        "cs": "Vepřové nakrájejte na kostičky a opečte na oleji s cibulí 6 minut, okořeňte paprikou.",
+        "en": "Dice the pork and fry with the onion in oil for 6 minutes, then season with paprika."
+      },
+      {
+        "ru": "Добавьте рис и тёртую морковь, обжарьте 2 минуты.",
+        "cs": "Přidejte rýži a nastrouhanou mrkev a 2 minuty restujte.",
+        "en": "Add the rice and grated carrot and stir-fry for 2 minutes."
+      },
+      {
+        "ru": "Влейте 650 мл воды с бульоном и тушите под крышкой 15 минут.",
+        "cs": "Zalijte 650 ml vody s bujónem a duste pod pokličkou 15 minut.",
+        "en": "Pour in 650 ml of water with stock and cook covered for 15 minutes."
+      },
+      {
+        "ru": "Вмешайте горошек и грибы и прогрейте 5 минут.",
+        "cs": "Vmíchejte hrášek a žampiony a 5 minut prohřejte.",
+        "en": "Stir in the peas and mushrooms and heat for 5 minutes."
+      },
+      {
+        "ru": "Подавайте посыпанным тёртым эдамом, с маринованными огурцами.",
+        "cs": "Podávejte posypané strouhaným eidamem s okurkou.",
+        "en": "Serve sprinkled with grated Edam, with pickles on the side."
+      }
+    ],
+    "minutes": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "pork_loin",
+        "quantity": 400
+      },
+      {
+        "productId": "rice_long_grain",
+        "quantity": 300
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "carrot",
+        "quantity": 100
+      },
+      {
+        "productId": "frozen_peas",
+        "quantity": 150
+      },
+      {
+        "productId": "canned_mushrooms",
+        "quantity": 150
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 30
+      },
+      {
+        "productId": "bouillon_chicken",
+        "quantity": 10
+      },
+      {
+        "productId": "sweet_paprika",
+        "quantity": 3
+      },
+      {
+        "productId": "edam",
+        "quantity": 100
+      },
+      {
+        "productId": "pickles",
+        "quantity": 150
+      },
+      {
+        "productId": "salt",
+        "quantity": 5
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_houbova_omacka",
+    "name": {
+      "ru": "Грибной соус с кнедликами по-чешски",
+      "cs": "Houbová omáčka s knedlíkem",
+      "en": "Czech mushroom sauce with dumplings"
+    },
+    "steps": [
+      {
+        "ru": "Сушёные грибы замочите в 200 мл горячей воды. Шампиньоны нарежьте ломтиками.",
+        "cs": "Sušené houby namočte do 200 ml horké vody. Žampiony nakrájejte na plátky.",
+        "en": "Soak the dried mushrooms in 200 ml of hot water. Slice the button mushrooms."
+      },
+      {
+        "ru": "На масле обжарьте лук, добавьте шампиньоны и тмин и жарьте 8 минут, пока не испарится жидкость.",
+        "cs": "Na másle osmahněte cibuli, přidejte žampiony a kmín a opékejte 8 minut, dokud se šťáva neodpaří.",
+        "en": "Fry the onion in butter, add the mushrooms and caraway and cook for 8 minutes until the liquid evaporates."
+      },
+      {
+        "ru": "Посыпьте мукой, влейте грибной настой с грибами и 200 мл воды, варите 10 минут.",
+        "cs": "Zaprašte moukou, zalijte houbovou vodou i s houbami a 200 ml vody a vařte 10 minut.",
+        "en": "Dust with flour, add the soaked mushrooms with their liquid and 200 ml of water and simmer for 10 minutes."
+      },
+      {
+        "ru": "Влейте сливки, приправьте и вмешайте укроп. Подавайте с прогретыми кнедликами.",
+        "cs": "Vlijte smetanu, dochuťte a vmíchejte kopr. Podávejte s prohřátým knedlíkem.",
+        "en": "Pour in the cream, season and stir in the dill. Serve with warmed bread dumplings."
+      }
+    ],
+    "minutes": 40,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "mushrooms",
+        "quantity": 500
+      },
+      {
+        "productId": "dried_mushrooms",
+        "quantity": 15
+      },
+      {
+        "productId": "onion",
+        "quantity": 100
+      },
+      {
+        "productId": "butter",
+        "quantity": 40
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 30
+      },
+      {
+        "productId": "cooking_cream",
+        "quantity": 250
+      },
+      {
+        "productId": "caraway",
+        "quantity": 2
+      },
+      {
+        "productId": "dill",
+        "quantity": 10
+      },
+      {
+        "productId": "bread_dumpling",
+        "quantity": 600
+      },
+      {
+        "productId": "salt",
+        "quantity": 6
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 1
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_kure_na_paprice",
+    "name": {
+      "ru": "Курица в паприке со сметаной",
+      "cs": "Kuře na paprice",
+      "en": "Chicken paprikash Czech style"
+    },
+    "steps": [
+      {
+        "ru": "Курицу посолите и обжарьте на масле до румяности, выньте.",
+        "cs": "Kuře osolte a opečte na másle dozlatova, pak vyjměte.",
+        "en": "Salt the chicken and brown it in butter, then lift it out."
+      },
+      {
+        "ru": "В том же жиру обжарьте мелко нарезанный лук 8 минут, вмешайте паприку и сразу влейте 300 мл воды.",
+        "cs": "Na stejném tuku osmahněte nadrobno nakrájenou cibuli 8 minut, vmíchejte papriku a hned podlijte 300 ml vody.",
+        "en": "In the same fat fry the finely chopped onion for 8 minutes, stir in the paprika and immediately add 300 ml of water."
+      },
+      {
+        "ru": "Верните курицу и тушите под крышкой 35 минут.",
+        "cs": "Vraťte kuře a duste pod pokličkou 35 minut.",
+        "en": "Return the chicken and braise covered for 35 minutes."
+      },
+      {
+        "ru": "Сметану и сливки взбейте с мукой, влейте в соус и проварите 5 минут. Подавайте с кнедликами.",
+        "cs": "Zakysanou smetanu a smetanu na vaření rozšlehejte s moukou, vlijte do omáčky a povařte 5 minut. Podávejte s knedlíkem.",
+        "en": "Whisk the sour cream and cream with the flour, stir into the sauce and simmer for 5 minutes. Serve with dumplings."
+      }
+    ],
+    "minutes": 60,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "chicken_thighs",
+        "quantity": 1000
+      },
+      {
+        "productId": "onion",
+        "quantity": 200
+      },
+      {
+        "productId": "butter",
+        "quantity": 30
+      },
+      {
+        "productId": "sweet_paprika",
+        "quantity": 15
+      },
+      {
+        "productId": "sour_cream",
+        "quantity": 200
+      },
+      {
+        "productId": "cooking_cream",
+        "quantity": 100
+      },
+      {
+        "productId": "wheat_flour",
+        "quantity": 25
+      },
+      {
+        "productId": "bread_dumpling",
+        "quantity": 600
+      },
+      {
+        "productId": "salt",
+        "quantity": 8
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [
+      "guests"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_pecena_krkovice",
+    "name": {
+      "ru": "Запечённая свиная шея с луком и картофелем",
+      "cs": "Pečená krkovice s cibulí a bramborem",
+      "en": "Roast pork neck with onions and potatoes"
+    },
+    "steps": [
+      {
+        "ru": "Свиную шею нарежьте стейками толщиной 2 см, натрите горчицей, чесноком, тмином, солью и перцем.",
+        "cs": "Krkovici nakrájejte na plátky silné 2 cm a potřete hořčicí, česnekem, kmínem, solí a pepřem.",
+        "en": "Cut the pork neck into 2 cm steaks and rub with mustard, garlic, caraway, salt and pepper."
+      },
+      {
+        "ru": "Картофель разрежьте на четвертинки, смешайте с маслом, солью и майораном и выложите в противень с луком кольцами.",
+        "cs": "Brambory nakrájejte na čtvrtky, promíchejte s olejem, solí a majoránkou a dejte do pekáče s cibulí na kolečka.",
+        "en": "Quarter the potatoes, toss with oil, salt and marjoram and spread in a roasting tin with the onion rings."
+      },
+      {
+        "ru": "Сверху выложите мясо, подлейте 150 мл воды и запекайте под фольгой при 180 °C 50 минут.",
+        "cs": "Navrch položte maso, podlijte 150 ml vody a pečte pod alobalem při 180 °C 50 minut.",
+        "en": "Lay the meat on top, add 150 ml of water and bake under foil at 180 °C for 50 minutes."
+      },
+      {
+        "ru": "Снимите фольгу и допекайте при 210 °C ещё 25 минут до румяной корочки.",
+        "cs": "Odkryjte a dopékejte při 210 °C dalších 25 minut dozlatova.",
+        "en": "Uncover and roast at 210 °C for 25 more minutes until browned."
+      }
+    ],
+    "minutes": 100,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "pork_neck",
+        "quantity": 800
+      },
+      {
+        "productId": "onion",
+        "quantity": 300
+      },
+      {
+        "productId": "garlic",
+        "quantity": 15
+      },
+      {
+        "productId": "caraway",
+        "quantity": 3
+      },
+      {
+        "productId": "mustard",
+        "quantity": 30
+      },
+      {
+        "productId": "potatoes",
+        "quantity": 1000
+      },
+      {
+        "productId": "sunflower_oil",
+        "quantity": 30
+      },
+      {
+        "productId": "marjoram",
+        "quantity": 2
+      },
+      {
+        "productId": "salt",
+        "quantity": 12
+      },
+      {
+        "productId": "black_pepper",
+        "quantity": 2
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "guests"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  },
+  {
+    "id": "r_cz_moravsky_vrabec",
+    "name": {
+      "ru": "Моравский воробей (свинина с тмином)",
+      "cs": "Moravský vrabec",
+      "en": "Moravian sparrow (caraway roast pork)"
+    },
+    "steps": [
+      {
+        "ru": "Свинину нарежьте кусками по 5 см, натрите солью, чесноком и тмином и оставьте на 30 минут.",
+        "cs": "Maso nakrájejte na kostky asi 5 cm, potřete solí, česnekem a kmínem a nechte 30 minut odležet.",
+        "en": "Cut the pork into 5 cm pieces, rub with salt, garlic and caraway and leave for 30 minutes."
+      },
+      {
+        "ru": "Выложите в противень на лук, добавьте смалец и 200 мл воды и запекайте при 180 °C 60 минут, переворачивая.",
+        "cs": "Dejte do pekáče na cibuli, přidejte sádlo a 200 ml vody a pečte při 180 °C 60 minut, maso obracejte.",
+        "en": "Place on the onion in a roasting tin with the lard and 200 ml of water and roast at 180 °C for 60 minutes, turning."
+      },
+      {
+        "ru": "Красную капусту нашинкуйте и тушите с тёртым яблоком, сахаром, уксусом и водой 40 минут.",
+        "cs": "Červené zelí nakrouhejte a duste s nastrouhaným jablkem, cukrem, octem a trochou vody 40 minut.",
+        "en": "Shred the red cabbage and braise with grated apple, sugar, vinegar and a little water for 40 minutes."
+      },
+      {
+        "ru": "Подавайте мясо с соком, красной капустой и кнедликами.",
+        "cs": "Podávejte maso s výpekem, červeným zelím a knedlíkem.",
+        "en": "Serve the pork with its juices, red cabbage and dumplings."
+      }
+    ],
+    "minutes": 90,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "pork_shoulder",
+        "quantity": 900
+      },
+      {
+        "productId": "onion",
+        "quantity": 250
+      },
+      {
+        "productId": "garlic",
+        "quantity": 20
+      },
+      {
+        "productId": "caraway",
+        "quantity": 6
+      },
+      {
+        "productId": "lard",
+        "quantity": 30
+      },
+      {
+        "productId": "red_cabbage",
+        "quantity": 600
+      },
+      {
+        "productId": "apple",
+        "quantity": 150
+      },
+      {
+        "productId": "sugar",
+        "quantity": 20
+      },
+      {
+        "productId": "vinegar",
+        "quantity": 20
+      },
+      {
+        "productId": "bread_dumpling",
+        "quantity": 600
+      },
+      {
+        "productId": "salt",
+        "quantity": 12
+      }
+    ],
+    "kidFriendly": false,
+    "occasions": [
+      "guests"
+    ],
+    "mealTypes": [
+      "lunch",
+      "dinner"
+    ],
+    "cuisine": "czech"
+  }
+]
