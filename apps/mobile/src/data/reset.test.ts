@@ -3,9 +3,12 @@ jest.mock("@react-native-async-storage/async-storage", () => require("./testing/
 jest.mock("@react-native-community/netinfo", () => require("./testing/mocks").netInfoModule);
 
 import { enqueue, pendingOps, startNetworkWatch } from "./offlineQueue";
-import { cacheKey, queryClientFor } from "./queryClient";
+import { activeQueryClient, cacheKey, queryClientFor } from "./queryClient";
 import { resetHouseholdData } from "./reset";
 import { mockState, resetMocks, setConnected } from "./testing/mocks";
+
+// The app's clients use a 7-day gcTime: clear them so no GC timer keeps jest alive.
+afterEach(() => activeQueryClient()?.client.clear());
 
 it("clears the queue, the in-memory cache and the user's persisted cache", async () => {
   resetMocks();

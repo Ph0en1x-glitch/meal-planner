@@ -9,7 +9,7 @@ import { act, cleanup, render, screen } from "@testing-library/react-native";
 import { Text } from "react-native";
 
 import { ApiError } from "../data/errors";
-import { CACHE_BUSTER, cacheKey, queryKeys } from "../data/queryClient";
+import { activeQueryClient, CACHE_BUSTER, cacheKey, queryKeys } from "../data/queryClient";
 import { mockState, mockSupabase, resetMocks, TEST_AUTH_STORAGE_KEY } from "../data/testing/mocks";
 import { onboardingDoneKey, resetOnboardingFlagForTests, useOnboardingDone } from "../features/profile/onboardingFlag";
 import { gateRedirect } from "../features/profile/routeGate";
@@ -64,7 +64,24 @@ beforeEach(() => {
   }) as never);
 });
 
-afterEach(() => cleanup());
+// Unmount, then clear the app client (7-day gcTime timers would keep jest alive).
+const clients = new Set<QueryClient>();
+beforeEach(() => {
+  const qc = require("../data/queryClient") as typeof import("../data/queryClient");
+  const real = qc.queryClientFor;
+  jest.spyOn(qc, "queryClientFor").mockImplementation((id) => {
+    const c = real(id);
+    clients.add(c);
+    return c;
+  });
+});
+afterEach(async () => {
+  await cleanup();
+  activeQueryClient()?.client.clear();
+  clients.forEach((c) => c.clear());
+  clients.clear();
+  jest.restoreAllMocks();
+});
 
 it("stays signed in with the stored user, keeps the flag and shows the cached menu", async () => {
   mockState.storage.set(TEST_AUTH_STORAGE_KEY, JSON.stringify(storedSession));

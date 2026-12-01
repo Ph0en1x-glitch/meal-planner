@@ -32,16 +32,22 @@ jest.mock("expo-router", () => ({
 }));
 
 import { QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import { I18nextProvider } from "react-i18next";
 import { View } from "react-native";
 
 import { listMembers } from "../../data/api/family";
-import { queryClientFor } from "../../data/queryClient";
+import { activeQueryClient, queryClientFor } from "../../data/queryClient";
 import { resetMocks } from "../../data/testing/mocks";
 import { i18n, initI18n } from "../../i18n";
 import { FamilyScreen } from "./FamilyScreen";
 import { JoinScreen } from "./JoinScreen";
+
+// Unmount, then clear the app client (7-day gcTime timers would keep jest alive).
+afterEach(async () => {
+  await cleanup();
+  activeQueryClient()?.client.clear();
+});
 
 it("after joining, the family tab drops the old invite code and refetches the members", async () => {
   resetMocks();
