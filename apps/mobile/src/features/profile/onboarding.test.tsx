@@ -19,6 +19,9 @@ jest.mock("../../auth/auth", () => ({
       : { status: "signedOut" },
 }));
 
+let mockOnline = true;
+jest.mock("../../data/offlineQueue", () => ({ useOnline: () => mockOnline, isOnline: () => mockOnline }));
+
 const mockRouter = { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: jest.fn(() => true) };
 jest.mock("expo-router", () => ({ useRouter: () => mockRouter, router: mockRouter }));
 
@@ -26,6 +29,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { fireEvent, screen, waitFor } from "@testing-library/react-native";
 
 import { signInAnonymously } from "../../auth/auth";
+import { ApiError } from "../../data/errors";
+import en from "../../i18n/en.json";
 import { generatePlan } from "../../data/api/plan";
 import { updateProfile } from "../../data/api/profile";
 import { renderWithProviders } from "./testing/render";
@@ -38,6 +43,7 @@ import { StartScreen } from "./onboarding/StartScreen";
 beforeEach(async () => {
   jest.clearAllMocks();
   mockAuthStatus = "signedOut";
+  mockOnline = true;
   resetDraft();
   await AsyncStorage.clear();
   catalogModule.getAllergyGroups.mockResolvedValue([]);
@@ -103,12 +109,39 @@ describe("finish", () => {
 
   it("does not sign in again when already signed in, and shows an error without leaving on failure", async () => {
     mockAuthStatus = "signedIn";
-    (generatePlan as jest.Mock).mockRejectedValueOnce(Object.assign(new Error("offline"), { code: "offline" }));
+    (generatePlan as jest.Mock).mockRejectedValueOnce(new ApiError("internal", 500));
     await renderWithProviders(<OnboardingStepScreen section="budget" />);
     await fireEvent.press(screen.getByTestId("onboarding-next"));
-    await screen.findByTestId("onboarding-error");
+    expect(await screen.findByTestId("onboarding-error")).toHaveTextContent(en.onboarding.error);
     expect(signInAnonymously).not.toHaveBeenCalled();
     expect(mockRouter.replace).not.toHaveBeenCalled();
     expect(await AsyncStorage.getItem(ONBOARDING_DONE_KEY)).toBeNull();
+  });
+
+  it("disables finishing while offline and says why, without calling the server", async () => {
+    mockOnline = false;
+    await renderWithProviders(<OnboardingStepScreen section="budget" />);
+    expect(screen.getByTestId("onboarding-offline")).toHaveTextContent(en.onboarding.errorOffline);
+    expect(screen.getByTestId("onboarding-next")).toBeDisabled();
+    expect(screen.queryByTestId("onboarding-skip")).toBeNull();
+    await fireEvent.press(screen.getByTestId("onboarding-next"));
+    expect(updateProfile).not.toHaveBeenCalled();
+    expect(signInAnonymously).not.toHaveBeenCalled();
+  });
+
+  it("keeps earlier steps usable offline", async () => {
+    mockOnline = false;
+    await renderWithProviders(<OnboardingStepScreen section="household" />);
+    expect(screen.queryByTestId("onboarding-offline")).toBeNull();
+    expect(screen.getByTestId("onboarding-next")).toBeEnabled();
+  });
+
+  it("shows the offline message when the connection drops mid-request", async () => {
+    mockAuthStatus = "signedIn";
+    (generatePlan as jest.Mock).mockRejectedValueOnce(new ApiError("network", 0));
+    await renderWithProviders(<OnboardingStepScreen section="budget" />);
+    await fireEvent.press(screen.getByTestId("onboarding-next"));
+    expect(await screen.findByTestId("onboarding-error")).toHaveTextContent(en.onboarding.errorOffline);
+    expect(mockRouter.replace).not.toHaveBeenCalled();
   });
 });

@@ -7,6 +7,7 @@ import { PrimaryButton } from "../../../components/PrimaryButton";
 import { Screen } from "../../../components/Screen";
 import { HeaderLink, ScreenHeader } from "../../../components/ScreenHeader";
 import { ApiError } from "../../../data/errors";
+import { useOnline } from "../../../data/offlineQueue";
 import { useTranslation } from "../../../i18n";
 import { font, tokens } from "../../../theme";
 import { PROFILE_DEFAULTS, PROFILE_SECTIONS, type ProfileSection } from "../defaults";
@@ -21,12 +22,15 @@ export function OnboardingStepScreen({ section }: { section: ProfileSection }) {
   const { t } = useTranslation();
   const router = useRouter();
   const draft = useDraft();
+  const online = useOnline();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const index = PROFILE_SECTIONS.indexOf(section);
   const total = PROFILE_SECTIONS.length;
   const last = index === total - 1;
+  // generate needs the server: the last step cannot finish offline (a drop mid-request is caught below).
+  const blockedOffline = last && !online;
 
   const finish = async () => {
     setBusy(true);
@@ -55,7 +59,11 @@ export function OnboardingStepScreen({ section }: { section: ProfileSection }) {
     <Screen
       footer={
         <>
-          {error ? (
+          {blockedOffline ? (
+            <Text testID="onboarding-offline" style={styles.error}>
+              {t("onboarding.errorOffline")}
+            </Text>
+          ) : error ? (
             <Text testID="onboarding-error" accessibilityRole="alert" style={styles.error}>
               {error}
             </Text>
@@ -64,6 +72,7 @@ export function OnboardingStepScreen({ section }: { section: ProfileSection }) {
             testID="onboarding-next"
             label={t(last ? "onboarding.finish" : "onboarding.next")}
             busy={busy}
+            disabled={blockedOffline}
             onPress={next}
           />
         </>
@@ -71,7 +80,7 @@ export function OnboardingStepScreen({ section }: { section: ProfileSection }) {
     >
       <ScreenHeader
         onBack={() => router.back()}
-        right={!busy ? <HeaderLink testID="onboarding-skip" label={t("onboarding.skip")} onPress={skip} /> : undefined}
+        right={!busy && !blockedOffline ? <HeaderLink testID="onboarding-skip" label={t("onboarding.skip")} onPress={skip} /> : undefined}
       />
       <ProgressBar
         testID="onboarding-progress"

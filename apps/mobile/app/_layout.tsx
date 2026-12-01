@@ -9,7 +9,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { useAuth } from "../src/auth/auth";
 import { AuthProvider } from "../src/auth/AuthProvider";
-import { useOnboardingDone } from "../src/features/profile/onboardingFlag";
+import { syncOnboardingWithAuth, useOnboardingDone } from "../src/features/profile/onboardingFlag";
 import { gateRedirect } from "../src/features/profile/routeGate";
 import { i18n, initI18n } from "../src/i18n";
 import { fontAssets, tokens } from "../src/theme";
@@ -61,6 +61,10 @@ function RouteGate() {
   const segments = useSegments();
   const router = useRouter();
   const target = gateRedirect(auth, onboardingDone, segments);
+
+  useEffect(() => {
+    void syncOnboardingWithAuth(auth);
+  }, [auth]);
 
   useEffect(() => {
     if (target) router.replace(target);

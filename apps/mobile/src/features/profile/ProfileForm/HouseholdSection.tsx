@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { View } from "react-native";
 
 import { Chip, ChipGroup } from "../../../components/Chip";
@@ -15,7 +16,8 @@ const MAX_PER_AGE = 6;
 /** "Just me" or "family"; for a family the number of adults and children per age group. */
 export function HouseholdSection({ value, onChange }: SectionProps) {
   const { t } = useTranslation();
-  const solo = value.adults === 1 && value.children.length === 0;
+  // Explicit choice, seeded from the saved profile: stepping a family down to 1 adult stays "family".
+  const [solo, setSolo] = useState(() => value.adults === 1 && value.children.length === 0);
   const count = (age: ChildAge) => value.children.filter((c) => c === age).length;
   const setCount = (age: ChildAge, n: number) => {
     const others = value.children.filter((c) => c !== age);
@@ -31,7 +33,10 @@ export function HouseholdSection({ value, onChange }: SectionProps) {
           mode="radio"
           label={t("onboarding.profile.household.solo")}
           selected={solo}
-          onPress={() => onChange({ adults: 1, children: [] })}
+          onPress={() => {
+            setSolo(true);
+            onChange({ adults: 1, children: [] });
+          }}
         />
         <Chip
           testID="household-family"
@@ -39,7 +44,9 @@ export function HouseholdSection({ value, onChange }: SectionProps) {
           label={t("onboarding.profile.household.family")}
           selected={!solo}
           onPress={() => {
-            if (solo) onChange({ adults: 2 });
+            if (!solo) return;
+            setSolo(false);
+            if (value.adults === 1 && value.children.length === 0) onChange({ adults: 2 });
           }}
         />
       </ChipGroup>
