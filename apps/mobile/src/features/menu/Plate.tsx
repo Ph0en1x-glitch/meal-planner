@@ -1,5 +1,6 @@
+import { Image } from "expo-image";
 import { useEffect, useState } from "react";
-import { Image, type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
+import { type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
 
 import type { Recipe } from "../../data/api/catalog";
 import { photoUrl } from "../../data/photos";
@@ -23,7 +24,8 @@ export type PlateProps = {
 
 /**
  * A round plate seen from above: the recipe's transparent photo (the app draws the shadow), or a
- * drawn plate when there is no photo or it fails to load. The home → recipe plate flight is a
+ * drawn plate when there is no photo or it fails to load. Photos go through expo-image with a memory
+ * and disk cache, so plates seen once still show offline. The home → recipe plate flight is a
  * manual animation of the wrapping views (see src/lib/flight.ts), not a Reanimated shared transition.
  */
 export function Plate({ recipe, size, photo, shadow = "soft", testID, style }: PlateProps) {
@@ -43,6 +45,9 @@ export function Plate({ recipe, size, photo, shadow = "soft", testID, style }: P
         <Image
           key={uri}
           source={{ uri }}
+          cachePolicy="memory-disk"
+          recyclingKey={uri}
+          transition={0}
           style={[round, state !== "loaded" && styles.hidden]}
           onLoad={() => setState("loaded")}
           onError={() => setState("failed")}
