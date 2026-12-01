@@ -50,10 +50,10 @@
    "0002362708061"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
-   "kcal": 0
+   "protein": null,
+   "fat": null,
+   "carbs": null,
+   "kcal": null
   }
  },
  "apple_juice": {
@@ -145,10 +145,10 @@
    "0299014000490"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
-   "kcal": 0
+   "protein": null,
+   "fat": null,
+   "carbs": null,
+   "kcal": null
   }
  },
  "baking_soda": {
@@ -160,10 +160,10 @@
    "0041268114078"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
-   "kcal": 0
+   "protein": null,
+   "fat": null,
+   "carbs": null,
+   "kcal": null
   }
  },
  "balsamic_vinegar": {
@@ -295,10 +295,10 @@
    "0812125006313"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
-   "kcal": 0
+   "protein": null,
+   "fat": null,
+   "carbs": null,
+   "kcal": null
   }
  },
  "black_pepper_whole": {
@@ -308,10 +308,10 @@
    "0041498122379"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
-   "kcal": 0
+   "protein": null,
+   "fat": null,
+   "carbs": null,
+   "kcal": null
   }
  },
  "black_tea": {
@@ -323,10 +323,10 @@
    "0075450060430"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
-   "kcal": 0
+   "protein": null,
+   "fat": null,
+   "carbs": null,
+   "kcal": null
   }
  },
  "blueberries": {
@@ -528,7 +528,7 @@
   "per100": {
    "protein": 24,
    "fat": 0.7,
-   "carbs": 0,
+   "carbs": null,
    "kcal": 434
   }
  },
@@ -629,10 +629,10 @@
    "0075450138528"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
-   "kcal": 0
+   "protein": null,
+   "fat": null,
+   "carbs": null,
+   "kcal": null
   }
  },
  "cheddar": {
@@ -824,10 +824,10 @@
    "0071692000463"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
-   "kcal": 0
+   "protein": null,
+   "fat": null,
+   "carbs": null,
+   "kcal": null
   }
  },
  "cloves": {
@@ -835,10 +835,10 @@
    "0066200911928"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
-   "kcal": 0
+   "protein": null,
+   "fat": null,
+   "carbs": null,
+   "kcal": null
   }
  },
  "cocoa_powder": {
@@ -940,9 +940,9 @@
    "0016291441866"
   ],
   "per100": {
-   "protein": 0,
+   "protein": null,
    "fat": 50,
-   "carbs": 0,
+   "carbs": null,
    "kcal": 50
   }
  },
@@ -1046,10 +1046,10 @@
    "0078742145563"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
-   "kcal": 0
+   "protein": null,
+   "fat": null,
+   "carbs": null,
+   "kcal": null
   }
  },
  "dates": {
@@ -1075,9 +1075,9 @@
    "0085239028452"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
+   "protein": null,
+   "fat": null,
+   "carbs": null,
    "kcal": 100
   }
  },
@@ -1155,7 +1155,7 @@
   ],
   "per100": {
    "protein": 23.5,
-   "fat": 0,
+   "fat": null,
    "carbs": 57.1,
    "kcal": 176
   }
@@ -1408,10 +1408,10 @@
    "9313652029864"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
-   "kcal": 0
+   "protein": null,
+   "fat": null,
+   "carbs": null,
+   "kcal": null
   }
  },
  "gelatin": {
@@ -1529,10 +1529,10 @@
    "0018894340294"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
-   "kcal": 0
+   "protein": null,
+   "fat": null,
+   "carbs": null,
+   "kcal": null
   }
  },
  "ground_coffee": {
@@ -1705,7 +1705,7 @@
   ],
   "per100": {
    "protein": 0.5,
-   "fat": 0,
+   "fat": null,
    "carbs": 17.1,
    "kcal": 47.9
   }
@@ -1778,7 +1778,7 @@
   ],
   "per100": {
    "protein": 2.7,
-   "fat": 0,
+   "fat": null,
    "carbs": 45.1,
    "kcal": 345
   }
@@ -1971,10 +1971,10 @@
    "0714444002352"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
-   "kcal": 0
+   "protein": null,
+   "fat": null,
+   "carbs": null,
+   "kcal": null
   }
  },
  "olive_oil": {
@@ -2083,10 +2083,10 @@
    "9400574005318"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
-   "kcal": 0
+   "protein": null,
+   "fat": null,
+   "carbs": null,
+   "kcal": null
   }
  },
  "parsley_root": {
@@ -2094,9 +2094,9 @@
    "0852128004268"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
+   "protein": null,
+   "fat": null,
+   "carbs": null,
    "kcal": 57
   }
  },
@@ -2693,10 +2693,10 @@
    "9310412001979"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
-   "kcal": 0
+   "protein": null,
+   "fat": null,
+   "carbs": null,
+   "kcal": null
   }
  },
  "sardines": {
@@ -2779,9 +2779,9 @@
    "0741643039544"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
+   "protein": null,
+   "fat": null,
+   "carbs": null,
    "kcal": 5
   }
  },
@@ -2833,10 +2833,10 @@
    "0604485014561"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
-   "kcal": 0
+   "protein": null,
+   "fat": null,
+   "carbs": null,
+   "kcal": null
   }
  },
  "smoked_pork": {
@@ -2928,10 +2928,10 @@
    "9339687170609"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
-   "kcal": 0
+   "protein": null,
+   "fat": null,
+   "carbs": null,
+   "kcal": null
   }
  },
  "split_peas": {
@@ -2944,7 +2944,7 @@
   ],
   "per100": {
    "protein": 25.7,
-   "fat": 0,
+   "fat": null,
    "carbs": 62.9,
    "kcal": 257.1
   }
@@ -2985,10 +2985,10 @@
    "8594001407842"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
-   "kcal": 0
+   "protein": null,
+   "fat": null,
+   "carbs": null,
+   "kcal": null
   }
  },
  "strawberries": {
@@ -3067,9 +3067,9 @@
    "0087822198481"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
+   "protein": null,
+   "fat": null,
+   "carbs": null,
    "kcal": 1.3
   }
  },
@@ -3247,10 +3247,10 @@
    "6952395703827"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
-   "kcal": 0
+   "protein": null,
+   "fat": null,
+   "carbs": null,
+   "kcal": null
   }
  },
  "vinegar": null,
@@ -3303,9 +3303,9 @@
    "0075640000055"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
+   "protein": null,
+   "fat": null,
+   "carbs": null,
    "kcal": 41.7
   }
  },
@@ -3371,9 +3371,9 @@
    "0041498255053"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
-   "carbs": 0,
+   "protein": null,
+   "fat": null,
+   "carbs": null,
    "kcal": 100
   }
  },
@@ -3401,8 +3401,8 @@
    "0085239029480"
   ],
   "per100": {
-   "protein": 0,
-   "fat": 0,
+   "protein": null,
+   "fat": null,
    "carbs": 20,
    "kcal": 0
   }

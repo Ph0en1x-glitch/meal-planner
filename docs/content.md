@@ -103,8 +103,9 @@ packs.
 Product nutrition is cross-checked against Open Food Facts (OFF) with `npm run off:check`
 (`scripts/off-check.mjs`).
 
-**Attribution:** «Data from Open Food Facts (ODbL)». The app must show this attribution (noted for
-Plan 4).
+**Attribution:** «Data from Open Food Facts (ODbL)», see [openfoodfacts.org](https://world.openfoodfacts.org).
+The ODbL licence applies to the Open Food Facts database, so any numbers derived from it carry the
+attribution. The app must show it (noted for Plan 4).
 
 - **How to run:** `npm run off:check`. It is resumable: results are cached in `content/off-cache.json`
   after every lookup, so an interrupted run continues where it stopped (products cached as `error` are
@@ -112,12 +113,16 @@ Plan 4).
   the report's last column are preserved on re-runs.
 - **Endpoint:** the search-a-licious API, `https://search.openfoodfacts.org/search?q=<name>&fields=code,nutriments,countries_tags`.
   The product's `cs` name is queried first (the `en` name if that gives no usable hit). Hits without kcal are
-  ignored; hits tagged `en:czech-republic` are preferred; the median of up to 5 hits is compared.
+  ignored; hits tagged `en:czech-republic` are preferred; the median of up to 5 hits is compared. The
+  request uses `page_size=20` (not 5) because many OFF records lack nutriments; the first 5 usable hits
+  are kept.
 - **Throttle:** at most 30 requests per minute, with User-Agent `meal-planner-catalog-check/1.0`. On
   429/5xx it backs off exponentially (5 s, 10 s, 20 s) and gives up after 3 retries (product marked `error`).
 - **Network:** Node needs `NODE_USE_ENV_PROXY=1` (the npm script sets it); only `search.openfoodfacts.org`
   must be reachable.
 - **What is cached:** only numbers (per 100 g or ml) and OFF product codes, never OFF text (ODbL).
+- **Offline mode:** `npm run off:check -- --report-only` rebuilds the report from the cache with no network
+  calls. Missing OFF macros are stored as `null` and skipped by the flag rule.
 - **Report:** lists products whose kcal differs by more than 25%, or protein/fat/carbs by more than 5 g per
   100 g, or that have no match. Composite products are skipped. Every row carries a resolution
   (`fixed`, `kept: wrong match`, `no match`).

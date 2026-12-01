@@ -19,12 +19,29 @@ const KEYS = [
   ['kcal', 'energy-kcal_100g'],
 ];
 
+const REPORT_ONLY = process.argv.includes('--report-only'); // no network: rebuild the report from the cache
+
 const products = fs
   .readdirSync(productsDir)
   .filter((f) => f.endsWith('.json'))
   .sort()
   .flatMap((f) => JSON.parse(fs.readFileSync(path.join(productsDir, f), 'utf8')));
 const cache = fs.existsSync(cachePath) ? JSON.parse(fs.readFileSync(cachePath, 'utf8')) : {};
+// Legacy entries stored missing macros as 0. A zero macro is treated as missing when the entry's kcal
+// is not explained by its macros (4p+4c+9f off by more than 20%), and kept as a true zero otherwise.
+for (const o of Object.values(cache)) {
+  if (!o || o.error || !o.per100) continue;
+  const v = o.per100;
+  if (v.protein === 0 && v.fat === 0 && v.carbs === 0 && !v.kcal) {
+    // all-zero record: OFF has no nutrition data for these hits (a 0 kcal pepper is not a measurement)
+    v.protein = v.fat = v.carbs = v.kcal = null;
+    continue;
+  }
+  const calc = 4 * (v.protein ?? 0) + 4 * (v.carbs ?? 0) + 9 * (v.fat ?? 0);
+  if (v.kcal != null && Math.abs(calc - v.kcal) > 0.2 * Math.max(v.kcal, 1)) {
+    for (const k of ['protein', 'fat', 'carbs']) if (v[k] === 0) v[k] = null;
+  }
+}
 const saveCache = () => {
   const sorted = Object.fromEntries(Object.entries(cache).sort(([a], [b]) => a.localeCompare(b)));
   fs.writeFileSync(cachePath, JSON.stringify(sorted, null, 1) + '\n');
@@ -73,12 +90,12 @@ function summarize(hits) {
   const per100 = {};
   for (const [k, offKey] of KEYS) {
     const vals = ok.map((m) => Number(m.nutriments[offKey])).filter(Number.isFinite);
-    per100[k] = vals.length ? round1(median(vals)) : 0;
+    per100[k] = vals.length ? round1(median(vals)) : null; // missing stays null
   }
   return { codes: ok.map((m) => String(m.code)), per100 };
 }
 
-for (const p of products) {
+for (const p of REPORT_ONLY ? [] : products) {
   if (isComposite(p) || (p.id in cache && !isError(cache[p.id]))) continue;
   try {
     let s = summarize(await search(p.name.cs));
@@ -95,8 +112,12 @@ for (const p of products) {
 
 // Report (resolutions typed into the last column of an existing report are preserved by id)
 const resolutions = {};
+let fixedSection = '';
 if (fs.existsSync(reportPath)) {
-  for (const line of fs.readFileSync(reportPath, 'utf8').split('\n')) {
+  const old = fs.readFileSync(reportPath, 'utf8');
+  const m = old.match(/## Fixed after review[\s\S]*?(?=\n## |$)/); // hand-written section, preserved
+  if (m) fixedSection = m[0].trimEnd() + '\n\n';
+  for (const line of old.split('\n')) {
     const cells = line.split('|').map((x) => x.trim());
     if (cells.length >= 8 && cells[1] && cells[6]) resolutions[cells[1]] = cells[6];
   }
@@ -123,13 +144,14 @@ for (const p of products) {
     continue;
   }
   c.matched++;
-  const d = (k) => Math.abs(p.per100[k] - o.per100[k]);
-  const kcalPct = p.per100.kcal ? (d('kcal') / p.per100.kcal) * 100 : o.per100.kcal ? 100 : 0;
+  const d = (k) => (o.per100[k] == null ? 0 : Math.abs(p.per100[k] - o.per100[k])); // missing OFF macro: not compared
+  const kcalPct = o.per100.kcal == null ? 0 : p.per100.kcal ? (d('kcal') / p.per100.kcal) * 100 : o.per100.kcal ? 100 : 0;
   const flag = kcalPct > 25 || d('protein') > 5 || d('fat') > 5 || d('carbs') > 5;
   if (flag) rows.push({ p, o, score: kcalPct });
 }
+if (REPORT_ONLY) saveCache();
 rows.sort((a, b) => b.score - a.score || a.p.id.localeCompare(b.p.id));
-const f = (v) => `${v.protein}/${v.fat}/${v.carbs}/${v.kcal}`;
+const f = (v) => [v.protein, v.fat, v.carbs, v.kcal].map((x) => x ?? '?').join('/');
 let md = `# Open Food Facts cross-check\n\nChecked ${c.checked}, matched ${c.matched}, unmatched ${c.unmatched}, errors ${c.errors}, skipped (composite) ${c.skipped}. Flagged ${rows.length}.\n\n`;
 md +=
   'Flag rule: kcal diff > 25%, or protein/fat/carbs diff > 5 g/100 g, or unmatched. Values are protein/fat/carbs/kcal per 100 g or ml. OFF value is the median of matches (Data from Open Food Facts (ODbL); numbers and codes only).\n\n';
@@ -140,6 +162,6 @@ for (const { p, o } of rows) {
       ? `| ${p.id} | ${f(p.per100)} | ${f(o.per100)} | ${o.codes.length} | ${o.codes.join(', ')} | ${resolutions[p.id] ?? ''} |\n`
       : `| ${p.id} | ${f(p.per100)} | ${o === 'error' ? 'error' : 'unmatched'} | 0 | | ${resolutions[p.id] ?? ''} |\n`;
 }
-md += `\n## Skipped (composites)\n\n${skipped.join(', ') || 'none'}\n`;
+md += '\n' + fixedSection + `## Skipped (composites)\n\n${skipped.join(', ') || 'none'}\n`;
 fs.writeFileSync(reportPath, md);
 console.log(JSON.stringify({ ...c, flagged: rows.length }));
