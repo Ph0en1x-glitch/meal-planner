@@ -3,6 +3,9 @@ import type { TFunction } from "i18next";
 import type { Unit } from "../data/types";
 import type { Language } from "../i18n";
 
+/** Whole crowns grouped with no-break spaces: 1600 → "1 600 Kč". */
+export const formatCzk = (n: number) => `${String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ")} Kč`;
+
 /** One decimal at most, with the language's decimal mark ("1.5" in en, "1,5" in ru/cs). */
 export function decimal(n: number, lang: Language): string {
   const s = String(Math.round(n * 10) / 10);

@@ -133,8 +133,6 @@
     "inCart": "{{checked}} of {{total}} already in the cart",
     "progress": "Bought {{checked}} of {{total}}",
     "checkedBy": "{{name}} got it",
-    "pantry": "At home: {{names}}",
-    "pantryEmpty": "Mark what you already have at home",
     "pantryEdit": "Edit",
     "noPlan": {
       "title": "No list yet",
@@ -399,10 +397,6 @@
     },
     "pantry": {
       "title": "At home",
-      "some_one": "{{count}} product already at home",
-      "some_few": "{{count}} products already at home",
-      "some_many": "{{count}} products already at home",
-      "some_other": "{{count}} products already at home",
       "none": "Mark what you already have and buy less"
     },
     "warnings": {

@@ -133,8 +133,6 @@
     "inCart": "{{checked}} z {{total}} už v košíku",
     "progress": "Nakoupeno {{checked}} z {{total}}",
     "checkedBy": "Vzal(a) {{name}}",
-    "pantry": "Doma je: {{names}}",
-    "pantryEmpty": "Označte, co už máte doma",
     "pantryEdit": "Upravit",
     "noPlan": {
       "title": "Zatím žádný seznam",
@@ -399,10 +397,6 @@
     },
     "pantry": {
       "title": "Doma",
-      "some_one": "{{count}} produkt už doma máte",
-      "some_few": "{{count}} produkty už doma máte",
-      "some_many": "{{count}} produktu už doma máte",
-      "some_other": "{{count}} produktů už doma máte",
       "none": "Označte, co už doma máte, a nakoupíte méně"
     },
     "warnings": {

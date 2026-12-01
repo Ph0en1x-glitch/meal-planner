@@ -1,8 +1,8 @@
 import { Pressable, StyleSheet, View } from "react-native";
 
-import { Icon } from "../../components/Icon";
-import { Notice } from "../../components/Notice";
-import { tokens } from "../../theme";
+import { Icon } from "./Icon";
+import { Notice } from "./Notice";
+import { tokens } from "../theme";
 
 /** The shared Notice with a close button beside it (`${testID}-dismiss`). */
 export function DismissibleNotice({ text, tone = "warning", dismissLabel, onDismiss, testID }: {

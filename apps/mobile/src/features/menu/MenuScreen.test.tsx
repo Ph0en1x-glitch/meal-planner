@@ -227,8 +227,9 @@ describe("new menu sheet", () => {
 
 describe("rest of the screen", () => {
   it("links the pantry banner to the pantry tab", async () => {
-    pantryModule.getPantry.mockResolvedValue([{ productId: "milk", quantity: 1, product: null }]);
+    pantryModule.getPantry.mockResolvedValue([{ productId: "milk", quantity: 1, product: { name: { en: "Milk", cs: "Mléko", ru: "Молоко" }, unit: "ml", department: "dairy" } }]);
     await show(dinnerWeek());
+    expect(await screen.findByTestId("pantry-banner-text")).toHaveTextContent("milk"); // same banner as the list
     await fireEvent.press(await screen.findByTestId("pantry-banner"));
     expect(routerMock.navigate).toHaveBeenCalledWith("/pantry");
   });
@@ -242,6 +243,7 @@ describe("rest of the screen", () => {
     const avatars = await screen.findByTestId("family-avatars");
     expect(await within(avatars).findByText("A")).toBeTruthy();
     expect(within(avatars).getByText("P")).toBeTruthy();
+    expect(avatars.props.accessibilityLabel).toBe("Family: Anna, Petr");
   });
 
   it("disables the new-menu button offline", async () => {

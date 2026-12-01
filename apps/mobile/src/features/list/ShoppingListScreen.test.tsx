@@ -100,8 +100,12 @@ it("shows what is left, its cost and the checked share", async () => {
 
 it("shows the household members and the pantry strip", async () => {
   await renderList();
-  expect(screen.getByLabelText("Список общий: A, Пётр")).toBeTruthy();
-  expect(screen.getByText("Есть дома: мука")).toBeTruthy();
+  // The shared MemberAvatars: "Я" for me without a name in the label, my email's initial in the circle.
+  expect(screen.getByLabelText("Список общий: Я, Пётр")).toBeTruthy();
+  expect(screen.getByTestId("avatar-u1")).toHaveTextContent("A");
+  expect(screen.getByTestId("avatar-u2")).toHaveTextContent("П");
+  // The shared PantryBanner.
+  expect(screen.getByTestId("pantry-banner-text")).toHaveTextContent("мука");
   await fireEvent.press(screen.getByText("Изменить"));
   expect(router.navigate).toHaveBeenCalledWith("/pantry");
 });

@@ -79,7 +79,7 @@ import { AboutScreen } from "./AboutScreen";
 import { AccountScreen } from "./AccountScreen";
 import { FamilyScreen } from "./FamilyScreen";
 import { JoinScreen } from "./JoinScreen";
-import { initials } from "./MemberAvatars";
+import { initials } from "../../components/MemberAvatars";
 import { SettingsScreen } from "./SettingsScreen";
 
 const anna = { userId: "u1", displayName: "Anna", isMe: true, joinedAt: "2026-11-01T00:00:00Z" };

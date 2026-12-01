@@ -9,7 +9,8 @@ import { catalogQueries } from "../../../data/api/catalog";
 import { useTranslation } from "../../../i18n";
 import { font, tokens } from "../../../theme";
 import { CatalogState } from "./CatalogState";
-import { formatCzk, toggle, type SectionProps } from "./types";
+import { formatCzk } from "../../../lib/format";
+import { toggle, type SectionProps } from "./types";
 
 const BUDGET_STEP = 100;
 const BUDGET_MIN = 200;

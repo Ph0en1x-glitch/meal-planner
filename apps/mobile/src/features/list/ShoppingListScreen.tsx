@@ -4,7 +4,10 @@ import { useMemo } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 
 import { useAuth } from "../../auth/auth";
+import { DismissibleNotice } from "../../components/DismissibleNotice";
+import { MemberAvatars } from "../../components/MemberAvatars";
 import { Notice } from "../../components/Notice";
+import { PantryBanner, pantryNames } from "../../components/PantryBanner";
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { Screen } from "../../components/Screen";
 import { listMembers, type Member } from "../../data/api/family";
@@ -15,12 +18,9 @@ import { useLanguage, useTranslation } from "../../i18n";
 import { font, tokens } from "../../theme";
 import { usePantry } from "../pantry/usePantry";
 import { DepartmentSection } from "./DepartmentSection";
-import { DismissibleNotice } from "./DismissibleNotice";
 import { groupByDepartment, itemName, KNOWN_DEPARTMENTS, memberLabel, packsText, summarize } from "./format";
 import { ListItem } from "./ListItem";
 import { ListProgress } from "./ListProgress";
-import { MemberAvatars } from "./MemberAvatars";
-import { PantryBanner } from "./PantryBanner";
 import { useShoppingList } from "./useShoppingList";
 
 /** The Покупки tab (`D-List`): the shopping list of today's plan, shared live with the household. */
@@ -41,16 +41,13 @@ export function ShoppingListScreen() {
   const byId = useMemo(() => new Map<string, Member>((members.data ?? []).map((m) => [m.userId, m])), [members.data]);
   const groups = useMemo(() => groupByDepartment(list.data ?? []), [list.data]);
   const summary = useMemo(() => summarize(list.data ?? []), [list.data]);
-  const pantryNames = (pantry.data ?? [])
-    .map((i) => (i.product?.name[lang] ?? i.productId).toLocaleLowerCase(lang))
-    .sort((a, b) => a.localeCompare(b, lang));
 
   const header = (
     <View style={styles.header}>
       <Text accessibilityRole="header" style={styles.title}>
         {t("tabs.list")}
       </Text>
-      <MemberAvatars labels={(members.data ?? []).map((m) => memberLabel(m, myEmail))} />
+      <MemberAvatars members={members.data ?? []} myEmail={myEmail} labelKey="list.members" />
     </View>
   );
 
@@ -80,7 +77,7 @@ export function ShoppingListScreen() {
     body = (
       <>
         <ListProgress summary={summary} />
-        <PantryBanner names={pantryNames} onEdit={() => router.navigate("/pantry")} />
+        <PantryBanner names={pantry.data ? pantryNames(pantry.data, lang) : null} onPress={() => router.navigate("/pantry")} />
         {groups.length === 0 ? <Text style={styles.emptyBody}>{t("list.empty")}</Text> : null}
         {groups.map((g) => (
           <DepartmentSection

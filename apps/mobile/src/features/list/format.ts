@@ -3,6 +3,7 @@ import type { TFunction } from "i18next";
 import type { ShoppingItem } from "../../data/api/shopping";
 import type { Member } from "../../data/api/family";
 import type { Language } from "../../i18n";
+import { initials } from "../../components/MemberAvatars";
 import { formatQuantity } from "../../lib/format";
 
 /** Departments in the order of a walk through a Czech supermarket; unknown ones come last. */
@@ -57,17 +58,11 @@ export function packsText(item: ShoppingItem, t: T, lang: Language): string {
 
 export const itemName = (item: ShoppingItem, lang: Language) => item.product?.name[lang] ?? item.product_id;
 
-/** The first letter, upper-cased, or "?" when there is none. */
-export const initialOf = (s: string | null | undefined) => {
-  const c = s?.trim()[0];
-  return c ? c.toLocaleUpperCase() : "?";
-};
-
 /**
  * How a member is named: the display name; without one, an initial from the email (known only for
  * the current user), else "?".
  */
 export function memberLabel(member: Member | undefined, myEmail: string | null): string {
   if (member?.displayName?.trim()) return member.displayName.trim();
-  return initialOf(member?.isMe ? myEmail : null);
+  return initials(member?.isMe ? myEmail : null);
 }

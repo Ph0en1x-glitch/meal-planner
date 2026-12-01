@@ -2,7 +2,7 @@ import { memo } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { Icon } from "../../components/Icon";
-import { formatCzk } from "../profile/ProfileForm/types";
+import { formatCzk } from "../../lib/format";
 import { font, tokens } from "../../theme";
 
 export type ListItemProps = {

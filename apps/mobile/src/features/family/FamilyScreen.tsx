@@ -5,6 +5,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-nati
 
 import { useAuth } from "../../auth/auth";
 import { Card } from "../../components/Card";
+import { Avatar, MemberAvatars } from "../../components/MemberAvatars";
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { Screen } from "../../components/Screen";
 import { ScreenHeader } from "../../components/ScreenHeader";
@@ -19,7 +20,6 @@ import { clearOnboardingDone } from "../profile/onboardingFlag";
 import { useConfirm } from "./ConfirmDialog";
 import { InviteCard } from "./InviteCard";
 import { ListRow } from "./ListRow";
-import { Avatar, MemberAvatars } from "./MemberAvatars";
 import { ACCOUNT_FOR_INVITE, useInvite } from "./useInvite";
 
 const NAME_MAX = 40;
@@ -78,7 +78,7 @@ function FamilyContent() {
       <ScreenHeader
         title={t("family.title")}
         subtitle={t("family.subtitle")}
-        right={list.length > 0 ? <MemberAvatars members={list} /> : undefined}
+        right={list.length > 0 ? <MemberAvatars members={list} myEmail={auth.status === "signedIn" ? auth.email : null} /> : undefined}
       />
 
       <Card testID="family-members">

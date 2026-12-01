@@ -133,8 +133,6 @@
     "inCart": "{{checked}} из {{total}} уже в корзине",
     "progress": "Куплено {{checked}} из {{total}}",
     "checkedBy": "{{name}} взял(а)",
-    "pantry": "Есть дома: {{names}}",
-    "pantryEmpty": "Отметьте, что уже есть дома",
     "pantryEdit": "Изменить",
     "noPlan": {
       "title": "Списка пока нет",
@@ -399,10 +397,6 @@
     },
     "pantry": {
       "title": "Есть дома",
-      "some_one": "{{count}} продукт уже дома",
-      "some_few": "{{count}} продукта уже дома",
-      "some_many": "{{count}} продуктов уже дома",
-      "some_other": "{{count}} продукта уже дома",
       "none": "Отметьте, что уже есть, — купите меньше"
     },
     "warnings": {

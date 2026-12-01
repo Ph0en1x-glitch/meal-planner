@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { Card } from "../../components/Card";
 import { ProgressBar } from "../../components/ProgressBar";
 import { useTranslation } from "../../i18n";
-import { formatCzk } from "../profile/ProfileForm/types";
+import { formatCzk } from "../../lib/format";
 import { font, tokens } from "../../theme";
 import type { ListSummary } from "./format";
 

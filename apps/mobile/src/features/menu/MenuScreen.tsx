@@ -6,7 +6,9 @@ import { GestureHandlerRootView, type NativeGesture, ScrollView } from "react-na
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Card } from "../../components/Card";
+import { MemberAvatars } from "../../components/MemberAvatars";
 import { Notice } from "../../components/Notice";
+import { PantryBanner, pantryNames } from "../../components/PantryBanner";
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { listMembers } from "../../data/api/family";
 import { getPantry } from "../../data/api/pantry";
@@ -20,10 +22,8 @@ import { useLanguage, useTranslation } from "../../i18n";
 import { font, tokens } from "../../theme";
 import { BudgetCard } from "./BudgetCard";
 import { EmptyPlate } from "./EmptyPlate";
-import { FamilyAvatars } from "./FamilyAvatars";
 import { capitalize, longToday } from "./format";
 import { NewMenuSheet } from "./NewMenuSheet";
-import { PantryBanner } from "./PantryBanner";
 import { PlateHero } from "./PlateHero";
 import { SlotCaption } from "./SlotCaption";
 import { resetWeekSelection, useWeek, type Week } from "./useWeek";
@@ -64,7 +64,7 @@ export function MenuScreen() {
   const header = (
     <View style={styles.topRow}>
       <Text style={styles.eyebrow}>{longToday(lang)}</Text>
-      <FamilyAvatars members={members.data ?? []} />
+      <MemberAvatars members={members.data ?? []} labelKey="menu.avatar.family" testID="family-avatars" />
     </View>
   );
 
@@ -107,7 +107,7 @@ export function MenuScreen() {
         week={week}
         plan={week.plan}
         profile={profile.data ?? null}
-        pantryCount={pantry.data ? pantry.data.length : null}
+        pantry={pantry.data ? pantryNames(pantry.data, lang) : null}
         online={online}
         scrollGesture={scrollGesture}
         onOpen={(day, meal) => router.push(`/recipe/${day}/${meal}`)}
@@ -146,8 +146,8 @@ export function MenuScreen() {
   );
 }
 
-function WeekBody({ week, plan, profile, pantryCount, online, scrollGesture, onOpen, onPantry, onNewMenu }: {
-  week: Week; plan: PlanDto; profile: HouseholdProfileRow | null; pantryCount: number | null; online: boolean;
+function WeekBody({ week, plan, profile, pantry, online, scrollGesture, onOpen, onPantry, onNewMenu }: {
+  week: Week; plan: PlanDto; profile: HouseholdProfileRow | null; pantry: string[] | null; online: boolean;
   scrollGesture: NativeGesture | null;
   onOpen: (day: number, meal: string) => void; onPantry: () => void; onNewMenu: () => void;
 }) {
@@ -214,7 +214,7 @@ function WeekBody({ week, plan, profile, pantryCount, online, scrollGesture, onO
         />
         <BudgetCard totalCzk={plan.shopping.totalCzk} budgetCzk={profile?.weekly_budget_czk ?? null} overBudgetCzk={plan.overBudgetCzk} />
         <Warnings plan={plan} />
-        <PantryBanner count={pantryCount} onPress={onPantry} />
+        <PantryBanner names={pantry} onPress={onPantry} />
         <PrimaryButton testID="new-menu" variant="secondary" label={t("menu.newMenu.button")} onPress={onNewMenu} disabled={!online} />
         {!online ? <Text style={styles.mutedSmall}>{t("menu.offlineGenerate")}</Text> : null}
       </View>

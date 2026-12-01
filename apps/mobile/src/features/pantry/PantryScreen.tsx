@@ -7,7 +7,7 @@ import { Screen } from "../../components/Screen";
 import { ScreenHeader } from "../../components/ScreenHeader";
 import { useLanguage, useTranslation } from "../../i18n";
 import { font, tokens } from "../../theme";
-import { DismissibleNotice } from "../list/DismissibleNotice";
+import { DismissibleNotice } from "../../components/DismissibleNotice";
 import { AddProductSheet } from "./AddProductSheet";
 import { PantryItem } from "./PantryItem";
 import { usePantry } from "./usePantry";

@@ -6,6 +6,7 @@ jest.mock("expo-localization", () => ({ getLocales: () => [{ languageTag: "en-US
 import { fireEvent, render, screen } from "@testing-library/react-native";
 
 import { Chip } from "./Chip";
+import { avatarName, initials, MemberAvatars } from "./MemberAvatars";
 import { PrimaryButton } from "./PrimaryButton";
 import { Stepper } from "./Stepper";
 import { initI18n } from "../i18n";
@@ -65,5 +66,32 @@ describe("PrimaryButton", () => {
     await rerender(<PrimaryButton label="Go" onPress={onPress} />);
     await fireEvent.press(screen.getByRole("button", { name: "Go" }));
     expect(onPress).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("MemberAvatars (shared by family, list and menu)", () => {
+  const m = (userId: string, displayName: string | null, isMe = false) => ({ userId, displayName, isMe });
+
+  it("one initials rule, my email's initial without a name, and +N past max", async () => {
+    expect(initials("petr novák")).toBe("PN");
+    expect(initials("anya@example.com")).toBe("A");
+    expect(avatarName(m("u1", null, true), "anya@example.com")).toBe("anya@example.com");
+    expect(avatarName(m("u2", null), "anya@example.com")).toBeNull();
+    await render(
+      <MemberAvatars
+        members={[m("u1", null, true), m("u2", "Petr Novák"), m("u3", "Eva"), m("u4", "Ola"), m("u5", "Jan")]}
+        myEmail="anya@example.com"
+      />,
+    );
+    expect(screen.getByTestId("avatar-u1")).toHaveTextContent("A");
+    expect(screen.getByTestId("avatar-u2")).toHaveTextContent("PN");
+    expect(screen.queryByTestId("avatar-u5")).toBeNull();
+    expect(screen.getByText("+1")).toBeTruthy();
+    expect(screen.getByTestId("member-avatars").props.accessibilityLabel).toMatch(/Me, Petr Novák, Eva, Ola, Jan/);
+  });
+
+  it("renders nothing without members", async () => {
+    await render(<MemberAvatars members={[]} />);
+    expect(screen.queryByTestId("member-avatars")).toBeNull();
   });
 });
