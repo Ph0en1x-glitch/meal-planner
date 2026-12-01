@@ -32,7 +32,8 @@ export async function keyBackground(rgb: Buffer): Promise<Buffer> {
   const like = new Uint8Array(w * h);
   for (let i = 0; i < w * h; i++) {
     const r = data[i * 3]!, g = data[i * 3 + 1]!, b = data[i * 3 + 2]!;
-    like[i] = b - r > 28 && b - g > 8 ? 1 : 0;
+    const lum = (r + g + b) / 3;
+    like[i] = (b - r > 20 && (b + g) / 2 - r > 20 && b >= g - 10) || (lum < 50 && b >= r + 4) ? 1 : 0;
   }
   const bg = new Uint8Array(w * h);
   const stack: number[] = [];
@@ -47,8 +48,26 @@ export async function keyBackground(rgb: Buffer): Promise<Buffer> {
     if (i >= w) push(i - w);
     if (i < w * (h - 1)) push(i + w);
   }
+  // Keep only the largest 4-connected opaque component (the plate); stray blobs become transparent.
+  const label = new Int32Array(w * h);
+  let best = 0, bestSize = 0, next = 0;
+  for (let s0 = 0; s0 < w * h; s0++) {
+    if (bg[s0] || label[s0]) continue;
+    const id = ++next;
+    let size = 0;
+    label[s0] = id;
+    stack.push(s0);
+    while (stack.length) {
+      const i = stack.pop()!;
+      size++;
+      const x = i % w;
+      const nb = [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i >= w ? i - w : -1, i < w * (h - 1) ? i + w : -1];
+      for (const n of nb) if (n >= 0 && !bg[n] && !label[n]) { label[n] = id; stack.push(n); }
+    }
+    if (size > bestSize) { bestSize = size; best = id; }
+  }
   const hard = Buffer.alloc(w * h);
-  for (let i = 0; i < w * h; i++) hard[i] = bg[i] ? 0 : 255;
+  for (let i = 0; i < w * h; i++) hard[i] = label[i] === best && best !== 0 ? 255 : 0;
   const alpha = await sharp(hard, { raw: { width: w, height: h, channels: 1 } })
     .median(5).blur(1.2).extractChannel(0).raw().toBuffer();
 
