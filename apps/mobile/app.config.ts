@@ -1,8 +1,21 @@
 import type { ExpoConfig } from "expo/config";
 
+import easProject from "./eas-project.json";
+
 // Only Expo Go-compatible modules; the plugins below are all bundled in Expo Go.
-// The Supabase URL and public anon key are added to `extra` in Task 3 (fetched by a script,
-// never committed by hand).
+// The Supabase URL and public anon key come from .env.local (EXPO_PUBLIC_*, written by `npm run app:env`)
+// or, on EAS, from the EAS environment variables of the build/update environment.
+
+// A cloud build without the anon key would ship an app that cannot reach Supabase: fail early.
+if (process.env.EAS_BUILD && !process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY) {
+  throw new Error("EXPO_PUBLIC_SUPABASE_ANON_KEY is missing: add it to the EAS environment (preview / production) before building.");
+}
+
+/**
+ * The EAS project id is not secret and lives in the committed eas-project.json (`{ "projectId": null }`
+ * until `eas init` has been run once; then paste the id there). EAS_PROJECT_ID overrides it.
+ */
+const projectId: string | null = process.env.EAS_PROJECT_ID || (easProject as { projectId: string | null }).projectId;
 const config: ExpoConfig = {
   name: "Meal Planner",
   slug: "meal-planner",
@@ -14,6 +27,7 @@ const config: ExpoConfig = {
   backgroundColor: "#FFFFFF",
   ios: {
     supportsTablet: false,
+    runtimeVersion: { policy: "sdkVersion" }, // resolves to "exposdk:58.0.0", the runtime Expo Go accepts
   },
   android: {
     package: "app.mealplanner",
@@ -24,6 +38,7 @@ const config: ExpoConfig = {
       monochromeImage: "./assets/android-icon-monochrome.png",
     },
     predictiveBackGestureEnabled: false,
+    runtimeVersion: { policy: "appVersion" },
   },
   web: {
     bundler: "metro",
@@ -34,6 +49,7 @@ const config: ExpoConfig = {
     "expo-router",
     "expo-font",
     "expo-localization",
+    "expo-image",
     [
       "expo-splash-screen",
       { image: "./assets/splash-icon.png", imageWidth: 200, resizeMode: "contain", backgroundColor: "#FFFFFF" },
@@ -42,11 +58,12 @@ const config: ExpoConfig = {
   experiments: {
     typedRoutes: false,
   },
+  // Android installs the preview APK: updates match its app version. iOS runs only in Expo Go, which
+  // loads an EAS Update only when the update's runtime is the SDK runtime ("exposdk:58.0.0").
   runtimeVersion: { policy: "appVersion" },
-  // `eas init` writes the real project id (into app.json/app.config); until then both are empty.
-  // EAS_PROJECT_ID can also be provided via the environment.
-  updates: process.env.EAS_PROJECT_ID ? { url: `https://u.expo.dev/${process.env.EAS_PROJECT_ID}` } : {},
-  extra: process.env.EAS_PROJECT_ID ? { eas: { projectId: process.env.EAS_PROJECT_ID } } : {},
+  updates: projectId ? { url: `https://u.expo.dev/${projectId}` } : {},
+  extra: projectId ? { eas: { projectId } } : {},
 };
+
 
 export default config;
