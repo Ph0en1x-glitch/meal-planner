@@ -13,6 +13,7 @@
     "photos:process": "NODE_USE_ENV_PROXY=1 NODE_OPTIONS=--disable-warning=UNDICI-EHPA vite-node scripts/photos-process.mjs",
     "photos:sheets": "NODE_USE_ENV_PROXY=1 NODE_OPTIONS=--disable-warning=UNDICI-EHPA vite-node scripts/photos-sheets.mjs",
     "photos:verdicts": "NODE_USE_ENV_PROXY=1 NODE_OPTIONS=--disable-warning=UNDICI-EHPA vite-node scripts/photos-verdicts.mjs",
+    "photos:reset": "NODE_USE_ENV_PROXY=1 NODE_OPTIONS=--disable-warning=UNDICI-EHPA vite-node scripts/photos-reset.mjs",
     "db:migrate": "NODE_USE_ENV_PROXY=1 node --no-warnings=UNDICI-EHPA scripts/apply-migrations.mjs",
     "fn:deploy": "NODE_USE_ENV_PROXY=1 node --no-warnings=UNDICI-EHPA scripts/deploy-function.mjs",
     "auth:configure": "NODE_USE_ENV_PROXY=1 node --no-warnings=UNDICI-EHPA scripts/configure-auth.mjs",

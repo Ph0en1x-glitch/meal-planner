@@ -1,11 +1,11 @@
 // Logic for the photo pipeline CLIs (generate / process / sheets / verdicts), kept in exported functions so
 // they can be tested with a fake fetch. Scripts run under vite-node, which resolves the TypeScript sources.
-import { closeSync, existsSync, mkdirSync, openSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import sharp from "sharp";
 import {
-  BudgetExceeded, FalBalanceError, UnknownPrice, buildPrompt, contactSheet, downloadObject, falGenerate, falRemoveBackground,
+  BudgetExceeded, FalBalanceError, UnknownPrice, buildPrompt, contactSheet, downloadObject, falGenerate, keyBackground,
   normalizeCutout, uploadObject,
 } from "../../packages/photos/src/index.ts";
 
@@ -81,7 +81,7 @@ export const modelFor = (pass) => (pass === 1 ? "fal-ai/flux-2-pro" : "fal-ai/na
 export const modelSlug = (model) => model.replace(/^fal-ai\//, "").replace(/[^a-z0-9]+/gi, "-");
 export const extFor = (mime) => (mime.includes("png") ? "png" : mime.includes("webp") ? "webp" : "jpg");
 export const originalLocal = (cacheDir, key) => join(cacheDir, "originals", key);
-export const cutoutPath = (cacheDir, id, pass) => join(cacheDir, "cutouts", `${id}-${pass}.png`);
+export const cutoutPath = (cacheDir, id, pass) => join(cacheDir, "cutouts", `${id}-${pass}-k.png`);
 
 function inputFor(pass) {
   return pass === 1 ? { image_size: { width: 960, height: 960 } } : { aspect_ratio: "1:1", resolution: "1K" };
@@ -181,8 +181,7 @@ export async function runProcess({
       if (existsSync(cache)) cutout = readFileSync(cache);
       else {
         const original = existsSync(local) ? readFileSync(local) : await downloadObject("photo-originals", e.originalPath, serviceKey, fetchImpl);
-        const png = await sharp(original).png().toBuffer();
-        cutout = await falRemoveBackground(png, ledger, fetchImpl, falOpts, id);
+        cutout = await keyBackground(original);
         mkdirSync(join(cacheDir, "cutouts"), { recursive: true });
         writeFileSync(cache, cutout);
       }
@@ -289,4 +288,15 @@ export function applyVerdicts({ verdicts, pass, state, finalize = false, allIds 
   }
   log(`${toReject.length} rejected${finalize ? `, ${finalized} marked missing` : ""}`);
   return { rejected: toReject.length, finalized };
+}
+
+/** Forgets ids so generate treats them as new: run record, manifest entry, local originals and cutouts. Ledger untouched. */
+export function resetIds({ ids, state, cacheDir, log = console.log }) {
+  for (const id of ids) {
+    state.forget(id);
+    rmSync(join(cacheDir, "originals", id), { recursive: true, force: true });
+    const dir = join(cacheDir, "cutouts");
+    if (existsSync(dir)) for (const f of readdirSync(dir)) if (f.startsWith(`${id}-`) && /^\d(-k)?\.png$/.test(f.slice(id.length + 1))) rmSync(join(dir, f));
+    log(`${id} reset`);
+  }
 }

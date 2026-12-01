@@ -6,12 +6,12 @@ import { describe, expect, it } from "vitest";
 import { RunState } from "../src/state.js";
 import { SpendLedger, UnknownPrice as UnknownPriceCls } from "../src/spend.js";
 // @ts-expect-error untyped mjs
-import { runGenerate, runProcess, buildSheets, applyVerdicts, acquireLock, parseArgs, parsePositiveInt, checkIds } from "../../../scripts/lib/photos-cli.mjs";
+import { runGenerate, runProcess, buildSheets, applyVerdicts, acquireLock, resetIds, parseArgs, parsePositiveInt, checkIds } from "../../../scripts/lib/photos-cli.mjs";
 
 const dataUri = (mime: string, b: Buffer) => `data:${mime};base64,${b.toString("base64")}`;
 
 async function plate(): Promise<Buffer> {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><circle cx="200" cy="200" r="150" fill="#c33"/></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#3B6EA5"/><circle cx="200" cy="200" r="150" fill="#f4f1ea"/></svg>`;
   return sharp(Buffer.from(svg)).png().toBuffer();
 }
 
@@ -55,9 +55,10 @@ describe("photo CLI logic", () => {
     const e = state.entry("a")!;
     expect(e).toMatchObject({ status: "ok", pass: 1, photoPath: "a.webp" });
     expect(e.sha256).toMatch(/^[0-9a-f]{64}$/);
-    expect(ledger.total()).toBeCloseTo(0.035 * 2 + 0.01 * 2);
+    expect(ledger.total()).toBeCloseTo(0.035 * 2);
+    expect(calls.filter((c) => c.includes("birefnet"))).toHaveLength(0);
     // reprocess costs nothing; cutouts cached
-    expect(existsSync(join(cache, "cutouts", "a-1.png"))).toBe(true);
+    expect(existsSync(join(cache, "cutouts", "a-1-k.png"))).toBe(true);
     const out = join(dir, "sheets");
     const files = await buildSheets({
       pass: 1, outDir: out, per: 1, state, cacheDir: cache,
@@ -176,7 +177,7 @@ describe("photo CLI logic", () => {
     expect(() => checkIds(["a", "zz"], ["a"])).toThrow(/zz/);
   });
 
-  it("re-processing with a cached cutout makes zero fal calls and process reports remaining", async () => {
+  it("re-processing with a cached cutout makes zero calls and process reports remaining", async () => {
     const { state, ledger, cache } = setup();
     const img = await plate();
     const calls: string[] = [];
@@ -184,12 +185,29 @@ describe("photo CLI logic", () => {
     await runGenerate({ pass: 1, prompts: { a: "a" }, ledger, state, serviceKey: "k", cacheDir: cache, fetchImpl: f, log: () => {} });
     const logs: string[] = [];
     await runProcess({ allIds: ["a"], state, ledger, serviceKey: "k", cacheDir: cache, fetchImpl: f, log: () => {} });
-    const bg = () => calls.filter((c) => c.includes("birefnet")).length;
-    expect(bg()).toBe(1);
+    const fal = () => calls.filter((c) => c.includes("fal.run")).length;
+    expect(fal()).toBe(1); // only the generate call
     state.recordGenerated("a", { pass: 1, model: "fal-ai/flux-2-pro", originalPath: "a/1-flux-2-pro.jpg", uploaded: true });
     const r = await runProcess({ allIds: ["a"], state, ledger, serviceKey: "k", cacheDir: cache, fetchImpl: f, log: (l: string) => logs.push(l) });
-    expect(bg()).toBe(1);
+    expect(fal()).toBe(1);
     expect(r.ok).toBe(1);
     expect(logs.join("\n")).toMatch(/0 generated ids remain unprocessed/);
+  });
+
+  it("reset forgets state and cache for ids but not the ledger", async () => {
+    const { state, ledger, cache } = setup();
+    const f = fakeFetch(await plate(), new Map(), []);
+    await runGenerate({ pass: 1, prompts: { a: "a", b: "b" }, ledger, state, serviceKey: "k", cacheDir: cache, fetchImpl: f, log: () => {} });
+    await runProcess({ allIds: ["a", "b"], state, ledger, serviceKey: "k", cacheDir: cache, fetchImpl: f, log: () => {} });
+    const total = ledger.total();
+    resetIds({ ids: ["a"], state, cacheDir: cache, log: () => {} });
+    expect(state.run("a")).toBeUndefined();
+    expect(state.entry("a")).toBeUndefined();
+    expect(state.pending(1, ["a", "b"])).toEqual(["a"]);
+    expect(existsSync(join(cache, "originals", "a"))).toBe(false);
+    expect(existsSync(join(cache, "cutouts", "a-1-k.png"))).toBe(false);
+    expect(existsSync(join(cache, "cutouts", "b-1-k.png"))).toBe(true);
+    expect(state.entry("b")?.status).toBe("ok");
+    expect(ledger.total()).toBe(total);
   });
 });

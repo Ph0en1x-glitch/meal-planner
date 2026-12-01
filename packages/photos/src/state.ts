@@ -65,6 +65,12 @@ export class RunState {
     this.manifest[id] = { status: "missing" };
     this.save();
   }
+  /** Drops the run record and manifest entry (used by photos:reset); never touches the ledger. */
+  forget(id: string): void {
+    delete this.runs[id];
+    delete this.manifest[id];
+    this.save();
+  }
   entry(id: string): PhotoEntry | undefined { return this.manifest[id]; }
   run(id: string): RunRecord | undefined { return this.runs[id]; }
   private save(): void {
