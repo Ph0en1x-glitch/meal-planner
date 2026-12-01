@@ -106,6 +106,10 @@ describe("handleRequest", () => {
     const [stored] = await asUser(sql, uid, (tx) => tx<{ starts_on: string; created_on: string; meal_types: string[]; min_cooks: number }[]>`
       select starts_on::text, created_on::text, meal_types, min_cooks from plans where id = ${plan.id}`);
     expect(stored).toEqual({ starts_on: "2026-12-01", created_on: "2026-11-30", meal_types: ["dinner"], min_cooks: 4 });
+    // The default 4 cooks cover every dinner of the week.
+    expect(plan.minCooks).toBe(4);
+    expect(plan.warnings).not.toContain("not_enough_cooks");
+    expect([count(plan, "cook"), count(plan, "leftover"), count(plan, "empty")]).toEqual([4, 3, 0]);
   });
 
   it("generate with all four meals returns 7 days in grid order", async () => {
@@ -323,6 +327,7 @@ describe("handleRequest", () => {
     ["an empty slot", 6, "dinner"],
   ])("replacing %s answers 400 not_replaceable", async (_n, day, meal) => {
     const uid = await createUser(sql);
+    await setProfile(uid, "{dinner}", 3);
     const { plan } = await read(await call({ action: "generate" }, uid));
     const res = await call({ action: "replace", planId: plan.id, day, meal }, uid);
     expect(res.status).toBe(400);
@@ -372,6 +377,30 @@ describe("handleRequest", () => {
     expect(at(plan, 0, "dinner").recipeId).not.toBe("t_recipe_b");
     expect(at(plan, 1, "dinner").recipeId).toBe("t_recipe_c");
     expect(plan.shopping.items.length).toBeGreaterThan(0);
+  });
+
+  it("answers 409 plan_outdated when the plan uses a recipe that was retired, and writes nothing", async () => {
+    const uid = await createUser(sql);
+    const { plan } = await read(await call({ action: "generate" }, uid));
+    const retired = `t_retired_${crypto.randomUUID().slice(0, 8)}`;
+    await sql`insert into recipes (id, name, steps, minutes, servings, meal_types, retired)
+      values (${retired}, ${sql.json({ ru: "r", cs: "r", en: "r" })}, '[]', 30, 4, '{dinner}', true)`;
+    // Another cook of the plan now points at the retired recipe (as after a catalog import dropped it).
+    const other = slotsOf(plan).filter((s) => s.kind === "cook")[1];
+    await sql`update plan_slots set recipe_id = ${retired} where plan_id = ${plan.id} and day = ${other.day} and meal = ${other.meal}`;
+    const snapshot = async () => ({
+      slots: await storedSlots(uid, plan.id),
+      items: await asUser(sql, uid, (tx) => tx`select id, product_id, needed, checked from shopping_list_items
+        where plan_id = ${plan.id} order by product_id`),
+      plan: await asUser(sql, uid, (tx) => tx`select total_czk, warnings from plans where id = ${plan.id}`),
+    });
+    const before = await snapshot();
+    const res = await call({ action: "replace", planId: plan.id, day: 0, meal: "dinner" }, uid);
+    expect(res.status).toBe(409);
+    expect(res.headers.get("access-control-allow-origin")).toBe("*");
+    expect(res.headers.get("content-type")).toBe("application/json");
+    expect(await read(res)).toEqual({ error: "plan_outdated" });
+    expect(await snapshot()).toEqual(before);
   });
 
   it("returns 404 for another household's plan", async () => {

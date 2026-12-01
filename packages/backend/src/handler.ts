@@ -167,6 +167,8 @@ async function replace(tx: Tx, deps: HandlerDeps, planId: string, at: { day: num
     next = replaceWeekSlot(input, plan, at, stored.rejected.get(target.position) ?? []);
   } catch (e) {
     if (e instanceof Error && e.message === "not_replaceable") throw new HttpError(400, "not_replaceable");
+    // The plan uses a recipe the planning catalog no longer has (retired): the app should offer to regenerate.
+    if (e instanceof Error && e.message === "recipe_not_in_catalog") throw new HttpError(409, "plan_outdated");
     throw e;
   }
   await saveReplacement(tx, { ...stored, plan }, at, next);

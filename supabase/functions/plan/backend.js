@@ -899,6 +899,7 @@ async function loadPlanningContext(tx, today) {
 var DAYS2 = 7;
 var jsonb = (tx, value) => tx.json(value);
 var gridPosition = (day, meal) => day * MEAL_ORDER.length + MEAL_ORDER.indexOf(meal);
+var EMPTY_POSITION_OFFSET = 1e3;
 async function insertItems(tx, planId, householdId, shopping, checked) {
   if (shopping.items.length === 0) return;
   const rows = shopping.items.map((i) => ({
@@ -1018,7 +1019,7 @@ async function loadPlan(tx, planId) {
     startsOn: plan.starts_on,
     meals,
     plan: {
-      slots: grid(meals, slots).map(({ day, meal, row }) => row ? toWeekSlot(row, slots) : { day, meal, position: gridPosition(day, meal), kind: "empty" }),
+      slots: grid(meals, slots).map(({ day, meal, row }) => row ? toWeekSlot(row, slots) : { day, meal, position: EMPTY_POSITION_OFFSET + gridPosition(day, meal), kind: "empty" }),
       shopping: toShopping(plan, items),
       overBudgetCzk: Number(plan.over_budget_czk),
       warnings: plan.warnings,
@@ -1219,6 +1220,7 @@ async function replace(tx, deps, planId, at) {
     next = replaceWeekSlot(input, plan, at, stored.rejected.get(target.position) ?? []);
   } catch (e) {
     if (e instanceof Error && e.message === "not_replaceable") throw new HttpError(400, "not_replaceable");
+    if (e instanceof Error && e.message === "recipe_not_in_catalog") throw new HttpError(409, "plan_outdated");
     throw e;
   }
   await saveReplacement(tx, { ...stored, plan }, at, next);

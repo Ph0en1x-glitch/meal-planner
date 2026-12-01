@@ -62,7 +62,8 @@ describe("loadPlan and readPlanDto", () => {
     const saved = week("t_recipe_b", [item("t_rice", 1)]);
     const id = await asUser(sql, uid, (tx) => savePlan(tx, h, meta, saved));
     const stored = (await asUser(sql, uid, (tx) => loadPlan(tx, id)))!;
-    expect(stored.plan.slots).toEqual(saved.slots);
+    // Empty slots get positions 1000 + grid position, which no stored row can have.
+    expect(stored.plan.slots).toEqual(saved.slots.map((s) => (s.kind === "empty" ? { ...s, position: 1000 + s.position } : s)));
     expect(stored.plan.minCooks).toBe(4);
     expect(stored.plan.warnings).toEqual(["not_enough_cooks"]);
     const dto = await asUser(sql, uid, (tx) => readPlanDto(tx, id));
@@ -73,6 +74,28 @@ describe("loadPlan and readPlanDto", () => {
       cookOf: { day: 0, meal: "dinner" }, occasion: null,
     }]);
     expect(dto.days[2]!.slots[0]!.kind).toBe("empty");
+  });
+});
+
+describe("loadPlan of a plan stored before 0007", () => {
+  it("gives empty slots positions that cannot collide with legacy positions", async () => {
+    const uid = await createUser(sql);
+    const h = await householdOf(uid);
+    const [p] = await sql<{ id: string }[]>`
+      insert into plans (household_id, created_on, starts_on, weekly_budget_czk, total_czk, over_budget_czk)
+      values (${h}, '2026-11-20', '2026-11-20', 1500, 0, 0) returning id`;
+    // Legacy: dinners on positions 0..6 by day, a lunch on position 7 (day 0). Grid position 5 is day 1 lunch,
+    // an empty slot here, while the stored day-5 dinner also has position 5.
+    for (let pos = 0; pos <= 7; pos++) {
+      await sql`insert into plan_slots (plan_id, position, day, meal, kind, recipe_id, ingredients)
+        values (${p!.id}, ${pos}, ${pos % 7}, ${pos < 7 ? "dinner" : "lunch"}, 'cook', 't_recipe_b', '[]')`;
+    }
+    const stored = (await asUser(sql, uid, (tx) => loadPlan(tx, p!.id)))!;
+    const positions = stored.plan.slots.map((s) => s.position);
+    expect(new Set(positions).size).toBe(positions.length);
+    expect(stored.plan.slots.find((s) => s.day === 1 && s.meal === "lunch")).toEqual(
+      { day: 1, meal: "lunch", position: 1005, kind: "empty" });
+    expect(stored.plan.slots.find((s) => s.day === 5 && s.meal === "dinner")!.position).toBe(5);
   });
 });
 

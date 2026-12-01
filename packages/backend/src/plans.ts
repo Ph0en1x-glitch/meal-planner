@@ -70,6 +70,12 @@ interface ItemRow {
 /** Core shapes are interfaces, which postgres' JSONValue type does not accept; they are plain JSON. */
 const jsonb = (tx: Tx, value: unknown) => tx.json(value as Parameters<Tx["json"]>[0]);
 const gridPosition = (day: number, meal: MealType) => day * MEAL_ORDER.length + (MEAL_ORDER as readonly MealType[]).indexOf(meal);
+/**
+ * Position of a rebuilt empty slot. Stored rows of plans from before 0007 do not sit at their grid position
+ * (legacy position 5 is the day-5 dinner, grid position 5 the day-1 lunch), so empty slots are moved out of the
+ * range any stored row can use; core identifies slots by position.
+ */
+const EMPTY_POSITION_OFFSET = 1000;
 
 async function insertItems(
   tx: Tx, planId: string, householdId: string, shopping: ShoppingResult, checked: Set<string>,
@@ -197,7 +203,7 @@ export async function loadPlan(tx: Tx, planId: string): Promise<StoredPlan | nul
     meals,
     plan: {
       slots: grid(meals, slots).map(({ day, meal, row }): WeekSlot =>
-        row ? toWeekSlot(row, slots) : { day, meal, position: gridPosition(day, meal), kind: "empty" }),
+        row ? toWeekSlot(row, slots) : { day, meal, position: EMPTY_POSITION_OFFSET + gridPosition(day, meal), kind: "empty" }),
       shopping: toShopping(plan, items),
       overBudgetCzk: Number(plan.over_budget_czk),
       warnings: plan.warnings,
