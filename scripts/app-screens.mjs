@@ -266,7 +266,7 @@ try {
           // Pages share localStorage: start pre-onboarding routes signed out.
           if (preOnboarding) {
             window.localStorage.removeItem(`sb-${ref}-auth-token`);
-            window.localStorage.removeItem("mp.onboardingDone");
+            window.localStorage.removeItem("mp.onboardingDone.00000000-0000-4000-8000-000000000001");
             return;
           }
           const now = Math.floor(Date.now() / 1000);
@@ -277,7 +277,7 @@ try {
             `sb-${ref}-auth-token`,
             JSON.stringify({ access_token, refresh_token: "screens", token_type: "bearer", expires_in: 86400, expires_at: now + 86400, user }),
           );
-          window.localStorage.setItem("mp.onboardingDone", "1");
+          window.localStorage.setItem(`mp.onboardingDone.${user.id}`, "1"); // per-user flag
         } catch {}
       },
       { preOnboarding, ref: SUPABASE_REF },
