@@ -9,12 +9,110 @@
     "error": "Something went wrong",
     "offline": "You're offline",
     "comingSoon": "Coming soon",
-    "language": "Language"
+    "language": "Language",
+    "back": "Back",
+    "decrease": "Fewer: {{label}}",
+    "increase": "More: {{label}}",
+    "remove": "Remove {{label}}"
   },
   "tabs": {
     "menu": "Menu",
     "list": "Shopping",
     "pantry": "Pantry",
     "family": "Family"
+  },
+  "onboarding": {
+    "start": {
+      "title": "A week of meals, sorted",
+      "subtitle": "A few questions and we'll plan the dishes, the leftovers and the shopping list.",
+      "start": "Start",
+      "familyCode": "I have a family code",
+      "badgeWeek": "7 days",
+      "badgeList": "Shopping list"
+    },
+    "step": "Step {{current}} of {{total}}",
+    "skip": "Skip",
+    "next": "Next",
+    "finish": "Build my menu",
+    "error": "That didn't work. Please try again.",
+    "errorOffline": "You're offline. Connect to build your menu.",
+    "household": {
+      "title": "Who are we cooking for?",
+      "subtitle": "We'll size the portions to fit."
+    },
+    "meals": {
+      "title": "Which meals?",
+      "subtitle": "Cook once, eat twice: leftovers count too."
+    },
+    "allergies": {
+      "title": "Anything to avoid?",
+      "subtitle": "Allergies and intolerances. You can change this later."
+    },
+    "tastes": {
+      "title": "What do you like?",
+      "subtitle": "All optional, it just helps us pick dishes you'll enjoy."
+    },
+    "budget": {
+      "title": "Weekly budget",
+      "subtitle": "We'll try to keep the shopping within it."
+    },
+    "familyJoin": {
+      "title": "Join with a family code",
+      "body": "Entering a code is coming soon. For now, start on your own: you can join later in Family."
+    },
+    "profile": {
+      "search": "Search products",
+      "noResults": "Nothing found",
+      "household": {
+        "solo": "Just me",
+        "family": "Family",
+        "adults": "Adults",
+        "children": "Children",
+        "childAge": {
+          "under3": "Under 3",
+          "3-7": "3–7 years",
+          "8-12": "8–12 years",
+          "13+": "13 and older"
+        }
+      },
+      "meals": {
+        "breakfast": "Breakfast",
+        "lunch": "Lunch",
+        "snack": "Snack",
+        "dinner": "Dinner",
+        "cooks": "Cooking days a week",
+        "cooksHint": "One cook covers today and tomorrow.",
+        "minCooks_one": "You need at least {{count}} cook",
+        "minCooks_few": "You need at least {{count}} cooks",
+        "minCooks_many": "You need at least {{count}} cooks",
+        "minCooks_other": "You need at least {{count}} cooks"
+      },
+      "allergies": {
+        "groups": "Allergen groups",
+        "groupsHint": "Blocks the whole group and everything made from it.",
+        "products": "Single products",
+        "mayContain": "Groups also block products labelled “may contain traces”. Better safe than sorry.",
+        "coeliacTitle": "Coeliac disease?",
+        "coeliac": "Check labels when you shop: buckwheat, millet and rice aren't in the gluten group, but Czech packs often warn of gluten traces."
+      },
+      "tastes": {
+        "macro": "Nutrition balance",
+        "macroOption": {
+          "balanced": "Balanced",
+          "high_protein": "More protein",
+          "low_fat": "Less fat",
+          "low_carb": "Fewer carbs"
+        },
+        "kidMode": "Kid mode",
+        "kidModeHint": "Only dishes kids usually like.",
+        "favorites": "Favourite products",
+        "dislikes": "Rather not"
+      },
+      "budget": {
+        "weekly": "Per week",
+        "stores": "Where do you shop?",
+        "storesHint": "We'll use prices from these stores."
+      }
+    }
   }
 }

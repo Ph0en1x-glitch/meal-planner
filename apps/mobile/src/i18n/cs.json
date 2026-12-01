@@ -9,12 +9,110 @@
     "error": "Něco se pokazilo",
     "offline": "Jste offline",
     "comingSoon": "Brzy tu něco bude",
-    "language": "Jazyk"
+    "language": "Jazyk",
+    "back": "Zpět",
+    "decrease": "Méně: {{label}}",
+    "increase": "Více: {{label}}",
+    "remove": "Odebrat: {{label}}"
   },
   "tabs": {
     "menu": "Menu",
     "list": "Nákup",
     "pantry": "Doma",
     "family": "Rodina"
+  },
+  "onboarding": {
+    "start": {
+      "title": "Týdenní menu bez starostí",
+      "subtitle": "Pár otázek a naplánujeme jídla, zbytky i nákupní seznam.",
+      "start": "Začít",
+      "familyCode": "Mám kód rodiny",
+      "badgeWeek": "7 dní",
+      "badgeList": "Nákupní seznam"
+    },
+    "step": "Krok {{current}} z {{total}}",
+    "skip": "Přeskočit",
+    "next": "Další",
+    "finish": "Sestavit menu",
+    "error": "Nepovedlo se. Zkuste to znovu.",
+    "errorOffline": "Jste offline. Připojte se a sestavíme menu.",
+    "household": {
+      "title": "Pro koho vaříme?",
+      "subtitle": "Podle toho upravíme porce."
+    },
+    "meals": {
+      "title": "Co plánujeme?",
+      "subtitle": "Uvařit jednou, jíst dvakrát: počítáme i se zbytky."
+    },
+    "allergies": {
+      "title": "Čemu se vyhnout?",
+      "subtitle": "Alergie a nesnášenlivosti. Změnit to jde i později."
+    },
+    "tastes": {
+      "title": "Co máte rádi?",
+      "subtitle": "Vše je nepovinné, jen vám lépe trefíme chuť."
+    },
+    "budget": {
+      "title": "Rozpočet na týden",
+      "subtitle": "Pokusíme se do něj vejít s nákupem."
+    },
+    "familyJoin": {
+      "title": "Připojení kódem rodiny",
+      "body": "Brzy tu půjde zadat kód. Zatím začněte sami, připojit se můžete později v sekci Rodina."
+    },
+    "profile": {
+      "search": "Hledat potravinu",
+      "noResults": "Nic jsme nenašli",
+      "household": {
+        "solo": "Jen já",
+        "family": "Rodina",
+        "adults": "Dospělí",
+        "children": "Děti",
+        "childAge": {
+          "under3": "Do 3 let",
+          "3-7": "3–7 let",
+          "8-12": "8–12 let",
+          "13+": "13 let a víc"
+        }
+      },
+      "meals": {
+        "breakfast": "Snídaně",
+        "lunch": "Oběd",
+        "snack": "Svačina",
+        "dinner": "Večeře",
+        "cooks": "Vaření za týden",
+        "cooksHint": "Jedno vaření stačí na dnešek i zítřek.",
+        "minCooks_one": "Potřebujete aspoň {{count}} vaření",
+        "minCooks_few": "Potřebujete aspoň {{count}} vaření",
+        "minCooks_many": "Potřebujete aspoň {{count}} vaření",
+        "minCooks_other": "Potřebujete aspoň {{count}} vaření"
+      },
+      "allergies": {
+        "groups": "Skupiny alergenů",
+        "groupsHint": "Blokují celou skupinu i vše, co se z ní vyrábí.",
+        "products": "Jednotlivé potraviny",
+        "mayContain": "Skupiny blokují i výrobky s upozorněním „může obsahovat stopy“. Raději opatrně.",
+        "coeliacTitle": "Celiakie?",
+        "coeliac": "Kontrolujte etikety: pohanka, jáhly a rýže nejsou ve skupině lepku, ale české obaly často upozorňují na stopy lepku."
+      },
+      "tastes": {
+        "macro": "Poměr živin",
+        "macroOption": {
+          "balanced": "Vyváženě",
+          "high_protein": "Víc bílkovin",
+          "low_fat": "Méně tuků",
+          "low_carb": "Méně sacharidů"
+        },
+        "kidMode": "Dětský režim",
+        "kidModeHint": "Jen jídla, která děti obvykle mají rády.",
+        "favorites": "Oblíbené potraviny",
+        "dislikes": "Nemáme rádi"
+      },
+      "budget": {
+        "weekly": "Na týden",
+        "stores": "Kde nakupujete?",
+        "storesHint": "Ceny vezmeme z těchto obchodů."
+      }
+    }
   }
 }

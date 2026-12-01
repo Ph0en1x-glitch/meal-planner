@@ -20,6 +20,36 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const APP = join(ROOT, "apps/mobile");
 const DIST = join(APP, "dist");
 const TAB_ROUTES = ["menu", "list", "pantry", "family"];
+const ONBOARDING_ROUTES = [
+  "onboarding",
+  "onboarding/household",
+  "onboarding/meals",
+  "onboarding/allergies",
+  "onboarding/tastes",
+  "onboarding/budget",
+  "family/join",
+];
+// Routes reachable before onboarding; every other route is shot as an onboarded, signed-in user.
+const isPreOnboarding = (route) => route === "onboarding" || route.startsWith("onboarding/") || route === "family/join";
+const SUPABASE_REF = "ssmrmhapfpoflqtwccgr";
+// Catalog rows served instead of the live project (no live calls from screenshots).
+const FIXTURES = {
+  allergy_groups: [
+    { id: "gluten", name: { ru: "Глютен", cs: "Lepek", en: "Gluten" } },
+    { id: "milk", name: { ru: "Молоко", cs: "Mléko", en: "Milk" } },
+    { id: "eggs", name: { ru: "Яйца", cs: "Vejce", en: "Eggs" } },
+    { id: "nuts", name: { ru: "Орехи", cs: "Ořechy", en: "Tree nuts" } },
+    { id: "peanuts", name: { ru: "Арахис", cs: "Arašídy", en: "Peanuts" } },
+    { id: "fish", name: { ru: "Рыба", cs: "Ryby", en: "Fish" } },
+  ],
+  stores: [
+    { id: "albert", name: "Albert", kind: "store" },
+    { id: "billa", name: "Billa", kind: "store" },
+    { id: "kaufland", name: "Kaufland", kind: "store" },
+    { id: "lidl", name: "Lidl", kind: "store" },
+    { id: "rohlik", name: "Rohlík.cz", kind: "delivery" },
+  ],
+};
 
 const { values } = parseArgs({
   options: {
@@ -32,7 +62,9 @@ const { values } = parseArgs({
 const outDir = resolve(values.out);
 const lang = values.lang;
 if (!["ru", "cs", "en"].includes(lang)) throw new Error(`app-screens: --lang must be ru, cs or en, got ${lang}`);
-const routes = values.routes ? values.routes.split(",").map((r) => r.trim()).filter(Boolean) : TAB_ROUTES;
+const routes = values.routes
+  ? values.routes.split(",").map((r) => r.trim()).filter(Boolean)
+  : [...TAB_ROUTES, ...ONBOARDING_ROUTES];
 
 if (values.build || !existsSync(join(DIST, "index.html"))) {
   console.log("app-screens: exporting web build…");
@@ -93,16 +125,53 @@ try {
       window.localStorage.setItem("mp.language", l);
     } catch {}
   }, lang);
-  const page = await context.newPage();
-  page.on("pageerror", (err) => errors.push(`${page.url()}: ${err.message}`));
+  // Supabase is never reached: catalog tables get fixtures, everything else fails like being offline.
+  await context.route(`https://${SUPABASE_REF}.supabase.co/**`, (r) => {
+    const table = new URL(r.request().url()).pathname.match(/^\/rest\/v1\/(\w+)/)?.[1];
+    if (table && FIXTURES[table]) return r.fulfill({ json: FIXTURES[table] });
+    return r.abort();
+  });
   for (const route of routes) {
+    const page = await context.newPage();
+    page.on("pageerror", (err) => errors.push(`${page.url()}: ${err.message}`));
+    const preOnboarding = isPreOnboarding(route);
+    // Tab routes need a signed-in, onboarded user (the root gate sends anyone else to onboarding):
+    // a fake, unexpired session that supabase-js restores without a request, plus the onboarding flag.
+    await page.addInitScript(
+      ({ preOnboarding, ref }) => {
+        try {
+          // Pages share localStorage: start pre-onboarding routes signed out.
+          if (preOnboarding) {
+            window.localStorage.removeItem(`sb-${ref}-auth-token`);
+            window.localStorage.removeItem("mp.onboardingDone");
+            return;
+          }
+          const now = Math.floor(Date.now() / 1000);
+          const b64 = (o) => btoa(JSON.stringify(o)).replace(/=+$/, "");
+          const user = { id: "00000000-0000-4000-8000-000000000001", aud: "authenticated", role: "authenticated", is_anonymous: true, app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() };
+          const access_token = `${b64({ alg: "HS256", typ: "JWT" })}.${b64({ sub: user.id, role: "authenticated", exp: now + 86400 })}.screens`;
+          window.localStorage.setItem(
+            `sb-${ref}-auth-token`,
+            JSON.stringify({ access_token, refresh_token: "screens", token_type: "bearer", expires_in: 86400, expires_at: now + 86400, user }),
+          );
+          window.localStorage.setItem("mp.onboardingDone", "1");
+        } catch {}
+      },
+      { preOnboarding, ref: SUPABASE_REF },
+    );
     await page.goto(`${base}/${route}`, { waitUntil: "networkidle" });
-    await page.waitForSelector('[role="tablist"]', { timeout: 30_000 });
+    if (preOnboarding) {
+      await page.waitForURL((u) => u.pathname === `/${route}`, { timeout: 30_000 });
+      await page.waitForSelector('[data-testid^="onboarding-"], [data-testid="header-back"]', { timeout: 30_000 });
+    } else {
+      await page.waitForSelector('[role="tablist"]', { timeout: 30_000 });
+    }
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(500);
     const file = join(outDir, `${route.replaceAll("/", "_")}.png`);
     await page.screenshot({ path: file });
     console.log(`app-screens: ${file}`);
+    await page.close();
   }
 } finally {
   await browser.close();
