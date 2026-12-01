@@ -45,5 +45,10 @@ it("uses white splash and the olive adaptive icon background", () => {
   const config = load({});
   const splash = config.plugins?.find((p) => Array.isArray(p) && p[0] === "expo-splash-screen") as [string, { backgroundColor: string }];
   expect(splash[1].backgroundColor).toBe("#FFFFFF");
-  expect(config.android?.adaptiveIcon?.backgroundColor).toBe("#4E7A26");
+  expect(config.android?.adaptiveIcon).toEqual({
+    backgroundColor: "#4E7A26",
+    foregroundImage: "./assets/android-icon-foreground.png",
+    monochromeImage: "./assets/android-icon-monochrome.png",
+  });
+  expect(splash[1]).toMatchObject({ image: "./assets/splash-icon.png" });
 });

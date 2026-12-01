@@ -22,6 +22,7 @@ const config: ExpoConfig = {
   scheme: "mealplanner",
   version: "1.0.0",
   orientation: "portrait",
+  // Icons and splash are rendered from assets/src/plate.svg: `node apps/mobile/assets/src/render.mjs`.
   icon: "./assets/icon.png",
   userInterfaceStyle: "light",
   backgroundColor: "#FFFFFF",
@@ -34,7 +35,6 @@ const config: ExpoConfig = {
     adaptiveIcon: {
       backgroundColor: "#4E7A26",
       foregroundImage: "./assets/android-icon-foreground.png",
-      backgroundImage: "./assets/android-icon-background.png",
       monochromeImage: "./assets/android-icon-monochrome.png",
     },
     predictiveBackGestureEnabled: false,
