@@ -9,7 +9,8 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { useAuth } from "../src/auth/auth";
 import { AuthProvider } from "../src/auth/AuthProvider";
-import { followSignOut, useOnboardingDone } from "../src/features/profile/onboardingFlag";
+import { useGateOnboardingDone } from "../src/features/profile/existingHousehold";
+import { followSignOut } from "../src/features/profile/onboardingFlag";
 import { gateRedirect } from "../src/features/profile/routeGate";
 import { i18n, initI18n } from "../src/i18n";
 import { fontAssets, tokens } from "../src/theme";
@@ -53,11 +54,12 @@ export default function RootLayout() {
 
 /**
  * Signed out, or onboarding not finished → /onboarding; finished → the tabs (see gateRedirect).
+ * An email user without the flag whose household already has a plan counts as onboarded.
  * Covers the screen while the flag loads or a redirect is pending, so the wrong screen never flashes.
  */
 function RouteGate() {
   const auth = useAuth();
-  const onboardingDone = useOnboardingDone();
+  const onboardingDone = useGateOnboardingDone();
   const segments = useSegments();
   const router = useRouter();
   const target = gateRedirect(auth, onboardingDone, segments);

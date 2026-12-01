@@ -9,6 +9,7 @@ import { getAuthState, signInAnonymously } from "../../../auth/auth";
 import { LANGUAGES, type Language, setLanguage, useLanguage, useTranslation } from "../../../i18n";
 import { font, tokens } from "../../../theme";
 import { PROFILE_SECTIONS } from "../defaults";
+import { adoptExistingHousehold } from "../existingHousehold";
 import { stepRoute } from "./OnboardingStepScreen";
 
 /** Language names in their own language, so they read the same whatever the UI language is. */
@@ -34,13 +35,18 @@ export function StartScreen() {
   const start = async () => {
     setBusy(true);
     try {
+      // An email user (back from the family-code path, or after a reinstall) whose household is set up.
+      if (await adoptExistingHousehold()) {
+        router.replace("/menu");
+        return;
+      }
       if (getAuthState().status === "signedOut") await signInAnonymously();
     } catch {
       // Offline or the server is unreachable: carry on; the last step signs in again before writing.
     } finally {
       setBusy(false);
-      router.push(stepRoute(PROFILE_SECTIONS[0]!));
     }
+    router.push(stepRoute(PROFILE_SECTIONS[0]!));
   };
 
   return (

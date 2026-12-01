@@ -6,7 +6,7 @@ jest.mock("react-native-safe-area-context", () => require("react-native-safe-are
 jest.mock("../../lib/supabase", () => require("../../data/testing/mocks").supabaseModule);
 jest.mock("../../data/api/catalog", () => require("./testing/catalogMock").catalogModule);
 jest.mock("../../data/api/profile", () => ({ updateProfile: jest.fn(async () => {}), getProfile: jest.fn() }));
-jest.mock("../../data/api/plan", () => ({ generatePlan: jest.fn(async () => ({ id: "p1" })) }));
+jest.mock("../../data/api/plan", () => ({ generatePlan: jest.fn(async () => ({ id: "p1" })), getPlan: jest.fn(async () => null) }));
 
 let mockAuthStatus: "signedOut" | "signedIn" = "signedOut";
 jest.mock("../../auth/auth", () => ({
@@ -36,7 +36,7 @@ import { updateProfile } from "../../data/api/profile";
 import { renderWithProviders } from "./testing/render";
 import { catalogModule } from "./testing/catalogMock";
 import { getDraft, resetDraft, setDraft } from "./onboardingDraft";
-import { onboardingDoneKey } from "./onboardingFlag";
+import { onboardingDoneKey, resetOnboardingFlagForTests } from "./onboardingFlag";
 import { OnboardingStepScreen } from "./onboarding/OnboardingStepScreen";
 import { StartScreen } from "./onboarding/StartScreen";
 
@@ -45,6 +45,7 @@ beforeEach(async () => {
   mockAuthStatus = "signedOut";
   mockOnline = true;
   resetDraft();
+  resetOnboardingFlagForTests();
   await AsyncStorage.clear();
   catalogModule.getAllergyGroups.mockResolvedValue([]);
   catalogModule.getStores.mockResolvedValue([]);

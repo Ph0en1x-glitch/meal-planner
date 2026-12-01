@@ -17,6 +17,7 @@ jest.mock("../../data/api/family", () => ({
   isSoleMember: jest.fn(async () => false),
 }));
 jest.mock("expo-clipboard", () => ({ setStringAsync: jest.fn(async () => true) }));
+jest.mock("../../data/api/plan", () => ({ getPlan: jest.fn(async () => null), generatePlan: jest.fn(async () => ({ id: "p-new" })) }));
 
 // A tiny auth store so screens re-render when a verify upgrades the user, like the real module.
 type MockAuth =
@@ -64,11 +65,15 @@ import { Linking, Share } from "react-native";
 import { sendEmailCode, verifyEmailCode } from "../../auth/auth";
 import { ApiError } from "../../data/errors";
 import { acceptInvite, createInvite, isSoleMember, leaveHousehold, listMembers, setMyName } from "../../data/api/family";
+import { generatePlan, getPlan } from "../../data/api/plan";
 import { getProfile, updateProfile } from "../../data/api/profile";
 import { resetHouseholdData } from "../../data/reset";
 import { i18n } from "../../i18n";
 import { PROFILE_DEFAULTS } from "../profile/defaults";
-import { onboardingDoneKey } from "../profile/onboardingFlag";
+import { useGateOnboardingDone } from "../profile/existingHousehold";
+import { finishOnboarding } from "../profile/finishOnboarding";
+import { StartScreen } from "../profile/onboarding/StartScreen";
+import { onboardingDoneKey, resetOnboardingFlagForTests } from "../profile/onboardingFlag";
 import { renderWithProviders } from "../profile/testing/render";
 import { AboutScreen } from "./AboutScreen";
 import { AccountScreen } from "./AccountScreen";
@@ -85,6 +90,8 @@ beforeEach(async () => {
   mockParams = {};
   mockAuth = { status: "signedIn", userId: "u1", isAnonymous: true, email: null };
   await AsyncStorage.clear();
+  resetOnboardingFlagForTests();
+  (getPlan as jest.Mock).mockResolvedValue(null);
   (listMembers as jest.Mock).mockResolvedValue([anna]);
   (isSoleMember as jest.Mock).mockResolvedValue(false);
   (getProfile as jest.Mock).mockResolvedValue({ household_id: "h1", favorite_recipe_ids: [], ...PROFILE_DEFAULTS });
@@ -388,5 +395,67 @@ describe("about", () => {
     expect(open).toHaveBeenCalledWith("https://world.openfoodfacts.org");
     await fireEvent.press(screen.getByTestId("about-odbl"));
     expect(open).toHaveBeenCalledWith("https://opendatacommons.org/licenses/odbl/1-0/");
+  });
+});
+
+describe("an email user whose household is already set up (flag not set)", () => {
+  const existingPlan = { id: "p-existing" };
+  beforeEach(() => {
+    mockAuth = { status: "signedIn", userId: "u7", isAnonymous: false, email: "petr@example.com" };
+  });
+
+  it("Back from the join code step, then 'Начать' opens the menu instead of onboarding", async () => {
+    (getPlan as jest.Mock).mockResolvedValue(existingPlan);
+    await renderWithProviders(<JoinScreen />, { lang: "ru" });
+    await fireEvent.press(screen.getByTestId("header-back"));
+    expect(mockRouter.back).toHaveBeenCalled();
+    screen.unmount();
+
+    await renderWithProviders(<StartScreen />, { lang: "ru" });
+    await fireEvent.press(screen.getByText(i18n.t("onboarding.start.start", { lng: "ru" })));
+    await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith("/menu"));
+    expect(mockRouter.push).not.toHaveBeenCalledWith("/onboarding/household");
+    expect(await AsyncStorage.getItem(onboardingDoneKey("u7"))).toBe("1");
+  });
+
+  it("'Начать' still starts onboarding when the household has no plan", async () => {
+    await renderWithProviders(<StartScreen />, { lang: "ru" });
+    await fireEvent.press(screen.getByTestId("onboarding-start"));
+    await waitFor(() => expect(mockRouter.push).toHaveBeenCalledWith("/onboarding/household"));
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+  });
+
+  it("after a reinstall the gate treats a household with a plan as onboarded", async () => {
+    let answer: (p: unknown) => void = () => {};
+    (getPlan as jest.Mock).mockReturnValue(new Promise((r) => (answer = r)));
+    const { renderHook } = require("@testing-library/react-native") as typeof import("@testing-library/react-native");
+    const { result } = await renderHook(() => useGateOnboardingDone());
+    expect(result.current).toBeNull(); // checking, the gate covers the screen
+    await act(async () => answer(existingPlan));
+    await waitFor(() => expect(result.current).toBe(true));
+    expect(await AsyncStorage.getItem(onboardingDoneKey("u7"))).toBe("1");
+  });
+
+  it("the gate keeps onboarding for an email user without a plan, and never checks for anonymous users", async () => {
+    const { renderHook } = require("@testing-library/react-native") as typeof import("@testing-library/react-native");
+    const { result } = await renderHook(() => useGateOnboardingDone());
+    await waitFor(() => expect(result.current).toBe(false));
+    expect(getPlan).toHaveBeenCalledTimes(1);
+
+    (getPlan as jest.Mock).mockClear();
+    mockAuth = { status: "signedIn", userId: "u8", isAnonymous: true, email: null };
+    const anon = await renderHook(() => useGateOnboardingDone());
+    await waitFor(() => expect(anon.result.current).toBe(false));
+    expect(getPlan).not.toHaveBeenCalled();
+  });
+
+  it("finishOnboarding keeps an existing plan unless a new one is asked for", async () => {
+    (getPlan as jest.Mock).mockResolvedValue(existingPlan);
+    await finishOnboarding();
+    expect(generatePlan).not.toHaveBeenCalled();
+    expect(await AsyncStorage.getItem(onboardingDoneKey("u7"))).toBe("1");
+
+    await finishOnboarding({ newPlan: true });
+    expect(generatePlan).toHaveBeenCalledTimes(1);
   });
 });
