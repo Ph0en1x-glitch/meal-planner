@@ -4,28 +4,28 @@
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_bramboracka.webp",
-    "sha256": "b0f5e83f562a43eae90208f01d8f4e2f115540b563d5e0661617996b05df5abc"
+    "sha256": "fefa93023da5a30da4b60c97d4a2c654dd1bc5f8806cb5b13a463c1febdbd453"
   },
   "r_cz_bramboraky": {
     "status": "ok",
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_bramboraky.webp",
-    "sha256": "2d631202a5d9b82aaab1b62c3b4cc11eb192b1d84f22d9cf2dfe87f5a2b619b2"
+    "sha256": "9ba800cb558b8e2da8c3a49dd8d5e760d40ca469bf3f8840562fa02b368a3f1e"
   },
   "r_cz_bramborovy_gulas": {
     "status": "ok",
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_bramborovy_gulas.webp",
-    "sha256": "df2d92049f79764c43e866e1f9d3ba1d7cf5e29c3c855f2f5850b7938e44cf0d"
+    "sha256": "90e364c62a60ef88ef64a390440ac5845d8419759000322769a22c6abe87f7e2"
   },
   "r_cz_bryndzove_halusky": {
     "status": "ok",
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_bryndzove_halusky.webp",
-    "sha256": "49c62af23c2841d75ebb17371c6b81bdf863acb7826c961dd0f34ab66e7a4e5f"
+    "sha256": "c88300d14396909e98474dcfcd94ebc73f5e1ecb7df3e971b38916a14c5d3ea7"
   },
   "r_cz_bublanina": {
     "status": "ok",
