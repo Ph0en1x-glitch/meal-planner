@@ -1,0 +1,20 @@
+{
+  "common": {
+    "appName": "Weekly Menu",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "save": "Save",
+    "done": "Done",
+    "error": "Something went wrong",
+    "offline": "You're offline",
+    "comingSoon": "Coming soon",
+    "language": "Language"
+  },
+  "tabs": {
+    "menu": "Menu",
+    "list": "Shopping",
+    "pantry": "Pantry",
+    "family": "Family"
+  }
+}

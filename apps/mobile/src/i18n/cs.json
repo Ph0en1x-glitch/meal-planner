@@ -1,0 +1,20 @@
+{
+  "common": {
+    "appName": "Týdenní menu",
+    "loading": "Načítáme…",
+    "retry": "Zkusit znovu",
+    "cancel": "Zrušit",
+    "save": "Uložit",
+    "done": "Hotovo",
+    "error": "Něco se pokazilo",
+    "offline": "Jste offline",
+    "comingSoon": "Brzy tu něco bude",
+    "language": "Jazyk"
+  },
+  "tabs": {
+    "menu": "Menu",
+    "list": "Nákup",
+    "pantry": "Doma",
+    "family": "Rodina"
+  }
+}
