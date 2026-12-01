@@ -76,5 +76,9 @@ describe("validatePhotos", () => {
     expect(errs[0]).toMatch(/status/);
   });
 
-  it.todo("real catalog has zero photo errors (after Task 4)");
+  it("real catalog has a description for every recipe and zero photo errors", () => {
+    const real = loadContent(fileURLToPath(new URL("../../../content", import.meta.url)));
+    expect(real.recipes.length).toBe(Object.keys(real.photoPrompts).length);
+    expect(validatePhotos(real)).toEqual([]);
+  });
 });

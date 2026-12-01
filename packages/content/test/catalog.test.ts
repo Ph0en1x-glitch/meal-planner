@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { resolveBlocked, type HouseholdProfile } from "@meal-planner/core";
-import { loadContent, PHOTOS_REQUIRED, validateContent, validatePhotos } from "../src/load";
+import { loadContent, validateContent, validatePhotos } from "../src/load";
 
 const CONTENT_DIR = fileURLToPath(new URL("../../../content", import.meta.url));
 const EU14 = [
@@ -120,9 +120,7 @@ describe("product-level blocking through components", () => {
 });
 
 describe("photo manifest", () => {
-  it("has no photo errors (missing prompts allowed until PHOTOS_REQUIRED)", () => {
-    const c = loadContent(CONTENT_DIR);
-    const errs = validatePhotos(c).filter((m) => PHOTOS_REQUIRED || !/^prompts: missing prompt /.test(m));
-    expect(errs).toEqual([]);
+  it("has no photo errors", () => {
+    expect(validatePhotos(loadContent(CONTENT_DIR))).toEqual([]);
   });
 });

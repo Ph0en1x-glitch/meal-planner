@@ -9,12 +9,13 @@ const fixturesDir = fileURLToPath(new URL("./fixtures", import.meta.url));
 function withRecipes(edit: (c: Content) => Content["recipes"]): Content {
   const c = loadContent(fixturesDir);
   const recipes = edit(c);
-  return { ...c, recipes, catalog: { ...c.catalog, recipes } };
+  const photoPrompts = Object.fromEntries(recipes.map((r) => [r.id, `a plate of ${r.id}`]));
+  return { ...c, recipes, photoPrompts, catalog: { ...c.catalog, recipes } };
 }
 
 describe("importRefusal (the importer's validation gate)", () => {
   it("allows valid content", () => {
-    expect(importRefusal(loadContent(fixturesDir))).toBeNull();
+    expect(importRefusal(withRecipes((c) => c.recipes))).toBeNull();
   });
 
   it("allows content with warnings only", () => {

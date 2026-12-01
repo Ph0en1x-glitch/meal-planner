@@ -3,9 +3,6 @@ import { join } from "node:path";
 import { validateCatalog, type AllergyGroup, type CatalogIssue, type Product } from "@meal-planner/core";
 import type { Content, Cuisine, Department, MealType, PhotoEntry, ProductRecord, RecipeRecord } from "./types";
 
-/** Task 4 sets this to true: until then missing prompts are reported by validatePhotos but not fatal. */
-export const PHOTOS_REQUIRED = false;
-
 const DEPARTMENT_SET = {
   produce: true, dairy: true, meat: true, fish: true, bakery: true, dry: true, canned: true, frozen: true,
   spices: true, sauces: true, sweets: true, drinks: true,
@@ -161,8 +158,7 @@ export function validatePhotos(c: Content): string[] {
 export function importRefusal(c: Content, maxListed = 50): string[] | null {
   const errors = validateContent(c).filter((i) => i.level === "error");
   const lines = errors.map((e) => `${e.code} ${e.id}: ${e.message}`);
-  // Until PHOTOS_REQUIRED, "missing prompt" is not fatal; every other photo error is.
-  for (const m of validatePhotos(c)) if (PHOTOS_REQUIRED || !/^prompts: missing prompt /.test(m)) lines.push(`photos: ${m}`);
+  for (const m of validatePhotos(c)) lines.push(`photos: ${m}`);
   if (lines.length === 0) return null;
   return [
     ...lines.slice(0, maxListed),
