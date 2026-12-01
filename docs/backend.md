@@ -38,7 +38,7 @@ replacement.
 | `npm run bundle` | esbuild `packages/backend/src/index.ts` → `supabase/functions/plan/backend.js` (ESM, platform neutral, `postgres` external). Fails if the bundle imports `postgres` or a Node built-in. Commit the result. |
 | `npm run db:migrate [-- --seed]` | Applies pending migrations in name order, each in one request with its tracking row and sha256 checksum. Re-running applies nothing. Exits 1 if an applied file's checksum changed. `--seed` also runs `supabase/seed/dev_seed.sql`: **dev only**, never on the live project (the next `catalog:import` deletes those rows again). |
 | `npm run catalog:import [-- --purge-dev-plans]` | Imports the real catalog from `content/` (see [content.md](content.md)). Refuses to run if the content has validation or photo errors (photo warnings are printed). Idempotent: a re-run changes 0 rows. |
-| `npm run auth:configure` | Enables email and anonymous sign-ins. |
+| `npm run auth:configure` | Enables email and anonymous sign-ins and applies the OTP email template, code length/expiry (6 digits, 600 s), the email rate limit (30/h) and, when `AUTH_SENDER_EMAIL` is set, the sender. Exits 1 unless the response echoes every field. See [Email and sign-in](#email-and-sign-in). |
 | `npm run fn:deploy` | Runs the bundle, then deploys `plan` with `verify_jwt: true`. Exits 1 unless the response has status `ACTIVE` **and** `verify_jwt === true`. |
 | `npm run smoke` | Fresh anonymous user (default profile: dinner only, 4 cooks) → `generate` → `get` (no args) → `replace` of the first cook slot → `get` by `planId`; prints status codes, slot counts per kind, warnings and total; then deletes the throwaway user (`-- --keep-user` keeps it). Exits non-zero unless every call returns 200, the generated week has no `not_enough_cooks` and no empty slot, the first `get` returns the generated plan's id, the replace changed the cook's recipe with its leftovers following it (or left it unchanged with a `not_enough_recipes` the generated plan did not already have), and the second `get` equals the replace response. |
 | `npm run photos:generate -- --pass 1\|2\|3 [--limit N] [--ids a,b] [--concurrency 1\|2] [--prompt-overrides f.json]` | Paid. Generates recipe photos on fal.ai (pass 1 `fal-ai/flux-2-pro`, passes 2–3 `fal-ai/nano-banana-2` for QA rejects) from `content/photos/prompts.json`. Every call is reserved first in `content/photos/spend.json` and refused past the $37 cap. Each image is saved to `.photos-cache/originals` before it is uploaded to the private `photo-originals` bucket, so a crash never re-bills it. Stops on a balance error, when the next call would pass the $37 cap, or after 3 consecutive failures. |
@@ -72,6 +72,21 @@ and `pg_backend_pid()` differed between consecutive requests. So each request ru
 failed batch leaves no open aborted transaction, and nothing from it persists (also checked with a regular
 `public` table created inside a failing batch: absent afterwards).
 
+## Email and sign-in
+
+Email OTP sign-in (the app's code entry) sends a 6-digit code valid for 10 minutes.
+
+- The SMTP provider (Brevo) is entered by the author in the Supabase dashboard (Authentication, SMTP). The
+  scripts never read or send `smtp_user` / `smtp_pass`.
+- `npm run auth:configure` applies the template `supabase/templates/otp.html` (shows `{{ .Token }}`, language
+  from `{{ .Data.lang }}`: `ru`, `cs`, default `en`), the subject, code length and expiry, the email rate limit
+  and the sender. The template is set for both "magic link" (`signInWithOtp`) and "email change" (an anonymous
+  user upgrading with `updateUser({email})`). The sender is applied only when `AUTH_SENDER_EMAIL` is set; name
+  and the variable live in the `SENDER` block at the top of `scripts/configure-auth.mjs`.
+- Moving to a custom domain: verify the domain in the SMTP provider, change `SENDER` (and
+  `AUTH_SENDER_EMAIL`), and re-run `npm run auth:configure`.
+- Apple and Google sign-in come later as extra providers; nothing here needs to change for them.
+
 ## Credentials
 
 The scripts never read a token. They send `Authorization: Bearer proxy-injected` to
@@ -87,7 +102,7 @@ All under `https://api.supabase.com/v1`:
 | Purpose | Request |
 | --- | --- |
 | Run SQL (as `postgres`) | `POST /projects/{ref}/database/query`, JSON `{"query": "<sql>"}`; returns the rows of the last statement (HTTP 201). Each migration is sent as `begin; <file>; insert into app_private.schema_migrations(name) values ('<file>'); commit;`. |
-| Auth config | `PATCH /projects/{ref}/config/auth`, JSON `{"external_email_enabled": true, "external_anonymous_users_enabled": true}` (HTTP 200). |
+| Auth config | `PATCH /projects/{ref}/config/auth`, JSON with `external_email_enabled`, `external_anonymous_users_enabled`, `mailer_otp_exp`, `mailer_otp_length`, `mailer_subjects_magic_link`, `mailer_templates_magic_link_content`, `mailer_subjects_email_change`, `mailer_templates_email_change_content`, `rate_limit_email_sent` and, with a sender, `smtp_admin_email`, `smtp_sender_name` (HTTP 200). Field names are not yet verified against the live API. SMTP credentials are never sent. |
 | Deploy function | `POST /projects/{ref}/functions/deploy?slug=plan`, multipart: part `metadata` = `{"entrypoint_path":"index.ts","name":"plan","verify_jwt":true}`, then one `file` part per source file with the file name as its path (`index.ts`, `backend.js`) (HTTP 201, body has `status: "ACTIVE"`). |
 | API keys | `GET /projects/{ref}/api-keys`; the smoke test uses the entry named `anon`. |
 | List functions | `GET /projects/{ref}/functions` (for checking status). |
@@ -253,10 +268,10 @@ role `authenticated`; every row is scoped to the caller's household (`my_househo
 | Table | Read | Write |
 | --- | --- | --- |
 | `households` | `id, name, mode, created_at` | `update` of `name` only |
-| `household_members` | members of the caller's household | none (use the RPCs) |
+| `household_members` | members of the caller's household (`display_name` is null until set) | `update` of `display_name` on the caller's own row (trimmed, 1 to 40 characters); otherwise use the RPCs |
 | `household_profile` | all columns | `update` of `adults, children, blocked_product_ids, blocked_group_ids, favorite_product_ids, disliked_product_ids, favorite_recipe_ids, store_ids, macro_preference, kid_mode, weekly_budget_czk, cooks_per_week, meal_types` |
 | `pantry_items` | all columns | `insert (product_id, quantity)` (`household_id` defaults to the caller's), `update` of `quantity`, `delete` |
-| `shopping_list_items` | all columns | `update` of `checked` only |
+| `shopping_list_items` | all columns; `checked_by` is the user who last checked the item (null when unchecked) | `update` of `checked` only; a trigger sets `checked_by` to the caller on check and clears it on uncheck, clients cannot write it |
 | `plans` | all columns; the shopping-list leftovers are `plans.leftovers`; `starts_on` (day 0), `meal_types` (the meals at creation), `min_cooks` | normally written by the `plan` function |
 | `plan_slots` | `plan_id, position, day, meal, kind, recipe_id, occasion, cook_position, servings, ingredients` (with `recipes` for recipe views); one row per non-empty slot | normally written by the `plan` function |
 | `recipes`, `recipe_ingredients`, `products`, `product_packs`, `allergy_groups`, `allergy_group_products`, `stores` | all columns (catalog; also readable by `anon`); recipe steps come from `recipes.steps` | none |
@@ -340,6 +355,7 @@ Errors are raised as Postgres exceptions whose message is exactly the token (SQL
 | `my_household_id()` | `uuid` or null | none |
 | `create_invite()` | `text`, an 8-character code valid for 7 days | `not_authenticated`, `account_required` (anonymous user), `no_household` |
 | `accept_invite(p_code text)` | `jsonb`: `{"status":"joined","household_id":"<uuid>"}`, or `{"status":"invite_not_found"}` / `{"status":"invite_expired"}` | `not_authenticated`, `account_required`, `too_many_attempts` (10 or more failed attempts in the last hour) |
+| `household_member_list()` | `table(user_id uuid, display_name text, is_me boolean, joined_at timestamptz)`, the caller's household members (SECURITY DEFINER, `authenticated` only) | none |
 | `leave_household()` | `uuid` of the caller's new solo household | `not_authenticated` |
 | `revoke_invites()` | `integer`, number of the household's invites deleted | `not_authenticated`, `no_household` |
 
