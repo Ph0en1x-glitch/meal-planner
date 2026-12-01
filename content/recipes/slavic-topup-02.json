@@ -1,0 +1,62 @@
+[
+  {
+    "id": "r_t_grechnevaya_kasha_med_yabloko",
+    "name": {
+      "ru": "Гречневая каша на воде с яблоком и мёдом",
+      "cs": "Pohanková kaše s jablkem a medem",
+      "en": "Buckwheat porridge with apple and honey"
+    },
+    "steps": [
+      {
+        "ru": "Промойте гречку, залейте 500 мл воды, посолите и доведите до кипения.",
+        "cs": "Pohanku propláchněte, zalijte 500 ml vody, osolte a přiveďte k varu.",
+        "en": "Rinse the buckwheat, cover with 500 ml of water, add the salt and bring to the boil."
+      },
+      {
+        "ru": "Убавьте огонь и варите под крышкой 15 минут, пока вода не впитается.",
+        "cs": "Stáhněte plamen a vařte pod pokličkou 15 minut, dokud se voda nevsákne.",
+        "en": "Turn the heat down and simmer, covered, for 15 minutes until the water is absorbed."
+      },
+      {
+        "ru": "Пока варится каша, удалите у яблок сердцевину и нарежьте их мелкими кубиками.",
+        "cs": "Mezitím jablka zbavte jádřinců a nakrájejte na malé kostičky.",
+        "en": "Meanwhile, core the apples and cut them into small cubes."
+      },
+      {
+        "ru": "Вмешайте в горячую кашу яблоки и корицу, разложите по тарелкам и полейте мёдом.",
+        "cs": "Do horké kaše vmíchejte jablka a skořici, rozdělte do misek a pokapejte medem.",
+        "en": "Stir the apples and cinnamon into the hot porridge, divide between bowls and drizzle with the honey."
+      }
+    ],
+    "minutes": 20,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "buckwheat",
+        "quantity": 200
+      },
+      {
+        "productId": "apple",
+        "quantity": 300
+      },
+      {
+        "productId": "honey",
+        "quantity": 40
+      },
+      {
+        "productId": "cinnamon",
+        "quantity": 2
+      },
+      {
+        "productId": "salt",
+        "quantity": 2
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "breakfast"
+    ],
+    "cuisine": "slavic"
+  }
+]

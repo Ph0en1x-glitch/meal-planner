@@ -1,0 +1,60 @@
+[
+  {
+    "id": "r_t_pecena_jablka_med",
+    "name": {
+      "ru": "Печёные яблоки с мёдом, корицей и клюквой",
+      "cs": "Pečená jablka s medem, skořicí a brusinkami",
+      "en": "Baked apples with honey, cinnamon and cranberries"
+    },
+    "steps": [
+      {
+        "ru": "Вымойте яблоки, срежьте верхушки и выньте сердцевину, не прорезая дно.",
+        "cs": "Jablka omyjte, odřízněte vršky a vykrojte jádřince tak, aby dno zůstalo celé.",
+        "en": "Wash the apples, cut off the tops and scoop out the cores without piercing the bottoms."
+      },
+      {
+        "ru": "Смешайте сушёную клюкву с мёдом и корицей и наполните яблоки.",
+        "cs": "Sušené brusinky smíchejte s medem a skořicí a naplňte jimi jablka.",
+        "en": "Mix the dried cranberries with the honey and cinnamon and spoon the filling into the apples."
+      },
+      {
+        "ru": "Поставьте яблоки в посуду для микроволновки, накройте крышкой и запекайте на полной мощности 5–6 минут, пока они не станут мягкими.",
+        "cs": "Jablka dejte do misky vhodné do mikrovlnné trouby, přikryjte poklicí a pečte na plný výkon 5–6 minut doměkka.",
+        "en": "Set the apples in a microwave-safe dish, cover and cook on full power for 5–6 minutes until soft."
+      },
+      {
+        "ru": "Дайте постоять 2 минуты и подавайте тёплыми, полив выделившимся соком.",
+        "cs": "Nechte 2 minuty odpočinout a podávejte teplá, přelitá vypečenou šťávou.",
+        "en": "Let them stand for 2 minutes and serve warm with the juices spooned over."
+      }
+    ],
+    "minutes": 15,
+    "servings": 4,
+    "ingredients": [
+      {
+        "productId": "apple",
+        "quantity": 720
+      },
+      {
+        "productId": "dried_cranberries",
+        "quantity": 40
+      },
+      {
+        "productId": "honey",
+        "quantity": 40
+      },
+      {
+        "productId": "cinnamon",
+        "quantity": 2
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "breakfast",
+      "snack",
+      "dessert"
+    ],
+    "cuisine": "czech"
+  }
+]
