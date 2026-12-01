@@ -5,6 +5,8 @@ jest.mock("expo-localization", () => ({ getLocales: () => [{ languageTag: "en-US
 jest.mock("react-native-safe-area-context", () => require("react-native-safe-area-context/jest/mock").default);
 
 import { fireEvent, screen } from "@testing-library/react-native";
+import { useState } from "react";
+import { Pressable } from "react-native";
 
 import { NewMenuSheet } from "./NewMenuSheet";
 import { renderMenu } from "./testing/render";
@@ -14,6 +16,27 @@ const setup = async (mealTypes: ("breakfast" | "lunch" | "snack" | "dinner")[] =
   await renderMenu(<NewMenuSheet visible mealTypes={mealTypes} onConfirm={onConfirm} onClose={jest.fn()} />);
   return onConfirm;
 };
+
+it("starts again from the first day and the default meal after closing", async () => {
+  function Harness() {
+    const [visible, setVisible] = useState(true);
+    return (
+      <>
+        <Pressable testID="toggle" onPress={() => setVisible((v) => !v)} />
+        <NewMenuSheet visible={visible} mealTypes={["breakfast", "dinner"]} onConfirm={jest.fn()} onClose={() => setVisible(false)} />
+      </>
+    );
+  }
+  await renderMenu(<Harness />);
+  await fireEvent.press(screen.getByTestId("occasion-day-4"));
+  await fireEvent.press(screen.getByTestId("occasion-meal-breakfast"));
+  expect(screen.getByTestId("occasion-day-4")).toBeChecked();
+  expect(screen.getByTestId("occasion-meal-breakfast")).toBeChecked();
+  await fireEvent.press(screen.getByTestId("toggle"));
+  await fireEvent.press(screen.getByTestId("toggle"));
+  expect(screen.getByTestId("occasion-day-0")).toBeChecked();
+  expect(screen.getByTestId("occasion-meal-dinner")).toBeChecked();
+});
 
 it("confirms without occasions", async () => {
   const onConfirm = await setup();

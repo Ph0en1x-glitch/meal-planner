@@ -10,7 +10,7 @@ export const capitalize = (s: string) => (s ? s[0]!.toLocaleUpperCase() + s.slic
 /** "Среда, 9 декабря" / "Středa 9. prosince" / "Wednesday, December 9". */
 export function longToday(lang: Language, now = new Date()): string {
   try {
-    return capitalize(new Intl.DateTimeFormat(lang, { weekday: "long", day: "numeric", month: "long" }).format(now));
+    return capitalize(new Intl.DateTimeFormat(lang, { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Prague" }).format(now));
   } catch {
     return now.toDateString();
   }

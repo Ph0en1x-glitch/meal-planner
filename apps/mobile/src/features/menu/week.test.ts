@@ -1,3 +1,4 @@
+import { pragueHour } from "./prague";
 import { RECIPES, dinnerWeek, localDate, makePlan } from "./testing/fixtures";
 import { defaultSelection, firstSlotOfDay, flattenSlots, slotIndex, stepIndex, todayDay, weekdayIndex } from "./week";
 
@@ -72,10 +73,13 @@ describe("selection helpers", () => {
   });
 
   it("selects today's upcoming meal by default, the last meal late in the day, else the first slot", () => {
+    // That hour today in Prague (UTC+1 in winter, +2 in summer).
     const at = (h: number) => {
-      const d = new Date();
-      d.setHours(h, 0, 0, 0);
-      return d;
+      for (const off of [1, 2]) {
+        const d = new Date(`${localDate(0)}T${String(h).padStart(2, "0")}:00:00+0${off}:00`);
+        if (pragueHour(d) === h) return d;
+      }
+      throw new Error("no such hour");
     };
     expect(defaultSelection(plan, slots, at(8))).toEqual({ day: 2, meal: "breakfast" });
     expect(defaultSelection(plan, slots, at(18))).toEqual({ day: 2, meal: "dinner" });
@@ -87,6 +91,6 @@ describe("selection helpers", () => {
   it("maps dates to Monday-first weekday indexes", () => {
     expect(weekdayIndex("2026-12-07")).toBe(0); // a Monday
     expect(weekdayIndex("2026-12-13")).toBe(6);
-    expect(weekdayIndex(localDate(0))).toBe((new Date().getDay() + 6) % 7);
+    expect(weekdayIndex("2027-01-01")).toBe(4); // a Friday
   });
 });

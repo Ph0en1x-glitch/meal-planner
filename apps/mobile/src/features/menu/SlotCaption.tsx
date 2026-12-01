@@ -10,7 +10,9 @@ import { type FlatSlot, weekdayIndex } from "./week";
  * Under the hero plate: the dish name and the slot's label ("Cook", "Leftovers from Mon dinner",
  * "Quick"), or, for an empty slot, "Empty plate" and a hint.
  */
-export function SlotCaption({ plan, slot }: { plan: PlanDto; slot: FlatSlot }) {
+export function SlotCaption({ plan, slot, recipesStatus = "ready" }: {
+  plan: PlanDto; slot: FlatSlot; recipesStatus?: "loading" | "error" | "ready";
+}) {
   const { t } = useTranslation();
   if (slot.kind === "empty" || !slot.recipeId) {
     return (
@@ -20,7 +22,9 @@ export function SlotCaption({ plan, slot }: { plan: PlanDto; slot: FlatSlot }) {
       </View>
     );
   }
-  const name = slot.recipe?.name ?? t("menu.recipeLoading");
+  // A recipe that failed to load or is gone from the catalog gets a readable name, never "Loading…" forever.
+  const name = slot.recipe?.name
+    ?? t(recipesStatus === "loading" ? "menu.recipeLoading" : recipesStatus === "error" ? "menu.recipeError" : "menu.recipeMissing");
   return (
     <View style={styles.wrap}>
       <Text style={styles.name} testID="hero-title" numberOfLines={2}>{name}</Text>

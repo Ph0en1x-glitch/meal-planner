@@ -438,6 +438,13 @@
     "avatar": {
       "me": "Já",
       "family": "Rodina: {{names}}"
+    },
+    "recipeError": "Recept se nepodařilo načíst",
+    "recipeMissing": "Recept není k dispozici",
+    "stale": {
+      "title": "Tento týden skončil",
+      "text": "Menu bylo na minulý týden. Sestavte nové, zabere to pár vteřin.",
+      "cta": "Sestavit nové menu"
     }
   }
 }

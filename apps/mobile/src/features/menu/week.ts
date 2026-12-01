@@ -1,4 +1,5 @@
 import type { Recipe } from "../../data/api/catalog";
+import { pragueHour, pragueToday } from "./prague";
 import { MEAL_TYPES, type MealType, type PlanDto, type WeekSlotDto } from "../../data/types";
 
 /** A slot of the week in grid order, with its position and recipe (null for empty or not-yet-loaded). */
@@ -36,15 +37,9 @@ export function firstSlotOfDay(slots: readonly FlatSlot[], day: number): SlotRef
   return s ? { day: s.day, meal: s.meal } : null;
 }
 
-/** Local calendar date `YYYY-MM-DD`. */
-export function isoDate(d: Date): string {
-  const p = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-}
-
-/** The plan day whose date is today (local calendar), or null when the plan does not cover today. */
+/** The plan day whose date is today (Prague calendar), or null when the plan does not cover today. */
 export function todayDay(plan: PlanDto | null | undefined, now = new Date()): number | null {
-  const today = isoDate(now);
+  const today = pragueToday(now);
   return plan?.days.find((d) => d.date === today)?.day ?? null;
 }
 
@@ -54,9 +49,9 @@ export function weekdayIndex(date: string): number {
   return (new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1)).getUTCDay() + 6) % 7;
 }
 
-/** The meal that is "next" at this hour of the day. */
+/** The meal that is "next" at this hour of the day in Prague. */
 function mealAt(now: Date): MealType {
-  const h = now.getHours();
+  const h = pragueHour(now);
   if (h < 11) return "breakfast";
   if (h < 15) return "lunch";
   if (h < 17) return "snack";

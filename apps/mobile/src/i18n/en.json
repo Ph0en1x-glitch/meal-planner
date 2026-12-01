@@ -438,6 +438,13 @@
     "avatar": {
       "me": "Me",
       "family": "Family: {{names}}"
+    },
+    "recipeError": "Couldn't load the recipe",
+    "recipeMissing": "Recipe unavailable",
+    "stale": {
+      "title": "This week has ended",
+      "text": "This menu was for a past week. Make a new one, it takes a few seconds.",
+      "cta": "Make a new menu"
     }
   }
 }

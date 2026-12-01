@@ -157,6 +157,63 @@ describe("warnings", () => {
   });
 });
 
+describe("stale plan and recipe fallbacks", () => {
+  it("offers a new menu when the plan's week is over", async () => {
+    await show(dinnerWeek({ todayDay: 9 }));
+    const card = await screen.findByTestId("menu-stale");
+    expect(card).toHaveTextContent(/ended/i);
+  });
+
+  it("does not show the stale card for the current week", async () => {
+    await show(dinnerWeek());
+    await screen.findByText("Lentil soup");
+    expect(screen.queryByTestId("menu-stale")).toBeNull();
+  });
+
+  it("says the recipe could not be loaded when getRecipes fails", async () => {
+    catalogModule.getRecipes.mockRejectedValue(new Error("network"));
+    await show(dinnerWeek());
+    expect(await screen.findByText("Couldn't load the recipe")).toBeTruthy();
+  });
+
+  it("says the recipe is unavailable when it is missing from the catalog", async () => {
+    catalogModule.getRecipes.mockResolvedValue(RECIPES.filter((r) => r.id !== "r-soup"));
+    await show(dinnerWeek());
+    expect(await screen.findByText("Recipe unavailable")).toBeTruthy();
+  });
+});
+
+describe("new menu sheet", () => {
+  it("passes the chosen occasion to generatePlan", async () => {
+    planModule.generatePlan.mockResolvedValue(dinnerWeek());
+    await show(dinnerWeek());
+    await screen.findByText("Lentil soup");
+    await fireEvent.press(screen.getByTestId("new-menu"));
+    await fireEvent.press(await screen.findByTestId("occasion-day-2"));
+    await fireEvent.press(screen.getByTestId("occasion-meal-dinner"));
+    await fireEvent.press(screen.getByTestId("occasion-guests"));
+    await fireEvent.press(screen.getByTestId("occasion-add"));
+    await fireEvent.press(screen.getByTestId("new-menu-confirm"));
+    expect(planModule.generatePlan).toHaveBeenCalledWith([{ day: 2, meal: "dinner", occasion: "guests" }]);
+  });
+
+  it("keeps the occasion pickers disabled until the profile has loaded, and uses its meals", async () => {
+    let resolveProfile: (v: unknown) => void = () => {};
+    profileModule.getProfile.mockReturnValue(new Promise((r) => (resolveProfile = r)));
+    await show(dinnerWeek());
+    await screen.findByText("Lentil soup");
+    await fireEvent.press(screen.getByTestId("new-menu"));
+    expect(await screen.findByTestId("occasion-day-0")).toBeDisabled();
+    expect(screen.queryByTestId("occasion-meal-dinner")).toBeNull();
+    resolveProfile({
+      weekly_budget_czk: 1500, meal_types: ["breakfast", "dinner"], macro_preference: "balanced", kid_mode: false,
+      blocked_group_ids: [], blocked_product_ids: [],
+    });
+    expect(await screen.findByTestId("occasion-meal-breakfast")).toBeTruthy();
+    expect(screen.getByTestId("occasion-day-0")).not.toBeDisabled();
+  });
+});
+
 describe("rest of the screen", () => {
   it("links the pantry banner to the pantry tab", async () => {
     pantryModule.getPantry.mockResolvedValue([{ productId: "milk", quantity: 1, product: null }]);

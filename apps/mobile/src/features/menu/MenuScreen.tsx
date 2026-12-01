@@ -1,7 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { GestureHandlerRootView, type NativeGesture, ScrollView } from "react-native-gesture-handler";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Card } from "../../components/Card";
@@ -43,6 +44,8 @@ export function MenuScreen() {
   const pantry = useQuery({ queryKey: queryKeys.pantry(), queryFn: getPantry });
   const profile = useQuery({ queryKey: queryKeys.profile(), queryFn: getProfile });
   const [sheetOpen, setSheetOpen] = useState(false);
+  // The page's scroll gesture, handed to the plate pan so a horizontal swipe blocks scrolling.
+  const [scrollGesture, setScrollGesture] = useState<NativeGesture | null>(null);
 
   const generate = useMutation({
     mutationFn: (occasions: PlanOccasion[]) => generatePlan(occasions),
@@ -106,6 +109,7 @@ export function MenuScreen() {
         profile={profile.data ?? null}
         pantryCount={pantry.data ? pantry.data.length : null}
         online={online}
+        scrollGesture={scrollGesture}
         onOpen={(day, meal) => router.push(`/recipe/${day}/${meal}`)}
         onPantry={() => router.navigate("/pantry")}
         onNewMenu={() => {
@@ -117,10 +121,12 @@ export function MenuScreen() {
   }
 
   return (
-    <View style={styles.screen}>
+    <GestureHandlerRootView style={styles.screen}>
       <ScrollView
         contentContainerStyle={[styles.content, { paddingTop: Math.max(52, insets.top + 12) }]}
         showsVerticalScrollIndicator={false}
+        directionalLockEnabled
+        onGestureUpdate_CAN_CAUSE_INFINITE_RERENDER={setScrollGesture}
       >
         <View style={styles.pad}>{header}</View>
         {body}
@@ -128,7 +134,7 @@ export function MenuScreen() {
       {week.plan ? (
         <NewMenuSheet
           visible={sheetOpen}
-          mealTypes={profile.data?.meal_types ?? week.plan.mealTypes}
+          mealTypes={profile.data?.meal_types ?? null}
           onConfirm={(occasions) => generate.mutate(occasions)}
           onClose={() => setSheetOpen(false)}
           busy={generate.isPending}
@@ -136,12 +142,13 @@ export function MenuScreen() {
           error={generateError}
         />
       ) : null}
-    </View>
+    </GestureHandlerRootView>
   );
 }
 
-function WeekBody({ week, plan, profile, pantryCount, online, onOpen, onPantry, onNewMenu }: {
+function WeekBody({ week, plan, profile, pantryCount, online, scrollGesture, onOpen, onPantry, onNewMenu }: {
   week: Week; plan: PlanDto; profile: HouseholdProfileRow | null; pantryCount: number | null; online: boolean;
+  scrollGesture: NativeGesture | null;
   onOpen: (day: number, meal: string) => void; onPantry: () => void; onNewMenu: () => void;
 }) {
   const { t } = useTranslation();
@@ -161,6 +168,13 @@ function WeekBody({ week, plan, profile, pantryCount, online, onOpen, onPantry, 
   return (
     <>
       <View style={styles.pad}>
+        {week.stale ? (
+          <Card tone="tomato" testID="menu-stale" style={styles.stale}>
+            <Text style={styles.staleTitle}>{t("menu.stale.title")}</Text>
+            <Text style={styles.staleText}>{t("menu.stale.text")}</Text>
+            <PrimaryButton label={t("menu.stale.cta")} onPress={onNewMenu} disabled={!online} />
+          </Card>
+        ) : null}
         <Text style={styles.headline} accessibilityRole="header" testID="menu-headline">{headline}</Text>
         <View style={styles.pills}>
           {cooks > 0 ? <Text style={styles.pill}>{t("menu.chips.cooks", { count: cooks })}</Text> : null}
@@ -181,9 +195,10 @@ function WeekBody({ week, plan, profile, pantryCount, online, onOpen, onPantry, 
             if (s) week.select(s);
           }}
           onOpen={(s) => onOpen(s.day, s.meal)}
+          blockGesture={scrollGesture}
         />
       </View>
-      {current ? <SlotCaption plan={plan} slot={current} /> : null}
+      {current ? <SlotCaption plan={plan} slot={current} recipesStatus={week.recipesStatus} /> : null}
 
       <View style={[styles.pad, styles.lower]}>
         <WeekStrip
@@ -239,5 +254,8 @@ const styles = StyleSheet.create({
   mutedSmall: { fontFamily: font.body, fontSize: 13, color: tokens.muted, textAlign: "center" },
   invite: { alignItems: "stretch", gap: 14, paddingVertical: 22 },
   invitePlate: { alignSelf: "center", boxShadow: "0px 14px 30px rgba(40, 60, 20, 0.12)" },
+  stale: { marginTop: 14, gap: 8 },
+  staleTitle: { fontFamily: font.bodyExtraBold, fontSize: 16, color: tokens.tomatoInk },
+  staleText: { fontFamily: font.body, fontSize: 14, lineHeight: 20, color: tokens.tomatoInk },
   inviteText: { fontFamily: font.bodyMedium, fontSize: 15, lineHeight: 21, color: tokens.oliveDark, textAlign: "center" },
 });

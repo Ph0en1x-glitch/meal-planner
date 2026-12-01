@@ -6,7 +6,7 @@ import type React from "react";
  *   jest.mock("react-native-reanimated", () => require("./testing/reanimatedMock").reanimatedModule);
  *   jest.mock("react-native-worklets", () => require("./testing/reanimatedMock").workletsModule);
  */
-import { View } from "react-native";
+import { ScrollView, type ScrollViewProps, View } from "react-native";
 
 const interpolate = (x: number, input: number[], output: number[]) => {
   if (x <= input[0]!) return output[0]!;
@@ -42,6 +42,9 @@ export const workletsModule = {
 /** Gesture handler: the root view is a plain view, detectors render their child, gestures are inert. */
 export const gestureHandlerModule = {
   GestureHandlerRootView: View,
+  ScrollView: ({ onGestureUpdate_CAN_CAUSE_INFINITE_RERENDER: _ignored, ...props }: ScrollViewProps & { onGestureUpdate_CAN_CAUSE_INFINITE_RERENDER?: unknown }) => (
+    <ScrollView {...props} />
+  ),
   GestureDetector: ({ children }: { children: React.ReactNode }) => children,
   usePanGesture: (config: object) => ({ config }),
 };

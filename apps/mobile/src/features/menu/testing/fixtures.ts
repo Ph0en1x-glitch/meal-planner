@@ -1,13 +1,10 @@
+import { addDays, pragueToday } from "../prague";
 import type { Recipe } from "../../../data/api/catalog";
 import type { MealType, PlanDto, PlanWarning, SlotKind, WeekSlotDto } from "../../../data/types";
 
-/** Local calendar date `YYYY-MM-DD`, `offset` days from today. */
+/** Prague calendar date `YYYY-MM-DD`, `offset` days from today (the plan's calendar). */
 export function localDate(offset = 0): string {
-  const d = new Date();
-  d.setHours(12, 0, 0, 0);
-  d.setDate(d.getDate() + offset);
-  const p = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  return addDays(pragueToday(), offset);
 }
 
 export function recipe(id: string, name: string, extra: Partial<Recipe> = {}): Recipe {

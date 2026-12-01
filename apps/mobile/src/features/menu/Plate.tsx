@@ -46,6 +46,7 @@ export function Plate({ recipe, size, photo, shadow = "soft", testID, style }: P
       ) : null}
       {uri && state !== "failed" ? (
         <Image
+          key={uri}
           source={{ uri }}
           style={[round, state !== "loaded" && styles.hidden]}
           onLoad={() => setState("loaded")}

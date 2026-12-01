@@ -6,6 +6,7 @@ import { getPlan } from "../../data/api/plan";
 import { queryKeys } from "../../data/queryClient";
 import type { PlanDto } from "../../data/types";
 import { useLanguage } from "../../i18n";
+import { pragueToday } from "./prague";
 import { defaultSelection, type FlatSlot, flattenSlots, type SlotRef, slotIndex, stepIndex, todayDay } from "./week";
 
 export type { FlatSlot, SlotRef } from "./week";
@@ -45,10 +46,21 @@ export type Week = {
   current: FlatSlot | null;
   /** The plan day that is today, or null. */
   today: number | null;
+  /** The plan's whole week lies before today (Prague calendar). */
+  stale: boolean;
+  /** Recipes of the week: still loading, failed, or loaded (a slot's recipe may still be missing). */
+  recipesStatus: "loading" | "error" | "ready";
   select: (ref: SlotRef) => void;
   next: () => void;
   prev: () => void;
 };
+
+/** Every day of the plan is before today in Prague: the week is over. */
+export function isStale(plan: PlanDto | null, now = new Date()): boolean {
+  if (!plan || plan.days.length === 0) return false;
+  const today = pragueToday(now);
+  return plan.days.every((d) => d.date < today);
+}
 
 const NONE: SlotRef = { day: 0, meal: "dinner" };
 
@@ -106,6 +118,8 @@ export function useWeek(): Week {
     index,
     current: index >= 0 ? (slots[index] ?? null) : null,
     today: todayDay(plan),
+    stale: isStale(plan),
+    recipesStatus: recipeIds.length === 0 || recipesQ.isSuccess ? "ready" : recipesQ.isError ? "error" : "loading",
     select,
     next,
     prev,

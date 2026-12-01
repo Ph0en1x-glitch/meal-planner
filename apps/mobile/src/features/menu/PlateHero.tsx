@@ -1,7 +1,7 @@
 import * as Haptics from "expo-haptics";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { type LayoutChangeEvent, Platform, Pressable, StyleSheet, View } from "react-native";
-import { GestureDetector, GestureHandlerRootView, usePanGesture } from "react-native-gesture-handler";
+import { GestureDetector, type NativeGesture, usePanGesture } from "react-native-gesture-handler";
 import Animated, {
   cancelAnimation,
   Extrapolation,
@@ -16,6 +16,7 @@ import { scheduleOnRN } from "react-native-worklets";
 import { useTranslation } from "../../i18n";
 import { MacroChips, type MacroValues } from "./MacroChips";
 import { Plate } from "./Plate";
+import { releaseTarget } from "./swipe";
 import type { FlatSlot } from "./week";
 
 /** Hero geometry from `D-Home`: a 300-high stage, a ~240 plate, neighbours at 0.6 peeking off the edges. */
@@ -24,9 +25,6 @@ export const PLATE_SIZE = 236;
 const SIDE_SCALE = 0.6;
 const SIDE_OPACITY = 0.6;
 const MAX_ROTATION = 25;
-/** How far (share of a step) or how fast (pt/s) a release must go to move to the neighbour. */
-const STEP_THRESHOLD = 0.25;
-const VELOCITY_THRESHOLD = 600;
 const SPRING = { damping: 18, stiffness: 170, mass: 0.9 } as const;
 /** Plates rendered either side of the current one (they fade out by two steps away). */
 const WINDOW = 2;
@@ -39,6 +37,11 @@ export type PlateHeroProps = {
   /** The centre plate was tapped. */
   onOpen: (slot: FlatSlot) => void;
   macros?: MacroValues | null;
+  /**
+   * The page's scroll gesture (gesture-handler ScrollView). The plate pan blocks it, so a horizontal
+   * swipe never scrolls the page; a vertical drag fails the pan and scrolls.
+   */
+  blockGesture?: NativeGesture | null;
 };
 
 /**
@@ -48,7 +51,7 @@ export type PlateHeroProps = {
  * 25°. Released past a quarter step or fast enough, it springs to the neighbour, selects it right
  * away (so the title changes with the motion) and gives a light haptic tick.
  */
-export function PlateHero({ slots, index, onIndexChange, onOpen, macros = null }: PlateHeroProps) {
+export function PlateHero({ slots, index, onIndexChange, onOpen, macros = null, blockGesture = null }: PlateHeroProps) {
   const { t } = useTranslation();
   const [width, setWidth] = useState(390);
   const step = width / 2 - 5; // the mockup's side plates sit 5 pt in from the edges
@@ -84,6 +87,7 @@ export function PlateHero({ slots, index, onIndexChange, onOpen, macros = null }
     activeOffsetX: [-12, 12],
     failOffsetY: [-16, 16],
     enabled: count > 1,
+    block: blockGesture ?? undefined,
     onActivate: () => {
       "worklet";
       cancelAnimation(offset);
@@ -101,11 +105,7 @@ export function PlateHero({ slots, index, onIndexChange, onOpen, macros = null }
     onDeactivate: (e) => {
       "worklet";
       const base = target.value;
-      const moved = offset.value - base;
-      let to = base;
-      if (moved > STEP_THRESHOLD || e.velocityX < -VELOCITY_THRESHOLD) to = base + 1;
-      else if (moved < -STEP_THRESHOLD || e.velocityX > VELOCITY_THRESHOLD) to = base - 1;
-      to = Math.min(count - 1, Math.max(0, to));
+      const to = releaseTarget(base, offset.value - base, e.velocityX, count);
       target.value = to;
       offset.value = withSpring(to, { ...SPRING, velocity: -e.velocityX / step });
       if (to !== base) scheduleOnRN(commit, to);
@@ -136,7 +136,7 @@ export function PlateHero({ slots, index, onIndexChange, onOpen, macros = null }
   visible.sort((a, b) => Math.abs(b - index) - Math.abs(a - index));
 
   return (
-    <GestureHandlerRootView style={styles.root}>
+    <View style={styles.root}>
       <GestureDetector gesture={pan}>
         <View style={styles.stage} onLayout={(e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width)} testID="plate-stage">
           {visible.map((i) => (
@@ -163,7 +163,7 @@ export function PlateHero({ slots, index, onIndexChange, onOpen, macros = null }
           />
         </View>
       </GestureDetector>
-    </GestureHandlerRootView>
+    </View>
   );
 }
 
