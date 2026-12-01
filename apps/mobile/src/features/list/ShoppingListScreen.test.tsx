@@ -216,3 +216,23 @@ it("without a plan points to the menu tab", async () => {
   expect(router.navigate).toHaveBeenCalledWith("/menu");
   expect(getShoppingList).not.toHaveBeenCalled();
 });
+
+it("re-subscribes to the new plan when a partner's new week arrives on resume", async () => {
+  const { focusManager } = require("@tanstack/react-query") as typeof import("@tanstack/react-query");
+  const { usePlanSync } = require("../menu/usePlanSync") as typeof import("../menu/usePlanSync");
+  function WithSync() {
+    usePlanSync();
+    return <ShoppingListScreen />;
+  }
+  await renderWithProviders(<WithSync />, { lang: "ru" });
+  await screen.findByTestId("item-Яйца");
+  expect(mockState.channels.map((c) => c.topic)).toEqual([expect.stringMatching(/^shopping:p1:/)]);
+
+  mocked(getPlan).mockResolvedValue({ id: "p2" } as never);
+  await act(async () => focusManager.setFocused(false));
+  await act(async () => focusManager.setFocused(true));
+
+  await waitFor(() => expect(mockState.channels.some((c) => c.topic.startsWith("shopping:p2:"))).toBe(true));
+  expect(getShoppingList).toHaveBeenLastCalledWith("p2");
+  focusManager.setFocused(undefined);
+});

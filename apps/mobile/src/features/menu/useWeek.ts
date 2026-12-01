@@ -7,6 +7,7 @@ import { queryKeys } from "../../data/queryClient";
 import type { PlanDto } from "../../data/types";
 import { useLanguage } from "../../i18n";
 import { pragueToday } from "./prague";
+import { usePragueToday } from "./useToday";
 import { defaultSelection, type FlatSlot, flattenSlots, type SlotRef, slotIndex, stepIndex, todayDay } from "./week";
 
 export type { FlatSlot, SlotRef } from "./week";
@@ -67,6 +68,8 @@ const NONE: SlotRef = { day: 0, meal: "dinner" };
 /** The week to show: the plan, its slots in grid order with recipes, and the selected slot. */
 export function useWeek(): Week {
   const lang = useLanguage();
+  // Re-render (today, default slot, stale) when the date changes while the app was in the background.
+  const todayDate = usePragueToday();
   const planQ = useQuery(planQuery());
   const plan = planQ.data ?? null;
 
@@ -87,7 +90,8 @@ export function useWeek(): Week {
   const selected = useMemo(() => {
     if (storedRef && slotIndex(slots, storedRef) >= 0) return storedRef;
     return defaultSelection(plan, slots) ?? NONE;
-  }, [storedRef, plan, slots]);
+    // todayDate: defaultSelection reads the clock, so recompute when the date changes.
+  }, [storedRef, plan, slots, todayDate]);
   const index = slotIndex(slots, selected);
 
   const planId = plan?.id;

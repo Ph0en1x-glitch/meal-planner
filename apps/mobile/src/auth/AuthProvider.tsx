@@ -3,7 +3,7 @@ import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client
 import { type ReactNode, useEffect, useMemo, useRef } from "react";
 
 import { clearQueue, flush, startNetworkWatch } from "../data/offlineQueue";
-import { CACHE_BUSTER, CACHE_MAX_AGE, cacheKey, createPersister, queryClientFor, wireOnlineManager } from "../data/queryClient";
+import { CACHE_BUSTER, CACHE_MAX_AGE, cacheKey, createPersister, queryClientFor, wireFocusManager, wireOnlineManager } from "../data/queryClient";
 import { initAuth, useAuth } from "./auth";
 
 /**
@@ -19,6 +19,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     wireOnlineManager();
+    wireFocusManager();
     const stopNet = startNetworkWatch();
     const stopAuth = initAuth();
     return () => {

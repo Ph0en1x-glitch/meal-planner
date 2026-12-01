@@ -1,6 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
-import { onlineManager, QueryClient } from "@tanstack/react-query";
+import { focusManager, onlineManager, QueryClient } from "@tanstack/react-query";
+import { AppState, Platform } from "react-native";
 
 import { ApiError } from "./errors";
 import { isOnline, subscribeOnline } from "./offlineQueue";
@@ -69,5 +70,18 @@ export function wireOnlineManager(): void {
   onlineManager.setEventListener((setOnline) => {
     setOnline(isOnline());
     return subscribeOnline(() => setOnline(isOnline()));
+  });
+}
+
+/**
+ * TanStack's React Native recipe: the app being in the foreground is "focus", so stale queries
+ * (and the plan, see usePlanSync) refetch when the app is resumed. The web build keeps the default
+ * window-focus listener.
+ */
+export function wireFocusManager(): void {
+  if (Platform.OS === "web") return;
+  focusManager.setEventListener((setFocused) => {
+    const sub = AppState.addEventListener("change", (status) => setFocused(status === "active"));
+    return () => sub.remove();
   });
 }
