@@ -81,8 +81,8 @@ Email OTP sign-in (the app's code entry) sends a 6-digit code valid for 10 minut
 - `npm run auth:configure` applies the template `supabase/templates/otp.html` (shows `{{ .Token }}`, language
   from `{{ .Data.lang }}`: `ru`, `cs`, default `en`), the subject, code length and expiry, the email rate limit
   and the sender. The template is set for both "magic link" (`signInWithOtp`) and "email change" (an anonymous
-  user upgrading with `updateUser({email})`). The sender is applied only when `AUTH_SENDER_EMAIL` is set; name
-  and the variable live in the `SENDER` block at the top of `scripts/configure-auth.mjs`.
+  user upgrading with `updateUser({email})`). The sender is applied only when `AUTH_SENDER_EMAIL` is set; the
+  sender name and subject live in the `SENDER` block of `scripts/lib/auth-config.mjs`, the address in `AUTH_SENDER_EMAIL`.
 - Moving to a custom domain: verify the domain in the SMTP provider, change `SENDER` (and
   `AUTH_SENDER_EMAIL`), and re-run `npm run auth:configure`.
 - Apple and Google sign-in come later as extra providers; nothing here needs to change for them.

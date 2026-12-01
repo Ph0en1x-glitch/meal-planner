@@ -45,4 +45,11 @@ create function public.shopping_list_items_set_checked_by() returns trigger
 create trigger shopping_list_items_checked_by before update on public.shopping_list_items
   for each row execute function public.shopping_list_items_set_checked_by();
 
+-- table-level insert (0003) covers the new column, so insert is normalized too: checked_by cannot be forged.
+create function public.shopping_list_items_init_checked_by() returns trigger
+  language plpgsql set search_path = ''
+  as $$ begin new.checked_by := case when new.checked then (select auth.uid()) end; return new; end $$;
+create trigger shopping_list_items_checked_by_insert before insert on public.shopping_list_items
+  for each row execute function public.shopping_list_items_init_checked_by();
+
 notify pgrst, 'reload schema';

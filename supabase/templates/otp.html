@@ -2,10 +2,11 @@
 <html>
 <body style="margin:0;padding:24px;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1f2933;background:#ffffff">
   <div style="max-width:420px;margin:0 auto">
-    {{ if eq .Data.lang "ru" }}
+    {{ $l := "" }}{{ with .Data }}{{ with .lang }}{{ $l = . }}{{ end }}{{ end }}
+    {{ if eq $l "ru" }}
     <h2 style="margin:0 0 12px">Planeat: код входа</h2>
     <p>Введите этот код в приложении:</p>
-    {{ else if eq .Data.lang "cs" }}
+    {{ else if eq $l "cs" }}
     <h2 style="margin:0 0 12px">Planeat: přihlašovací kód</h2>
     <p>Zadejte tento kód v aplikaci:</p>
     {{ else }}
@@ -13,9 +14,9 @@
     <p>Enter this code in the app:</p>
     {{ end }}
     <p style="font-size:32px;letter-spacing:8px;font-weight:700;margin:16px 0">{{ .Token }}</p>
-    {{ if eq .Data.lang "ru" }}
+    {{ if eq $l "ru" }}
     <p style="color:#6b7280;font-size:13px">Код действует 10 минут. Если вы не запрашивали вход, просто проигнорируйте письмо.</p>
-    {{ else if eq .Data.lang "cs" }}
+    {{ else if eq $l "cs" }}
     <p style="color:#6b7280;font-size:13px">Kód platí 10 minut. Pokud jste o přihlášení nežádali, e-mail ignorujte.</p>
     {{ else }}
     <p style="color:#6b7280;font-size:13px">The code is valid for 10 minutes. If you did not request it, ignore this email.</p>
