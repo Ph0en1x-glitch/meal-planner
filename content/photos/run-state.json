@@ -17,3355 +17,1920 @@
   },
   "r_cz_bublanina": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_bublanina/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_buchty": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_buchty/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_cesnecka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_cesnecka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_chlebicky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_chlebicky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_cocka_na_kyselo": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_cocka_na_kyselo/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_cockova_polevka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_cockova_polevka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_francouzske_brambory": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_francouzske_brambory/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_gulasova_polevka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_gulasova_polevka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_houbova_omacka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_houbova_omacka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_houbova_polevka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_houbova_polevka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_hovezi_gulas": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_hovezi_gulas/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_hovezi_vyvar": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_hovezi_vyvar/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_hrachova_polevka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_hrachova_polevka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_hrnkovy_pernik": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_hrnkovy_pernik/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_jablecny_zavin": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_jablecny_zavin/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_jahodove_knedliky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_jahodove_knedliky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_kapustove_karbanatky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_kapustove_karbanatky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_karbanatky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_karbanatky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_koprovka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_koprovka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_krupicova_kase": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_krupicova_kase/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_kulajda": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_kulajda/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_kuba": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_kuba/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_kure_na_paprice": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_kure_na_paprice/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_kureci_jatra_na_cibulce": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_kureci_jatra_na_cibulce/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_kvetakova_polevka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_kvetakova_polevka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_kureci_prirodni_rizek": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_kureci_prirodni_rizek/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_livance": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_livance/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_leco_s_vejci": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_leco_s_vejci/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_mramorova_babovka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_mramorova_babovka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_moravsky_vrabec": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_moravsky_vrabec/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_palacinky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_palacinky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_pecena_kachna": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_pecena_kachna/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_pecena_krkovice": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_pecena_krkovice/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_pecena_zebra": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_pecena_zebra/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_pecene_koleno": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_pecene_koleno/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_pecene_spekacky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_pecene_spekacky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_peceny_hermelin": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_peceny_hermelin/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_plnene_knedliky_uzene": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_plnene_knedliky_uzene/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_pstruh_na_masle": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_pstruh_na_masle/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_polevka_jatrove_knedlicky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_polevka_jatrove_knedlicky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_rajska_omacka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_rajska_omacka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_rizek_bramborovy_salat": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_rizek_bramborovy_salat/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_ryzovy_nakyp": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_ryzovy_nakyp/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_segedinsky_gulas": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_segedinsky_gulas/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_sekana": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_sekana/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_sisky_s_makem": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_sisky_s_makem/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_smazeny_kapr": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_smazeny_kapr/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_smazeny_kvetak": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_smazeny_kvetak/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_smazeny_syr": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_smazeny_syr/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_spanelsky_ptacek": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_spanelsky_ptacek/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_strapacky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_strapacky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_sunkofleky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_sunkofleky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_svestkove_knedliky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_svestkove_knedliky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_svickova": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_svickova/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_topinky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_topinky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_tvarohova_pomazanka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_tvarohova_pomazanka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_uzene_se_spenatem": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_uzene_se_spenatem/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_vajickova_pomazanka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_vajickova_pomazanka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_vanilkove_rohlicky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_vanilkove_rohlicky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_vdolky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_vdolky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_vepove_rizoto": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_vepove_rizoto/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_vepro_knedlo_zelo": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_vepro_knedlo_zelo/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_veprovy_gulas": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_veprovy_gulas/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_zelnacka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_zelnacka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_zemlovka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_zemlovka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_cz_znojemska_pecene": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_cz_znojemska_pecene/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_american_pancakes": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_american_pancakes/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_apple_cinnamon_porridge": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_apple_cinnamon_porridge/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_avgolemono_soup": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_avgolemono_soup/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_avocado_toast_egg": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_avocado_toast_egg/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_avocado_toast_tomato": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_avocado_toast_tomato/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_banana_peanut_porridge": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_banana_peanut_porridge/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_banana_oat_pancakes": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_banana_oat_pancakes/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_berry_smoothie_bowl": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_berry_smoothie_bowl/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_beetroot_feta_walnut_salad": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_beetroot_feta_walnut_salad/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_bratkartoffeln_eggs": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_bratkartoffeln_eggs/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_bircher_muesli": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_bircher_muesli/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_bruschetta_pomodoro": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_bruschetta_pomodoro/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_caldo_verde": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_caldo_verde/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_caprese_salad": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_caprese_salad/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_carrot_ginger_soup": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_carrot_ginger_soup/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_cauliflower_cheese_soup": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_cauliflower_cheese_soup/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_cevapcici_ajvar": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_cevapcici_ajvar/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_chia_coconut_pudding": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_chia_coconut_pudding/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_chicken_cacciatore": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_chicken_cacciatore/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_chicken_chorizo_paella": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_chicken_chorizo_paella/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_chicken_souvlaki": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_chicken_souvlaki/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_cotoletta_milanese": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_cotoletta_milanese/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_chicken_tzatziki_bowl": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_chicken_tzatziki_bowl/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_cream_of_broccoli_soup": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_cream_of_broccoli_soup/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_cottage_pie": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_cottage_pie/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_cream_of_mushroom_soup": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_cream_of_mushroom_soup/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_cream_of_tomato_soup": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_cream_of_tomato_soup/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_croque_madame": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_croque_madame/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_croque_monsieur": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_croque_monsieur/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_currywurst_fries": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_currywurst_fries/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_dijon_mustard_chicken": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_dijon_mustard_chicken/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_eggplant_parmigiana": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_eggplant_parmigiana/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_eggs_benedict": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_eggs_benedict/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_eggs_en_cocotte": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_eggs_en_cocotte/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_farfalle_salmon_cream": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_farfalle_salmon_cream/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_fish_pie": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_fish_pie/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_french_lentil_salad": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_french_lentil_salad/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_french_onion_soup": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_french_onion_soup/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_french_toast": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_french_toast/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_full_english_breakfast": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_full_english_breakfast/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_gambas_al_ajillo": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_gambas_al_ajillo/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_gazpacho": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_gazpacho/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_gemista": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_gemista/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_gigantes_plaki": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_gigantes_plaki/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_gnocchi_sorrentina": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_gnocchi_sorrentina/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_gratin_dauphinois": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_gratin_dauphinois/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_greek_salad": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_greek_salad/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_green_smoothie_bowl": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_green_smoothie_bowl/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_halloumi_bulgur_salad": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_halloumi_bulgur_salad/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_ham_cheese_crepes": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_ham_cheese_crepes/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_ham_cheese_omelette": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_ham_cheese_omelette/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_homemade_granola": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_homemade_granola/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_jaegerschnitzel": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_jaegerschnitzel/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_kaesespaetzle": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_kaesespaetzle/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_lasagne_bolognese": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_lasagne_bolognese/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_leek_cheese_quiche": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_leek_cheese_quiche/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_linseneintopf": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_linseneintopf/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_minestrone": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_minestrone/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_mediterranean_quinoa_salad": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_mediterranean_quinoa_salad/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_moussaka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_moussaka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_oven_fish_and_chips": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_oven_fish_and_chips/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_overnight_oats_berries": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_overnight_oats_berries/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_panzanella": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_panzanella/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_pasta_alla_norma": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_pasta_alla_norma/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_pasta_e_fagioli": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_pasta_e_fagioli/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_patatas_bravas": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_patatas_bravas/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_penne_arrabbiata": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_penne_arrabbiata/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_pesto_fusilli_beans": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_pesto_fusilli_beans/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_polenta_mushroom_ragout": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_polenta_mushroom_ragout/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_pumpkin_coconut_soup": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_pumpkin_coconut_soup/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_pumpkin_risotto": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_pumpkin_risotto/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_quiche_lorraine": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_quiche_lorraine/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_ratatouille": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_ratatouille/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_ricotta_toast_strawberries": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_ricotta_toast_strawberries/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_risotto_funghi": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_risotto_funghi/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_risotto_peas_ham": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_risotto_peas_ham/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_salade_nicoise": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_salade_nicoise/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_scrambled_eggs_salmon": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_scrambled_eggs_salmon/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_scrambled_eggs_toast": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_scrambled_eggs_toast/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_shrimp_lemon_risotto": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_shrimp_lemon_risotto/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_seafood_paella": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_seafood_paella/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_spaghetti_aglio_olio": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_spaghetti_aglio_olio/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_spaghetti_bolognese": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_spaghetti_bolognese/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_spaghetti_carbonara": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_spaghetti_carbonara/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_spaghetti_tuna_tomato": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_spaghetti_tuna_tomato/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_spanakopita": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_spanakopita/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_spinach_chickpea_stew": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_spinach_chickpea_stew/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_spinach_feta_omelette": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_spinach_feta_omelette/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_spinach_ricotta_lasagne": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_spinach_ricotta_lasagne/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_swabian_potato_salad": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_swabian_potato_salad/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_tagliatelle_mushrooms": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_tagliatelle_mushrooms/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_tortilla_espanola": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_tortilla_espanola/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_tuna_bean_salad": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_tuna_bean_salad/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_turkish_eggs": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_turkish_eggs/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_turkey_saltimbocca": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_turkey_saltimbocca/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_vegetable_frittata": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_vegetable_frittata/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_vichyssoise": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_vichyssoise/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_waldorf_salad": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_waldorf_salad/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_welsh_rarebit": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_welsh_rarebit/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i1_yogurt_honey_walnuts": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i1_yogurt_honey_walnuts/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_aloo_gobi": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_aloo_gobi/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_american_apple_pie": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_american_apple_pie/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_apple_crumble": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_apple_crumble/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_arroz_con_pollo": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_arroz_con_pollo/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_baba_ganoush": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_baba_ganoush/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_baked_falafel_pita": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_baked_falafel_pita/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_baked_mac_and_cheese": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_baked_mac_and_cheese/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_banana_nice_cream": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_banana_nice_cream/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_banana_bread": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_banana_bread/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_banh_mi": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_banh_mi/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_bbq_chicken_drumsticks": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_bbq_chicken_drumsticks/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "reject",
+    "reason": "bad_cutout:touches_edge"
   },
   "r_i2_bbq_pork_ribs": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_bbq_pork_ribs/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_beef_broccoli_stirfry": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_beef_broccoli_stirfry/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_beef_bulgogi": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_beef_bulgogi/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_beef_kofta": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_beef_kofta/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_beef_tacos": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_beef_tacos/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_bibimbap_bowl": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_bibimbap_bowl/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_birthday_chocolate_cake": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_birthday_chocolate_cake/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_blueberry_muffins": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_blueberry_muffins/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_butter_chicken": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_butter_chicken/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_buffalo_chicken_wings": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_buffalo_chicken_wings/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_caramel_popcorn": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_caramel_popcorn/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_carrot_cake": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_carrot_cake/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_chana_masala": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_chana_masala/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_chicken_biryani": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_chicken_biryani/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_chicken_burrito": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_chicken_burrito/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_chicken_caesar_salad": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_chicken_caesar_salad/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_chicken_enchiladas": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_chicken_enchiladas/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_chicken_katsu_curry": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_chicken_katsu_curry/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_chicken_ramen": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_chicken_ramen/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_chicken_satay": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_chicken_satay/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_chicken_shawarma_wrap": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_chicken_shawarma_wrap/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_chicken_tagine_apricots": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_chicken_tagine_apricots/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_chili_con_carne": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_chili_con_carne/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_chicken_teriyaki": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_chicken_teriyaki/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_chocolate_dipped_strawberries": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_chocolate_dipped_strawberries/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_chocolate_chip_cookies": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_chocolate_chip_cookies/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_chocolate_mousse": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_chocolate_mousse/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_chocolate_lava_cakes": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_chocolate_lava_cakes/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_cinnamon_rolls": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_cinnamon_rolls/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_churros_chocolate": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_churros_chocolate/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_classic_beef_burger": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_classic_beef_burger/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_coconut_rice_pudding": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_coconut_rice_pudding/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_egg_fried_rice": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_egg_fried_rice/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_eton_mess": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_eton_mess/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_fattoush": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_fattoush/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_fish_tacos_slaw": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_fish_tacos_slaw/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_fresh_spring_rolls": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_fresh_spring_rolls/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_fruit_skewers_chocolate": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_fruit_skewers_chocolate/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_fudgy_brownies": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_fudgy_brownies/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_garlic_chili_prawns": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_garlic_chili_prawns/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_guacamole_chips": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_guacamole_chips/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_ham_cheese_quesadillas": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_ham_cheese_quesadillas/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_huevos_rancheros": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_huevos_rancheros/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_hummus_spiced_beef": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_hummus_spiced_beef/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_korean_rolled_omelette": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_korean_rolled_omelette/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_kung_pao_chicken": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_kung_pao_chicken/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_loaded_baked_potatoes": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_loaded_baked_potatoes/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_loaded_nachos": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_loaded_nachos/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_mapo_tofu": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_mapo_tofu/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_mujaddara": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_mujaddara/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_mini_burger_sliders": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_mini_burger_sliders/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_nasi_goreng": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_nasi_goreng/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_new_york_cheesecake": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_new_york_cheesecake/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_pad_thai_chicken": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_pad_thai_chicken/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_okonomiyaki": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_okonomiyaki/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_palak_halloumi": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_palak_halloumi/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_panna_cotta_raspberry": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_panna_cotta_raspberry/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_pavlova_berries": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_pavlova_berries/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_party_skewers": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_party_skewers/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_pho_bo": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_pho_bo/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_peanut_butter_cookies": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_peanut_butter_cookies/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_pigs_in_puff_pastry": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_pigs_in_puff_pastry/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_pizza_toasts": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_pizza_toasts/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_popcorn_chicken": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_popcorn_chicken/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_pork_tenderloin_maple": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_pork_tenderloin_maple/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_potato_wedges_dip": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_potato_wedges_dip/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_puff_pastry_samosas": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_puff_pastry_samosas/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_pulled_pork_burgers": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_pulled_pork_burgers/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_salmon_honey_mustard": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_salmon_honey_mustard/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_salmon_teriyaki": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_salmon_teriyaki/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_seven_layer_dip": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_seven_layer_dip/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_shakshuka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_shakshuka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_sloppy_joes": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_sloppy_joes/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_sweet_sour_pork": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_sweet_sour_pork/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_steak_pepper_sauce": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_steak_pepper_sauce/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_tabbouleh": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_tabbouleh/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_tadka_dal": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_tadka_dal/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_thai_green_curry_chicken": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_thai_green_curry_chicken/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_thai_red_curry_prawns": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_thai_red_curry_prawns/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_tom_kha_gai": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_tom_kha_gai/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_tiramisu": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_tiramisu/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_tropical_fruit_salad": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_tropical_fruit_salad/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_turkish_eggs_cilbir": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_turkish_eggs_cilbir/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_turkish_lentil_soup": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_turkish_lentil_soup/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_vanilla_cupcakes": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_vanilla_cupcakes/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_vegan_chili_sin_carne": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_vegan_chili_sin_carne/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_vegan_chocolate_cake": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_vegan_chocolate_cake/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_vegetable_chow_mein": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_vegetable_chow_mein/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_i2_vegetable_couscous": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_i2_vegetable_couscous/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_babka_kartofelnaya": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_babka_kartofelnaya/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_azu_po_tatarski": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_azu_po_tatarski/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_baklazhannaya_ikra": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_baklazhannaya_ikra/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_befstroganov": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_befstroganov/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_bigos": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_bigos/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_belyashi": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_belyashi/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_blini_buckwheat": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_blini_buckwheat/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_blinchiki_tvorog": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_blinchiki_tvorog/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_blini_kefir": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_blini_kefir/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_blini_milk": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_blini_milk/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_blini_smoked_salmon": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_blini_smoked_salmon/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_borsch": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_borsch/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_borsch_postny": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_borsch_postny/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_buterbrody_shproty": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_buterbrody_shproty/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_buzhenina": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_buzhenina/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_chebureki": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_chebureki/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_chlodnik": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_chlodnik/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_draniki": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_draniki/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_fasolka_po_bretonsku": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_fasolka_po_bretonsku/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_forshmak": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_forshmak/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_glazunya_tomatoes": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_glazunya_tomatoes/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_golubtsy": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_golubtsy/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_gorokhovy_sup": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_gorokhovy_sup/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_govyadina_s_chernoslivom": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_govyadina_s_chernoslivom/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_grechka_milk": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_grechka_milk/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_grechka_po_kupecheski": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_grechka_po_kupecheski/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_grechka_s_gribami": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_grechka_s_gribami/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_grenki_chesnok": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_grenki_chesnok/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_gribnoy_sup_perlovka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_gribnoy_sup_perlovka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_guryevskaya_kasha": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_guryevskaya_kasha/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_hot_buterbrody": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_hot_buterbrody/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_kabachkovaya_ikra": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_kabachkovaya_ikra/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_kasha_druzhba": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_kasha_druzhba/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_kholodets": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_kholodets/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_khvorost": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_khvorost/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_kisel_yagodny": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_kisel_yagodny/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_kolduny": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_kolduny/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_kopytka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_kopytka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_kotlety": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_kotlety/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_kotlety_grechnevye_postnye": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_kotlety_grechnevye_postnye/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_kotlety_kurinye_rublenye": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_kotlety_kurinye_rublenye/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_kotlety_rybnye": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_kotlety_rybnye/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_krabovy_salat": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_krabovy_salat/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_kukuruznaya_kasha": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_kukuruznaya_kasha/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_kulebyaka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_kulebyaka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_kulich": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_kulich/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_kurinaya_lapsha": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_kurinaya_lapsha/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_kuritsa_s_kartoshkoy": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_kuritsa_s_kartoshkoy/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_kurnik": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_kurnik/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_kvashenaya_kapusta_salat": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_kvashenaya_kapusta_salat/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_lenivye_golubtsy": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_lenivye_golubtsy/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_lenivye_vareniki": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_lenivye_vareniki/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_machanka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_machanka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_makarony_po_flotski": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_makarony_po_flotski/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_mannaya_kasha": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_mannaya_kasha/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_mizeria": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_mizeria/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_medovik": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_medovik/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_molochny_sup": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_molochny_sup/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_morkov_po_koreyski": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_morkov_po_koreyski/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_myaso_po_frantsuzski": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_myaso_po_frantsuzski/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_napoleon_bystry": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_napoleon_bystry/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_oladyi_apple": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_oladyi_apple/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_okroshka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_okroshka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_oladyi_kefir": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_oladyi_kefir/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_oladyi_zucchini": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_oladyi_zucchini/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_olivier": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_olivier/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_omlet_detsad": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_omlet_detsad/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_ovoshchnoe_ragu": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_ovoshchnoe_ragu/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_ovsyanka_apple": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_ovsyanka_apple/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_ovsyanye_oladyi_banana": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_ovsyanye_oladyi_banana/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_paskha_tvorozhnaya": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_paskha_tvorozhnaya/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_pechen_v_smetane": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_pechen_v_smetane/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_pechenye_yabloki_tvorog": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_pechenye_yabloki_tvorog/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_pelmeni": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_pelmeni/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_pierogi_ruskie": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_pierogi_ruskie/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_pirozhki_kapusta": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_pirozhki_kapusta/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_pirozhki_kartoshka_zharenye": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_pirozhki_kartoshka_zharenye/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_pirozhki_myaso": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_pirozhki_myaso/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_pirozhki_yabloki": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_pirozhki_yabloki/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_pirozhnoe_kartoshka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_pirozhnoe_kartoshka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_placki_po_wegiersku": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_placki_po_wegiersku/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_plov": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_plov/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_pomidorowa": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_pomidorowa/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_pozharskie_kotlety": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_pozharskie_kotlety/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_ponchiki": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_ponchiki/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_pshennaya_kasha_pumpkin": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_pshennaya_kasha_pumpkin/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_rassolnik": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_rassolnik/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_risovaya_kasha": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_risovaya_kasha/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_ryba_pod_marinadom": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_ryba_pod_marinadom/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_salat_fasol_sukhariki": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_salat_fasol_sukhariki/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_salat_letniy": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_salat_letniy/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_salat_mimoza": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_salat_mimoza/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_salat_obzhorka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_salat_obzhorka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_salat_vesenniy": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_salat_vesenniy/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_salat_vitaminny": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_salat_vitaminny/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_seledka_s_kartoshkoy": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_seledka_s_kartoshkoy/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_seld_pod_shuboy": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_seld_pod_shuboy/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_sernik": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_sernik/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_sharlotka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_sharlotka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_shashlik": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_shashlik/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_shchi": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_shchi/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_shchi_kislye": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_shchi_kislye/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_sochniki": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_sochniki/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_solyanka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_solyanka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_solyanka_fish": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_solyanka_fish/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_sup_grechnevy": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_sup_grechnevy/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_sup_frikadelki": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_sup_frikadelki/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_sup_klyotski": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_sup_klyotski/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_sup_rybnye_konservy": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_sup_rybnye_konservy/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_svekla_chesnok_orekhi": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_svekla_chesnok_orekhi/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_syrniki": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_syrniki/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_syrniki_baked_raisins": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_syrniki_baked_raisins/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_syrniki_carrot": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_syrniki_carrot/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_syrniki_flourless": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_syrniki_flourless/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_syrny_salat_chesnok": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_syrny_salat_chesnok/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_tefteli": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_tefteli/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_tsyplyonok_tabaka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_tsyplyonok_tabaka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_tushenaya_kapusta_sosiski": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_tushenaya_kapusta_sosiski/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_tvorozhnaya_zapekanka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_tvorozhnaya_zapekanka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_tvorog_smetana_honey": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_tvorog_smetana_honey/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_ukha": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_ukha/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_vareniki_chernika": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_vareniki_chernika/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "reject",
+    "reason": "bad_cutout:touches_edge"
   },
   "r_s_vareniki_tvorog": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_vareniki_tvorog/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_vatrushki": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_vatrushki/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_vinegret": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_vinegret/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_yaytsa_pechen_treski": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_yaytsa_pechen_treski/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_yozhiki": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_yozhiki/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_zalivnaya_ryba": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_zalivnaya_ryba/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_zapekanka_pumpkin": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_zapekanka_pumpkin/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_zalivnoy_pirog_kapusta": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_zalivnoy_pirog_kapusta/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_zharenaya_kartoshka_griby": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_zharenaya_kartoshka_griby/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_zapiekanka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_zapiekanka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_zharkoe_v_gorshochkakh": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_zharkoe_v_gorshochkakh/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_zrazy_kartofelnye": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_zrazy_kartofelnye/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_s_zurek_maslanka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_s_zurek_maslanka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_baked_cod_tomatoes": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_baked_cod_tomatoes/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_banana_berry_orange_smoothie": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_banana_berry_orange_smoothie/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_chicken_black_bean_soup": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_chicken_black_bean_soup/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_garlic_prawns_rice_noodles": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_garlic_prawns_rice_noodles/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_ginger_poached_chicken_rice": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_ginger_poached_chicken_rice/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_grechnevaya_kasha_med_yabloko": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_grechnevaya_kasha_med_yabloko/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_grechotto_kuritsa_griby": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_grechotto_kuritsa_griby/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_kapusta_tushenaya_kuritsa": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_kapusta_tushenaya_kuritsa/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_kureci_nudlicky_zelenina": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_kureci_nudlicky_zelenina/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_kureci_rizoto_hrasek": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_kureci_rizoto_hrasek/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_kuriachi_zrazy_hryby": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_kuriachi_zrazy_hryby/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_kurinyi_shashlyk_kefir": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_kurinyi_shashlyk_kefir/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_kvasolia_z_hrybamy": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_kvasolia_z_hrybamy/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_lemon_pepper_turkey_couscous": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_lemon_pepper_turkey_couscous/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_lemon_herb_chicken_rice": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_lemon_herb_chicken_rice/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_oat_quark_pancakes": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_oat_quark_pancakes/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_manny_muss_yagody": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_manny_muss_yagody/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_parovye_kotlety_grechka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_parovye_kotlety_grechka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_pecena_jablka_med": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_pecena_jablka_med/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_rybi_file_korenova_zelenina": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_rybi_file_korenova_zelenina/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_red_lentil_bolognese": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_red_lentil_bolognese/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_rybnye_tefteli_tomat": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_rybnye_tefteli_tomat/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_rybna_yushka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_rybna_yushka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_skyr_berry_oat_bowl": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_skyr_berry_oat_bowl/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_skyr_tandoori_chicken": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_skyr_tandoori_chicken/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_spanish_pollock_peppers_rice": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_spanish_pollock_peppers_rice/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_strawberry_skyr_mousse": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_strawberry_skyr_mousse/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_treska_koprova_omacka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_treska_koprova_omacka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_tuna_corn_pasta_salad": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_tuna_corn_pasta_salad/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_tvorozhnoe_sufle": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_tvorozhnoe_sufle/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_tvorog_rediska_zelen": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_tvorog_rediska_zelen/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_buzhenyna": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_buzhenyna/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_bograch": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_bograch/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_deruny_hryby": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_deruny_hryby/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_deruny": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_deruny/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_harbuzova_kasha": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_harbuzova_kasha/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_deruny_miaso": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_deruny_miaso/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_holubtsi_hrechka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_holubtsi_hrechka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_hrechanyky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_hrechanyky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_hrybna_yushka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_hrybna_yushka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_kapusniak": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_kapusniak/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_kapusta_hryby": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_kapusta_hryby/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_kartoplianyky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_kartoplianyky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_kholodnyk": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_kholodnyk/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_knysh": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_knysh/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_korop_smetana": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_korop_smetana/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_kotleta_po_kyivsky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_kotleta_po_kyivsky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_kruchenyky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_kruchenyky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_kulish": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_kulish/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_kutia": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_kutia/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_makivnyk": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_makivnyk/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_mlyntsi_miaso": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_mlyntsi_miaso/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_nalysnyky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_nalysnyky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_pampushky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_pampushky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_paska": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_paska/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_pechenia": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_pechenia/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_pecherytsi_smetana": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_pecherytsi_smetana/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_pertsi_farshyrovani": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_pertsi_farshyrovani/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_pisnyi_borshch": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_pisnyi_borshch/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_plachyndy": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_plachyndy/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_plyatsok_yabluka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_plyatsok_yabluka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_poltavski_halushky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_poltavski_halushky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_pshonnyk": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_pshonnyk/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_shpundra": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_shpundra/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_shuliky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_shuliky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_sup_halushky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_sup_halushky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_syrnyky": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_syrnyky/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_tovchanka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_tovchanka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_ukrainskyi_borshch": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_ukrainskyi_borshch/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_varenyky_kapusta": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_varenyky_kapusta/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_varenyky_kartoplia": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_varenyky_kartoplia/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_varenyky_vyshni": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_varenyky_vyshni/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_verhuny": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_verhuny/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_vushka": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_vushka/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_zelenyi_borshch": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_zelenyi_borshch/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_kureci_prsa_na_kmine": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_kureci_prsa_na_kmine/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_t_turkey_bean_chili": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_t_turkey_bean_chili/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   },
   "r_ua_banosh": {
     "pass": 1,
-    "verdict": "generated",
-    "model": "fal-ai/flux-2-pro",
-    "originalPath": "r_ua_banosh/1-flux-2-pro.jpg",
-    "uploaded": true
+    "verdict": "ok"
   }
 }
