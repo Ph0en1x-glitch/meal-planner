@@ -25,3 +25,25 @@ it("clears the queue, the in-memory cache and the user's persisted cache", async
   expect(mockState.storage.has(cacheKey("u2"))).toBe(true);
   stop();
 });
+
+it("refetches mounted queries and bumps the household epoch", async () => {
+  resetMocks();
+  const { getHouseholdEpoch } = require("./householdEpoch") as typeof import("./householdEpoch");
+  const client = queryClientFor("u1");
+  let calls = 0;
+  const { QueryObserver } = require("@tanstack/react-query") as typeof import("@tanstack/react-query");
+  const observer = new QueryObserver(client, { queryKey: ["family", "members"], queryFn: async () => ++calls });
+  const unsubscribe = observer.subscribe(() => {});
+  await new Promise((r) => setTimeout(r, 0));
+  expect(calls).toBe(1);
+  client.setQueryData(["pantry"], [{ productId: "milk" }]); // no observer: dropped
+  const before = getHouseholdEpoch();
+
+  await resetHouseholdData();
+  await new Promise((r) => setTimeout(r, 0));
+
+  expect(getHouseholdEpoch()).toBe(before + 1);
+  expect(calls).toBe(2);
+  expect(client.getQueryData(["pantry"])).toBeUndefined();
+  unsubscribe();
+});

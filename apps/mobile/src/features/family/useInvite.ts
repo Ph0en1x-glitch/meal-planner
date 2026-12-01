@@ -8,8 +8,11 @@ import { isOfflineError } from "./errors";
 
 export const ACCOUNT_FOR_INVITE = "/family/account?next=invite";
 
-/** Create an invite code; an `account_required` answer routes to the account step instead of an error. */
-export function useInvite() {
+/**
+ * Create an invite code. `account_required` routes to the account step, except on the account step
+ * itself (`accountRequired: "error"`), where it can only mean the upgrade has not reached the server yet.
+ */
+export function useInvite({ accountRequired = "route" }: { accountRequired?: "route" | "error" } = {}) {
   const { t } = useTranslation();
   const [code, setCode] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -21,12 +24,14 @@ export function useInvite() {
     try {
       setCode(await createInvite());
     } catch (err) {
-      if (err instanceof ApiError && err.code === "account_required") router.push(ACCOUNT_FOR_INVITE);
-      else setError(isOfflineError(err) ? t("family.account.errors.offline") : t("family.invite.error"));
+      if (err instanceof ApiError && err.code === "account_required") {
+        if (accountRequired === "route") router.push(ACCOUNT_FOR_INVITE);
+        else setError(t("family.invite.accountPending"));
+      } else setError(isOfflineError(err) ? t("family.account.errors.offline") : t("family.invite.error"));
     } finally {
       setBusy(false);
     }
-  }, [t]);
+  }, [t, accountRequired]);
 
   return { code, busy, error, create };
 }

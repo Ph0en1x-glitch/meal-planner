@@ -20,6 +20,7 @@ export function joinErrorKey(err: unknown): string {
   const base = "family.join.errors.";
   if (!(err instanceof ApiError)) return `${base}generic`;
   if (err.code === "too_many_attempts") return `${base}tooManyAttempts`;
+  if (err.code === "account_required") return "family.join.accountFirst";
   if (err.code === "offline" || err.code === "network") return `${base}offline`;
   return `${base}generic`;
 }

@@ -125,6 +125,22 @@ describe("invite", () => {
     expect(Clipboard.setStringAsync).toHaveBeenCalledWith("ABCD2345");
   });
 
+  it("after an upgrade, a lingering account_required shows an error instead of opening the account step again", async () => {
+    mockParams = { next: "invite" };
+    mockAuth = { status: "signedIn", userId: "u1", isAnonymous: false, email: "anna@example.com" };
+    (createInvite as jest.Mock).mockRejectedValueOnce(new ApiError("account_required", 400));
+    await renderWithProviders(<AccountScreen />);
+    expect(await screen.findByTestId("invite-error")).toHaveTextContent(i18n.t("family.invite.accountPending"));
+    expect(mockRouter.push).not.toHaveBeenCalled();
+  });
+
+  it("the signIn email screen says an unknown email creates a new account", async () => {
+    mockParams = { mode: "signIn" };
+    await renderWithProviders(<AccountScreen />);
+    expect(screen.getByText(i18n.t("family.account.emailSubtitleSignIn"))).toBeTruthy();
+    expect(i18n.t("family.account.emailSubtitleSignIn")).toMatch(/new account/i);
+  });
+
   it("a signed-in user creates the invite right on the family tab", async () => {
     mockAuth = { status: "signedIn", userId: "u1", isAnonymous: false, email: "anna@example.com" };
     await renderWithProviders(<FamilyScreen />);
@@ -229,6 +245,14 @@ describe("join with a code", () => {
     expect(mockRouter.replace).not.toHaveBeenCalled();
   });
 
+  it("account_required shows that a family needs an account", async () => {
+    (acceptInvite as jest.Mock).mockRejectedValue(new ApiError("account_required", 400));
+    await renderWithProviders(<JoinScreen />);
+    await fireEvent.changeText(screen.getByTestId("join-code"), "ABCD2345");
+    await fireEvent.press(screen.getByTestId("join-submit"));
+    expect(await screen.findByTestId("join-error")).toHaveTextContent(i18n.t("family.join.accountFirst"));
+  });
+
   it("too_many_attempts shows a localized message", async () => {
     (acceptInvite as jest.Mock).mockRejectedValue(new ApiError("too_many_attempts", 400));
     await renderWithProviders(<JoinScreen />, { lang: "ru" });
@@ -252,6 +276,46 @@ describe("leave", () => {
     expect(isSoleMember).toHaveBeenCalled();
     // The real leaveHousehold resets queue and caches; afterwards onboarding starts again.
     await waitFor(async () => expect(await AsyncStorage.getItem(ONBOARDING_DONE_KEY)).toBeNull());
+    expect(screen.queryByTestId("family-leave-error")).toBeNull();
+  });
+
+  it("warns a sole member that the family's settings and menu are deleted", async () => {
+    mockAuth = { status: "signedIn", userId: "u1", isAnonymous: false, email: "anna@example.com" };
+    (listMembers as jest.Mock).mockResolvedValue([anna, petr]);
+    (isSoleMember as jest.Mock).mockResolvedValue(true);
+    await renderWithProviders(<FamilyScreen />);
+    await fireEvent.press(await screen.findByTestId("family-leave"));
+    await screen.findByTestId("confirm-dialog");
+    expect(screen.getByText(i18n.t("family.leave.soleBody"))).toBeTruthy();
+  });
+
+  it("cancel does not leave", async () => {
+    mockAuth = { status: "signedIn", userId: "u1", isAnonymous: false, email: "anna@example.com" };
+    (listMembers as jest.Mock).mockResolvedValue([anna, petr]);
+    await renderWithProviders(<FamilyScreen />);
+    await fireEvent.press(await screen.findByTestId("family-leave"));
+    expect(screen.getByText(i18n.t("family.leave.body"))).toBeTruthy();
+    await fireEvent.press(await screen.findByTestId("confirm-cancel"));
+    await waitFor(() => expect(screen.queryByTestId("confirm-dialog")).toBeNull());
+    expect(leaveHousehold).not.toHaveBeenCalled();
+  });
+
+  it("does not report a failed leave when only clearing the onboarding flag fails", async () => {
+    mockAuth = { status: "signedIn", userId: "u1", isAnonymous: false, email: "anna@example.com" };
+    (listMembers as jest.Mock).mockResolvedValue([anna, petr]);
+    const flag = require("../profile/onboardingFlag") as typeof import("../profile/onboardingFlag");
+    const removeItem = jest.spyOn(flag, "clearOnboardingDone").mockRejectedValue(new Error("disk"));
+    try {
+      await renderWithProviders(<FamilyScreen />);
+      await fireEvent.press(await screen.findByTestId("family-leave"));
+      await fireEvent.press(await screen.findByTestId("confirm-ok"));
+      await waitFor(() => expect(leaveHousehold).toHaveBeenCalledTimes(1));
+      await act(async () => {});
+      expect(removeItem).toHaveBeenCalled();
+      expect(screen.queryByTestId("family-leave-error")).toBeNull();
+    } finally {
+      removeItem.mockRestore();
+    }
   });
 });
 

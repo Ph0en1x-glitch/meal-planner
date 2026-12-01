@@ -34,7 +34,7 @@ export function AccountScreen() {
 
 function InviteStep() {
   const { t } = useTranslation();
-  const invite = useInvite();
+  const invite = useInvite({ accountRequired: "error" });
   const started = useRef(false);
   useEffect(() => {
     if (started.current) return;

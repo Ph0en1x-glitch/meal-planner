@@ -205,7 +205,7 @@
       "signedInAs": "Signed in as {{email}}",
       "emailTitle": "Your email",
       "emailSubtitleUpgrade": "We'll send a 6-digit code. Your menu and settings stay as they are.",
-      "emailSubtitleSignIn": "We'll send a 6-digit code to sign in to your account.",
+      "emailSubtitleSignIn": "We'll send a 6-digit code to sign in. If this email has no account yet, a new account is created.",
       "emailPlaceholder": "name@example.com",
       "sendCode": "Get the code",
       "codeTitle": "Enter the code",
@@ -241,7 +241,8 @@
       "copy": "Copy",
       "copied": "Copied",
       "shareMessage": "Join our family in Weekly Menu with the code {{code}}",
-      "error": "Couldn't create a code. Try again."
+      "error": "Couldn't create a code. Try again.",
+      "accountPending": "Your account is still being saved. Try again in a moment."
     },
     "join": {
       "title": "Join with a family code",

@@ -205,7 +205,7 @@
       "signedInAs": "Přihlášeni jako {{email}}",
       "emailTitle": "Váš e-mail",
       "emailSubtitleUpgrade": "Pošleme vám 6místný kód. Menu i nastavení zůstanou, jak jsou.",
-      "emailSubtitleSignIn": "Pošleme vám 6místný kód pro přihlášení k účtu.",
+      "emailSubtitleSignIn": "Pošleme vám 6místný kód pro přihlášení. Pokud tento e-mail ještě nemá účet, vytvoří se nový účet.",
       "emailPlaceholder": "jmeno@example.com",
       "sendCode": "Získat kód",
       "codeTitle": "Zadejte kód",
@@ -241,7 +241,8 @@
       "copy": "Kopírovat",
       "copied": "Zkopírováno",
       "shareMessage": "Připoj se k naší rodině v aplikaci Týdenní menu kódem {{code}}",
-      "error": "Kód se nepodařilo vytvořit. Zkuste to znovu."
+      "error": "Kód se nepodařilo vytvořit. Zkuste to znovu.",
+      "accountPending": "Účet se ještě ukládá. Zkuste to za chvíli znovu."
     },
     "join": {
       "title": "Připojit se kódem rodiny",

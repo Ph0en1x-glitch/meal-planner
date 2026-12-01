@@ -11,6 +11,7 @@ import { ScreenHeader } from "../../components/ScreenHeader";
 import { SectionTitle } from "../../components/SectionTitle";
 import { TextField } from "../../components/TextField";
 import { isSoleMember, leaveHousehold, listMembers, type Member, setMyName } from "../../data/api/family";
+import { useHouseholdEpoch } from "../../data/householdEpoch";
 import { queryKeys } from "../../data/queryClient";
 import { useTranslation } from "../../i18n";
 import { font, tokens } from "../../theme";
@@ -23,8 +24,16 @@ import { ACCOUNT_FOR_INVITE, useInvite } from "./useInvite";
 
 const NAME_MAX = 40;
 
-/** The Family tab: members and my name, account, invite, join, settings, about, leave. */
+/**
+ * The Family tab: members and my name, account, invite, join, settings, about, leave.
+ * Keyed on the household epoch: after a join or leave, local state (an invite code) starts fresh.
+ */
 export function FamilyScreen() {
+  const epoch = useHouseholdEpoch();
+  return <FamilyContent key={epoch} />;
+}
+
+function FamilyContent() {
   const { t } = useTranslation();
   const auth = useAuth();
   const anonymous = auth.status !== "signedIn" || auth.isAnonymous;
@@ -53,13 +62,15 @@ export function FamilyScreen() {
       });
       if (!ok) return;
       await leaveHousehold(); // also drops the queue and caches of the old household
-      // A fresh solo household has default settings and no menu: set it up again.
-      await clearOnboardingDone();
     } catch {
       setLeaveError(t("family.leave.error"));
+      return;
     } finally {
       setLeaving(false);
     }
+    // A fresh solo household has default settings and no menu: set it up again. The leave itself
+    // already succeeded, so a failure here is not reported as "couldn't leave".
+    await clearOnboardingDone().catch(() => {});
   };
 
   return (
@@ -128,7 +139,11 @@ export function FamilyScreen() {
           {leaving ? <ActivityIndicator color={tokens.tomato} /> : <Text style={styles.leaveText}>{t("family.leave.button")}</Text>}
         </Pressable>
       ) : null}
-      {leaveError ? <Text style={styles.error}>{leaveError}</Text> : null}
+      {leaveError ? (
+        <Text testID="family-leave-error" style={styles.error}>
+          {leaveError}
+        </Text>
+      ) : null}
       {dialog}
     </Screen>
   );
