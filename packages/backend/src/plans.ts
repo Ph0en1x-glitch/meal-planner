@@ -45,6 +45,8 @@ export interface PlanMeta {
 export interface StoredPlan {
   id: string;
   householdId: string;
+  /** Day 0 of the plan. */
+  startsOn: string;
   plan: WeekPlan;
   /** The plan's meals: `plans.meal_types`, plus any meal a stored row has. */
   meals: MealType[];
@@ -191,6 +193,7 @@ export async function loadPlan(tx: Tx, planId: string): Promise<StoredPlan | nul
   return {
     id: plan.id,
     householdId: plan.household_id,
+    startsOn: plan.starts_on,
     meals,
     plan: {
       slots: grid(meals, slots).map(({ day, meal, row }): WeekSlot =>

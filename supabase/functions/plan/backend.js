@@ -1015,6 +1015,7 @@ async function loadPlan(tx, planId) {
   return {
     id: plan.id,
     householdId: plan.household_id,
+    startsOn: plan.starts_on,
     meals,
     plan: {
       slots: grid(meals, slots).map(({ day, meal, row }) => row ? toWeekSlot(row, slots) : { day, meal, position: gridPosition(day, meal), kind: "empty" }),
@@ -1172,9 +1173,7 @@ function checkOccasions(occasions, mealTypes) {
     }
   });
 }
-async function weekInput(tx, deps, occasions) {
-  const createdOn = pragueToday(deps.now());
-  const startsOn = plusDays(createdOn, 1);
+async function weekInput(tx, deps, startsOn, occasions) {
   const [catalog, ctx] = await Promise.all([
     loadCatalog(tx),
     loadPlanningContext(tx, startsOn).catch((e) => {
@@ -1190,10 +1189,12 @@ async function weekInput(tx, deps, occasions) {
     occasions,
     rng: deps.rng
   };
-  return { input, householdId: ctx.householdId, createdOn, startsOn };
+  return { input, householdId: ctx.householdId };
 }
 async function generate(tx, deps, occasions) {
-  const { input, householdId, createdOn, startsOn } = await weekInput(tx, deps, occasions);
+  const createdOn = pragueToday(deps.now());
+  const startsOn = plusDays(createdOn, 1);
+  const { input, householdId } = await weekInput(tx, deps, startsOn, occasions);
   const mealTypes = input.profile.mealTypes ?? ["dinner"];
   checkOccasions(occasions, mealTypes);
   const week = generateWeek(input);
@@ -1207,7 +1208,7 @@ async function replace(tx, deps, planId, at) {
   const target = stored.plan.slots.find((s) => s.day === at.day && s.meal === at.meal);
   if (!target || target.kind !== "cook" && target.kind !== "quick") throw new HttpError(400, "not_replaceable");
   const occasions = stored.plan.slots.flatMap((s) => s.occasion ? [{ day: s.day, meal: s.meal, occasion: s.occasion }] : []);
-  const { input } = await weekInput(tx, deps, occasions);
+  const { input } = await weekInput(tx, deps, stored.startsOn, occasions);
   const servings = householdServings(input.profile);
   const plan = {
     ...stored.plan,

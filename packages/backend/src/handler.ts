@@ -119,12 +119,10 @@ function checkOccasions(occasions: WeekOccasion[], mealTypes: MealType[]): void 
 }
 
 /**
- * Loads what core needs. The week starts the day after today (Prague), and core's `today` is that start,
- * so the 21-day recency window is measured from the plan's first day.
+ * Loads what core needs for a week starting on `startsOn`. Core's `today` is that start, so the 21-day
+ * recency window is measured from the plan's first day.
  */
-async function weekInput(tx: Tx, deps: HandlerDeps, occasions: WeekOccasion[]) {
-  const createdOn = pragueToday(deps.now());
-  const startsOn = plusDays(createdOn, 1);
+async function weekInput(tx: Tx, deps: HandlerDeps, startsOn: string, occasions: WeekOccasion[]) {
   const [catalog, ctx] = await Promise.all([
     loadCatalog(tx),
     loadPlanningContext(tx, startsOn).catch((e: unknown) => {
@@ -134,11 +132,14 @@ async function weekInput(tx: Tx, deps: HandlerDeps, occasions: WeekOccasion[]) {
   const input: WeekInput = {
     catalog, profile: ctx.profile, pantry: ctx.pantry, history: ctx.history, today: startsOn, occasions, rng: deps.rng,
   };
-  return { input, householdId: ctx.householdId, createdOn, startsOn };
+  return { input, householdId: ctx.householdId };
 }
 
 async function generate(tx: Tx, deps: HandlerDeps, occasions: WeekOccasion[]): Promise<PlanDto> {
-  const { input, householdId, createdOn, startsOn } = await weekInput(tx, deps, occasions);
+  // The week starts the day after today (Prague).
+  const createdOn = pragueToday(deps.now());
+  const startsOn = plusDays(createdOn, 1);
+  const { input, householdId } = await weekInput(tx, deps, startsOn, occasions);
   const mealTypes = input.profile.mealTypes ?? ["dinner"];
   checkOccasions(occasions, mealTypes);
   const week = generateWeek(input);
@@ -153,7 +154,7 @@ async function replace(tx: Tx, deps: HandlerDeps, planId: string, at: { day: num
   const target = stored.plan.slots.find((s) => s.day === at.day && s.meal === at.meal);
   if (!target || (target.kind !== "cook" && target.kind !== "quick")) throw new HttpError(400, "not_replaceable");
   const occasions = stored.plan.slots.flatMap((s) => (s.occasion ? [{ day: s.day, meal: s.meal, occasion: s.occasion }] : []));
-  const { input } = await weekInput(tx, deps, occasions);
+  const { input } = await weekInput(tx, deps, stored.startsOn, occasions);
   // Cooks stored before 0007 have no servings; they were planned for the household.
   const servings = householdServings(input.profile);
   const plan = {
