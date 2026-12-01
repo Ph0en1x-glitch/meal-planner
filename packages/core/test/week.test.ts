@@ -85,21 +85,37 @@ const cooks = (w: WeekPlan) => w.slots.filter((s) => s.kind === "cook");
 const quicks = (w: WeekPlan, meal?: MealType) => w.slots.filter((s) => s.kind === "quick" && (!meal || s.meal === meal));
 
 /** Every quick-slot rule: quick recipe of the meal, ≤ 2 uses, never the same meal on adjacent days, never a cook. */
-function expectQuickRules(w: WeekPlan): void {
+function expectQuickRules(w: WeekPlan, recipeOf: (id: string | undefined) => Recipe = rec): void {
   const cookIds = new Set(cooks(w).map((s) => s.recipeId));
   const uses = new Map<string, number>();
   for (const s of quicks(w)) {
-    const r = rec(s.recipeId);
+    const r = recipeOf(s.recipeId);
     expect(r, `quick slot ${s.position}`).toBeDefined();
     expect(r.minutes).toBeLessThanOrEqual(20);
     expect(r.mealTypes ?? []).toContain(s.meal);
     expect(cookIds.has(r.id)).toBe(false);
     uses.set(r.id, (uses.get(r.id) ?? 0) + 1);
-    const next = w.slots.find((x) => x.meal === s.meal && x.day === s.day + 1);
-    if (next) expect(next.recipeId, `${s.meal} day ${s.day}/${s.day + 1}`).not.toBe(s.recipeId);
+    // Judged by recipe and day, whatever the meal: never twice on one day or on adjacent days.
+    for (const o of quicks(w)) {
+      if (o.position === s.position || o.recipeId !== s.recipeId) continue;
+      expect(Math.abs(o.day - s.day), `${r.id} ${s.day}${s.meal}/${o.day}${o.meal}`).toBeGreaterThan(1);
+    }
   }
   for (const n of uses.values()) expect(n).toBeLessThanOrEqual(2);
 }
+
+/** Every quick recipe tagged both breakfast and snack, so the two meals share one pool. */
+const sharedQuickCatalog: Catalog = {
+  ...weekCatalog,
+  recipes: [
+    ...weekCatalog.recipes.map((r): Recipe => (r.minutes <= 20 && (r.mealTypes ?? []).some((m) => m === "breakfast" || m === "snack")
+      ? { ...r, mealTypes: ["breakfast", "snack"] } : r)),
+    recipe([["milk", 200]], { id: "qx_milk", minutes: 2, mealTypes: ["breakfast", "snack"] }),
+    recipe([["potato", 200]], { id: "qx_potato", minutes: 15, mealTypes: ["breakfast", "snack"] }),
+  ],
+};
+const sharedById = new Map(sharedQuickCatalog.recipes.map((r) => [r.id, r]));
+const sharedRec = (id: string | undefined) => sharedById.get(id as string) as Recipe;
 
 describe("generateWeek (brief)", () => {
   it("cook servings include leftovers; leftovers share the cook recipe and add no ingredients", () => {
@@ -223,6 +239,70 @@ describe("generateWeek (brief)", () => {
       ["potato_cheese", "rice_milk_pudding", "pasta_tomato", "toast_cheese", "rice_veg"]);
     expect(b.shopping.totalCzk).toBe(305);
     expect(b.overBudgetCzk).toBe(205);
+  });
+});
+
+describe("generateWeek (quick repeats by recipe and day)", () => {
+  const both: MealType[] = ["breakfast", "snack", "dinner"];
+
+  it("a recipe tagged breakfast and snack is never repeated on one day or adjacent days (strict)", () => {
+    const w = gen({ ...weekInput({ mealTypes: both, cooksPerWeek: 4 }), catalog: sharedQuickCatalog });
+    expect(quicks(w)).toHaveLength(14);
+    expect(w.warnings).not.toContain("repeats_allowed");
+    expectQuickRules(w, sharedRec);
+  });
+
+  it("keeps the rule after replacing any quick slot", () => {
+    const input = { ...weekInput({ mealTypes: both, cooksPerWeek: 4 }), catalog: sharedQuickCatalog };
+    const w = gen(input);
+    let strict = 0;
+    for (const s of quicks(w)) {
+      const r = replaceWeekSlot(input, w, { day: s.day, meal: s.meal });
+      expectWeekInvariants(r);
+      if (!r.warnings.includes("repeats_allowed")) { expectQuickRules(r, sharedRec); strict++; }
+    }
+    expect(strict).toBe(quicks(w).length);
+  });
+
+  it("the budget swap keeps the rule", () => {
+    const w = gen({ ...weekInput({ mealTypes: both, cooksPerWeek: 4, weeklyBudgetCzk: 1 }), catalog: sharedQuickCatalog });
+    expect(w.warnings).not.toContain("repeats_allowed");
+    expectQuickRules(w, sharedRec);
+  });
+
+  it("the relaxed path still fills every quick slot, ending with same-day repeats", () => {
+    const one: Catalog = { ...sharedQuickCatalog, recipes: sharedQuickCatalog.recipes.filter((r) =>
+      !(r.mealTypes ?? []).includes("snack") || r.id === "qx_milk") };
+    const w = gen({ ...weekInput({ mealTypes: both, cooksPerWeek: 4 }), catalog: one });
+    expect(quicks(w).map((s) => s.recipeId)).toEqual(Array(14).fill("qx_milk"));
+    expect(w.warnings).toContain("repeats_allowed");
+    expect(w.warnings).not.toContain("not_enough_recipes");
+  });
+
+  it("three shared recipes over breakfast and snack: relaxed, but never three days in a row", () => {
+    const three: Catalog = { ...sharedQuickCatalog, recipes: sharedQuickCatalog.recipes.filter((r) =>
+      !(r.mealTypes ?? []).includes("snack") || ["qx_milk", "qx_potato", "qs_cheese"].includes(r.id)) };
+    const w = gen({ ...weekInput({ mealTypes: both, cooksPerWeek: 4 }), catalog: three });
+    expect(quicks(w)).toHaveLength(14);
+    expect(w.warnings).toContain("repeats_allowed");
+    for (const id of ["qx_milk", "qx_potato", "qs_cheese"]) {
+      const days = new Set(quicks(w).filter((s) => s.recipeId === id).map((s) => s.day));
+      for (let d = 0; d < 5; d++) expect(days.has(d) && days.has(d + 1) && days.has(d + 2), `${id} from day ${d}`).toBe(false);
+    }
+    // Never twice on one day either: the same-day level is not needed.
+    for (let d = 0; d < 7; d++) {
+      const [b, sn] = [quicks(w, "breakfast")[d]!, quicks(w, "snack")[d]!];
+      expect(b.recipeId).not.toBe(sn.recipeId);
+    }
+  });
+
+  it("never makes a three-day run while a weaker relaxation is enough", () => {
+    // Two snack recipes over 7 days: alternation (third uses, no adjacent repeat) is enough.
+    const two: Catalog = { ...weekCatalog, recipes: weekCatalog.recipes.filter((r) =>
+      !(r.mealTypes ?? []).includes("snack") || ["qs_cheese", "qs_tomato"].includes(r.id)) };
+    const w = gen({ ...weekInput({ mealTypes: ["snack", "dinner"], cooksPerWeek: 4 }), catalog: two });
+    const s = quicks(w, "snack");
+    for (let d = 1; d < 7; d++) expect(s[d]!.recipeId).not.toBe(s[d - 1]!.recipeId);
   });
 });
 

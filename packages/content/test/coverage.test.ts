@@ -125,6 +125,7 @@ describe("week simulations on the real catalog", () => {
     for (const s of w.slots.filter((x) => MAIN.includes(x.meal) && x.kind !== "empty")) {
       expect(["cook", "leftover"]).toContain(s.kind);
       expect(s.recipeId, `main slot ${s.position}`).toBeDefined();
+      if (profile.kidMode) expect(recipes.get(s.recipeId!)!.kidFriendly, `${s.recipeId}`).toBe(true);
     }
 
     // Quick slots: never empty, quick recipes of the meal, never a cook's recipe.
@@ -141,15 +142,22 @@ describe("week simulations on the real catalog", () => {
     return w;
   };
 
-  /** Strict quick repeat rules: ≤ 2 uses a week, never the same meal on adjacent days. */
+  /**
+   * Strict quick repeat rules, judged by recipe and day whatever the meal: ≤ 2 uses a week, never twice on
+   * one day (breakfast and snack), never on adjacent days (same meal or not).
+   */
   const quickViolations = (w: WeekPlan): string[] => {
     const out: string[] = [];
     const quick = w.slots.filter((s) => s.kind === "quick");
     const uses = new Map<string, number>();
     for (const s of quick) {
       uses.set(s.recipeId!, (uses.get(s.recipeId!) ?? 0) + 1);
-      const next = quick.find((x) => x.meal === s.meal && x.day === s.day + 1);
-      if (next?.recipeId === s.recipeId) out.push(`${s.recipeId} on ${s.meal} days ${s.day}/${s.day + 1}`);
+      for (const x of quick) {
+        if (x.position <= s.position || x.recipeId !== s.recipeId) continue;
+        const gap = x.day - s.day;
+        if (gap === 0) out.push(`${s.recipeId} twice on day ${s.day} (${s.meal}, ${x.meal})`);
+        else if (gap === 1) out.push(`${s.recipeId} on adjacent days ${s.day} ${s.meal}/${x.day} ${x.meal}`);
+      }
     }
     for (const [id, n] of uses) if (n > 2) out.push(`${id} used ${n} times`);
     return out;

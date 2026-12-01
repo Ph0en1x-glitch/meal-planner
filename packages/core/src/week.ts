@@ -23,14 +23,18 @@ export interface WeekPlan {
 const DEFAULT_MEALS: MealType[] = ["dinner"];
 const MAX_QUICK_USES = 2;
 /**
- * Quick repeat rules, strictest first. Adjacent days are relaxed before a third use; with a third
- * use allowed, non-adjacent candidates are still tried first.
+ * Quick repeat rules, strictest first. Repeats are judged by recipe and day, whatever the meal: a gap of
+ * 0 days (breakfast and snack on one day) needs `sameDay`, a gap of 1 day needs `adjacent`. Adjacent days
+ * are relaxed before a third use; with a third use allowed, non-adjacent candidates are still tried first.
+ * Below the last resort a recipe never lands on three days in a row. The last resort allows anything, so a
+ * non-empty pool always fills the slot.
  */
 const QUICK_LEVELS = [
-  { maxUses: MAX_QUICK_USES, adjacent: false },
-  { maxUses: MAX_QUICK_USES, adjacent: true },
-  { maxUses: Infinity, adjacent: false },
-  { maxUses: Infinity, adjacent: true },
+  { maxUses: MAX_QUICK_USES, adjacent: false, sameDay: false },
+  { maxUses: MAX_QUICK_USES, adjacent: true, sameDay: false },
+  { maxUses: Infinity, adjacent: false, sameDay: false },
+  { maxUses: Infinity, adjacent: true, sameDay: false },
+  { maxUses: Infinity, adjacent: true, sameDay: true },
 ] as const;
 type QuickLevel = (typeof QUICK_LEVELS)[number];
 
@@ -40,11 +44,18 @@ interface Fill extends SwapSlot { slot: LayoutSlot }
 /** Whether `r` may go into quick slot `slot` under `level`, given the other filled slots. */
 function quickAllowed(r: Recipe, slot: LayoutSlot, level: QuickLevel, others: readonly Fill[]): boolean {
   let uses = 0;
+  const days = new Set<number>([slot.day]);
   for (const f of others) {
     if (f.slot.position === slot.position || f.recipe.id !== r.id) continue;
     if (f.slot.kind === "cook") return false; // a cook recipe is never also a quick one
     uses++;
-    if (!level.adjacent && f.slot.meal === slot.meal && Math.abs(f.slot.day - slot.day) === 1) return false;
+    const gap = Math.abs(f.slot.day - slot.day);
+    if (gap === 0 && !level.sameDay) return false;
+    if (gap === 1 && !level.adjacent) return false;
+    days.add(f.slot.day);
+  }
+  if (!level.sameDay) {
+    for (let d = slot.day - 2; d <= slot.day; d++) if (days.has(d) && days.has(d + 1) && days.has(d + 2)) return false;
   }
   return uses < level.maxUses;
 }
@@ -114,8 +125,9 @@ function fillQuick(ctx: PlanContext, layout: LayoutSlot[], fills: Fill[], warnin
  * - Cooks: a recipe of the slot's meal (and occasion; else a plain one with `not_enough_recipes`),
  *   never repeated in the week, scaled to
  *   household × (1 + leftovers). Leftovers copy the cook's recipe and add no ingredients.
- * - Quick slots: a quick recipe of the meal, ≤ 2 uses a week, not the same meal on adjacent days,
- *   never a cook's recipe; relaxed with `repeats_allowed` (adjacent days first, then a third use).
+ * - Quick slots: a quick recipe of the meal, ≤ 2 uses a week, never twice on one day or on adjacent days
+ *   (whatever the meal), never a cook's recipe; relaxed with `repeats_allowed` (adjacent days first, then a
+ *   third use, then the same day as a last resort).
  * - All picks prefer recipes outside the 21-day history (`repeats_allowed` otherwise) and use the
  *   score, tie window and `rng` of `generatePlan`.
  * - Shopping covers every cook and quick slot; budget swaps run over unlocked (non-occasion) cook
