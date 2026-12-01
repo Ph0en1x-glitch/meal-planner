@@ -1,12 +1,12 @@
-import { mkdtempSync, writeFileSync, readdirSync, existsSync } from "node:fs";
+import { mkdtempSync, writeFileSync, readdirSync, existsSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { RunState } from "../src/state.js";
-import { SpendLedger } from "../src/spend.js";
+import { SpendLedger, UnknownPrice as UnknownPriceCls } from "../src/spend.js";
 // @ts-expect-error untyped mjs
-import { runGenerate, runProcess, buildSheets, applyVerdicts } from "../../../scripts/lib/photos-cli.mjs";
+import { runGenerate, runProcess, buildSheets, applyVerdicts, acquireLock, parseArgs, parsePositiveInt, checkIds } from "../../../scripts/lib/photos-cli.mjs";
 
 const dataUri = (mime: string, b: Buffer) => `data:${mime};base64,${b.toString("base64")}`;
 
@@ -62,7 +62,7 @@ describe("photo CLI logic", () => {
     const files = await buildSheets({
       pass: 1, outDir: out, per: 1, state, cacheDir: cache,
       recipes: [{ id: "a", name: { en: "A dish" }, ingredients: [{ productId: "p1" }] }], products: [{ id: "p1", name: { en: "Potato" } }],
-      ids: { list: ["a", "b"], prompts },
+      ids: { list: ["a", "b"], prompts }, log: () => {},
     });
     expect(files).toHaveLength(2);
     expect(readdirSync(out).filter((x) => x.endsWith(".json"))).toHaveLength(2);
@@ -103,16 +103,93 @@ describe("photo CLI logic", () => {
     expect(state.entry("a")?.status).toBe("ok");
   });
 
-  it("applies verdicts and finalizes", async () => {
+  it("applies verdicts for processed ids of the pass and finalizes", async () => {
     const { state } = setup();
-    state.record("a", { model: "m", pass: 1, photoPath: "a.webp", sha256: "x" });
-    state.record("b", { model: "m", pass: 1, photoPath: "b.webp", sha256: "x" });
-    applyVerdicts({ verdicts: { a: "ok", b: "cropped" }, state, log: () => {} });
+    for (const id of ["a", "b"]) state.record(id, { model: "m", pass: 1, photoPath: `${id}.webp`, sha256: "x" });
+    state.recordGenerated("c", { pass: 1, model: "m", originalPath: "c/1.jpg", uploaded: true });
+    const log = () => {};
+    applyVerdicts({ verdicts: { a: "ok", b: "cropped" }, pass: 1, state, log });
     expect(state.run("b")).toMatchObject({ verdict: "reject", reason: "cropped" });
     expect(state.pending(2, ["a", "b"])).toEqual(["b"]);
-    expect(() => applyVerdicts({ verdicts: { a: "bogus" }, state, log: () => {} })).toThrow();
-    applyVerdicts({ verdicts: {}, state, finalize: true, allIds: ["a", "b"], log: () => {} });
-    expect(state.entry("b")).toEqual({ status: "missing" });
-    expect(state.entry("a")?.status).toBe("ok");
+    // validation: nothing is written when any id is bad
+    const before = JSON.stringify([state.run("a"), state.run("b")]);
+    for (const [v, pass] of [[{ a: "bogus" }, 1], [{ a: "cropped", zz: "cropped" }, 1], [{ c: "cropped" }, 1], [{ a: "cropped" }, 2], [{ a: "cropped" }, undefined]] as const)
+      expect(() => applyVerdicts({ verdicts: v, pass: pass as any, state, allIds: ["a", "b", "c"], log })).toThrow();
+    expect(JSON.stringify([state.run("a"), state.run("b")])).toBe(before);
+    // QA ok on a bad_cutout reject is ignored with a log
+    state.markReject("a", "bad_cutout:empty_alpha");
+    const logs: string[] = [];
+    applyVerdicts({ verdicts: { a: "ok" }, pass: 1, state, log: (l: string) => logs.push(l) });
+    expect(logs.join("\n")).toMatch(/ignored/);
+    expect(state.run("a")?.verdict).toBe("reject");
+    applyVerdicts({ verdicts: {}, state, finalize: true, allIds: ["a", "b", "c", "d"], log });
+    for (const id of ["a", "b", "c", "d"]) expect(state.entry(id)).toEqual({ status: "missing" });
+  });
+
+  it("holds an exclusive lock and releases it", () => {
+    const { dir } = setup();
+    const lock = join(dir, ".lock");
+    const release = acquireLock(lock);
+    expect(JSON.parse(readFileSync(lock, "utf8")).pid).toBe(process.pid);
+    expect(() => acquireLock(lock)).toThrow(/another photos:\* run is active \(pid \d+\)/);
+    release();
+    expect(existsSync(lock)).toBe(false);
+    acquireLock(lock)();
+  });
+
+  it("opens a circuit breaker after 3 consecutive failures", async () => {
+    const { state, ledger, cache } = setup();
+    const f = (async () => new Response("boom", { status: 500 })) as unknown as typeof fetch;
+    const prompts = Object.fromEntries(["a", "b", "c", "d", "e"].map((i) => [i, i]));
+    const g = await runGenerate({ pass: 1, prompts, ledger, state, serviceKey: "k", cacheDir: cache, concurrency: 1, fetchImpl: f, log: () => {} });
+    expect(g.fatal?.message).toMatch(/circuit breaker/);
+    expect(g.failed).toBe(3);
+  });
+
+  it("treats an unknown price as fatal", async () => {
+    const { state, ledger, cache } = setup();
+    (ledger as any).reserve = () => { throw new UnknownPriceCls("x"); };
+    const g = await runGenerate({ pass: 1, prompts: { a: "a" }, ledger, state, serviceKey: "k", cacheDir: cache, log: () => {} });
+    expect(g.fatal?.name).toBe("UnknownPrice");
+    expect(g.failed).toBe(0);
+  });
+
+  it("logs PAID IMAGE LOST and aborts when the local write fails", async () => {
+    const { dir, state, ledger } = setup();
+    const blocker = join(dir, "blocker"); writeFileSync(blocker, "x"); // cacheDir under a file: mkdir fails
+    const logs: string[] = [];
+    const g = await runGenerate({
+      pass: 1, prompts: { a: "a", b: "b" }, ledger, state, serviceKey: "k", cacheDir: join(blocker, "c"), concurrency: 1,
+      fetchImpl: fakeFetch(await plate(), new Map(), []), log: (l: string) => logs.push(l),
+    });
+    expect(logs.join("\n")).toMatch(/PAID IMAGE LOST/);
+    expect(g.fatal).toBeTruthy();
+  });
+
+  it("validates flags strictly", () => {
+    const spec = { values: ["pass", "limit"], bools: [] };
+    expect(() => parseArgs(["--bogus", "1"], spec)).toThrow(/unknown flag/);
+    expect(parseArgs(["--pass", "1"], spec).pass).toBe("1");
+    for (const bad of ["0", "-1", "1.5", "abc"]) expect(() => parsePositiveInt(bad, "limit")).toThrow();
+    expect(() => parsePositiveInt("3", "concurrency", 2)).toThrow(/<= 2/);
+    expect(parsePositiveInt("2", "concurrency", 2)).toBe(2);
+    expect(() => checkIds(["a", "zz"], ["a"])).toThrow(/zz/);
+  });
+
+  it("re-processing with a cached cutout makes zero fal calls and process reports remaining", async () => {
+    const { state, ledger, cache } = setup();
+    const img = await plate();
+    const calls: string[] = [];
+    const f = fakeFetch(img, new Map(), calls);
+    await runGenerate({ pass: 1, prompts: { a: "a" }, ledger, state, serviceKey: "k", cacheDir: cache, fetchImpl: f, log: () => {} });
+    const logs: string[] = [];
+    await runProcess({ allIds: ["a"], state, ledger, serviceKey: "k", cacheDir: cache, fetchImpl: f, log: () => {} });
+    const bg = () => calls.filter((c) => c.includes("birefnet")).length;
+    expect(bg()).toBe(1);
+    state.recordGenerated("a", { pass: 1, model: "fal-ai/flux-2-pro", originalPath: "a/1-flux-2-pro.jpg", uploaded: true });
+    const r = await runProcess({ allIds: ["a"], state, ledger, serviceKey: "k", cacheDir: cache, fetchImpl: f, log: (l: string) => logs.push(l) });
+    expect(bg()).toBe(1);
+    expect(r.ok).toBe(1);
+    expect(logs.join("\n")).toMatch(/0 generated ids remain unprocessed/);
   });
 });

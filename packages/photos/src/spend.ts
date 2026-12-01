@@ -25,6 +25,8 @@ export class SpendLedger {
   reserve(model: string, note: string): void {
     if (!Object.hasOwn(PRICES, model)) throw new UnknownPrice(model);
     const price = PRICES[model]!;
+    // Defense in depth against a concurrent process: always judge the cap on what is on disk now.
+    this.entries = (JSON.parse(readFileSync(this.path, "utf8")) as { entries: SpendEntry[] }).entries;
     if (Math.round((this.total() + price) * 1e6) > Math.round(this.capUsd * 1e6)) {
       throw new BudgetExceeded(
         `Budget exceeded: spent $${this.total().toFixed(3)} + $${price} for ${model} > cap $${this.capUsd}`,

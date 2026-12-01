@@ -3,3 +3,4 @@ node_modules/
 dist/
 .claude/worktrees/
 .photos-cache/
+content/photos/.lock

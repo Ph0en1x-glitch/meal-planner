@@ -12,6 +12,14 @@ function tmp(content: unknown = seed) {
 }
 
 describe("SpendLedger", () => {
+  it("re-reads the file on reserve so a concurrent writer's spend counts", () => {
+    const p = tmp();
+    const a = new SpendLedger(p, 1.05);
+    const b = new SpendLedger(p, 1.05);
+    a.reserve("fal-ai/flux-2-pro", "x");
+    expect(() => b.reserve("fal-ai/flux-2-pro", "y")).toThrow(BudgetExceeded);
+    expect(JSON.parse(readFileSync(p, "utf8")).entries).toHaveLength(2);
+  });
   it("total includes the seeded $1.00", () => {
     expect(new SpendLedger(tmp()).total()).toBe(1);
   });
