@@ -182,7 +182,14 @@ export function replaceWeekSlot(
   if (!target || (target.kind !== "cook" && target.kind !== "quick")) throw new Error("not_replaceable");
   validateProfile(input.profile);
   const ctx = createContext(input);
-  const recipes = new Map(input.catalog.recipes.map((r) => [r.id, r]));
+  const byRecipeId = new Map(input.catalog.recipes.map((r) => [r.id, r]));
+  const recipes = {
+    get(id: RecipeId | undefined): Recipe {
+      const r = id === undefined ? undefined : byRecipeId.get(id);
+      if (!r) throw new Error("recipe_not_in_catalog");
+      return r;
+    },
+  };
   const skip = new Set<RecipeId>([target.recipeId as RecipeId, ...exclude]);
 
   // The rest of the week as fills (the target itself is skipped by position inside the rule checks).
@@ -190,7 +197,7 @@ export function replaceWeekSlot(
   for (const s of plan.slots) {
     if ((s.kind !== "cook" && s.kind !== "quick") || s.position === target.position) continue;
     others.push({
-      slot: s, recipe: recipes.get(s.recipeId as RecipeId) as Recipe, servings: s.servings as number,
+      slot: s, recipe: recipes.get(s.recipeId), servings: s.servings as number,
       allowRecent: false, locked: false, poolKey: "", pool: () => [],
     });
   }
@@ -238,7 +245,7 @@ export function replaceWeekSlot(
     });
     const portions = slots.flatMap((s) =>
       (s.kind === "cook" || s.kind === "quick")
-        ? [{ recipe: recipes.get(s.recipeId as RecipeId) as Recipe, servings: s.servings as number }] : []);
+        ? [{ recipe: recipes.get(s.recipeId), servings: s.servings as number }] : []);
     shopping = shoppingFor(ctx, portions);
     overBudgetCzk = round2(Math.max(0, shopping.totalCzk - input.profile.weeklyBudgetCzk));
   }

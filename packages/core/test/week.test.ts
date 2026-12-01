@@ -458,6 +458,7 @@ describe("replaceWeekSlot", () => {
   it("a quick replacement keeps the quick rules (≤ 2 uses, non-adjacent, never a cook recipe)", () => {
     const input = weekInput({ mealTypes: ["breakfast", "dinner"], cooksPerWeek: 4 });
     const w = gen(input);
+    expect(w.warnings).not.toContain("repeats_allowed");
     let strict = 0;
     for (const s of quicks(w, "breakfast")) {
       const r = swap(input, w, s);
@@ -566,5 +567,34 @@ describe("replaceWeekSlot", () => {
     expect(["chicken_pasta", "chicken_rice"]).not.toContain(id2);
     expect(r2.warnings).toContain("not_enough_recipes");
     expect(r2.slots.find((s) => s.position === oc.position)?.occasion).toBe("birthday");
+  });
+
+  it("new picks respect an allergen added after the plan was generated (cook and quick)", () => {
+    const input = weekInput({ mealTypes: ["breakfast", "dinner"], cooksPerWeek: 4 });
+    const w = gen(input);
+    const blocked = { ...input, profile: { ...input.profile, blockedProductIds: ["wheat"] } };
+    const hasWheat = (id: string | undefined) => rec(id).ingredients.some((i) => WHEAT.includes(i.productId));
+    for (const s of filled(w)) {
+      const r = swap(blocked, w, s);
+      const next = r.slots.find((x) => x.position === s.position) as WeekSlot;
+      expect(hasWheat(next.recipeId), `slot ${s.position}`).toBe(false);
+      expect((next.ingredients ?? []).some((i) => WHEAT.includes(i.productId))).toBe(false);
+    }
+  });
+
+  it("does not mutate the input plan", () => {
+    const input = weekInput({ mealTypes: ["breakfast", "dinner"], cooksPerWeek: 4 });
+    const w = gen(input);
+    const before = structuredClone(w);
+    for (const s of filled(w)) replaceWeekSlot(input, w, at(s));
+    expect(w).toEqual(before);
+  });
+
+  it("throws recipe_not_in_catalog when a plan recipe is missing from the catalog", () => {
+    const input = weekInput({ mealTypes: ["dinner"], cooksPerWeek: 3 });
+    const w = gen(input);
+    const [a, b] = cooks(w) as WeekSlot[];
+    const without: Catalog = { ...weekCatalog, recipes: weekCatalog.recipes.filter((r) => r.id !== b!.recipeId) };
+    expect(() => replaceWeekSlot({ ...input, catalog: without }, w, at(a!))).toThrow("recipe_not_in_catalog");
   });
 });
