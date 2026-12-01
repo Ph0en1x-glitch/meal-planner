@@ -177,11 +177,14 @@ describe("catalog import (local Postgres)", () => {
     const plan = await planIn(await newHousehold());
     await sql`insert into plan_slots (plan_id, position, day, meal, kind, recipe_id, ingredients)
       values (${plan}, 0, 0, 'dinner', 'cook', 'r_t_photo_stale', '[]')`;
+    // baseline without photos (the real manifest now covers every recipe)
+    const base: Content = { ...c, photos: {} };
     const withPhotos: Content = {
-      ...c,
+      ...base,
       photos: { [a]: { status: "ok", photoPath: `${a}.webp` }, [b]: { status: "missing" } },
     };
     try {
+      await importAll(base);
       const results = await importAll(withPhotos);
       expect(results.flat().find((r) => r.step === "recipes upserted")!.n).toBe(1);
       const photo = async (id: string) => (await sql`select photo_path from recipes where id = ${id}`)[0]!.photo_path;
@@ -194,7 +197,7 @@ describe("catalog import (local Postgres)", () => {
         for (const r of rows.filter((x) => !x.step.startsWith("skipped"))) expect([r.step, r.n]).toEqual([r.step, 0]);
       }
       // dropping the entry clears it again
-      await importAll(c);
+      await importAll(base);
       expect(await photo(a)).toBeNull();
       expect(await photo("r_t_photo_stale")).toBe("r_t_photo_stale.webp");
     } finally {
