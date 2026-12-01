@@ -1,0 +1,8 @@
+{
+  "r_i1_banana_peanut_porridge": [{"keyword": "butter", "reason": "peanut butter is a nut spread, not dairy butter"}],
+  "r_i2_peanut_butter_cookies": [{"keyword": "butter", "reason": "peanut butter is a nut spread, not dairy butter"}],
+  "r_i2_banana_nice_cream": [
+    {"keyword": "cream", "reason": "nice cream is a dairy-free frozen banana dessert"},
+    {"keyword": "butter", "reason": "peanut butter is a nut spread, not dairy butter"}
+  ]
+}

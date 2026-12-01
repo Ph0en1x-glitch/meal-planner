@@ -47,7 +47,7 @@ backend's throwaway PostgreSQL 16 with all migrations.
 ### `npm run catalog:import [-- --purge-dev-plans]`
 
 `scripts/import-catalog.mjs` loads `content/`, **refuses to run if `validateContent` reports any
-error** (`importRefusal` in `packages/content/src/load.ts`; warnings do not block), then applies the chunks from `buildImportSql` (`packages/content/src/sql.ts`) in order through
+error or `validatePhotos` reports a photo error** (`importRefusal` in `packages/content/src/load.ts`; warnings do not block, and `photoWarnings` are printed before the import), then applies the chunks from `buildImportSql` (`packages/content/src/sql.ts`) in order through
 the Management API. Each chunk is one transaction (`begin; … commit;`) of at most 300 KB:
 
 1. products: upsert, replace their `estimate` packs;
@@ -75,6 +75,22 @@ rows on `dev_` products, so the `dev_` rows can go too. It is the only escape ha
 rows only. It deletes user data: use it only while the project has no real users. Catalog rows that real
 plans reference are never deleted: a recipe dropped from the content stays, marked `retired`, until no plan
 uses it, and its stale products stay with their allergen-group memberships.
+
+### Photos
+
+Each catalog recipe needs a description in `content/photos/prompts.json` (English, 15–45 words; the
+allergen-keyword test in `packages/content/test/photo-keywords.test.ts` applies). Import refuses a catalog
+recipe without one, an empty one, an `ok` manifest entry whose `photoPath` is not `{id}.webp`, or an unknown
+status. A recipe with no manifest entry or `missing` imports with `photo_path` null.
+
+Adding a recipe: write its prompt, then `photos:generate --pass 1` → `photos:process` → `photos:sheets` plus
+visual QA → `photos:verdicts` → `photos:generate` pass 2/3 for the rejects → `photos:verdicts --finalize` →
+`catalog:import`. See [backend.md](backend.md#scripts) for the commands.
+
+Retiring a recipe leaves its manifest and prompt entries behind as **warnings** (printed by the import, never
+blocking), and the retired row keeps its `photo_path`. To clean up, run `photos:reset --ids a,b`, then delete
+the prompt. An absent `content/photos/manifest.json` prints "no photo manifest: every photo_path will be
+cleared".
 
 The first live import ran on 2026-11-30 (373 products, 14 allergen groups, 480 recipes). It removed all
 20 `dev_` products and 10 `dev_` recipes; no purge was needed.

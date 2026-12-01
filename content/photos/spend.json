@@ -1,0 +1,3364 @@
+{
+  "entries": [
+    {
+      "at": "2026-12-01",
+      "model": "bake-off",
+      "usd": 1,
+      "note": "model comparison"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_bramboracka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_bramboraky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_bramborovy_gulas"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_bryndzove_halusky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_bublanina"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_buchty"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_cesnecka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_chlebicky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_cocka_na_kyselo"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_cockova_polevka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_francouzske_brambory"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_gulasova_polevka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_houbova_omacka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_houbova_polevka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_hovezi_gulas"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_hovezi_vyvar"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_hrachova_polevka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_hrnkovy_pernik"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_jablecny_zavin"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_jahodove_knedliky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_kapustove_karbanatky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_karbanatky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_koprovka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_krupicova_kase"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_bramboracka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_bramboraky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_bramborovy_gulas"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_bryndzove_halusky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_bublanina"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_buchty"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_cesnecka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_chlebicky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_cocka_na_kyselo"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_cockova_polevka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_francouzske_brambory"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_gulasova_polevka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_houbova_omacka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_houbova_polevka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_hovezi_gulas"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_hovezi_vyvar"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_hrachova_polevka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_hrnkovy_pernik"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_jablecny_zavin"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_jahodove_knedliky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_kapustove_karbanatky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_karbanatky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_koprovka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/birefnet/v2",
+      "usd": 0.01,
+      "note": "r_cz_krupicova_kase"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "bg-test r_cz_bramborovy_gulas"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "bg-test r_cz_chlebicky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "bg-test r_cz_jahodove_knedliky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_bramboracka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_bramboraky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_bramborovy_gulas"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_bryndzove_halusky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_bublanina"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_buchty"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_cesnecka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_chlebicky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_cocka_na_kyselo"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_cockova_polevka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_francouzske_brambory"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_gulasova_polevka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_houbova_omacka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_houbova_polevka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_hovezi_gulas"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_hovezi_vyvar"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_hrachova_polevka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_hrnkovy_pernik"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_jablecny_zavin"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_jahodove_knedliky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_kapustove_karbanatky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_karbanatky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_koprovka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_krupicova_kase"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_kuba"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_kulajda"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_kure_na_paprice"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_kureci_jatra_na_cibulce"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_kureci_prirodni_rizek"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_kvetakova_polevka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_leco_s_vejci"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_livance"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_moravsky_vrabec"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_mramorova_babovka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_palacinky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_pecena_kachna"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_pecena_krkovice"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_pecena_zebra"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_pecene_koleno"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_pecene_spekacky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_peceny_hermelin"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_plnene_knedliky_uzene"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_polevka_jatrove_knedlicky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_pstruh_na_masle"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_rajska_omacka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_rizek_bramborovy_salat"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_ryzovy_nakyp"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_segedinsky_gulas"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_sekana"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_sisky_s_makem"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_smazeny_kapr"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_smazeny_kvetak"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_smazeny_syr"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_spanelsky_ptacek"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_strapacky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_sunkofleky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_svestkove_knedliky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_svickova"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_topinky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_tvarohova_pomazanka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_uzene_se_spenatem"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_vajickova_pomazanka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_vanilkove_rohlicky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_vdolky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_vepove_rizoto"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_vepro_knedlo_zelo"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_veprovy_gulas"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_zelnacka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_zemlovka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_znojemska_pecene"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_american_pancakes"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_apple_cinnamon_porridge"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_avgolemono_soup"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_avocado_toast_egg"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_avocado_toast_tomato"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_banana_oat_pancakes"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_banana_peanut_porridge"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_beetroot_feta_walnut_salad"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_berry_smoothie_bowl"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_bircher_muesli"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_bratkartoffeln_eggs"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_bruschetta_pomodoro"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_caldo_verde"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_caprese_salad"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_carrot_ginger_soup"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_cauliflower_cheese_soup"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_cevapcici_ajvar"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_chia_coconut_pudding"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_chicken_cacciatore"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_chicken_chorizo_paella"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_chicken_souvlaki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_chicken_tzatziki_bowl"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_cotoletta_milanese"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_cottage_pie"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_cream_of_broccoli_soup"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_cream_of_mushroom_soup"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_cream_of_tomato_soup"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_croque_madame"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_croque_monsieur"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_currywurst_fries"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_dijon_mustard_chicken"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_eggplant_parmigiana"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_eggs_benedict"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_eggs_en_cocotte"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_farfalle_salmon_cream"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_fish_pie"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_french_lentil_salad"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_french_onion_soup"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_french_toast"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_full_english_breakfast"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_gambas_al_ajillo"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_gazpacho"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_gemista"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_gigantes_plaki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_gnocchi_sorrentina"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_gratin_dauphinois"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_greek_salad"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_green_smoothie_bowl"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_halloumi_bulgur_salad"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_ham_cheese_crepes"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_ham_cheese_omelette"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_homemade_granola"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_jaegerschnitzel"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_kaesespaetzle"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_lasagne_bolognese"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_leek_cheese_quiche"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_linseneintopf"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_mediterranean_quinoa_salad"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_minestrone"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_moussaka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_oven_fish_and_chips"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_overnight_oats_berries"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_panzanella"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_pasta_alla_norma"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_pasta_e_fagioli"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_patatas_bravas"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_penne_arrabbiata"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_pesto_fusilli_beans"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_polenta_mushroom_ragout"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_pumpkin_coconut_soup"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_pumpkin_risotto"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_quiche_lorraine"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_ratatouille"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_ricotta_toast_strawberries"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_risotto_funghi"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_risotto_peas_ham"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_salade_nicoise"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_scrambled_eggs_salmon"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_scrambled_eggs_toast"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_seafood_paella"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_shrimp_lemon_risotto"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_spaghetti_aglio_olio"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_spaghetti_bolognese"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_spaghetti_carbonara"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_spaghetti_tuna_tomato"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_spanakopita"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_spinach_chickpea_stew"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_spinach_feta_omelette"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_spinach_ricotta_lasagne"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_swabian_potato_salad"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_tagliatelle_mushrooms"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_tortilla_espanola"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_tuna_bean_salad"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_turkey_saltimbocca"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_turkish_eggs"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_vegetable_frittata"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_vichyssoise"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_waldorf_salad"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_welsh_rarebit"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i1_yogurt_honey_walnuts"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_aloo_gobi"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_american_apple_pie"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_apple_crumble"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_arroz_con_pollo"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_baba_ganoush"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_baked_falafel_pita"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_baked_mac_and_cheese"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_banana_bread"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_banana_nice_cream"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_banh_mi"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_bbq_chicken_drumsticks"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_bbq_pork_ribs"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_beef_broccoli_stirfry"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_beef_bulgogi"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_beef_kofta"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_beef_tacos"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_bibimbap_bowl"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_birthday_chocolate_cake"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_blueberry_muffins"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_buffalo_chicken_wings"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_butter_chicken"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_caramel_popcorn"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_carrot_cake"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_chana_masala"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_chicken_biryani"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_chicken_burrito"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_chicken_caesar_salad"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_chicken_enchiladas"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_chicken_katsu_curry"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_chicken_ramen"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_chicken_satay"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_chicken_shawarma_wrap"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_chicken_tagine_apricots"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_chicken_teriyaki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_chili_con_carne"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_chocolate_chip_cookies"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_chocolate_dipped_strawberries"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_chocolate_lava_cakes"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_chocolate_mousse"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_churros_chocolate"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_cinnamon_rolls"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_classic_beef_burger"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_coconut_rice_pudding"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_egg_fried_rice"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_eton_mess"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_fattoush"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_fish_tacos_slaw"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_fresh_spring_rolls"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_fruit_skewers_chocolate"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_fudgy_brownies"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_garlic_chili_prawns"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_guacamole_chips"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_ham_cheese_quesadillas"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_huevos_rancheros"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_hummus_spiced_beef"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_korean_rolled_omelette"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_kung_pao_chicken"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_loaded_baked_potatoes"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_loaded_nachos"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_mapo_tofu"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_mini_burger_sliders"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_mujaddara"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_nasi_goreng"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_new_york_cheesecake"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_okonomiyaki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_pad_thai_chicken"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_palak_halloumi"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_panna_cotta_raspberry"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_party_skewers"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_pavlova_berries"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_peanut_butter_cookies"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_pho_bo"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_pigs_in_puff_pastry"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_pizza_toasts"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_popcorn_chicken"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_pork_tenderloin_maple"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_potato_wedges_dip"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_puff_pastry_samosas"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_pulled_pork_burgers"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_salmon_honey_mustard"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_salmon_teriyaki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_seven_layer_dip"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_shakshuka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_sloppy_joes"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_steak_pepper_sauce"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_sweet_sour_pork"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_tabbouleh"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_tadka_dal"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_thai_green_curry_chicken"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_thai_red_curry_prawns"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_tiramisu"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_tom_kha_gai"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_tropical_fruit_salad"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_turkish_eggs_cilbir"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_turkish_lentil_soup"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_vanilla_cupcakes"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_vegan_chili_sin_carne"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_vegan_chocolate_cake"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_vegetable_chow_mein"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_i2_vegetable_couscous"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_azu_po_tatarski"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_babka_kartofelnaya"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_baklazhannaya_ikra"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_befstroganov"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_belyashi"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_bigos"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_blinchiki_tvorog"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_blini_buckwheat"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_blini_kefir"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_blini_milk"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_blini_smoked_salmon"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_borsch"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_borsch_postny"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_buterbrody_shproty"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_buzhenina"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_chebureki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_chlodnik"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_draniki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_fasolka_po_bretonsku"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_forshmak"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_glazunya_tomatoes"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_golubtsy"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_gorokhovy_sup"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_govyadina_s_chernoslivom"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_grechka_milk"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_grechka_po_kupecheski"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_grechka_s_gribami"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_grenki_chesnok"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_gribnoy_sup_perlovka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_guryevskaya_kasha"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_hot_buterbrody"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_kabachkovaya_ikra"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_kasha_druzhba"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_kholodets"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_khvorost"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_kisel_yagodny"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_kolduny"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_kopytka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_kotlety"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_kotlety_grechnevye_postnye"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_kotlety_kurinye_rublenye"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_kotlety_rybnye"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_krabovy_salat"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_kukuruznaya_kasha"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_kulebyaka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_kulich"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_kurinaya_lapsha"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_kuritsa_s_kartoshkoy"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_kurnik"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_kvashenaya_kapusta_salat"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_lenivye_golubtsy"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_lenivye_vareniki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_machanka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_makarony_po_flotski"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_mannaya_kasha"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_medovik"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_mizeria"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_molochny_sup"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_morkov_po_koreyski"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_myaso_po_frantsuzski"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_napoleon_bystry"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_okroshka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_oladyi_apple"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_oladyi_kefir"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_oladyi_zucchini"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_olivier"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_omlet_detsad"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_ovoshchnoe_ragu"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_ovsyanka_apple"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_ovsyanye_oladyi_banana"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_paskha_tvorozhnaya"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_pechen_v_smetane"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_pechenye_yabloki_tvorog"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_pelmeni"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_pierogi_ruskie"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_pirozhki_kapusta"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_pirozhki_kartoshka_zharenye"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_pirozhki_myaso"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_pirozhki_yabloki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_pirozhnoe_kartoshka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_placki_po_wegiersku"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_plov"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_pomidorowa"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_ponchiki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_pozharskie_kotlety"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_pshennaya_kasha_pumpkin"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_rassolnik"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_risovaya_kasha"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_ryba_pod_marinadom"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_salat_fasol_sukhariki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_salat_letniy"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_salat_mimoza"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_salat_obzhorka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_salat_vesenniy"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_salat_vitaminny"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_seld_pod_shuboy"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_seledka_s_kartoshkoy"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_sernik"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_sharlotka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_shashlik"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_shchi"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_shchi_kislye"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_sochniki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_solyanka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_solyanka_fish"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_sup_frikadelki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_sup_grechnevy"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_sup_klyotski"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_sup_rybnye_konservy"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_svekla_chesnok_orekhi"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_syrniki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_syrniki_baked_raisins"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_syrniki_carrot"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_syrniki_flourless"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_syrny_salat_chesnok"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_tefteli"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_tsyplyonok_tabaka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_tushenaya_kapusta_sosiski"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_tvorog_smetana_honey"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_tvorozhnaya_zapekanka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_ukha"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_vareniki_chernika"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_vareniki_tvorog"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_vatrushki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_vinegret"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_yaytsa_pechen_treski"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_yozhiki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_zalivnaya_ryba"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_zalivnoy_pirog_kapusta"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_zapekanka_pumpkin"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_zapiekanka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_zharenaya_kartoshka_griby"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_zharkoe_v_gorshochkakh"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_zrazy_kartofelnye"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_s_zurek_maslanka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_baked_cod_tomatoes"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_banana_berry_orange_smoothie"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_chicken_black_bean_soup"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_garlic_prawns_rice_noodles"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_ginger_poached_chicken_rice"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_grechnevaya_kasha_med_yabloko"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_grechotto_kuritsa_griby"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_kapusta_tushenaya_kuritsa"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_kureci_nudlicky_zelenina"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_kureci_prsa_na_kmine"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_kureci_rizoto_hrasek"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_kuriachi_zrazy_hryby"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_kurinyi_shashlyk_kefir"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_kvasolia_z_hrybamy"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_lemon_herb_chicken_rice"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_lemon_pepper_turkey_couscous"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_manny_muss_yagody"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_oat_quark_pancakes"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_parovye_kotlety_grechka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_pecena_jablka_med"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_red_lentil_bolognese"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_rybi_file_korenova_zelenina"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_rybna_yushka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_rybnye_tefteli_tomat"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_skyr_berry_oat_bowl"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_skyr_tandoori_chicken"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_spanish_pollock_peppers_rice"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_strawberry_skyr_mousse"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_treska_koprova_omacka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_tuna_corn_pasta_salad"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_turkey_bean_chili"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_tvorog_rediska_zelen"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_tvorozhnoe_sufle"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_banosh"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_bograch"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_buzhenyna"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_deruny"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_deruny_hryby"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_deruny_miaso"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_harbuzova_kasha"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_holubtsi_hrechka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_hrechanyky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_hrybna_yushka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_kapusniak"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_kapusta_hryby"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_kartoplianyky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_kholodnyk"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_knysh"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_korop_smetana"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_kotleta_po_kyivsky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_kruchenyky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_kulish"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_kutia"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_makivnyk"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_mlyntsi_miaso"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_nalysnyky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_pampushky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_paska"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_pechenia"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_pecherytsi_smetana"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_pertsi_farshyrovani"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_pisnyi_borshch"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_plachyndy"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_plyatsok_yabluka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_poltavski_halushky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_pshonnyk"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_shpundra"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_shuliky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_sup_halushky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_syrnyky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_tovchanka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_ukrainskyi_borshch"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_varenyky_kapusta"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_varenyky_kartoplia"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_varenyky_vyshni"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_verhuny"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_vushka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_zelenyi_borshch"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_kureci_prsa_na_kmine"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_t_turkey_bean_chili"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_ua_banosh"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_cz_hovezi_vyvar"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_cz_vdolky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_i1_cottage_pie"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_i2_bbq_chicken_drumsticks"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_i2_chicken_burrito"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_i2_ham_cheese_quesadillas"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_i2_mapo_tofu"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_i2_peanut_butter_cookies"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_i2_shakshuka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_belyashi"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_kasha_druzhba"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_kulich"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_lenivye_vareniki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_medovik"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_molochny_sup"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_omlet_detsad"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_pirozhnoe_kartoshka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_salat_vitaminny"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_vareniki_chernika"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_s_yozhiki"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_ua_deruny_miaso"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/nano-banana-2",
+      "usd": 0.08,
+      "note": "r_ua_varenyky_kapusta"
+    }
+  ]
+}

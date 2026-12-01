@@ -2,3 +2,5 @@ node_modules/
 .superpowers/
 dist/
 .claude/worktrees/
+.photos-cache/
+content/photos/.lock

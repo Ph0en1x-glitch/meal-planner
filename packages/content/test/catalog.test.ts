@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { resolveBlocked, type HouseholdProfile } from "@meal-planner/core";
-import { loadContent, validateContent } from "../src/load";
+import { loadContent, validateContent, validatePhotos } from "../src/load";
 
 const CONTENT_DIR = fileURLToPath(new URL("../../../content", import.meta.url));
 const EU14 = [
@@ -116,5 +116,11 @@ describe("product-level blocking through components", () => {
       "ghee", "edam", "gouda", "emmental", "cheddar", "mozzarella", "grana_padano", "feta", "bryndza", "cottage_cheese",
       "ricotta", "mascarpone", "hermelin", "olomoucke_tvaruzky", "halloumi", "processed_cheese", "tzatziki",
     ]);
+  });
+});
+
+describe("photo manifest", () => {
+  it("has no photo errors", () => {
+    expect(validatePhotos(loadContent(CONTENT_DIR))).toEqual([]);
   });
 });

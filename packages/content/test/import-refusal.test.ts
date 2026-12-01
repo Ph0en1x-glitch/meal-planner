@@ -9,12 +9,13 @@ const fixturesDir = fileURLToPath(new URL("./fixtures", import.meta.url));
 function withRecipes(edit: (c: Content) => Content["recipes"]): Content {
   const c = loadContent(fixturesDir);
   const recipes = edit(c);
-  return { ...c, recipes, catalog: { ...c.catalog, recipes } };
+  const photoPrompts = Object.fromEntries(recipes.map((r) => [r.id, `a plate of ${r.id}`]));
+  return { ...c, recipes, photoPrompts, catalog: { ...c.catalog, recipes } };
 }
 
 describe("importRefusal (the importer's validation gate)", () => {
   it("allows valid content", () => {
-    expect(importRefusal(loadContent(fixturesDir))).toBeNull();
+    expect(importRefusal(withRecipes((c) => c.recipes))).toBeNull();
   });
 
   it("allows content with warnings only", () => {
@@ -22,6 +23,18 @@ describe("importRefusal (the importer's validation gate)", () => {
       ? { ...r, ingredients: r.ingredients.map((g) => ({ ...g, quantity: g.quantity * 50 })) } : r)));
     expect(validateContent(c).some((i) => i.level === "warning")).toBe(true);
     expect(importRefusal(c)).toBeNull();
+  });
+
+  it("allows retired-recipe photo entries (warnings only)", () => {
+    const c = withRecipes((c) => c.recipes);
+    const retired = { ...c, photos: { r_gone: { status: "missing" as const } }, photoPrompts: { ...c.photoPrompts, r_gone: "x" } };
+    expect(importRefusal(retired)).toBeNull();
+  });
+
+  it("still refuses a catalog recipe without a prompt", () => {
+    const c = withRecipes((c) => c.recipes);
+    const { [c.recipes[0]!.id]: _d, ...rest } = c.photoPrompts;
+    expect(importRefusal({ ...c, photoPrompts: rest })!.some((l) => /missing prompt/.test(l))).toBe(true);
   });
 
   it("refuses content with an error, naming code and id", () => {

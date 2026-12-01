@@ -1,0 +1,3383 @@
+{
+  "r_cz_bramboracka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_bramboracka.webp",
+    "sha256": "fefa93023da5a30da4b60c97d4a2c654dd1bc5f8806cb5b13a463c1febdbd453"
+  },
+  "r_cz_bramboraky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_bramboraky.webp",
+    "sha256": "9ba800cb558b8e2da8c3a49dd8d5e760d40ca469bf3f8840562fa02b368a3f1e"
+  },
+  "r_cz_bramborovy_gulas": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_bramborovy_gulas.webp",
+    "sha256": "90e364c62a60ef88ef64a390440ac5845d8419759000322769a22c6abe87f7e2"
+  },
+  "r_cz_bryndzove_halusky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_bryndzove_halusky.webp",
+    "sha256": "c88300d14396909e98474dcfcd94ebc73f5e1ecb7df3e971b38916a14c5d3ea7"
+  },
+  "r_cz_bublanina": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_bublanina.webp",
+    "sha256": "0b9b55d9b2a6f304749b9164d377f5fae6182ad96436eca87f0878415b4ecfef"
+  },
+  "r_cz_buchty": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_buchty.webp",
+    "sha256": "984d85c088e9289b2e698a60cdb2c2362a073b674fe00de33e3e3f9d2a20dd38"
+  },
+  "r_cz_cesnecka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_cesnecka.webp",
+    "sha256": "9cbc441ff4ddd9e2cc243611bc87e0b514e69de7e6f24fdbe28c1f8d5ac13860"
+  },
+  "r_cz_chlebicky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_chlebicky.webp",
+    "sha256": "1966d13cfb9126832b52e0c5d50e74b0bcae862daf75d3b26824673294062ed1"
+  },
+  "r_cz_cocka_na_kyselo": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_cocka_na_kyselo.webp",
+    "sha256": "48219d0c3aeb3322a9081f0e04afe38a27c0a83e73b0a69b871573c35e22f647"
+  },
+  "r_cz_cockova_polevka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_cockova_polevka.webp",
+    "sha256": "0c1372a4b027b0cc53737b0b6e14e8e9724853ac8485ddfc22a4a66e5370678e"
+  },
+  "r_cz_francouzske_brambory": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_francouzske_brambory.webp",
+    "sha256": "7a4db494d1667c22dad6743da17ae51db0cc3833fad609fd80d32a9731c6b74e"
+  },
+  "r_cz_gulasova_polevka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_gulasova_polevka.webp",
+    "sha256": "aaa0c0cf106650f27b8d90ea2b4900dd5ca96a0ec31877b1a51d6eeb1e09adf0"
+  },
+  "r_cz_houbova_omacka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_houbova_omacka.webp",
+    "sha256": "d05ce64e6dbd3a1b133e83ecb773e1223c2cb500fbc2da4df2b72c6d55a07c0b"
+  },
+  "r_cz_houbova_polevka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_houbova_polevka.webp",
+    "sha256": "8f07332a801a3c5c423c88f962c75f63846b2262531a9e812adfe304e43a3794"
+  },
+  "r_cz_hovezi_gulas": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_hovezi_gulas.webp",
+    "sha256": "12550a50641036f77083a2dfdc347bc4c58c78c1a23d8cb23a838dc500285814"
+  },
+  "r_cz_hrachova_polevka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_hrachova_polevka.webp",
+    "sha256": "5cd45ab421bc5dbf8b4a9589226efeb9e7c035a2d2b79a1d818fe17593cb74b3"
+  },
+  "r_cz_hrnkovy_pernik": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_hrnkovy_pernik.webp",
+    "sha256": "aa0cc9749cb0dc2c0890f5a88b473b122bc948854b2ebae54a09045347c5f56a"
+  },
+  "r_cz_jablecny_zavin": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_jablecny_zavin.webp",
+    "sha256": "82c497c80350437cfd04574906e19bb57ef8744d72651378014886421c9b12ff"
+  },
+  "r_cz_jahodove_knedliky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_jahodove_knedliky.webp",
+    "sha256": "85de8f8fe4a83665203e64ef5b51e117ecfe31682ef94535b9eea36a6d13d6b1"
+  },
+  "r_cz_kapustove_karbanatky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_kapustove_karbanatky.webp",
+    "sha256": "0abf2e459a6dc2c8b59de3280b2584790b9565705dfcc277fac1c04d73dfa2c9"
+  },
+  "r_cz_karbanatky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_karbanatky.webp",
+    "sha256": "b3c39c2acc3dbe115b65f4480f5be75dda9e68abc6ff7b016a8404a5473a4b2e"
+  },
+  "r_cz_koprovka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_koprovka.webp",
+    "sha256": "b8c0ba98cf288d9eb33ce4cab6a75a5de3d7a63d85d316a7f3d7c0b4dabfa9f4"
+  },
+  "r_cz_krupicova_kase": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_krupicova_kase.webp",
+    "sha256": "b7bd9414114740c6d0a9071c1bf99635bebd609b2d2ab135253021c0a6e7b4a7"
+  },
+  "r_cz_kuba": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_kuba.webp",
+    "sha256": "897e1c508b640e798b645b2157604d5c7d36558f3fc2e00f82a2c275a8e4c26d"
+  },
+  "r_cz_kulajda": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_kulajda.webp",
+    "sha256": "160b7d3bbcde4eeb6bf4892b8856aabed23428ab8b5c6a1421127509f312c9c3"
+  },
+  "r_cz_kure_na_paprice": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_kure_na_paprice.webp",
+    "sha256": "a2843995444d2a198319a2aaf4777afdd6036475a78742d0332aa2990e7ebabb"
+  },
+  "r_cz_kureci_jatra_na_cibulce": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_kureci_jatra_na_cibulce.webp",
+    "sha256": "8e4a094d6e5698d00eb6551cbbbf3c139f11805244cbd48133f70de858430b01"
+  },
+  "r_cz_kureci_prirodni_rizek": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_kureci_prirodni_rizek.webp",
+    "sha256": "c19187930c92f0acba5ac913c22bfd07e9d4d77ddc6fbb1e89deee82f72f7295"
+  },
+  "r_cz_kvetakova_polevka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_kvetakova_polevka.webp",
+    "sha256": "b3673e5b4bcf425438151b6087045f4fa90a8f8e08cd4cc42530d8ec29da4ec5"
+  },
+  "r_cz_leco_s_vejci": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_leco_s_vejci.webp",
+    "sha256": "373555c61ba0e50c5a425467c4cc99dbf97ebd394796b52cc5d5072d7c02477a"
+  },
+  "r_cz_livance": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_livance.webp",
+    "sha256": "363397ab79da7a6767522c72a4461a119fedf622ad4de6e6ba13900b6d6ad16c"
+  },
+  "r_cz_moravsky_vrabec": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_moravsky_vrabec.webp",
+    "sha256": "a343869ee34d600e047442e914afc6dd47cba49cc3322ef695b2ddc4ce6afa7a"
+  },
+  "r_cz_mramorova_babovka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_mramorova_babovka.webp",
+    "sha256": "65a0c16d56578e1b6468f333aa7793c01f1409b6edd67ac30dcf6633dfc09f42"
+  },
+  "r_cz_palacinky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_palacinky.webp",
+    "sha256": "7e64e3ec6d91a58db3f1fdf904acd0b48dd951e96fcc25dc820bc8423f703a88"
+  },
+  "r_cz_pecena_kachna": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_pecena_kachna.webp",
+    "sha256": "90964f09d4b0fe00a2511cf6637f09e7942ed2cffa934b91daa62780d854da9b"
+  },
+  "r_cz_pecena_krkovice": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_pecena_krkovice.webp",
+    "sha256": "66013f1cdcce598b52910cb9e7fde3aa2be4af33c49afed984d02d6d9e2d1e76"
+  },
+  "r_cz_pecena_zebra": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_pecena_zebra.webp",
+    "sha256": "2085342f19a638c19be61b1c46307c8c5eee23b5ec7555a3080831da5ad65317"
+  },
+  "r_cz_pecene_koleno": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_pecene_koleno.webp",
+    "sha256": "aec5451347bb3fc71576bfecb9eea89ec79730671297dd9c6de782fa7bbf0e47"
+  },
+  "r_cz_pecene_spekacky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_pecene_spekacky.webp",
+    "sha256": "3ebe8ad1be5ef9c3369e81bd04ce5cf37060f6ebc693673e98e5032976891602"
+  },
+  "r_cz_peceny_hermelin": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_peceny_hermelin.webp",
+    "sha256": "cbbb8bfd1e192195191437eef9de664db0347a818809891e1de78ee9cc1e03dd"
+  },
+  "r_cz_plnene_knedliky_uzene": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_plnene_knedliky_uzene.webp",
+    "sha256": "b5dc27fe1e79c02147469458a7cd650a2148d147994b01e3a58cda18f63cb45e"
+  },
+  "r_cz_polevka_jatrove_knedlicky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_polevka_jatrove_knedlicky.webp",
+    "sha256": "a8cf7c008e998515c0461e0404335536136d548ddf514613706937ebdb739098"
+  },
+  "r_cz_pstruh_na_masle": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_pstruh_na_masle.webp",
+    "sha256": "cdefa65f2ecb18b9e6473eb3c43c605c526bea037373ba3376f773a7dc6f79fc"
+  },
+  "r_cz_rajska_omacka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_rajska_omacka.webp",
+    "sha256": "51e0af4357d46d26c0cd1c1318c97fbec7997e9e4d330683c2e41fe24ad066ec"
+  },
+  "r_cz_rizek_bramborovy_salat": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_rizek_bramborovy_salat.webp",
+    "sha256": "f7490c39763573c4bd35b96f07b192d1b7751247324d56b9139e969b7e2a7834"
+  },
+  "r_cz_ryzovy_nakyp": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_ryzovy_nakyp.webp",
+    "sha256": "5fab3f3444e3eae4ebb668e18160169bb3f1d37ba45c20ea658f5936e5397c4e"
+  },
+  "r_cz_segedinsky_gulas": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_segedinsky_gulas.webp",
+    "sha256": "afda0677b98124520bc3a78995ac03a9112de723fcd83556665b98d38e61cc37"
+  },
+  "r_cz_sekana": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_sekana.webp",
+    "sha256": "4363d9d2d61b0243663738242fefce9a21fff10dc1fd8df7c5d0a3e9e98fe419"
+  },
+  "r_cz_sisky_s_makem": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_sisky_s_makem.webp",
+    "sha256": "d27f5f906e9d8cef6b356970defea45c153635e2c2324dd890748c44398f5564"
+  },
+  "r_cz_smazeny_kapr": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_smazeny_kapr.webp",
+    "sha256": "9fcbfcb03c986ce5b03008919e2bb3e434ddfa750ee715b169930929217be7cc"
+  },
+  "r_cz_smazeny_kvetak": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_smazeny_kvetak.webp",
+    "sha256": "a72c41884845337efc0f08085e9190abf5ad2ca41cebe85f8fab12688b06d8db"
+  },
+  "r_cz_smazeny_syr": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_smazeny_syr.webp",
+    "sha256": "03503d125cee8c7b34518bf6f4b2e9fc7498f22a578dc140b19fc6263e1c8efa"
+  },
+  "r_cz_spanelsky_ptacek": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_spanelsky_ptacek.webp",
+    "sha256": "3bc52b4298980bc1e9d3064fc5d085f827966d3003316b121e2cacfcd2fd3bc6"
+  },
+  "r_cz_strapacky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_strapacky.webp",
+    "sha256": "148ec2f6da58c7d011a3dbd1a2d31819d7bcce9bf7a9f2e71cc0ce12d63e615a"
+  },
+  "r_cz_sunkofleky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_sunkofleky.webp",
+    "sha256": "df121e54c5120561a06462703aa960a39e082e2767c985de1feb69dc1cc05a64"
+  },
+  "r_cz_svestkove_knedliky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_svestkove_knedliky.webp",
+    "sha256": "16cb7ac07a9063446bc2cb5b4cf5b3b97a1382869b3286c7882a2ac9597c66a6"
+  },
+  "r_cz_svickova": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_svickova.webp",
+    "sha256": "36e76d41b37c134308eeaded891dc1a3e41cd0d3e400e0d223c0bd203820401f"
+  },
+  "r_cz_topinky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_topinky.webp",
+    "sha256": "8beab42f864e3bb7adb0241413d1c96902ded00b81647136dcee11c6295d92e6"
+  },
+  "r_cz_tvarohova_pomazanka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_tvarohova_pomazanka.webp",
+    "sha256": "24d473939570f594a29d7acef0c4a440d45756a56d66bac4e5b3b1e75333aec6"
+  },
+  "r_cz_uzene_se_spenatem": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_uzene_se_spenatem.webp",
+    "sha256": "3a5a4852bbe387e9eded5651dac9d7910f281e67ce792d0d15c575fc9136a2b1"
+  },
+  "r_cz_vajickova_pomazanka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_vajickova_pomazanka.webp",
+    "sha256": "e4eee10666f186df2291815a74adf16be0f9fcf0b8a78af44d215bbab93ec2f8"
+  },
+  "r_cz_vanilkove_rohlicky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_vanilkove_rohlicky.webp",
+    "sha256": "367183b726dfd81ede2cbcec37719ac4414af58c52da6012ee68bff804b4fdc6"
+  },
+  "r_cz_vepove_rizoto": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_vepove_rizoto.webp",
+    "sha256": "32bd12dfd8658c0e120a934cea44bf67fd511391f67c3ab941d58c20e1ff9d9b"
+  },
+  "r_cz_vepro_knedlo_zelo": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_vepro_knedlo_zelo.webp",
+    "sha256": "d3e873fc13f860c78bdd20db1a505a4e0a3f27f8eed96d235e5f7728c67aa438"
+  },
+  "r_cz_veprovy_gulas": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_veprovy_gulas.webp",
+    "sha256": "32dda04ce4c677158c03125eadb1abfef5d23d998c0fb683b33468864353ca21"
+  },
+  "r_cz_zelnacka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_zelnacka.webp",
+    "sha256": "b1641d43ba918f6cb3da72e423ae4d3786be3d0be7faebdeaabdf86934f83543"
+  },
+  "r_cz_zemlovka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_zemlovka.webp",
+    "sha256": "43a22a34ff20af5e0e795a694447ba18873efaa5c23023db08a5ab415e23dd25"
+  },
+  "r_cz_znojemska_pecene": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_znojemska_pecene.webp",
+    "sha256": "0062e0e80d5d65cd0b94823d8837b9c0bdb5e2d89e15bea1ecedb654accd3867"
+  },
+  "r_i1_american_pancakes": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_american_pancakes.webp",
+    "sha256": "81accd93fab564d499985ca47e64ea9c387baaaee6a0abe3c6c2c8a29923f69e"
+  },
+  "r_i1_apple_cinnamon_porridge": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_apple_cinnamon_porridge.webp",
+    "sha256": "1dddc1ecc3a5d0ba91383ca17eb0c608bc676c666477eefc5b96f743a4cf3874"
+  },
+  "r_i1_avgolemono_soup": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_avgolemono_soup.webp",
+    "sha256": "968a3a51d28ccdc52faa07111eab7933abdc3a5339ff8aabd2d7b20f817bc8ae"
+  },
+  "r_i1_avocado_toast_egg": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_avocado_toast_egg.webp",
+    "sha256": "276ce2805e3667f4d0bde185c7d635138f2bbe74a2a78b09006c5eaf41b0b691"
+  },
+  "r_i1_avocado_toast_tomato": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_avocado_toast_tomato.webp",
+    "sha256": "eeacca27c28abc5830262f49dac941e8db1a4ed133fe22282028ef57a3672484"
+  },
+  "r_i1_banana_oat_pancakes": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_banana_oat_pancakes.webp",
+    "sha256": "49d825622c30c23f8c774d83061c9677b9c98fff32c0400a1fb8e06a8e05b4e9"
+  },
+  "r_i1_banana_peanut_porridge": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_banana_peanut_porridge.webp",
+    "sha256": "94e828a9029d7aae9375edae434cdb78c7d05a2a6a2615621c0e6f51d20cbdbc"
+  },
+  "r_i1_beetroot_feta_walnut_salad": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_beetroot_feta_walnut_salad.webp",
+    "sha256": "b28733aea142d5d70a6c6c01f311701fe4544a620d23c3eb61fd6fa9151cbdf7"
+  },
+  "r_i1_berry_smoothie_bowl": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_berry_smoothie_bowl.webp",
+    "sha256": "c50fc29b973c8d54046ab2258238c77192fac30302f5136a5f8cfa1a2a3e8dbd"
+  },
+  "r_i1_bircher_muesli": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_bircher_muesli.webp",
+    "sha256": "5892936577843baa0226babc2af0ac5b554c9be6d972b9e9d7f0ebe9454bd4f2"
+  },
+  "r_i1_bratkartoffeln_eggs": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_bratkartoffeln_eggs.webp",
+    "sha256": "f22c3ce8b902a7df2e52379fd51b0cd321ee21f99b4a693c981b298653852b85"
+  },
+  "r_i1_bruschetta_pomodoro": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_bruschetta_pomodoro.webp",
+    "sha256": "326060fe6279565b7e50a8e5a85aa2bcdaa0c425b90d209c22bc82da52b7fe0a"
+  },
+  "r_i1_caldo_verde": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_caldo_verde.webp",
+    "sha256": "c2744f0fcb9e2b5a8f52317bc380640a266ee09ac3f88b39baf9f7fe84eca044"
+  },
+  "r_i1_caprese_salad": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_caprese_salad.webp",
+    "sha256": "9112369ea9e35bb550b3631a878eb3ac2ce05f311e15a69721fb650c7a2fd99f"
+  },
+  "r_i1_carrot_ginger_soup": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_carrot_ginger_soup.webp",
+    "sha256": "d89d5b84d8810e194e3c3e5a0f699ad9aa50952e4cc5316c48524ac8483f9f9f"
+  },
+  "r_i1_cauliflower_cheese_soup": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_cauliflower_cheese_soup.webp",
+    "sha256": "d3a21414123ac37eac3e391ff47b2effde45cacac791e3ae0103af6d78bff26f"
+  },
+  "r_i1_cevapcici_ajvar": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_cevapcici_ajvar.webp",
+    "sha256": "d9282ed13f538de243804830bf150ad8dc57cca6f566a81107b631fc85d0becb"
+  },
+  "r_i1_chia_coconut_pudding": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_chia_coconut_pudding.webp",
+    "sha256": "a1bb4f28d1fd5c4312c813619e581526300311fe8246f64eeeadd2d100575bf0"
+  },
+  "r_i1_chicken_cacciatore": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_chicken_cacciatore.webp",
+    "sha256": "f0f5642dd5d418ad7d3eb231e058edce470e951931e6ee081babb80319aad6b0"
+  },
+  "r_i1_chicken_chorizo_paella": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_chicken_chorizo_paella.webp",
+    "sha256": "4d420b353394fd38d38ad7fe98fd11f32d1f6daacb8c5cb69cb328cc2c9d1173"
+  },
+  "r_i1_chicken_souvlaki": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_chicken_souvlaki.webp",
+    "sha256": "6fac1960ec2883a5a4cb727fdb6fc4e6022e6dadee8e95dfbba34c1849aa3124"
+  },
+  "r_i1_chicken_tzatziki_bowl": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_chicken_tzatziki_bowl.webp",
+    "sha256": "112b24fa0d44eed0e23f7f00c5faff77e5f56e2eb0b9b2eb9e6eb356415c103d"
+  },
+  "r_i1_cotoletta_milanese": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_cotoletta_milanese.webp",
+    "sha256": "72a83190ba66015cb083e66fe192818d5e5d8eaa30120d5b4784002382cf94dc"
+  },
+  "r_i1_cream_of_broccoli_soup": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_cream_of_broccoli_soup.webp",
+    "sha256": "8337861ac670200a0d9c3cbbba1946b172303a725d48e9746d0e20b54ea77d7f"
+  },
+  "r_i1_cream_of_mushroom_soup": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_cream_of_mushroom_soup.webp",
+    "sha256": "c6fe26c17dfe07d5af10fd0478b88289ff326dae6fff1b6d75a86ee4ff4af220"
+  },
+  "r_i1_cream_of_tomato_soup": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_cream_of_tomato_soup.webp",
+    "sha256": "bc06163895052ee41bcb48948b54c5e24f58f3a5bbdccd4248c8054f27c1f01c"
+  },
+  "r_i1_croque_madame": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_croque_madame.webp",
+    "sha256": "d03b0a15dfd988dba400f06c1945e76cca723542285fa7dfb43842ae47a83d46"
+  },
+  "r_i1_croque_monsieur": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_croque_monsieur.webp",
+    "sha256": "759b29b40a9a983afd32546c3a81d3c094a03cd5fc2704d797b404d44b9857b8"
+  },
+  "r_i1_currywurst_fries": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_currywurst_fries.webp",
+    "sha256": "0bfff6d2b7d0b5d01d31529e98a61607d64736ca44e7a5737dedd2f7abcfad6e"
+  },
+  "r_i1_dijon_mustard_chicken": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_dijon_mustard_chicken.webp",
+    "sha256": "e065b8bedd606a39cfcb36f49c40561b090303887e3ce1a6af0c2b1d943972a0"
+  },
+  "r_i1_eggplant_parmigiana": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_eggplant_parmigiana.webp",
+    "sha256": "715f1d2bebb69c1d3f7b7d2b343ad2cefd36bcd2c50b83cf75ecfb30071adfcb"
+  },
+  "r_i1_eggs_benedict": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_eggs_benedict.webp",
+    "sha256": "1654e271240760ec4601a7eca2856b5d2ac5d0e2f5681ea704097508369d31f5"
+  },
+  "r_i1_eggs_en_cocotte": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_eggs_en_cocotte.webp",
+    "sha256": "516f60353e6fe9ea8ae406e7503983f901f17b4df424f62f5e3ff4f873a8cf39"
+  },
+  "r_i1_farfalle_salmon_cream": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_farfalle_salmon_cream.webp",
+    "sha256": "8bb7f0216a1962e749a0605368b6706efea16ec4cb28c505a4f748f609cd5b0a"
+  },
+  "r_i1_fish_pie": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_fish_pie.webp",
+    "sha256": "9ad1158c655e2108718b488e1c6fd730af7beee942743b593a2f14b6848555db"
+  },
+  "r_i1_french_lentil_salad": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_french_lentil_salad.webp",
+    "sha256": "b3ace3d8ed927d4506aa34f2dcc10de07e3bb314dff7caf626b471c0120ec71f"
+  },
+  "r_i1_french_onion_soup": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_french_onion_soup.webp",
+    "sha256": "adf825de80e90a5d02efa803128a5a682d57c0ddd32b95b01ac4fa2295007c00"
+  },
+  "r_i1_french_toast": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_french_toast.webp",
+    "sha256": "d4af83ae3b206fcd1312f85f9cd444acc331bd31ec3eff10c9bc0ec681e2d43c"
+  },
+  "r_i1_full_english_breakfast": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_full_english_breakfast.webp",
+    "sha256": "da8b8f3cb427f57fdf8c2cfc39a7ea69bb15efbac22568a5804b3ec23518b543"
+  },
+  "r_i1_gambas_al_ajillo": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_gambas_al_ajillo.webp",
+    "sha256": "b574b34a1b8f6223f8149a155f07f2fa41caba59f1e1d818131122b6c63686ef"
+  },
+  "r_i1_gazpacho": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_gazpacho.webp",
+    "sha256": "58a4183c5c7af5bd2ef1744d24ce0c1ad3f8628e5421134842acbef12f6d8db7"
+  },
+  "r_i1_gemista": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_gemista.webp",
+    "sha256": "b17f881e8fcb69ae13af210d08008a981bd5b30026c21e41ed9bb2b9142a096b"
+  },
+  "r_i1_gigantes_plaki": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_gigantes_plaki.webp",
+    "sha256": "ea3cb4f4b17508cea2431b993e099d6ea19014584e74843bcebc96123dd21e35"
+  },
+  "r_i1_gnocchi_sorrentina": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_gnocchi_sorrentina.webp",
+    "sha256": "346e81772e636f9c063f6edc6441ce8a9dd9c52d082c55ea9c85e17ea5636939"
+  },
+  "r_i1_gratin_dauphinois": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_gratin_dauphinois.webp",
+    "sha256": "76cc43a640c9653b5f8172ccfe25ffc41ef4291e9ac2cf58b734f182f42ad586"
+  },
+  "r_i1_greek_salad": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_greek_salad.webp",
+    "sha256": "d50da4f9262f2e6708b9f249771070c3b60e62a731f8d67ab2a7eb43a604a3d8"
+  },
+  "r_i1_green_smoothie_bowl": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_green_smoothie_bowl.webp",
+    "sha256": "e0d0629e171c3d7f393e0b0c6e5d5dd53c7674ad07efbd9bc00e5d53854a03d4"
+  },
+  "r_i1_halloumi_bulgur_salad": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_halloumi_bulgur_salad.webp",
+    "sha256": "17c5d614df644d44fa4642db5d001ac09d132c29d3df3bf1a2a43e379db1c772"
+  },
+  "r_i1_ham_cheese_crepes": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_ham_cheese_crepes.webp",
+    "sha256": "4991b478de42a7c3e126730568fbb5609536e4afb984721ecdc80d3a5f6b9ef0"
+  },
+  "r_i1_ham_cheese_omelette": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_ham_cheese_omelette.webp",
+    "sha256": "90285fe9f3178710ae5074a4972fcee6c4c3c30fb237449e28f4aca6a84b0558"
+  },
+  "r_i1_homemade_granola": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_homemade_granola.webp",
+    "sha256": "88462567ef6d70948b7442e4a93a8a9f495cca309d3c45cc429e55445b1cf77c"
+  },
+  "r_i1_jaegerschnitzel": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_jaegerschnitzel.webp",
+    "sha256": "0b798caa8f7b324caa33580593bf4bc2a79dda1124f7a5f2cd4dd3c3fb09d925"
+  },
+  "r_i1_kaesespaetzle": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_kaesespaetzle.webp",
+    "sha256": "d5cd9d7c82acfd6a8c598755021277757a02a5d4a8f3198d76e31ada3212592a"
+  },
+  "r_i1_lasagne_bolognese": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_lasagne_bolognese.webp",
+    "sha256": "57b88ee9cd5ef6760885835117eb047f198b6552bfb6ec529aa49d1f6807549f"
+  },
+  "r_i1_leek_cheese_quiche": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_leek_cheese_quiche.webp",
+    "sha256": "20290d4a9930879df5b566d94fd7b5dd7fc635ea00b576815d647c5bb409dfcf"
+  },
+  "r_i1_linseneintopf": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_linseneintopf.webp",
+    "sha256": "40582d283ca07f098d887df404d4e0b329a82a74731f96208605f3dc19870750"
+  },
+  "r_i1_mediterranean_quinoa_salad": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_mediterranean_quinoa_salad.webp",
+    "sha256": "1aeede8e5eb26cab476be93b4f41f0bc97d172535ad631253d9e17269c2decdf"
+  },
+  "r_i1_minestrone": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_minestrone.webp",
+    "sha256": "13c98f88214e1a9b4f291e3111117bd47367304d17c2c0a3f264b75eca6751f5"
+  },
+  "r_i1_moussaka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_moussaka.webp",
+    "sha256": "08fe2a9fe95ce8ed71b8c1560a427302711afdb2816af939e8c05e39d167a1f7"
+  },
+  "r_i1_oven_fish_and_chips": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_oven_fish_and_chips.webp",
+    "sha256": "498e82fe554216e99aff93575f7fe629d0e48c9619c33b6622519538e872cf6e"
+  },
+  "r_i1_overnight_oats_berries": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_overnight_oats_berries.webp",
+    "sha256": "c993d9d383235a4b3212c5d5bf0b83e3cede255f30bb530dc14dea33aefb351a"
+  },
+  "r_i1_panzanella": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_panzanella.webp",
+    "sha256": "d5ff72c934feda5c8e52a0725e3d04f7ceba8c3c781dd4876f92a104bfe44eb5"
+  },
+  "r_i1_pasta_alla_norma": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_pasta_alla_norma.webp",
+    "sha256": "68641ad48e177c990cc0ef98286f7205bda00b96de46ce00ff4e28247cad229f"
+  },
+  "r_i1_pasta_e_fagioli": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_pasta_e_fagioli.webp",
+    "sha256": "d1a0ce1db11f97b1b03c72965acbcbd1d734b58b33678d23a5d068eba8000676"
+  },
+  "r_i1_patatas_bravas": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_patatas_bravas.webp",
+    "sha256": "c22d7cfc27bbb42a8bdfe4fda8c105ed8a4ea47c996f8440c1026de639c2c0fd"
+  },
+  "r_i1_penne_arrabbiata": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_penne_arrabbiata.webp",
+    "sha256": "80473811c8b5c68a4c7bdbfc038638cbc5e455b4037731283686ec7e33e9fc7d"
+  },
+  "r_i1_pesto_fusilli_beans": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_pesto_fusilli_beans.webp",
+    "sha256": "dd7b8d4e5f9b88371691bec18ef83de1fa1d86d7afe0da36241db125090c8a32"
+  },
+  "r_i1_polenta_mushroom_ragout": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_polenta_mushroom_ragout.webp",
+    "sha256": "0cc0adea623719f64913eca0a8c941fc40c7c4113e1c71c93fc9188b3d267836"
+  },
+  "r_i1_pumpkin_coconut_soup": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_pumpkin_coconut_soup.webp",
+    "sha256": "f101423166da2439718f249f12ab9cadbb0664fa3d542e0b07a448d28a7e2fe0"
+  },
+  "r_i1_pumpkin_risotto": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_pumpkin_risotto.webp",
+    "sha256": "e0e103e50de947df41abbb6db4b2a23592e7ed95c0610d3a7d8713a27b2d04b8"
+  },
+  "r_i1_quiche_lorraine": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_quiche_lorraine.webp",
+    "sha256": "c8f17d810d458da7056f66a3f32bca4ad95267adba10407dbb063b2a5a60fda4"
+  },
+  "r_i1_ratatouille": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_ratatouille.webp",
+    "sha256": "63bf24b816785181f3accdc94e126e5416698519f9dd7eac8c245aeb45a58ae1"
+  },
+  "r_i1_ricotta_toast_strawberries": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_ricotta_toast_strawberries.webp",
+    "sha256": "47e76538690009a98116cdd6bac83a424b90591b17e536a4db1c958322ef97fc"
+  },
+  "r_i1_risotto_funghi": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_risotto_funghi.webp",
+    "sha256": "a30d08dfef13bfebba43d1c51e4b6a831694850c0621e017348a431e2b81f742"
+  },
+  "r_i1_risotto_peas_ham": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_risotto_peas_ham.webp",
+    "sha256": "51e176c03ded71c926bf78d3b0d259a06f361b2540463b1dc5c663fe1f862d24"
+  },
+  "r_i1_salade_nicoise": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_salade_nicoise.webp",
+    "sha256": "dca6e94a96696263460c1725776877e7d567fd663256bdec2c0a4083c10ac9dd"
+  },
+  "r_i1_scrambled_eggs_salmon": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_scrambled_eggs_salmon.webp",
+    "sha256": "8505d901862d516f956f5be4450ce6d9180350be5958c80ffb58477cb75d393a"
+  },
+  "r_i1_scrambled_eggs_toast": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_scrambled_eggs_toast.webp",
+    "sha256": "1c73b84b79bf7ecbf7d9c15ab8d3134506994787eb83eb865ff7ddedd154829f"
+  },
+  "r_i1_seafood_paella": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_seafood_paella.webp",
+    "sha256": "46a25a3803d9a40cd7f9239c85660a78b7271d845716805f256f5bbdff13e9b4"
+  },
+  "r_i1_shrimp_lemon_risotto": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_shrimp_lemon_risotto.webp",
+    "sha256": "136015b24940ab83b57987546b0520e52ab5747a5fca9298c4f053af16c34628"
+  },
+  "r_i1_spaghetti_aglio_olio": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_spaghetti_aglio_olio.webp",
+    "sha256": "cdfaf57b09294aaa3a582d8239a836dbeb4e25d163dd3d061fd13ea1570e72d6"
+  },
+  "r_i1_spaghetti_bolognese": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_spaghetti_bolognese.webp",
+    "sha256": "8e1aa53aa290a82f5e61e15ad8d0c26040affbf6b4f4b6c3ff9feb9b006e193c"
+  },
+  "r_i1_spaghetti_carbonara": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_spaghetti_carbonara.webp",
+    "sha256": "624175b83ad3871b2c22c87fa65ceeb4e27d8d5bf1d8f4655f90a5d21f6606db"
+  },
+  "r_i1_spaghetti_tuna_tomato": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_spaghetti_tuna_tomato.webp",
+    "sha256": "8191af6bf1a6d17de5d9f3cbda03470ab0c4215621ad021d86c72a2e79895a76"
+  },
+  "r_i1_spanakopita": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_spanakopita.webp",
+    "sha256": "2d2c89417fe543b02ee4a809a17d6ace5cbac7783df2ae1036083340e25d9b53"
+  },
+  "r_i1_spinach_chickpea_stew": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_spinach_chickpea_stew.webp",
+    "sha256": "c8ad3899d9e451f9f901e31ed124913c68682d5b396a260211cfbbb4c2227ac5"
+  },
+  "r_i1_spinach_feta_omelette": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_spinach_feta_omelette.webp",
+    "sha256": "3b4322cffd3458b940eddccf500a89e6b76d0d020adf5a7723e9a4e295bc9485"
+  },
+  "r_i1_spinach_ricotta_lasagne": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_spinach_ricotta_lasagne.webp",
+    "sha256": "80651405bbabf55b3396d38f85b3fb23cad963077be2963a93ed03ea0f96e300"
+  },
+  "r_i1_swabian_potato_salad": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_swabian_potato_salad.webp",
+    "sha256": "ea1f8c5c0518a35dee8badac6d2cde8849ab5df720049ac3d4a68e6c43be0adb"
+  },
+  "r_i1_tagliatelle_mushrooms": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_tagliatelle_mushrooms.webp",
+    "sha256": "f23c379aebbe027956c9d02797c0184f429deb12fed0d23ac60106ccb45a0d47"
+  },
+  "r_i1_tortilla_espanola": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_tortilla_espanola.webp",
+    "sha256": "5bf130a8cb944592fd4bb71d5540d9d1b2e370fabe87dc8924b92a1632af1760"
+  },
+  "r_i1_tuna_bean_salad": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_tuna_bean_salad.webp",
+    "sha256": "3ec5bfe57981e8683dc25037f002bcbf8341e3098dffcaebfcb18e30895d5c60"
+  },
+  "r_i1_turkey_saltimbocca": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_turkey_saltimbocca.webp",
+    "sha256": "8d50a4f23657be738025ba06203fe037bd5e7c78b08b9a0dc57ee3757284dac4"
+  },
+  "r_i1_turkish_eggs": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_turkish_eggs.webp",
+    "sha256": "f4bee556813878fe05c96ef41d041f6609c056c860049b836a066f7d6a4a6fde"
+  },
+  "r_i1_vegetable_frittata": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_vegetable_frittata.webp",
+    "sha256": "d62d2acd953d9875c13a23abe01779736a34f0d806b384e079a61b6915f338e8"
+  },
+  "r_i1_vichyssoise": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_vichyssoise.webp",
+    "sha256": "c61a9369480bdc16ab83fc2c98a3b2c3a7e7ca68f3a9a4fbe8a41a55fc432ae4"
+  },
+  "r_i1_waldorf_salad": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_waldorf_salad.webp",
+    "sha256": "a979dbd348092aa11c2ee24e3a9efb8d7d60d3bcf21d0e926ccfc0a8c27ab0b8"
+  },
+  "r_i1_welsh_rarebit": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_welsh_rarebit.webp",
+    "sha256": "d5bb4a6cfe7ce8c4ee44d449139fb828d66d9452f371cbaa0cf447309729498d"
+  },
+  "r_i1_yogurt_honey_walnuts": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i1_yogurt_honey_walnuts.webp",
+    "sha256": "3aa889019901398a1c29b168eb75c6484c411bef35e37713329feb599639a20d"
+  },
+  "r_i2_aloo_gobi": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_aloo_gobi.webp",
+    "sha256": "86057b786e7595e94126d144a1d783bc47d8b6fed0285480ed2d35fd71a3ba3a"
+  },
+  "r_i2_american_apple_pie": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_american_apple_pie.webp",
+    "sha256": "b281beaba6657fbb84c390ec7c9f6e207a4ce5968ca7f8a0eb73e6c294341e8c"
+  },
+  "r_i2_apple_crumble": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_apple_crumble.webp",
+    "sha256": "afa05fbb0f2ee6cbca3c2200f285912725f151cf9fdfc4874ab9a0d66028eb53"
+  },
+  "r_i2_arroz_con_pollo": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_arroz_con_pollo.webp",
+    "sha256": "03beb50d04da502fd17c1a81ba1650b7ffc1993fcf28d600c76057a4c9461446"
+  },
+  "r_i2_baba_ganoush": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_baba_ganoush.webp",
+    "sha256": "28b17303dc72f17577440a72b80decd11fea81c52d52e117718b8d2d1677c875"
+  },
+  "r_i2_baked_falafel_pita": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_baked_falafel_pita.webp",
+    "sha256": "734727cffb8c2b80c822c48503bfcdf441b748bdb79208f9ef1bbfbe6afb21a6"
+  },
+  "r_i2_baked_mac_and_cheese": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_baked_mac_and_cheese.webp",
+    "sha256": "4086e09d7a0b722c7b4b1e4b035d5c65481880e40e704dca70e218ce2da281db"
+  },
+  "r_i2_banana_bread": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_banana_bread.webp",
+    "sha256": "88c924673c8a3919511a4ed9b720bce6a10ad1806303b869c71e7b357a839384"
+  },
+  "r_i2_banana_nice_cream": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_banana_nice_cream.webp",
+    "sha256": "9d39a81e514b3cdb08c4c7a48482d4ea25c6b98c3bee94beec7e9582434af4ad"
+  },
+  "r_i2_banh_mi": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_banh_mi.webp",
+    "sha256": "4ce4fe7d0af7fff89727b664b024b6233816f7cca314c1a008b9701d5895ffba"
+  },
+  "r_i2_bbq_pork_ribs": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_bbq_pork_ribs.webp",
+    "sha256": "f95f0ff215ea9f95e62ada162c68c21febf0d5b4fe92d8e0675e37ed1be71d91"
+  },
+  "r_i2_beef_broccoli_stirfry": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_beef_broccoli_stirfry.webp",
+    "sha256": "e883d580dfd46227a05eb6dad58aa662fd92adc534707c4a202d3fd263d133d5"
+  },
+  "r_i2_beef_bulgogi": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_beef_bulgogi.webp",
+    "sha256": "0895985775363d7b93e0f472c1d45e1a1d46117df312e2ec29491d4a9d1ed170"
+  },
+  "r_i2_beef_kofta": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_beef_kofta.webp",
+    "sha256": "9f2cc6f46441445a4bdec032da8b3e3b617a9e8f514b0093f989f749e9d5518f"
+  },
+  "r_i2_beef_tacos": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_beef_tacos.webp",
+    "sha256": "be516af1d17d48cf545f32a5640960f0a8a55dbf12acf1b03fc23499225e6cdc"
+  },
+  "r_i2_bibimbap_bowl": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_bibimbap_bowl.webp",
+    "sha256": "dc747196671405030acc11292c8aa1e4b1cdba22eb33b6d0289c57653a27c9e0"
+  },
+  "r_i2_birthday_chocolate_cake": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_birthday_chocolate_cake.webp",
+    "sha256": "e9d4d5a8db37fe5129eb29c54b12bae78e01b7c5e1d2b38b46adff25631d5291"
+  },
+  "r_i2_blueberry_muffins": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_blueberry_muffins.webp",
+    "sha256": "86f226b71f09633977cab9dbb9620640ebd2c69f4a795ec990f23ea6fba1f3f6"
+  },
+  "r_i2_buffalo_chicken_wings": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_buffalo_chicken_wings.webp",
+    "sha256": "ab769564c3ab9b5abf608ab2110245aedb0560b6757e0f48e88e25e81794f89d"
+  },
+  "r_i2_butter_chicken": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_butter_chicken.webp",
+    "sha256": "9c7af0b2fc3d96baffb701c257dec5244f6c6e4887e2f8ef04216599e46abf33"
+  },
+  "r_i2_caramel_popcorn": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_caramel_popcorn.webp",
+    "sha256": "a6d677d110d69ef45a422c26ebec974d8500b09147e8db327404630da578532b"
+  },
+  "r_i2_carrot_cake": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_carrot_cake.webp",
+    "sha256": "af874ffc8d351b02277b1b3210ec7301898409dd70d4890fb26fb8da2196b61e"
+  },
+  "r_i2_chana_masala": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_chana_masala.webp",
+    "sha256": "e72ffbff031a9a47b5500dd95e80a84e30c3360eb1cccf0cacbd76c098bb5b32"
+  },
+  "r_i2_chicken_biryani": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_chicken_biryani.webp",
+    "sha256": "c013b4f7d578ebd8e7a70a65f43dc4bd2b2c9173ccc7fd48e2b894e42f2aea83"
+  },
+  "r_i2_chicken_caesar_salad": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_chicken_caesar_salad.webp",
+    "sha256": "7524447c28cef6dd325fd994f2d6668f534ae1cd04e8917bd2983cfecf60b205"
+  },
+  "r_i2_chicken_enchiladas": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_chicken_enchiladas.webp",
+    "sha256": "0fa9e82714065f9b6880fb944a37c60d606c9faa3e3cafce1b17b885d74aa16f"
+  },
+  "r_i2_chicken_katsu_curry": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_chicken_katsu_curry.webp",
+    "sha256": "41355331755371e854a7f19390ae2bffb45836f12e6ad1d8c98cfc48f80af54d"
+  },
+  "r_i2_chicken_ramen": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_chicken_ramen.webp",
+    "sha256": "fca1fa49e652f8094eb61bf6be9b529973811940b4b71022558a6fa3a8b827ae"
+  },
+  "r_i2_chicken_satay": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_chicken_satay.webp",
+    "sha256": "26b61d749172a8e22aaefec8b5a4a4676d55589ef0f33e72eea059734133abef"
+  },
+  "r_i2_chicken_shawarma_wrap": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_chicken_shawarma_wrap.webp",
+    "sha256": "7e5cf1dd7198beeed2829ece69a58d2584fca7e36f1821f9b432aedf5bedff48"
+  },
+  "r_i2_chicken_tagine_apricots": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_chicken_tagine_apricots.webp",
+    "sha256": "99d0de96ba65565c1cbf765f33357c2208d8bd8c4754a2dc74a0ac41c3188acb"
+  },
+  "r_i2_chicken_teriyaki": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_chicken_teriyaki.webp",
+    "sha256": "ec2070418a6db178096710948c6a75c3ac6b2b1b647998d857229ac8f2b3ea5b"
+  },
+  "r_i2_chili_con_carne": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_chili_con_carne.webp",
+    "sha256": "fe93c04d1a72f3e741b10b28fddc3e92c9c61c6fd13560ff9c19b9e39a7518a0"
+  },
+  "r_i2_chocolate_chip_cookies": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_chocolate_chip_cookies.webp",
+    "sha256": "ad4cc86ea5fab4f8bf1cb9e202257f05b7ac375652645041b1c2c690bea8a905"
+  },
+  "r_i2_chocolate_dipped_strawberries": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_chocolate_dipped_strawberries.webp",
+    "sha256": "c25b2d445706468b36a3c3e1e674bd63cecefbe889dee0c92839c374da1e6d4f"
+  },
+  "r_i2_chocolate_lava_cakes": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_chocolate_lava_cakes.webp",
+    "sha256": "75de4fa618f52bfa76a8e8261e0156ed8012e23959d14e9608a200edd9778df2"
+  },
+  "r_i2_chocolate_mousse": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_chocolate_mousse.webp",
+    "sha256": "542c407c19f3c163ec80040b44469643d44d374bd3e42aa6f8eca9cb59611d1e"
+  },
+  "r_i2_churros_chocolate": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_churros_chocolate.webp",
+    "sha256": "fb4e0c44d1c948ec791c25af981152b39e07d91248b2a27e494dac33addd7738"
+  },
+  "r_i2_cinnamon_rolls": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_cinnamon_rolls.webp",
+    "sha256": "88ec766364f6a0381b09cc05d87375570e509fcbd5fb7fdbcbc0ce2d6b0dfb4f"
+  },
+  "r_i2_classic_beef_burger": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_classic_beef_burger.webp",
+    "sha256": "fdac1514d086ff1c6e6a13281cd8fab750c7daa96fca35d2cd22942498d438de"
+  },
+  "r_i2_coconut_rice_pudding": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_coconut_rice_pudding.webp",
+    "sha256": "788f4665bbf91bcd308e69f82de61166f13686186989f5823bc52118bbb00d56"
+  },
+  "r_i2_egg_fried_rice": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_egg_fried_rice.webp",
+    "sha256": "c8a08e9e5777aabc4d446787c79b74fa7acb0e9cb85d3e829f09990914e39e7e"
+  },
+  "r_i2_eton_mess": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_eton_mess.webp",
+    "sha256": "7b18f9ab2e7b61948a5872ce7cd9f5197302179c7cc1b574cf39b09af277593f"
+  },
+  "r_i2_fattoush": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_fattoush.webp",
+    "sha256": "c183b510a3fceef724ee6784f0de30c6d73a4990f08424f9c2a66fc96580d4a3"
+  },
+  "r_i2_fish_tacos_slaw": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_fish_tacos_slaw.webp",
+    "sha256": "f413909d992d3265be5ebd0988cc3470c65755e690aa17abc7cf065f602c94ad"
+  },
+  "r_i2_fresh_spring_rolls": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_fresh_spring_rolls.webp",
+    "sha256": "e638eafab0d6efe96be576a05771bef14448b7288bba0d575805e9fd507793c5"
+  },
+  "r_i2_fruit_skewers_chocolate": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_fruit_skewers_chocolate.webp",
+    "sha256": "0d4216b2673fb4387e69baea23d683c6ad9a8089dff764587f280cc2c7699d2e"
+  },
+  "r_i2_fudgy_brownies": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_fudgy_brownies.webp",
+    "sha256": "40ea36d774c3f5ee938b2ec0442b4a243669daf277b84d1be82faa41a44cdaba"
+  },
+  "r_i2_garlic_chili_prawns": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_garlic_chili_prawns.webp",
+    "sha256": "5e22cb187b2b2b46ffed5ba383b8945640de600cff6d6bb2f78c37e3ea18de07"
+  },
+  "r_i2_guacamole_chips": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_guacamole_chips.webp",
+    "sha256": "a4a80a38220b3c16a8a73b79bd2de486395987ce067508696875f8f96dd13376"
+  },
+  "r_i2_huevos_rancheros": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_huevos_rancheros.webp",
+    "sha256": "978f6bd534225d3f6c5f2a093ae3453108deee45cbe09b56c320e74023eef5c7"
+  },
+  "r_i2_hummus_spiced_beef": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_hummus_spiced_beef.webp",
+    "sha256": "6878aab36c4322563a92ccb4cf3c3d2cc1836c6fe4ee6df171233d9141f2f01e"
+  },
+  "r_i2_korean_rolled_omelette": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_korean_rolled_omelette.webp",
+    "sha256": "3e2b8c7a294681fb590558715221d5118d096cc0b3b30705d0430057c57dc66b"
+  },
+  "r_i2_kung_pao_chicken": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_kung_pao_chicken.webp",
+    "sha256": "006d35176af20b6b1ffbf0477891ff3dbaf45e451a4010ac0bdc2126005dcf08"
+  },
+  "r_i2_loaded_baked_potatoes": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_loaded_baked_potatoes.webp",
+    "sha256": "dd543ec3d39606bfff1583516dcaeeb8f77fb8fc39a2c8fca729b6214a3d9c70"
+  },
+  "r_i2_loaded_nachos": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_loaded_nachos.webp",
+    "sha256": "b59efb0770688b9ee51acdc1af683aad87f1b224a9560eec5c52e438b29cf0c0"
+  },
+  "r_i2_mini_burger_sliders": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_mini_burger_sliders.webp",
+    "sha256": "995093e041abc683667c80fe715fef0e7fa0c341cb594f0cc68bf53344476e93"
+  },
+  "r_i2_mujaddara": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_mujaddara.webp",
+    "sha256": "57adaf4d967eae9ae02d492a23b75fe06c6c04d359a062469dbe9df2fa6946f6"
+  },
+  "r_i2_nasi_goreng": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_nasi_goreng.webp",
+    "sha256": "38d943f88024e15cf59b88eebb28f2f85d907251df791a7cc9ef3049e54af1ae"
+  },
+  "r_i2_new_york_cheesecake": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_new_york_cheesecake.webp",
+    "sha256": "ccafff546418a1710c1ea79d443d1643e0f238cb4533461ce687d900556ac9e4"
+  },
+  "r_i2_okonomiyaki": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_okonomiyaki.webp",
+    "sha256": "544d165d03998db048222142cee3ce15921d9d3bcb65b95011568b3ae266ea9b"
+  },
+  "r_i2_pad_thai_chicken": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_pad_thai_chicken.webp",
+    "sha256": "44af13e52967199115c940242985b9bb28c5a6b560c4a5cef33e464ba7aea91f"
+  },
+  "r_i2_palak_halloumi": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_palak_halloumi.webp",
+    "sha256": "1c6da3165703bb28629cfb904d2ff56d92f8dd064442771fff4b8e32945a27db"
+  },
+  "r_i2_panna_cotta_raspberry": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_panna_cotta_raspberry.webp",
+    "sha256": "91584a1bb313be3824c1ca3e6db314b418c90c47012af173e00b4d50a228b337"
+  },
+  "r_i2_party_skewers": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_party_skewers.webp",
+    "sha256": "5e41fdf47ba8462a2f154aedd3fe5ddaff98096fa988bf161f67f0df48db9809"
+  },
+  "r_i2_pavlova_berries": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_pavlova_berries.webp",
+    "sha256": "c12aa948a06ed360a0be7e2d56a7da6e14fbda8d673111019ed5299fe071540d"
+  },
+  "r_i2_pho_bo": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_pho_bo.webp",
+    "sha256": "cd512c32060cb3f7ed8b82b59fde2de6bbb0e8b853659a40e31b8ebb36a6831d"
+  },
+  "r_i2_pigs_in_puff_pastry": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_pigs_in_puff_pastry.webp",
+    "sha256": "5b8e1d22256ecbfc39d5dc22d77269f1fabb3de6c97662cfb82a9bf638c4c8af"
+  },
+  "r_i2_pizza_toasts": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_pizza_toasts.webp",
+    "sha256": "92b08eec50ce75575a90bfb13ae29604b1432d506497cda2ac55ca18d0e2ea68"
+  },
+  "r_i2_popcorn_chicken": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_popcorn_chicken.webp",
+    "sha256": "a6175939b707e33e56d81abb6bf7457a49f0b5fa7a04e3ef4155b2dea939407f"
+  },
+  "r_i2_pork_tenderloin_maple": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_pork_tenderloin_maple.webp",
+    "sha256": "ccd2accb205ee64248bbf05a6959dc31f2d51b2763e3ef9ebba586dd180a4367"
+  },
+  "r_i2_potato_wedges_dip": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_potato_wedges_dip.webp",
+    "sha256": "5e57ef80b1d0cc8df0589885e8dc72e33bbfb726f886519811b3e07efbdfc9e4"
+  },
+  "r_i2_puff_pastry_samosas": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_puff_pastry_samosas.webp",
+    "sha256": "0a586d43c21f32a52e4755c9e6cd4ef89b946de024b9428979d132ae223ca991"
+  },
+  "r_i2_pulled_pork_burgers": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_pulled_pork_burgers.webp",
+    "sha256": "8041c8a9f3af3dcd57f5a43ed766b2d69584e7bc3c60a5f57c7674c584d36450"
+  },
+  "r_i2_salmon_honey_mustard": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_salmon_honey_mustard.webp",
+    "sha256": "a76c188ec2cdd38c479aedc2738b97476391155da05e0357c74c1ca685632dbf"
+  },
+  "r_i2_salmon_teriyaki": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_salmon_teriyaki.webp",
+    "sha256": "bc26987b3b11a7f763cc2239d3a7f55161efbc06ce7e15a7bb4ffd587077eef6"
+  },
+  "r_i2_seven_layer_dip": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_seven_layer_dip.webp",
+    "sha256": "5f08f7be9e362b34999f627f6f5c0c229682e1daea742b8578768f2304ccd30e"
+  },
+  "r_i2_sloppy_joes": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_sloppy_joes.webp",
+    "sha256": "018d608c1bc9da87654e89e844b6f380c2c95e66a912f935719b1a1ffde15b37"
+  },
+  "r_i2_steak_pepper_sauce": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_steak_pepper_sauce.webp",
+    "sha256": "fcd2e645016916c5d4eae79abc660dca64d8e26d8c66d4549205439b707d1794"
+  },
+  "r_i2_sweet_sour_pork": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_sweet_sour_pork.webp",
+    "sha256": "93feaded76b8050ebd3a5d3d0477e64e8481e6de4cdadecd93557d2c5d01968b"
+  },
+  "r_i2_tabbouleh": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_tabbouleh.webp",
+    "sha256": "d3e226bd7adf6ec3129dddefac5b62c51ad850aedb073153585aa7874758b433"
+  },
+  "r_i2_tadka_dal": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_tadka_dal.webp",
+    "sha256": "5f32a6c9a84fb7b1a82b96881953573de7a27c2aa1902ffa7011466d0d349836"
+  },
+  "r_i2_thai_green_curry_chicken": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_thai_green_curry_chicken.webp",
+    "sha256": "64c1076116b6aa407577d56fbe61f50251361df3f7a5b1d1b4712cb6ebb09502"
+  },
+  "r_i2_thai_red_curry_prawns": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_thai_red_curry_prawns.webp",
+    "sha256": "84c489c88b4177a21ef0655f33b0aa4dc181328a81330785f9273be97a7898f8"
+  },
+  "r_i2_tiramisu": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_tiramisu.webp",
+    "sha256": "6d22c85a45482e30bb6e4302ae1632ae8228353cd07ded0fcb12d6f96e7ff9f7"
+  },
+  "r_i2_tom_kha_gai": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_tom_kha_gai.webp",
+    "sha256": "3541f8201abbb2978201afa5c29da84c6ced49e6079e0a2d378f887b9fd4ccaf"
+  },
+  "r_i2_tropical_fruit_salad": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_tropical_fruit_salad.webp",
+    "sha256": "f34919f6e1e3f80bb8ae3d41780c19c0ba8dc759c5963b9e590f8bcceecaaf28"
+  },
+  "r_i2_turkish_eggs_cilbir": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_turkish_eggs_cilbir.webp",
+    "sha256": "2851f1475e60c7ef5ff96b6ec08a5c7475480d8188df3cf4a9db465fa86002e0"
+  },
+  "r_i2_turkish_lentil_soup": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_turkish_lentil_soup.webp",
+    "sha256": "85edbeb04d47cb9b9f09fada15c3a739fda787b6d1a1a78e82eea8fd7aa1ce05"
+  },
+  "r_i2_vanilla_cupcakes": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_vanilla_cupcakes.webp",
+    "sha256": "702ba5cc78f4b9762c5d420c6dcd565dedcd30a6d8bf1cc70a932cdbdc07853f"
+  },
+  "r_i2_vegan_chili_sin_carne": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_vegan_chili_sin_carne.webp",
+    "sha256": "0e6859dc15a3b8d9876b20811ec7cde6b92c42b67b3ce31647ebc2352c4827e2"
+  },
+  "r_i2_vegan_chocolate_cake": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_vegan_chocolate_cake.webp",
+    "sha256": "55bb69898540d67790566c4fc5eee740d2050f1f88cf078d566b16850d1ad00b"
+  },
+  "r_i2_vegetable_chow_mein": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_vegetable_chow_mein.webp",
+    "sha256": "bdbadaea167c73b6f90e3c69bb2fdf8ff6209cea9fb31daacf2040b5d98fb2f2"
+  },
+  "r_i2_vegetable_couscous": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_i2_vegetable_couscous.webp",
+    "sha256": "75d1bfdbc356187ca1bae0eb92ca37d846ad41cc8d8707e85f637941c43c2413"
+  },
+  "r_s_azu_po_tatarski": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_azu_po_tatarski.webp",
+    "sha256": "c68787fc29b27521a8541a565b31f0c9ca7524bf49e15120bd2795880e4bb658"
+  },
+  "r_s_babka_kartofelnaya": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_babka_kartofelnaya.webp",
+    "sha256": "e9d2af7e861c1b67b93e8bd704aaeb0ac58b5d0d5addf3a43d164bc8c8dd3017"
+  },
+  "r_s_baklazhannaya_ikra": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_baklazhannaya_ikra.webp",
+    "sha256": "a8963f96e4d303b773a02c621b282ce4fd5d1dfcf5bbaf852c6836c7d5713e0a"
+  },
+  "r_s_befstroganov": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_befstroganov.webp",
+    "sha256": "029422825e3ca8fff6146f59c301354d0ec47319ba31668839b5b11435d51d22"
+  },
+  "r_s_bigos": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_bigos.webp",
+    "sha256": "ab611db8fc88dda72a09ec7cb8290e71a5ec6e6e8ef566f06faf960136e02325"
+  },
+  "r_s_blinchiki_tvorog": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_blinchiki_tvorog.webp",
+    "sha256": "31ae888da78029648c1186ab81a6918ab4824fc0d1238b5a0111c770fe16546f"
+  },
+  "r_s_blini_buckwheat": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_blini_buckwheat.webp",
+    "sha256": "c5aa534b76d6761bb4334d799cdd9645466d175b94804be5f75ff6e6d94de405"
+  },
+  "r_s_blini_kefir": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_blini_kefir.webp",
+    "sha256": "9f459cfeaa44f7c7e9ab64367f0132eb0ec9b8702eae503af8f3c4aa2cf81688"
+  },
+  "r_s_blini_milk": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_blini_milk.webp",
+    "sha256": "93dbe89a7230f73138f01f23d8bdfe562d6c2398b3bc1d9735f1aaf6ea10a49e"
+  },
+  "r_s_blini_smoked_salmon": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_blini_smoked_salmon.webp",
+    "sha256": "45b577336959d7bf17ecc0c9428ee97fdcb4c069b222e1ba409ca01e2e3fd336"
+  },
+  "r_s_borsch": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_borsch.webp",
+    "sha256": "2494a4de9adf9c96fc6853a712120498cbaccc1b131dbd753e8f52eb6d13cd97"
+  },
+  "r_s_borsch_postny": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_borsch_postny.webp",
+    "sha256": "146cd9ab80aa46160f306e0ff9919533ed7e0c69cf3cbf0e22f7e18454b0afd0"
+  },
+  "r_s_buterbrody_shproty": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_buterbrody_shproty.webp",
+    "sha256": "614f6e5e4647897420b25820ddbcde967dacd18bc7630d2ea698fbec865311a9"
+  },
+  "r_s_buzhenina": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_buzhenina.webp",
+    "sha256": "55638a1c967915b7a7a9663dde02dc299de6f0d99596884055396975fe3b1dad"
+  },
+  "r_s_chebureki": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_chebureki.webp",
+    "sha256": "764acf24c68151f5d9078ffe31b5508acce78dee8304d0156dcdf25ac27ff5a9"
+  },
+  "r_s_chlodnik": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_chlodnik.webp",
+    "sha256": "ba8c207b57ae7e81b08ba350670ce35d2ee936b21c51327ace23a65f8cf87fc4"
+  },
+  "r_s_draniki": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_draniki.webp",
+    "sha256": "09d7adf1b4f78f8a70ab4680d45f0d5921c78f8328791bf4947177197fb01475"
+  },
+  "r_s_fasolka_po_bretonsku": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_fasolka_po_bretonsku.webp",
+    "sha256": "dcb3636f3ef4d0defc7b8e25a38fff30c97f6533fa4199c427d6a605b11b966d"
+  },
+  "r_s_forshmak": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_forshmak.webp",
+    "sha256": "4e623568a52c2af7ff9610885b7619e4a366d2b721941d0910e200afbda33e19"
+  },
+  "r_s_glazunya_tomatoes": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_glazunya_tomatoes.webp",
+    "sha256": "1cc04b70de4a9deb32d0af9f9df9e7eec8333ee101ec1f86d7bae611e8ac21be"
+  },
+  "r_s_golubtsy": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_golubtsy.webp",
+    "sha256": "5770bb409070227ab298d8ef462077847e77e320d938c75267f1f10100b77f94"
+  },
+  "r_s_gorokhovy_sup": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_gorokhovy_sup.webp",
+    "sha256": "79274aead1730dae5a08e90c651bc526913241970af6b4cb0c68188352a52a34"
+  },
+  "r_s_govyadina_s_chernoslivom": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_govyadina_s_chernoslivom.webp",
+    "sha256": "c81d0e3eb56e881fbfa62cf2bda5e40d41b84001ff78e452fa195addc3453a55"
+  },
+  "r_s_grechka_milk": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_grechka_milk.webp",
+    "sha256": "5a3f21e4db71072978206f1b3c8b6eb1abb37599daed0244af475dda89ae7b31"
+  },
+  "r_s_grechka_po_kupecheski": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_grechka_po_kupecheski.webp",
+    "sha256": "a8599f3a9519092f875776083648eaeb801a66eb484a98b41045d8565e9f4d9a"
+  },
+  "r_s_grechka_s_gribami": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_grechka_s_gribami.webp",
+    "sha256": "926c53124d509b0662e60b9b193ca6132000237eab7e9595e92cba760f0770ad"
+  },
+  "r_s_grenki_chesnok": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_grenki_chesnok.webp",
+    "sha256": "595c916d42416bccd38a8b8c80c4b02d15eba721636cbb6538d7eae476ba2bd0"
+  },
+  "r_s_gribnoy_sup_perlovka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_gribnoy_sup_perlovka.webp",
+    "sha256": "3992fcfb78e60709c85a4930fe7b4d0f1822e6bdd20eed0bfac9052f8ffb5d9d"
+  },
+  "r_s_guryevskaya_kasha": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_guryevskaya_kasha.webp",
+    "sha256": "bd70f539c8d5a1c524b16594ab37dce54f2184b2a17d8f8d081c0467dbe33187"
+  },
+  "r_s_hot_buterbrody": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_hot_buterbrody.webp",
+    "sha256": "5b13f74e1bd52694c024d04b34658f25ed04754575c58ca04f599c5567f684ee"
+  },
+  "r_s_kabachkovaya_ikra": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_kabachkovaya_ikra.webp",
+    "sha256": "519c3f30c8bb17f8beca64a75cc7e02e5b7c07a153250df0adba262a33489dd1"
+  },
+  "r_s_kholodets": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_kholodets.webp",
+    "sha256": "5aaa26ccfd5903d3583002cc919c75a0c2b21dbaff87c6c9ddecf3347d4291d3"
+  },
+  "r_s_khvorost": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_khvorost.webp",
+    "sha256": "3a030aef8ffcc892c48f0d4bc0c2cd3843ada5d478b0c2e9fa7f3c102049d89e"
+  },
+  "r_s_kisel_yagodny": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_kisel_yagodny.webp",
+    "sha256": "ebd54f1e201e98fb1625f8eb7d70560716be092116e1f2dee9220bb41e31c965"
+  },
+  "r_s_kolduny": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_kolduny.webp",
+    "sha256": "c294ad3dbe6cde0248c8af6f5264c0db7478c97a93c8384c2a633c3d2b228e27"
+  },
+  "r_s_kopytka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_kopytka.webp",
+    "sha256": "bea8ba2c101b423bc1730ed5d1e4c3c210caef2fad533fd06fb53f20f2e15d8d"
+  },
+  "r_s_kotlety": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_kotlety.webp",
+    "sha256": "ef1701b788b414ddb5950df3f4d3e01e2bd4ee3015aeb94013b27005e6fa68bf"
+  },
+  "r_s_kotlety_grechnevye_postnye": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_kotlety_grechnevye_postnye.webp",
+    "sha256": "f1a49ed4fd1eec31fadfa22bef0189eb6eb1461d6048e5036755a895a2bb4ee7"
+  },
+  "r_s_kotlety_kurinye_rublenye": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_kotlety_kurinye_rublenye.webp",
+    "sha256": "0dc25808db5d916efdb55539f260e22eea8592fb49d57992c38c902b3a629342"
+  },
+  "r_s_kotlety_rybnye": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_kotlety_rybnye.webp",
+    "sha256": "5c8a5c5a91e0e8e1c8041d1e3c31ec6f2d9af57576aa48784fb6a4f8c6075887"
+  },
+  "r_s_krabovy_salat": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_krabovy_salat.webp",
+    "sha256": "22213820a40223ceb9ce19526cb8204905bed64e6b5d8972b17c0d1d48a5e2be"
+  },
+  "r_s_kukuruznaya_kasha": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_kukuruznaya_kasha.webp",
+    "sha256": "afeff91a8cb68f910f2d684379b069d41c300be75f0954a8bf883c8a7ba1e0af"
+  },
+  "r_s_kulebyaka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_kulebyaka.webp",
+    "sha256": "318306f5ef29f25969f7e88108be3616495d13acd97fb12ab9c1e97869e4cbfe"
+  },
+  "r_s_kurinaya_lapsha": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_kurinaya_lapsha.webp",
+    "sha256": "bd5b5c911c369b8e388ad896db72434800ff8b15233bdf2201d7d6f2528b9a9e"
+  },
+  "r_s_kuritsa_s_kartoshkoy": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_kuritsa_s_kartoshkoy.webp",
+    "sha256": "fcdf342a446bae4e10d95965862ddc1a663607a3268e43fecef42c85f97e190d"
+  },
+  "r_s_kurnik": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_kurnik.webp",
+    "sha256": "ae1c671d9d7964235febec0743db135b8bf0ec6fd99b0c0c084fe14ba8152f38"
+  },
+  "r_s_kvashenaya_kapusta_salat": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_kvashenaya_kapusta_salat.webp",
+    "sha256": "86c58920b23e14a6760c92f8db41c3541495e429cc07d63cfe1a69d02a326067"
+  },
+  "r_s_lenivye_golubtsy": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_lenivye_golubtsy.webp",
+    "sha256": "536b0902c3e1424b963eab8947c9654c48cc61e0dbd063ba38b3d6fd584355c1"
+  },
+  "r_s_machanka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_machanka.webp",
+    "sha256": "81ee2f34d15bd244589ebd81370eeaab049762ec06a6ec91f78f7d39c12ff3d5"
+  },
+  "r_s_makarony_po_flotski": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_makarony_po_flotski.webp",
+    "sha256": "1731f798e4510036c67d2a3f628c05c67e7989310c0893df6f49df191dd1f003"
+  },
+  "r_s_mannaya_kasha": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_mannaya_kasha.webp",
+    "sha256": "dea184060af9afe47988ff4bcf153556380a527df7cabc793b92c1ab9ead25dd"
+  },
+  "r_s_mizeria": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_mizeria.webp",
+    "sha256": "bbef398b3527b8ed7e4a995fa4c6780001a0bc9db11fa723bf368c45946a5040"
+  },
+  "r_s_morkov_po_koreyski": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_morkov_po_koreyski.webp",
+    "sha256": "dca36560bed1fae0b99fc1f5a1e7e9b0c13d71b7cf58253133ff4bba61fdae32"
+  },
+  "r_s_myaso_po_frantsuzski": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_myaso_po_frantsuzski.webp",
+    "sha256": "b6cb423b47b9f0610108005b4bbe47d40493440320e29063fa6cb6552a04f739"
+  },
+  "r_s_napoleon_bystry": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_napoleon_bystry.webp",
+    "sha256": "aee3953e93f7b7e10e61cead63fb3a781937f8bfc4a17fdbc3493edb410fd420"
+  },
+  "r_s_okroshka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_okroshka.webp",
+    "sha256": "f7aeec737562d76f8d34df7083a9c3207face10c5422f97cd972972726d740a2"
+  },
+  "r_s_oladyi_apple": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_oladyi_apple.webp",
+    "sha256": "bd3543a5cd999d388ec9359e3d71da6be939bad402cc03a62e7f23dfdb83db9d"
+  },
+  "r_s_oladyi_kefir": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_oladyi_kefir.webp",
+    "sha256": "3b62deadddaa6b16b41239ab39b90acf372b101974af33de64b1774253cf47b4"
+  },
+  "r_s_oladyi_zucchini": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_oladyi_zucchini.webp",
+    "sha256": "38b0a85d8db434c41911ced2e0c1acbcf8b19f5ea3f6794c977878144235d233"
+  },
+  "r_s_olivier": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_olivier.webp",
+    "sha256": "0a9fb7a12e1e503876757100f2c5226cff1ef8417571ca66b56f22dcc508f76d"
+  },
+  "r_s_ovoshchnoe_ragu": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_ovoshchnoe_ragu.webp",
+    "sha256": "15d9e1c9ecf36835cd65d0a204754430c3714352c869fbf34233819fd7c785ec"
+  },
+  "r_s_ovsyanka_apple": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_ovsyanka_apple.webp",
+    "sha256": "b67dd5692a30003cef6115cb1d3431ff652a13e812a1b8d9c020df07faa2af51"
+  },
+  "r_s_ovsyanye_oladyi_banana": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_ovsyanye_oladyi_banana.webp",
+    "sha256": "aeb29befa2dbfb6658f9b306fcbbf382e11caf36115f7ba4690ba96b60c38b7a"
+  },
+  "r_s_paskha_tvorozhnaya": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_paskha_tvorozhnaya.webp",
+    "sha256": "1fb66ba3162b65ff60e5e095485e1715eb2d639d56c7096dbb5b6e2fb3834262"
+  },
+  "r_s_pechen_v_smetane": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_pechen_v_smetane.webp",
+    "sha256": "ba4071a701564a4319c24565e8d39184db05212e4264bd78c58035383b0030bc"
+  },
+  "r_s_pechenye_yabloki_tvorog": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_pechenye_yabloki_tvorog.webp",
+    "sha256": "d2691bc58dc829538c9f4f7a63f90eb7324052f050e8b1526eed192d1c8bac43"
+  },
+  "r_s_pelmeni": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_pelmeni.webp",
+    "sha256": "0bf24e190ae6d21adc497da1400b7cc3ffb0dd0fd8ec821360220eb4182b3c67"
+  },
+  "r_s_pierogi_ruskie": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_pierogi_ruskie.webp",
+    "sha256": "8dba07b33c229b75c898de190a751f5638c3c62f16927930d7afd0719151faf4"
+  },
+  "r_s_pirozhki_kapusta": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_pirozhki_kapusta.webp",
+    "sha256": "4f612e84de2dc18b2cc26ccde1dc8a5257fbe758c417b23e8bedc0b4d6e60472"
+  },
+  "r_s_pirozhki_kartoshka_zharenye": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_pirozhki_kartoshka_zharenye.webp",
+    "sha256": "1e65294fbf231882a2f7eec7dc1962a74909fafd33408cd062733c63539a3d19"
+  },
+  "r_s_pirozhki_myaso": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_pirozhki_myaso.webp",
+    "sha256": "a66ebf3af36db1cd8aa41d0b89f5eca5eebf365589205b3fbf732f83b4a2594d"
+  },
+  "r_s_pirozhki_yabloki": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_pirozhki_yabloki.webp",
+    "sha256": "ccf8dc6a53a06aa97760c76edefdab6bc92980f08c541d69cba333f017a65d1c"
+  },
+  "r_s_placki_po_wegiersku": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_placki_po_wegiersku.webp",
+    "sha256": "ed6dc881391cfffa59a8e5212e2e6aaae791dd0de82435b231756dcdced16dac"
+  },
+  "r_s_plov": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_plov.webp",
+    "sha256": "44d05ae76b0bef164f04c687073831aef7c8f87aa9612d430d6beb12675cbf39"
+  },
+  "r_s_pomidorowa": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_pomidorowa.webp",
+    "sha256": "0a1311f51bdebf03325ccb4e8c19e8340b84f5dcae971e0ca8a0ccf27c8d9012"
+  },
+  "r_s_ponchiki": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_ponchiki.webp",
+    "sha256": "86c92754e8134150fc785103ab9f7db3907dd5b3489a0a0a06b09c4cba739c82"
+  },
+  "r_s_pozharskie_kotlety": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_pozharskie_kotlety.webp",
+    "sha256": "9e903cecc72f66a75122365134feab6181bb965333ad2ee1fafe688b5f56ee5b"
+  },
+  "r_s_pshennaya_kasha_pumpkin": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_pshennaya_kasha_pumpkin.webp",
+    "sha256": "bd961495f7b1a0727378ad81be9bf372144f65b67242e8ff1535494b360405e6"
+  },
+  "r_s_rassolnik": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_rassolnik.webp",
+    "sha256": "8e1fde62b3ade8c1a7060d43559678987f9cdf311c93d5c8b25fa715e66913cc"
+  },
+  "r_s_risovaya_kasha": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_risovaya_kasha.webp",
+    "sha256": "38c97a8373c1ecbd86ceb12cc7f9d8bf036de043a79e125996718cb6c6dfaef1"
+  },
+  "r_s_ryba_pod_marinadom": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_ryba_pod_marinadom.webp",
+    "sha256": "bb431a99c6aa338b9e120d7c8796288cb7277dd0d6f93a133805ae13232530c0"
+  },
+  "r_s_salat_fasol_sukhariki": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_salat_fasol_sukhariki.webp",
+    "sha256": "b4d4becafb5012ad85e2742e9e5ff47eaeb92648acaec4d727cb16219aae18a5"
+  },
+  "r_s_salat_letniy": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_salat_letniy.webp",
+    "sha256": "36c1bd18a5b6f0aed5cafb784afb29b2ea3fe7765d984cf52c1ac0d10fa3a5ab"
+  },
+  "r_s_salat_mimoza": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_salat_mimoza.webp",
+    "sha256": "4c6a3262fe68605700af0189d203182a9794c501772e96881e7f0eda3484735e"
+  },
+  "r_s_salat_obzhorka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_salat_obzhorka.webp",
+    "sha256": "51785bd6da291ac5086c0871a96424709aaade5dfa27ead5745732ed5495e1b4"
+  },
+  "r_s_salat_vesenniy": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_salat_vesenniy.webp",
+    "sha256": "f1f37189cfee428f1b95e597ce32ea154cb83176f61a8af59629cacac98d99cf"
+  },
+  "r_s_seld_pod_shuboy": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_seld_pod_shuboy.webp",
+    "sha256": "c55506f226c2ff3a40c94ffe5763619a7dea563bca264e7d8286a50e0a85e8af"
+  },
+  "r_s_seledka_s_kartoshkoy": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_seledka_s_kartoshkoy.webp",
+    "sha256": "6c5fe564eddd71f41ad46b094869b4fd09a43fc0ed82d031f26d1c1c65a033eb"
+  },
+  "r_s_sernik": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_sernik.webp",
+    "sha256": "0800607b284e7e4ad238106744fd7dbc7d0e80787c568011ae8d340e76f81e71"
+  },
+  "r_s_sharlotka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_sharlotka.webp",
+    "sha256": "3c52d28e7ce7af9f9abc4fd31c710b1e9894f6a92db725b4d3e57beb52b13783"
+  },
+  "r_s_shashlik": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_shashlik.webp",
+    "sha256": "d52f1ebd3ca1cb81eaabf3cc66e58203e85c3d1ac3c049706374015897864444"
+  },
+  "r_s_shchi": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_shchi.webp",
+    "sha256": "cf31ddc790c4d05979718cd8545a2a33f6bec1af74a16e4938f8a5bde8bb57c8"
+  },
+  "r_s_shchi_kislye": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_shchi_kislye.webp",
+    "sha256": "4ddeb7738ddcb5b81b83c72713be3ce9725d8e2a40e197f7a92212a287a1035a"
+  },
+  "r_s_sochniki": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_sochniki.webp",
+    "sha256": "9a67d3a7c66df3d442513b46b31ecb8cc42672d01036f3e836cd2a6ca30666a4"
+  },
+  "r_s_solyanka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_solyanka.webp",
+    "sha256": "b720fdb0bb06b062c6f859df2d92c8445ca85794b63f3559f3c0b754fc50287d"
+  },
+  "r_s_solyanka_fish": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_solyanka_fish.webp",
+    "sha256": "680b5fb9f2613f0b89044c247da61a33bf4a9670b87b06c5f4d2004e47fb60fc"
+  },
+  "r_s_sup_frikadelki": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_sup_frikadelki.webp",
+    "sha256": "c901fdda8875bfc452a61b0fb72e2f8e4c88908fec967fc31e0d70fdeea7bcbe"
+  },
+  "r_s_sup_grechnevy": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_sup_grechnevy.webp",
+    "sha256": "d604e70c19d7af314dfca32f53a28c15c23012fb675ec8a938c671bf953f66ed"
+  },
+  "r_s_sup_klyotski": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_sup_klyotski.webp",
+    "sha256": "dc5d1d046a1fc98900e3aef4f945d891907b36c1339a21994047e90243713755"
+  },
+  "r_s_sup_rybnye_konservy": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_sup_rybnye_konservy.webp",
+    "sha256": "59104a778a6d38377c1c24ba101f5ef47382f16c3da2fa65095cca2518710e64"
+  },
+  "r_s_svekla_chesnok_orekhi": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_svekla_chesnok_orekhi.webp",
+    "sha256": "5d27eb3563d895b3282341c8f99749ea083e1582ec8c6c62158a1c43e7e747ae"
+  },
+  "r_s_syrniki": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_syrniki.webp",
+    "sha256": "2627b88ed3cb827785151d5027f569f9f9f640747160a925486babdb942920de"
+  },
+  "r_s_syrniki_baked_raisins": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_syrniki_baked_raisins.webp",
+    "sha256": "b949f275ce644901a135599a25a8d7dfca5b42ccc475f27c6702f5cdbda74619"
+  },
+  "r_s_syrniki_carrot": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_syrniki_carrot.webp",
+    "sha256": "fab3fea97fc01ae05ec9eb7a68bbc32943306d21dace18bced7fa16718c0ee6b"
+  },
+  "r_s_syrniki_flourless": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_syrniki_flourless.webp",
+    "sha256": "65014f758ed951076c36d749186ab80461cc553da3f710b797c80badddff2918"
+  },
+  "r_s_syrny_salat_chesnok": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_syrny_salat_chesnok.webp",
+    "sha256": "a759910539ce46261a120ce0f143dd8d3a426647c4de34e77290fd262a9310c5"
+  },
+  "r_s_tefteli": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_tefteli.webp",
+    "sha256": "5dd180425d0b51298fc6f3fa0be61cd71863efad6444a47533351b882cd96f46"
+  },
+  "r_s_tsyplyonok_tabaka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_tsyplyonok_tabaka.webp",
+    "sha256": "e29ae244f587e4e2f42ebe607b65e30cb9dfe5e18a5208748c82698ce8df1810"
+  },
+  "r_s_tushenaya_kapusta_sosiski": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_tushenaya_kapusta_sosiski.webp",
+    "sha256": "6b60f6e7e0d59ff6b77e09c4933afdab7f327df146f02484acb27dbe99d24a09"
+  },
+  "r_s_tvorog_smetana_honey": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_tvorog_smetana_honey.webp",
+    "sha256": "6741017ae916349e9f66858ffd67dd0f3fb78428ca21652cfe3a4bfb31b8e801"
+  },
+  "r_s_tvorozhnaya_zapekanka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_tvorozhnaya_zapekanka.webp",
+    "sha256": "20cda17865598852cbe9ff9791b8abd2cd0a0198ae4f5727bc81aa308d360675"
+  },
+  "r_s_ukha": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_ukha.webp",
+    "sha256": "6100a3f8ba0d6d0e186050a1eaba97b2cfa256188953a2798d544d68b5c5852d"
+  },
+  "r_s_vareniki_tvorog": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_vareniki_tvorog.webp",
+    "sha256": "90bed9e804197bd5cc6d3d56d3db3fca86850ec4180eb68dcd7de69488365585"
+  },
+  "r_s_vatrushki": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_vatrushki.webp",
+    "sha256": "c5c7ecbdb1c3b10bb54d80df25bf09f15d3e3689c4780a6b5bef6c936a57c8ff"
+  },
+  "r_s_vinegret": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_vinegret.webp",
+    "sha256": "e2ab410e2b213704d554f94099ea077d7240ce3dd980f1883ddc699832715ad8"
+  },
+  "r_s_yaytsa_pechen_treski": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_yaytsa_pechen_treski.webp",
+    "sha256": "6675f0d6e1ae96c626420722a7a62e5c8c6cbb1a9d20cca4123b6b8fda3dd433"
+  },
+  "r_s_zalivnaya_ryba": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_zalivnaya_ryba.webp",
+    "sha256": "1216d5f92e305224d88f881432c2041ec1dc233de70948581c9de5189ac3cde2"
+  },
+  "r_s_zalivnoy_pirog_kapusta": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_zalivnoy_pirog_kapusta.webp",
+    "sha256": "57e753a75a4fcaf6d95a5a0006acbd342ba6150eb32bf378490d470a531f4ed2"
+  },
+  "r_s_zapekanka_pumpkin": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_zapekanka_pumpkin.webp",
+    "sha256": "91effbcee7967b4ffcc7d0ad7c1638b6f2509a899d8d5984b417e0fb03bee824"
+  },
+  "r_s_zapiekanka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_zapiekanka.webp",
+    "sha256": "73fc5c57cabe31a109c4a7dc4e660e8078f4f5e999ae94af03c4f3a937069cfa"
+  },
+  "r_s_zharenaya_kartoshka_griby": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_zharenaya_kartoshka_griby.webp",
+    "sha256": "2fd6212014069b5a7c4dfd6cfa83c65ae467ee63824f46ebaa785bd9414c3f02"
+  },
+  "r_s_zharkoe_v_gorshochkakh": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_zharkoe_v_gorshochkakh.webp",
+    "sha256": "1b2f7e9acb87d608dd996cbcd0fa15fb8b431775571b850d3bda916fad3ea179"
+  },
+  "r_s_zrazy_kartofelnye": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_zrazy_kartofelnye.webp",
+    "sha256": "6f0ba23fc456366b6ff2fb6ddd85efbb416796390e5a53d46a1b72132c70b486"
+  },
+  "r_s_zurek_maslanka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_s_zurek_maslanka.webp",
+    "sha256": "774a4383dc289ba9274cc0bcbc22296866f0b52f3e6a872f4a9f23ebcd4d4972"
+  },
+  "r_t_baked_cod_tomatoes": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_baked_cod_tomatoes.webp",
+    "sha256": "4aaf42b93470c7f39c20e82be538bb8e5bf12af89d69b087bb9086dd7504f175"
+  },
+  "r_t_banana_berry_orange_smoothie": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_banana_berry_orange_smoothie.webp",
+    "sha256": "7c207ee277d151e5c9253c4564761851d62979fc9049d16aaf253fccebf14dba"
+  },
+  "r_t_chicken_black_bean_soup": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_chicken_black_bean_soup.webp",
+    "sha256": "622138e3d19b8ab7d7222a087cfd684d13f6029563e415f98e780c47f54d4213"
+  },
+  "r_t_garlic_prawns_rice_noodles": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_garlic_prawns_rice_noodles.webp",
+    "sha256": "75f9698b0692f02af8f5750a0489abc2818b444aa5d2d08e88635dda09013ec6"
+  },
+  "r_t_ginger_poached_chicken_rice": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_ginger_poached_chicken_rice.webp",
+    "sha256": "a26cb2388864da98cbc0efe091f6be1a56b9331c6496ce00e05a161c47411299"
+  },
+  "r_t_grechnevaya_kasha_med_yabloko": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_grechnevaya_kasha_med_yabloko.webp",
+    "sha256": "5afab113fe753790c0162bf48e7bde065008ec3224a69f66c98f7dab9fcba2b9"
+  },
+  "r_t_grechotto_kuritsa_griby": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_grechotto_kuritsa_griby.webp",
+    "sha256": "c0e6dd79083ac3fb4ba204fb1e9daf2528d5677c76d4351a39c034a7ca071351"
+  },
+  "r_t_kapusta_tushenaya_kuritsa": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_kapusta_tushenaya_kuritsa.webp",
+    "sha256": "38a460961620d16aded13aa77d45f1be1a7a416456a8a849559491b725df877e"
+  },
+  "r_t_kureci_nudlicky_zelenina": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_kureci_nudlicky_zelenina.webp",
+    "sha256": "70b0b5df457c24e6f7a170245a98ff7c3e3297384dfe74c6497d8d9b3ba2cb43"
+  },
+  "r_t_kureci_prsa_na_kmine": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_kureci_prsa_na_kmine.webp",
+    "sha256": "b192f035cb1c5691254d25af4660126e9e9f143bccde812efbb9eda8ee72d489"
+  },
+  "r_t_kureci_rizoto_hrasek": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_kureci_rizoto_hrasek.webp",
+    "sha256": "20a64f25ff7fb5307b6912ddb6f28e3f2e55f29f8529204aa4a55c884efacdac"
+  },
+  "r_t_kuriachi_zrazy_hryby": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_kuriachi_zrazy_hryby.webp",
+    "sha256": "bc1259a7192045d65dc9801d9f7d51573cfdb76adf2c9936ba98659013d166a2"
+  },
+  "r_t_kurinyi_shashlyk_kefir": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_kurinyi_shashlyk_kefir.webp",
+    "sha256": "edac2b365f078b6057e31f5d33e37b77c6fc15d87d084b25432a00d5b88589fd"
+  },
+  "r_t_kvasolia_z_hrybamy": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_kvasolia_z_hrybamy.webp",
+    "sha256": "bdfcc95f8f4542c4bf4d854ceb2c8178a837d8dd92bed1d315cfb503a0454b3c"
+  },
+  "r_t_lemon_herb_chicken_rice": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_lemon_herb_chicken_rice.webp",
+    "sha256": "47943a166a66b495d82fba2e0d699f6664327570195ca3fc4f9a9fb062344ef2"
+  },
+  "r_t_lemon_pepper_turkey_couscous": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_lemon_pepper_turkey_couscous.webp",
+    "sha256": "232494e33dd34252974d1908f0d3c351ebdb3e6d7a78880e67385e191333d086"
+  },
+  "r_t_manny_muss_yagody": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_manny_muss_yagody.webp",
+    "sha256": "3d91e9e174d1f2ec37685201bdf8f1bf790123cc193859501004d750cf0cbcc8"
+  },
+  "r_t_oat_quark_pancakes": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_oat_quark_pancakes.webp",
+    "sha256": "f1e0770953be93046aa511b4e3295f019e333deeb946e79a632d46819379228c"
+  },
+  "r_t_parovye_kotlety_grechka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_parovye_kotlety_grechka.webp",
+    "sha256": "8306f6684e5e4bc5bc3e9cba09e25dc49a96628bf55ebc3f7b13713220fc7f21"
+  },
+  "r_t_pecena_jablka_med": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_pecena_jablka_med.webp",
+    "sha256": "408bc103a15774f25d17c3827b8f4d6525162fe26c7f3daaef639251f649cb8f"
+  },
+  "r_t_red_lentil_bolognese": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_red_lentil_bolognese.webp",
+    "sha256": "9a1c0306cee617f3e92275cab820f5551b956513071f03f8cecf31ccc09bdb21"
+  },
+  "r_t_rybi_file_korenova_zelenina": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_rybi_file_korenova_zelenina.webp",
+    "sha256": "5dd9c320b77bcf5ada58cc6c7e0d06929d80b48f2ad23c43d2ffbbdfdd5d7d24"
+  },
+  "r_t_rybna_yushka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_rybna_yushka.webp",
+    "sha256": "e469cdb4193d3f17965db8cf8bd05f953ac9d63e2a417934b5be25b875094ee4"
+  },
+  "r_t_rybnye_tefteli_tomat": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_rybnye_tefteli_tomat.webp",
+    "sha256": "0677fa53980e0633be80804dfabb7084a11aa1f08b17b92ac6f690f81c0efdf4"
+  },
+  "r_t_skyr_berry_oat_bowl": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_skyr_berry_oat_bowl.webp",
+    "sha256": "8db0a83636fdd1858cdfcd8598a56dac87464bf878a4837ce377b4378ab48ff2"
+  },
+  "r_t_skyr_tandoori_chicken": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_skyr_tandoori_chicken.webp",
+    "sha256": "0ef1300511e745ad60e9cd70aca0254dde78c1d3d32b8eff07d39ca9348f686b"
+  },
+  "r_t_spanish_pollock_peppers_rice": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_spanish_pollock_peppers_rice.webp",
+    "sha256": "18fe3e584e11b4245ae95ec714bf68a60b10812c9101369e2fa2b6404fdbba15"
+  },
+  "r_t_strawberry_skyr_mousse": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_strawberry_skyr_mousse.webp",
+    "sha256": "1a5f86ae360b0a86a8e2d2f8a1b2b140accc3ba3e56fc3ee2104be2a3016b027"
+  },
+  "r_t_treska_koprova_omacka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_treska_koprova_omacka.webp",
+    "sha256": "9177a2005996e670195e52adf6fa9f5ab6fd8b61eaa91483018a59fbc02d52e1"
+  },
+  "r_t_tuna_corn_pasta_salad": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_tuna_corn_pasta_salad.webp",
+    "sha256": "228d80661a501f0d52bca9f0edb76ed804ff42b87d081045be5ad4c107fb0096"
+  },
+  "r_t_turkey_bean_chili": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_turkey_bean_chili.webp",
+    "sha256": "51628f4745af3e5a16506d856f2ea57b1394f86d767015d2baa4da5c52430e2f"
+  },
+  "r_t_tvorog_rediska_zelen": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_tvorog_rediska_zelen.webp",
+    "sha256": "e50571c493cd7b20790083fcaed3a361cdb94f1d4e07f4122718d706129e8170"
+  },
+  "r_t_tvorozhnoe_sufle": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_t_tvorozhnoe_sufle.webp",
+    "sha256": "959699862bc7c591614dd890d8ee77494c5d1a81da417582f0ddb291991d02c8"
+  },
+  "r_ua_banosh": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_banosh.webp",
+    "sha256": "43dff12a40c583a22f463834dae2bbd8d5329c34ab268412b8603497b7fda306"
+  },
+  "r_ua_bograch": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_bograch.webp",
+    "sha256": "808078cede591265fcc0766d3f3e115e379c4b977114f0056c60b4180a3e45ff"
+  },
+  "r_ua_buzhenyna": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_buzhenyna.webp",
+    "sha256": "ae2033807139b06e6bc49564002177128dafc7327881fcd1a4bdb97d0ba40e5b"
+  },
+  "r_ua_deruny": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_deruny.webp",
+    "sha256": "c471728076a8ffa86e5f5e2a3263047bfc7693a8372e859a6585b4c3f673c8b0"
+  },
+  "r_ua_deruny_hryby": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_deruny_hryby.webp",
+    "sha256": "af591f007536edc96d68ea3a43f18ffc2e005e5e0e2f998dea242a023ae172dd"
+  },
+  "r_ua_harbuzova_kasha": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_harbuzova_kasha.webp",
+    "sha256": "1186698007f967af341c6f5470e452d119dcb1c34e8e2a39aa180e165de19d66"
+  },
+  "r_ua_holubtsi_hrechka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_holubtsi_hrechka.webp",
+    "sha256": "3b0a30af531de0f96af0a2f7bf67c83c6fa478ae1258206ce1e0341690b7bbd9"
+  },
+  "r_ua_hrechanyky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_hrechanyky.webp",
+    "sha256": "14c38c480d9fbaaa5cefac3a109164705ee9a4875e909029ff72b80576c60ea4"
+  },
+  "r_ua_hrybna_yushka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_hrybna_yushka.webp",
+    "sha256": "1b2dba32975a4931bddab6b7b3ee6be23204ad050e452f4dcf6b9f2cbb1d3bb4"
+  },
+  "r_ua_kapusniak": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_kapusniak.webp",
+    "sha256": "5a0296cee2cd20d432f846005ce591d32b68346a546762c54a22d176e2d89fda"
+  },
+  "r_ua_kapusta_hryby": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_kapusta_hryby.webp",
+    "sha256": "82d572f71872f42eaa1709ad3a29af62f3fe371bbd29b4c97930a57ba821c871"
+  },
+  "r_ua_kartoplianyky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_kartoplianyky.webp",
+    "sha256": "a78f2096076faad748b4fa6f2dfe91da38b4c2cf6fa7ae819abdfcfac460f1ab"
+  },
+  "r_ua_kholodnyk": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_kholodnyk.webp",
+    "sha256": "b9458ef4a99bcdf79d24da639cc02cd3dff383bad3c30027ce1fe783f27aea63"
+  },
+  "r_ua_knysh": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_knysh.webp",
+    "sha256": "6d8204ab6bf5803b14e8fbba0fadbe4318b18de5b71ef4b9effdda454840c6e8"
+  },
+  "r_ua_korop_smetana": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_korop_smetana.webp",
+    "sha256": "49ed197ee4760af81e0b585177d62604d925b4d4b95ad0084ee5fd67f84520a7"
+  },
+  "r_ua_kotleta_po_kyivsky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_kotleta_po_kyivsky.webp",
+    "sha256": "f30c0dd1e9523ef2d765daebc58cc9405edabc68254b6424ebc5e8de29dd2c1a"
+  },
+  "r_ua_kruchenyky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_kruchenyky.webp",
+    "sha256": "2e311c49f976572865b1bdeddef5e87c68486a0eecc4b37e4c0e815a2b4591e0"
+  },
+  "r_ua_kulish": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_kulish.webp",
+    "sha256": "d1b8b88d189e424efc5208b0fa121ef9028d15999d48f8e7db6359fb9809ef12"
+  },
+  "r_ua_kutia": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_kutia.webp",
+    "sha256": "f16bdde4137834a1193f4874c549a791a9a72aff5e361a31143e69b972e10e19"
+  },
+  "r_ua_makivnyk": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_makivnyk.webp",
+    "sha256": "acbe9d3feeef87da06934cb68e73eb9230d71137377037fa9d28a50d483383b9"
+  },
+  "r_ua_mlyntsi_miaso": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_mlyntsi_miaso.webp",
+    "sha256": "719ab84f49499b4cf1ebbb436990a9f7f179a3d0d842218071d7fc43c08a352f"
+  },
+  "r_ua_nalysnyky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_nalysnyky.webp",
+    "sha256": "fe2b47dde95f4687f1d024a434744252ff86168287f18c18b4ed908c62acc321"
+  },
+  "r_ua_pampushky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_pampushky.webp",
+    "sha256": "111bc0fe9e1a76cf9e5c0516d345193dfcf501d212fc94dfcaaad70c6f888a47"
+  },
+  "r_ua_paska": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_paska.webp",
+    "sha256": "ace019029460477b2b67daf150d91daf79ce35766b036a9c8f7cb69ff5768685"
+  },
+  "r_ua_pechenia": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_pechenia.webp",
+    "sha256": "ceb65d72255710a6c068acbbadcca02cfee642bbe5169ba957031b4d644588d8"
+  },
+  "r_ua_pecherytsi_smetana": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_pecherytsi_smetana.webp",
+    "sha256": "fb764f148aedb9975c6e92f03d27eafd634307649b866443fb02c66c8712c102"
+  },
+  "r_ua_pertsi_farshyrovani": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_pertsi_farshyrovani.webp",
+    "sha256": "c9abc5b7d4dca2723c7edb13473a86d98d3046a4b17ff0837c6e80fa502547ac"
+  },
+  "r_ua_pisnyi_borshch": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_pisnyi_borshch.webp",
+    "sha256": "595468e33f4e04c13a5f73ab1500cfecdd3797d9f999df9cc9774113f36af8b5"
+  },
+  "r_ua_plachyndy": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_plachyndy.webp",
+    "sha256": "5f7590b58f73f50a1164a6258a52d32d79d428be18d5e47b263c897b58f7eca4"
+  },
+  "r_ua_plyatsok_yabluka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_plyatsok_yabluka.webp",
+    "sha256": "eb675e9adbee8f92be8eb49577aa2ff3bda4d049d8787874a60f2bb7153f5479"
+  },
+  "r_ua_poltavski_halushky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_poltavski_halushky.webp",
+    "sha256": "798106da0f00d5d1917759da1f833c6229430f49f91dad67f4b4e464c7181a1f"
+  },
+  "r_ua_pshonnyk": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_pshonnyk.webp",
+    "sha256": "1dccf7519505a9fb4807690fa063e489c440aa5ed7d46a8bd58ecc9e9eecd573"
+  },
+  "r_ua_shpundra": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_shpundra.webp",
+    "sha256": "fe8956dc7d0b9cc5d214203a52ad2d6be239dcb4273f83ada43c3b56e1611a38"
+  },
+  "r_ua_shuliky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_shuliky.webp",
+    "sha256": "c64483b98293e99491232d092220d8cec67d1912c9e015021a94c3279d025f28"
+  },
+  "r_ua_sup_halushky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_sup_halushky.webp",
+    "sha256": "20200251ebd147853d3bb74b4e702ed1c4bf2c79c9d73e1b46a8de2ec643c03b"
+  },
+  "r_ua_syrnyky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_syrnyky.webp",
+    "sha256": "7e81c19c5cc9b6a7e947f1deef0766cada60178f39e9d7ab82907efcaf323e99"
+  },
+  "r_ua_tovchanka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_tovchanka.webp",
+    "sha256": "7085de7f347f6672d8bbe64976fd23493e92bba9e8a0fcd506e981f6df49af84"
+  },
+  "r_ua_ukrainskyi_borshch": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_ukrainskyi_borshch.webp",
+    "sha256": "51c1bb9023466102ee2fc5859f2877e024866359dc1aadae1b0342ffeeeab70e"
+  },
+  "r_ua_varenyky_kartoplia": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_varenyky_kartoplia.webp",
+    "sha256": "b22129330ac5897aa9071deba5c94286bc88ed37c8e28a17c034e79dd519ef81"
+  },
+  "r_ua_varenyky_vyshni": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_varenyky_vyshni.webp",
+    "sha256": "185a50675e79b7a208a59497446b28f849fa203f7c5582b187faad15e9f03ea4"
+  },
+  "r_ua_verhuny": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_verhuny.webp",
+    "sha256": "990332d7b05cf467a58523b2d2f5870b3d09786ba6a3ebf84cf06046f75031cf"
+  },
+  "r_ua_vushka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_vushka.webp",
+    "sha256": "c68825c97b9e7ceca4b2391a18dda346090e23b948cf3e980f0ed221e933b842"
+  },
+  "r_ua_zelenyi_borshch": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_ua_zelenyi_borshch.webp",
+    "sha256": "ba43410ccb4f6d96fdf7b289f8952149cc6a2693550ee93f0f17e912968dac2b"
+  },
+  "r_cz_hovezi_vyvar": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_cz_hovezi_vyvar.webp",
+    "sha256": "b7521397070ccc455ee9a7593018c221e879be8195a50b1537243e76aac80224"
+  },
+  "r_cz_vdolky": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_cz_vdolky.webp",
+    "sha256": "4be3feb4e92b491e8abbe5a79edae0cabb9efbae59d69f7033a0fed21f8afe5e"
+  },
+  "r_i1_cottage_pie": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_i1_cottage_pie.webp",
+    "sha256": "cde9274abb85e92cbe6a40ecacd024c446c285ec2f60f3f6503523db5f299bed"
+  },
+  "r_i2_bbq_chicken_drumsticks": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_i2_bbq_chicken_drumsticks.webp",
+    "sha256": "c5fad5ee3cb8a80b9ee6f510af691ba26cdc9dcfff3db6fb3528c4c9a12448ed"
+  },
+  "r_i2_chicken_burrito": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_i2_chicken_burrito.webp",
+    "sha256": "cf301595803f881692277b683e255b5145f9412bc4e0b008a3b5ebbb83287f01"
+  },
+  "r_i2_ham_cheese_quesadillas": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_i2_ham_cheese_quesadillas.webp",
+    "sha256": "cb3a2f9e578ece86fccf261fcaf419abc3ea1061ee0ca4ef0936d3fe2c4e727c"
+  },
+  "r_i2_mapo_tofu": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_i2_mapo_tofu.webp",
+    "sha256": "b57b6e28c66870967535385be67ef4c5bd5a233778a4df17778cda4fb2cb7f8b"
+  },
+  "r_i2_peanut_butter_cookies": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_i2_peanut_butter_cookies.webp",
+    "sha256": "ac925532b1bf66d6b02b080eaf047b6217874ed69a5b472586acf7816702bdf3"
+  },
+  "r_i2_shakshuka": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_i2_shakshuka.webp",
+    "sha256": "aa79d71da1c657df3d603ca19e96335e7eea0b2331174d154ddfc30878caa159"
+  },
+  "r_s_belyashi": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_s_belyashi.webp",
+    "sha256": "46bf25d9efef03dbd98d0a214140dfe0cf090f954b3ef9f8498d7561ef7e3b11"
+  },
+  "r_s_kasha_druzhba": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_s_kasha_druzhba.webp",
+    "sha256": "b4abc3a0b8e0d99b93feb0df2b102ae3f327af647a4b5a88fe6c816417ae6898"
+  },
+  "r_s_kulich": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_s_kulich.webp",
+    "sha256": "7693527b27b49219b65d29690ee15776faf312a9f9a74c43cb0bce3c07cd5cc0"
+  },
+  "r_s_lenivye_vareniki": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_s_lenivye_vareniki.webp",
+    "sha256": "ff31bad80aa2e913d1168d93b5a7e2620fc3462e65e50e6725900d79ec100a44"
+  },
+  "r_s_medovik": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_s_medovik.webp",
+    "sha256": "58ea2909549f7081bd581686458b6e96ca8d226aa58f5068cd2e195ac06e216d"
+  },
+  "r_s_molochny_sup": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_s_molochny_sup.webp",
+    "sha256": "68cdce70dcf0f75139af35c344c7b8ccb2c94dcf36ba557ebe41ad1e94e7b074"
+  },
+  "r_s_omlet_detsad": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_s_omlet_detsad.webp",
+    "sha256": "f661932f3b9dd23bef2977a29e33a2b3e6b1f89790511338f4bf5c96e8f59d2a"
+  },
+  "r_s_pirozhnoe_kartoshka": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_s_pirozhnoe_kartoshka.webp",
+    "sha256": "7feff418f4287ee387758989e87610b9d86fef1f76780ad8ddc052763ec1f113"
+  },
+  "r_s_salat_vitaminny": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_s_salat_vitaminny.webp",
+    "sha256": "0c45d6a6d9f81885578ed4a0c3cd2cf431efb480b30897cb44ca4302111e463f"
+  },
+  "r_s_vareniki_chernika": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_s_vareniki_chernika.webp",
+    "sha256": "5457608e5407c361df7dc15cec3167f8e1b4cf708cb34a26396073fa29829f13"
+  },
+  "r_s_yozhiki": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_s_yozhiki.webp",
+    "sha256": "46ff4d186f544903fbc3bf0d3c5feb91a691d010d994b24a75dc55702433e0e2"
+  },
+  "r_ua_deruny_miaso": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_ua_deruny_miaso.webp",
+    "sha256": "906417a5cff9443c64c39f986466f3fb96bb49afe753c4d0094c862994daf9e5"
+  },
+  "r_ua_varenyky_kapusta": {
+    "status": "ok",
+    "model": "fal-ai/nano-banana-2",
+    "pass": 2,
+    "photoPath": "r_ua_varenyky_kapusta.webp",
+    "sha256": "94ad6a8f98b6516eea0ec919654b0bd781e2538bdf71574b67b78b7616c42a38"
+  }
+}
