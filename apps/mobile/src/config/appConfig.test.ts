@@ -7,24 +7,32 @@ afterEach(() => {
   jest.resetModules();
 });
 
-function load(env: Record<string, string | undefined>): ExpoConfig {
+/** app.config with `env`; `projectId` replaces eas-project.json when given. */
+function load(env: Record<string, string | undefined>, projectId?: string | null): ExpoConfig {
   process.env = { ...ENV, EAS_BUILD: undefined, EAS_PROJECT_ID: undefined, ...env };
   let config!: ExpoConfig;
   jest.isolateModules(() => {
+    if (projectId !== undefined) jest.doMock("../../eas-project.json", () => ({ projectId }));
     config = (require("../../app.config") as { default: ExpoConfig }).default;
   });
   return config;
 }
 
-it("reads the EAS project id from eas-project.json (null for now: no updates url)", () => {
-  expect(require("../../eas-project.json")).toEqual({ projectId: null });
-  const config = load({});
+it("without a project id (eas-project.json null) there is no updates url and no extra.eas", () => {
+  const config = load({}, null);
   expect(config.updates).toEqual({});
   expect(config.extra).toEqual({});
 });
 
-it("uses the project id for extra.eas.projectId and the updates url", () => {
-  const config = load({ EAS_PROJECT_ID: "11111111-2222-3333-4444-555555555555" });
+it("a project id in eas-project.json gives the updates url and extra.eas.projectId", () => {
+  const id = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
+  const config = load({}, id);
+  expect(config.updates).toEqual({ url: `https://u.expo.dev/${id}` });
+  expect(config.extra).toEqual({ eas: { projectId: id } });
+});
+
+it("EAS_PROJECT_ID overrides eas-project.json", () => {
+  const config = load({ EAS_PROJECT_ID: "11111111-2222-3333-4444-555555555555" }, null);
   expect(config.extra).toEqual({ eas: { projectId: "11111111-2222-3333-4444-555555555555" } });
   expect(config.updates).toEqual({ url: "https://u.expo.dev/11111111-2222-3333-4444-555555555555" });
 });

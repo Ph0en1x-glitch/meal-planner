@@ -36,7 +36,8 @@ const png = (buf, size, file, { opaque = false } = {}) => {
 
 // iOS / store icon: full bleed olive, no transparency.
 await png(svg({ scale: 1.15, background: OLIVE }), 1024, "icon.png", { opaque: true });
-// Android adaptive foreground: transparent; the safe zone is the central 66% (676 px), plate ⌀ ≈ 607.
+// Android adaptive foreground: transparent. The safe zone is a 66 dp circle on the 108 dp canvas
+// (61%, ⌀ ≈ 626 px of 1024); the plate (⌀ ≈ 607 px) fits inside, only its soft shadow reaches past it.
 await png(svg({ scale: 0.92 }), 1024, "android-icon-foreground.png");
 await png(svg({ scale: 0.92, mono: true }), 1024, "android-icon-monochrome.png");
 // Splash (white background in app.config): the olive disc with the plate.
