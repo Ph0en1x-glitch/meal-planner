@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
 import type { Sql } from "postgres";
 import { asUser, createUser, db } from "./pg";
@@ -120,5 +121,33 @@ describe("catalog schema", () => {
         sql`update recipes set photo_path = ${bad} where id = ${id}`, bad,
       ).rejects.toThrow(/recipes_photo_path_check/);
     }
+  });
+
+  describe("0009_photo_buckets_harden", () => {
+    const file = readFileSync(new URL("../../../supabase/migrations/0009_photo_buckets_harden.sql", import.meta.url), "utf8");
+    const ROLLBACK = new Error("rollback");
+
+    it("skips cleanly when there is no storage schema (the harness)", async () => {
+      await sql.unsafe(file);
+    });
+
+    it("sets public, mime types and size limits when a storage schema exists", async () => {
+      let rows: unknown;
+      await sql.begin(async (tx) => {
+        await tx.unsafe(`create schema storage;
+          create table storage.buckets (id text primary key, name text, public boolean,
+            allowed_mime_types text[], file_size_limit bigint);
+          insert into storage.buckets (id, name, public)
+            values ('recipe-photos', 'recipe-photos', false), ('photo-originals', 'photo-originals', true), ('other', 'other', true)`);
+        await tx.unsafe(file);
+        rows = await tx.unsafe(`select id, public, allowed_mime_types, file_size_limit::int as lim from storage.buckets order by id`);
+        throw ROLLBACK;
+      }).catch((e) => { if (e !== ROLLBACK) throw e; });
+      expect(rows).toEqual([
+        { id: "other", public: true, allowed_mime_types: null, lim: null },
+        { id: "photo-originals", public: false, allowed_mime_types: ["image/jpeg", "image/png", "image/webp"], lim: 10485760 },
+        { id: "recipe-photos", public: true, allowed_mime_types: ["image/webp"], lim: 1048576 },
+      ]);
+    });
   });
 });

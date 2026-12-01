@@ -1,5 +1,5 @@
 // npm run photos:process -- [--ids a,b] [--pass N]
-// PAID: background removal via fal (cached locally in .photos-cache). Uploads webp to recipe-photos.
+// Free: local background keying (cached in .photos-cache). Uploads webp to recipe-photos.
 import { join } from "node:path";
 import { SpendLedger, RunState, getServiceKey } from "../packages/photos/src/index.ts";
 import { checkIds, parseArgs, parseIds, parsePass, runProcess } from "./lib/photos-cli.mjs";

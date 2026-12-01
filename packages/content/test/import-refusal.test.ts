@@ -25,6 +25,18 @@ describe("importRefusal (the importer's validation gate)", () => {
     expect(importRefusal(c)).toBeNull();
   });
 
+  it("allows retired-recipe photo entries (warnings only)", () => {
+    const c = withRecipes((c) => c.recipes);
+    const retired = { ...c, photos: { r_gone: { status: "missing" as const } }, photoPrompts: { ...c.photoPrompts, r_gone: "x" } };
+    expect(importRefusal(retired)).toBeNull();
+  });
+
+  it("still refuses a catalog recipe without a prompt", () => {
+    const c = withRecipes((c) => c.recipes);
+    const { [c.recipes[0]!.id]: _d, ...rest } = c.photoPrompts;
+    expect(importRefusal({ ...c, photoPrompts: rest })!.some((l) => /missing prompt/.test(l))).toBe(true);
+  });
+
   it("refuses content with an error, naming code and id", () => {
     const c = withRecipes((c) => [{ ...c.recipes[0]!, ingredients: [{ productId: "nope", quantity: 1 }] }]);
     const lines = importRefusal(c)!;

@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { loadContent, validatePhotos } from "../src/load";
+import { loadContent, photoWarnings, validatePhotos } from "../src/load";
 import type { Content, PhotoEntry } from "../src/types";
 
 const fixturesDir = fileURLToPath(new URL("./fixtures", import.meta.url));
@@ -17,9 +17,11 @@ describe("loadContent photos", () => {
     expect(base.photos).toEqual({});
     expect(base.photoPrompts).toEqual({});
     const real = loadContent(fileURLToPath(new URL("../../../content", import.meta.url)));
-    // Part 4b filled the manifest: every catalog recipe has a finished photo.
-    expect(Object.keys(real.photos).sort()).toEqual(real.recipes.map((r) => r.id).sort());
-    for (const r of real.recipes) expect(real.photos[r.id]).toMatchObject({ status: "ok", photoPath: `${r.id}.webp` });
+    // A recipe may lack a photo (no entry, or "missing"); a manifest key outside the catalog is a warning.
+    const catalog = new Set(real.recipes.map((r) => r.id));
+    const warned = photoWarnings(real).join("\n");
+    for (const id of Object.keys(real.photos)) expect(catalog.has(id) || warned.includes(`manifest: ${id} `)).toBe(true);
+    expect(validatePhotos(real)).toEqual([]);
   });
 });
 
@@ -38,10 +40,15 @@ describe("validatePhotos", () => {
     for (const id of ids) expect(errs.some((e) => e.includes(id) && /missing prompt/.test(e))).toBe(true);
   });
 
-  it("names a manifest id that is not in the catalog", () => {
-    const errs = validatePhotos(withPhotos({ r_nope: { status: "missing" } }, prompts));
-    expect(errs).toHaveLength(1);
-    expect(errs[0]).toMatch(/r_nope/);
+  it("a manifest id outside the catalog is a warning, not an error", () => {
+    const c = withPhotos({ r_nope: { status: "missing" } }, prompts);
+    expect(validatePhotos(c)).toEqual([]);
+    expect(photoWarnings(c)).toEqual([expect.stringContaining("r_nope")]);
+  });
+
+  it("warns loudly when the manifest is absent while recipes exist", () => {
+    expect(photoWarnings(withPhotos({}, prompts))).toEqual(["no photo manifest: every photo_path will be cleared"]);
+    expect(photoWarnings({ ...withPhotos({}, {}), recipes: [] })).toEqual([]);
   });
 
   it("names a catalog id missing from prompts", () => {
@@ -57,9 +64,10 @@ describe("validatePhotos", () => {
     expect(errs[0]).toMatch(new RegExp(`empty.*${ids[1]}`));
   });
 
-  it("rejects a prompt for an id that is not in the catalog", () => {
-    const errs = validatePhotos(withPhotos({}, { ...prompts, r_ghost: "x" }));
-    expect(errs).toEqual([expect.stringContaining("r_ghost")]);
+  it("a prompt for an id outside the catalog is a warning, not an error", () => {
+    const c = withPhotos({ [ids[0]!]: { status: "missing" } }, { ...prompts, r_ghost: "x" });
+    expect(validatePhotos(c)).toEqual([]);
+    expect(photoWarnings(c)).toEqual([expect.stringContaining("r_ghost")]);
   });
 
   it("rejects an ok entry without photoPath === id + .webp", () => {
@@ -80,7 +88,7 @@ describe("validatePhotos", () => {
 
   it("real catalog has a description for every recipe and zero photo errors", () => {
     const real = loadContent(fileURLToPath(new URL("../../../content", import.meta.url)));
-    expect(real.recipes.length).toBe(Object.keys(real.photoPrompts).length);
+    for (const r of real.recipes) expect(real.photoPrompts[r.id]).toBeTruthy();
     expect(validatePhotos(real)).toEqual([]);
   });
 });

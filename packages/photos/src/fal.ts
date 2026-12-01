@@ -10,7 +10,6 @@ export class FalError extends Error {
 type FetchLike = typeof fetch;
 export interface FalOpts { sleep?: (ms: number) => Promise<void> }
 
-const FLUX = "fal-ai/flux-2-pro";
 const MAX_RETRIES = 5;
 const defaultSleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -50,19 +49,7 @@ export async function falGenerate(
   fetchImpl: FetchLike = fetch, opts: FalOpts = {}, note = "generate",
 ): Promise<{ bytes: Buffer; mime: string }> {
   ledger.reserve(model, note);
-  const body = {
-    ...(model === FLUX ? { image_size: { width: 960, height: 960 } } : {}),
-    ...input,
-    sync_mode: true,
-  };
+  // Per-model sizing (e.g. FLUX image_size) is the caller's input; scripts/lib/photos-cli.mjs inputFor is the one source.
+  const body = { ...input, sync_mode: true };
   return decode(await post(model, body, fetchImpl, opts));
-}
-
-export async function falRemoveBackground(
-  png: Buffer, ledger: SpendLedger, fetchImpl: FetchLike = fetch, opts: FalOpts = {}, note = "remove-background",
-): Promise<Buffer> {
-  const model = "fal-ai/birefnet/v2";
-  ledger.reserve(model, note);
-  const body = { image_url: `data:image/png;base64,${png.toString("base64")}`, sync_mode: true };
-  return decode(await post(model, body, fetchImpl, opts)).bytes;
 }

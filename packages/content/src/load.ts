@@ -125,23 +125,36 @@ export function validateContent(c: Content): CatalogIssue[] {
   return issues.sort((a, b) => level(a) - level(b) || cmp(a.code, b.code) || cmp(a.id, b.id));
 }
 
-/** Error messages for content/photos: manifest and prompts against the recipe catalog. */
+/**
+ * Warnings for content/photos that never block an import: manifest or prompt ids that are not in the catalog
+ * (a retired recipe keeps its entries and its photo_path), and an absent manifest while recipes exist.
+ */
+export function photoWarnings(c: Content): string[] {
+  const warnings: string[] = [];
+  const ids = new Set(c.recipes.map((r) => r.id));
+  if (c.recipes.length > 0 && Object.keys(c.photos).length === 0) {
+    warnings.push("no photo manifest: every photo_path will be cleared");
+  }
+  for (const id of Object.keys(c.photos)) {
+    if (!ids.has(id)) warnings.push(`manifest: ${id} is not a recipe in the catalog (retired?); entry kept`);
+  }
+  for (const id of Object.keys(c.photoPrompts)) {
+    if (!ids.has(id)) warnings.push(`prompts: ${id} is not a recipe in the catalog (retired?); entry kept`);
+  }
+  return warnings;
+}
+
+/** Error messages for content/photos: manifest and prompts of catalog recipes (non-catalog ids are warnings). */
 export function validatePhotos(c: Content): string[] {
   const errors: string[] = [];
   const ids = new Set(c.recipes.map((r) => r.id));
   for (const [id, e] of Object.entries(c.photos)) {
-    if (!ids.has(id)) {
-      errors.push(`manifest: ${id} is not a recipe in the catalog`);
-      continue;
-    }
+    if (!ids.has(id)) continue;
     if (e?.status !== "ok" && e?.status !== "missing") {
       errors.push(`manifest: ${id} has unknown status ${JSON.stringify(e?.status)}`);
     } else if (e.status === "ok" && e.photoPath !== `${id}.webp`) {
       errors.push(`manifest: ${id} is ok but photoPath is ${JSON.stringify(e.photoPath)}, expected ${id}.webp`);
     }
-  }
-  for (const id of Object.keys(c.photoPrompts)) {
-    if (!ids.has(id)) errors.push(`prompts: ${id} is not a recipe in the catalog`);
   }
   for (const id of ids) {
     const d = c.photoPrompts[id];

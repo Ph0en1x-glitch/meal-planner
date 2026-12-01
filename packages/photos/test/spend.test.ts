@@ -34,7 +34,7 @@ describe("SpendLedger", () => {
   it("allows spending exactly to the cap", () => {
     const l = new SpendLedger(tmp(), 1.035);
     l.reserve("fal-ai/flux-2-pro", "x");
-    expect(() => l.reserve("fal-ai/birefnet/v2", "x")).toThrow(BudgetExceeded);
+    expect(() => l.reserve("fal-ai/nano-banana-2", "x")).toThrow(BudgetExceeded);
   });
   it("unknown model throws", () => {
     expect(() => new SpendLedger(tmp()).reserve("nope", "x")).toThrow(UnknownPrice);

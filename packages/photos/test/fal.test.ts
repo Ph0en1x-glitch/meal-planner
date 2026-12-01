@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { FalBalanceError, falGenerate, falRemoveBackground } from "../src/fal.js";
+import { FalBalanceError, falGenerate } from "../src/fal.js";
 import { SpendLedger } from "../src/spend.js";
 
 function ledger() {
@@ -23,9 +23,9 @@ describe("falGenerate", () => {
     expect(r.bytes.toString()).toBe("hello-image");
     expect(r.mime).toBe("image/jpeg");
   });
-  it("sends auth header, sync_mode and flux image_size", async () => {
+  it("sends auth header and sync_mode, passing the input through", async () => {
     const f = vi.fn(async (..._a: any[]) => img());
-    await falGenerate(M, { prompt: "p" }, ledger().l, f as any, noSleep);
+    await falGenerate(M, { prompt: "p", image_size: { width: 960, height: 960 } }, ledger().l, f as any, noSleep);
     const [url, init] = f.mock.calls[0]!;
     expect(url).toBe("https://fal.run/fal-ai/flux-2-pro");
     expect(init.headers.Authorization).toBe("Key proxy-injected");
@@ -82,8 +82,6 @@ describe("note and Retry-After", () => {
     const { p, l } = ledger();
     await falGenerate(M, {}, l, (async () => img()) as any, noSleep, "recipe-42");
     expect(JSON.parse(readFileSync(p, "utf8")).entries[0].note).toBe("recipe-42");
-    await falRemoveBackground(Buffer.from("x"), l, (async () => ok({ image: { url: `data:image/png;base64,${b64}` } })) as any, noSleep, "recipe-42");
-    expect(JSON.parse(readFileSync(p, "utf8")).entries[1].note).toBe("recipe-42");
   });
   it("honors Retry-After seconds", async () => {
     const sleep = vi.fn(async () => {});
@@ -100,20 +98,5 @@ describe("note and Retry-After", () => {
       .mockResolvedValueOnce(img());
     await falGenerate(M, {}, ledger().l, f as any, { sleep });
     expect(sleep).toHaveBeenCalledWith(60000);
-  });
-});
-
-describe("falRemoveBackground", () => {
-  it("posts a data URI to birefnet and handles the image.url shape", async () => {
-    const { p, l } = ledger();
-    const f = vi.fn(async (..._a: any[]) => ok({ image: { url: `data:image/png;base64,${b64}` } }));
-    const out = await falRemoveBackground(Buffer.from("png"), l, f as any, noSleep);
-    expect(out.toString()).toBe("hello-image");
-    const [url, init] = f.mock.calls[0]!;
-    expect(url).toBe("https://fal.run/fal-ai/birefnet/v2");
-    const body = JSON.parse(init.body);
-    expect(body.image_url).toBe(`data:image/png;base64,${Buffer.from("png").toString("base64")}`);
-    expect(body.sync_mode).toBe(true);
-    expect(JSON.parse(readFileSync(p, "utf8")).entries[0].usd).toBe(0.01);
   });
 });

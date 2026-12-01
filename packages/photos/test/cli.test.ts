@@ -21,13 +21,13 @@ function setup(capUsd = 37) {
   return { dir, state: new RunState(dir), ledger: new SpendLedger(join(dir, "spend.json"), capUsd), cache: join(dir, "cache") };
 }
 
+const falBodies: any[] = [];
 function fakeFetch(img: Buffer, store: Map<string, Buffer>, calls: string[]) {
   return (async (url: string, init?: RequestInit) => {
     calls.push(`${init?.method ?? "GET"} ${url}`);
     if (url.startsWith("https://fal.run/")) {
-      const m = /^https:\/\/fal\.run\/(.*)$/.exec(url)![1]!;
-      const j = m.includes("birefnet") ? { image: { url: dataUri("image/png", img) } } : { images: [{ url: dataUri("image/jpeg", img) }] };
-      return new Response(JSON.stringify(j));
+      falBodies.push(JSON.parse(init!.body as string));
+      return new Response(JSON.stringify({ images: [{ url: dataUri("image/jpeg", img) }] }));
     }
     const path = url.split("/object/")[1]!;
     if (init?.method === "PUT") { store.set(path, Buffer.from(init.body as Uint8Array)); return new Response("{}"); }
@@ -56,7 +56,7 @@ describe("photo CLI logic", () => {
     expect(e).toMatchObject({ status: "ok", pass: 1, photoPath: "a.webp" });
     expect(e.sha256).toMatch(/^[0-9a-f]{64}$/);
     expect(ledger.total()).toBeCloseTo(0.035 * 2);
-    expect(calls.filter((c) => c.includes("birefnet"))).toHaveLength(0);
+    expect(falBodies[0].image_size).toEqual({ width: 960, height: 960 });
     // reprocess costs nothing; cutouts cached
     expect(existsSync(join(cache, "cutouts", "a-1-k.png"))).toBe(true);
     const out = join(dir, "sheets");
@@ -123,6 +123,11 @@ describe("photo CLI logic", () => {
     applyVerdicts({ verdicts: { a: "ok" }, pass: 1, state, log: (l: string) => logs.push(l) });
     expect(logs.join("\n")).toMatch(/ignored/);
     expect(state.run("a")?.verdict).toBe("reject");
+    // a reject verdict for an id already rejected as bad_cutout is ignored too, not a refusal of the file
+    logs.length = 0;
+    applyVerdicts({ verdicts: { a: "cropped" }, pass: 1, state, log: (l: string) => logs.push(l) });
+    expect(logs.join("\n")).toMatch(/a: .*ignored.*bad_cutout/);
+    expect(state.run("a")).toMatchObject({ verdict: "reject", reason: "bad_cutout:empty_alpha" });
     applyVerdicts({ verdicts: {}, state, finalize: true, allIds: ["a", "b", "c", "d"], log });
     for (const id of ["a", "b", "c", "d"]) expect(state.entry(id)).toEqual({ status: "missing" });
   });

@@ -80,6 +80,8 @@ const isFatal = (e) => e instanceof BudgetExceeded || e instanceof FalBalanceErr
 export const modelFor = (pass) => (pass === 1 ? "fal-ai/flux-2-pro" : "fal-ai/nano-banana-2");
 export const modelSlug = (model) => model.replace(/^fal-ai\//, "").replace(/[^a-z0-9]+/gi, "-");
 export const extFor = (mime) => (mime.includes("png") ? "png" : mime.includes("webp") ? "webp" : "jpg");
+/** Content type of an original, one of the photo-originals bucket's allowed types (jpg is image/jpeg). */
+export const mimeFor = (ext) => ({ png: "image/png", webp: "image/webp" }[ext] ?? "image/jpeg");
 export const originalLocal = (cacheDir, key) => join(cacheDir, "originals", key);
 export const cutoutPath = (cacheDir, id, pass) => join(cacheDir, "cutouts", `${id}-${pass}-k.png`);
 
@@ -136,7 +138,7 @@ export async function runGenerate({
       ok++;
       streak = 0;
       try {
-        await uploadObject("photo-originals", key, bytes, mime, serviceKey, fetchImpl);
+        await uploadObject("photo-originals", key, bytes, mimeFor(extFor(mime)), serviceKey, fetchImpl);
         state.setUploaded(id);
         log(`${id} pass ${pass} OK`);
       } catch (e) {
@@ -171,7 +173,7 @@ export async function runProcess({
       const local = originalLocal(cacheDir, e.originalPath);
       if (e.uploaded === false && existsSync(local)) {
         try {
-          const mime = { png: "image/png", webp: "image/webp" }[e.originalPath.split(".").pop()] ?? "image/jpeg";
+          const mime = mimeFor(e.originalPath.split(".").pop());
           await uploadObject("photo-originals", e.originalPath, readFileSync(local), mime, serviceKey, fetchImpl);
           state.setUploaded(id);
         } catch (err) {
@@ -265,8 +267,8 @@ export function applyVerdicts({ verdicts, pass, state, finalize = false, allIds 
     if (known.size && !known.has(id)) { problems.push(`${id}: unknown recipe id`); continue; }
     if (!run) { problems.push(`${id}: never generated`); continue; }
     if (run.pass !== pass) { problems.push(`${id}: run pass is ${run.pass}, not ${pass}`); continue; }
-    if (run.verdict === "reject" && String(run.reason).startsWith("bad_cutout") && v === "ok") {
-      log(`${id}: QA ok ignored, already rejected as ${run.reason}`);
+    if (run.verdict === "reject" && String(run.reason).startsWith("bad_cutout")) {
+      log(`${id}: QA verdict "${v}" ignored, already rejected as ${run.reason}`);
       continue;
     }
     if (run.verdict !== "ok") { problems.push(`${id}: not processed (state ${run.verdict})`); continue; }
