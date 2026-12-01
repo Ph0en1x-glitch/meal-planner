@@ -40,7 +40,7 @@ replacement.
 | `npm run catalog:import [-- --purge-dev-plans]` | Imports the real catalog from `content/` (see [content.md](content.md)). Refuses to run if the content has validation errors. Idempotent: a re-run changes 0 rows. |
 | `npm run auth:configure` | Enables email and anonymous sign-ins. |
 | `npm run fn:deploy` | Runs the bundle, then deploys `plan` with `verify_jwt: true`. Exits 1 unless the response has status `ACTIVE` **and** `verify_jwt === true`. |
-| `npm run smoke` | Fresh anonymous user (default profile: dinner only, 4 cooks) → `generate` → `replace` of the first cook slot; prints status codes, slot counts per kind, warnings and total; then deletes the throwaway user (`-- --keep-user` keeps it). Exits non-zero unless both calls return 200, the generated week has no `not_enough_cooks` and no empty slot, and the cook's recipe changed or `not_enough_recipes` was returned. |
+| `npm run smoke` | Fresh anonymous user (default profile: dinner only, 4 cooks) → `generate` → `get` (no args) → `replace` of the first cook slot → `get` by `planId`; prints status codes, slot counts per kind, warnings and total; then deletes the throwaway user (`-- --keep-user` keeps it). Exits non-zero unless every call returns 200, the generated week has no `not_enough_cooks` and no empty slot, the first `get` returns the generated plan's id, the replace changed the cook's recipe with its leftovers following it (or left it unchanged with a `not_enough_recipes` the generated plan did not already have), and the second `get` equals the replace response. |
 
 Set `SUPABASE_PROJECT_REF` to target another project. The scripts use Node 22's `fetch`; the npm
 scripts set `NODE_USE_ENV_PROXY=1` so `fetch` honours `HTTPS_PROXY` where one is configured.
@@ -117,6 +117,9 @@ re-verifying them and runs each request in one transaction as role `authenticate
 ```jsonc
 { "action": "generate", "occasions": [{ "day": 1, "meal": "dinner", "occasion": "romantic_dinner" }] } // occasions optional
 { "action": "replace", "planId": "<uuid>", "day": 0, "meal": "dinner" }
+{ "action": "get" }                       // the plan to show today (see below)
+{ "action": "get", "date": "2026-12-03" } // the plan covering that date
+{ "action": "get", "planId": "<uuid>" }   // that plan
 ```
 
 A plan is a week: day 0 is the day after the request (Prague calendar), days run 0..6. Each day has one slot per
@@ -125,6 +128,7 @@ meal of the plan's `mealTypes` (the household's `household_profile.meal_types` a
 
 Validation (400 `bad_request`, with a `message` that names the field and never echoes input):
 - `day`: an integer 0..6; `meal`: `breakfast`, `lunch`, `snack` or `dinner`; for `replace` also one of the plan's meals.
+- `planId`: a UUID. `get`'s `date`: a real calendar date `YYYY-MM-DD`; `get` takes `planId` or `date`, not both.
 - Occasions: `birthday`, `guests`, `holiday`, `kids_party`, `romantic_dinner`, `movie_night`, `picnic`,
   `breakfast_in_bed`. At most one per (day, meal); the meal must be one of the household's `meal_types`; never on a
   `snack`; `breakfast_in_bed` only on `breakfast`, and `breakfast` takes no other occasion. On `lunch`/`dinner` the
@@ -158,11 +162,29 @@ Slot kinds:
 - **cook**: lunch or dinner, cooked that day. It may cover up to 2 following lunch/dinner slots on its own day or
   the next one as **leftover** slots (none for a day-6 cook); its servings and ingredients include them.
 - **leftover**: eats its cook's dish (`cookOf`); it adds nothing to the shopping list or the history.
-- **quick**: breakfast or snack, a recipe of that meal taking at most 20 minutes; the same one at most twice a week
-  and not on adjacent days (relaxed with `repeats_allowed` if the pool is too small).
+- **quick**: breakfast or snack, a recipe of that meal taking at most 20 minutes; the same one at most twice a week,
+  never twice on one day and never on adjacent days, whatever the meal (a recipe tagged both breakfast and snack
+  counts across both). If the pool is too small this is relaxed with `repeats_allowed`: adjacent days first, then a
+  third use, then (last resort) the same day; before the last resort a recipe is never on three days in a row.
 - **empty**: nothing planned. A lunch/dinner the household's `cooks_per_week` cannot cover is empty, with warning
   `not_enough_cooks`; `minCooks` is the smallest number of cooks that would cover every lunch/dinner (occasion
   slots fixed as cooks). A slot no recipe fits is also empty, with `not_enough_recipes`.
+
+How many cooks a week gets:
+- Exactly `cooks_per_week`, capped at the number of lunch/dinner slots. When both lunch and dinner are planned, the
+  cooks go on dinners where possible (a dinner feeds the next day's lunch), and leftovers are spread as evenly as
+  the freshness rule allows.
+- Every occasion on a lunch/dinner is a cook, so more occasions than `cooks_per_week` raise the cook count to the
+  number of occasions.
+- When the household can eat fewer distinct lunch/dinner recipes than `cooks_per_week` (many allergies, kid mode),
+  the week gets that many cooks (never fewer than `minCooks`) with more leftovers, and warns `not_enough_recipes`.
+- `minCooks` depends only on the meals and the occasions, so the app can compute it offline with core's
+  `layoutWeek(mealTypes, cooksPerWeek, occasions).minCooks` to suggest a `cooks_per_week` when the user changes
+  `meal_types`. For example the default 4 cooks with lunch+dinner give `not_enough_cooks` (`minCooks` 5); dinner
+  only needs 4, lunch only 4.
+- An occasion is lost if its slot ends up empty (rare: no recipe of that meal is left at all). The slot then has
+  `occasion: null` and the week warns `not_enough_recipes`. If only the occasion's own recipes run out, a plain
+  recipe of the meal is used and the slot keeps its occasion (also with `not_enough_recipes`).
 
 The shopping list covers every cook and quick slot. `generate` saves a new plan for the caller's household (the
 household its profile was read from; if the caller switched household meanwhile, the insert is rejected and the
@@ -172,22 +194,47 @@ already in the week or previously rejected for that slot (or returns the plan un
 empty slot returns 400 `not_replaceable`. On replace the shopping items are rebuilt (new ids); a product stays
 ticked only if it was ticked before and its new `needed` is not larger than before.
 
-Planning history (to avoid repeats) covers the 21 days before the new plan's first day and counts only the
-latest plan (by `created_at`) per `created_on` date, so discarded regenerations do not count. Each cook and quick
-slot counts on its own date (`starts_on + day`); leftovers do not count. The planning catalog
+Planning history (to avoid repeats) is built, for each `created_on` date in the last 28 days, from the latest plan
+created that day (by `created_at`); earlier plans of the same day, already replaced by a regeneration, do not count.
+The plan that is current when you regenerate is the latest of its day, so it **does** count: a regeneration avoids
+the recipes of the plan it replaces (with `repeats_allowed` if the pool is too small). Each cook and quick slot of
+those plans counts on its own date (`starts_on + day`) when that date is 21 days or less before the new plan's
+first day, or later (dates on or after the new start count too). Leftovers do not count. The planning catalog
 omits recipe steps (`steps: []`); the app reads steps from `recipes` directly.
+
+Warnings are plan-level and accumulate: `replace` keeps the plan's earlier warnings (dropping only a stale
+`missing_price`) and adds its own, so the app cannot tell from `warnings` what one call changed. Compare the slot
+before and after instead.
+
+### `get`: which plan to show
+
+`get` returns the same `PlanDto` as `generate` and `replace`, read from the stored plan, for the caller's household
+only. A plan covers date D when `startsOn <= D <= startsOn + 6`.
+- `{ "action": "get" }`: the plan covering today (Prague calendar); if several do (regenerations, overlapping
+  weeks), the latest created. If none covers today, the latest created plan. A plan generated today starts
+  tomorrow, so until then `get` shows the previous week's plan if it still covers today, else the new one.
+- `{ "action": "get", "date": "YYYY-MM-DD" }`: the latest created plan covering D, or 404 `not_found`. This is
+  the rule for "which plan to show for date D".
+- `{ "action": "get", "planId": "<uuid>" }`: that plan, or 404 `not_found` if it does not exist or belongs to
+  another household.
+- No plan at all: 404 `not_found`. No household: 409 `no_household`.
+
+Legacy plans (stored before `0007_meals_per_day.sql`) come back through the same DTO with: `startsOn = createdOn`
+(day 0 is the creation day), `minCooks` 0, cooks with `servings: null`, and every row as `kind: "cook"`, including
+the breakfast and lunch rows such plans stored (they show as cooks on those meals, and `mealTypes` lists every meal
+a row has).
 
 **Errors** (JSON `{ "error": code }`, plus `message` for `bad_request`): 400 `bad_request`, 400
 `not_replaceable` (replace of a leftover or empty slot), 409 `plan_outdated` (replace on a plan that uses a
 recipe since retired from the catalog: nothing is changed; the app should offer to regenerate the plan), 401
 `unauthorized`
 (missing or malformed token claims; the gateway also returns 401 without a valid JWT), 404
-`plan_not_found`, 405 `method_not_allowed`, 409 `no_household`, 500 `internal`.
+`plan_not_found` (replace), 404 `not_found` (get), 405 `method_not_allowed`, 409 `no_household`, 500 `internal`.
 
 ## Client contract (for the mobile app)
 
 The app talks to Supabase directly with the user's session (PostgREST, RPC, Realtime) and calls the
-`plan` function only to generate or replace plans. Everything below runs under row-level security as
+`plan` function to generate, replace and read (`get`) plans. Everything below runs under row-level security as
 role `authenticated`; every row is scoped to the caller's household (`my_household_id()`).
 
 ### Tables the app reads and writes
@@ -254,8 +301,12 @@ role `authenticated`; every row is scoped to the caller's household (`my_househo
 - **Pantry upsert does not work**: `product_id` has no UPDATE grant, and PostgREST's upsert
   (`insert ... on conflict do update`) updates every inserted column. Insert, and on a unique violation
   (`23505`) update `quantity` with `.eq("product_id", id)`.
-- **Latest plan**: `select * from plans order by created_at desc limit 1` (several plans can share a
-  `created_on` date after regenerations; the latest by `created_at` is current).
+- **Which plan to show**: call `plan` with `{ "action": "get" }` (today) or `{ "action": "get", "date" }`; it
+  returns the full `PlanDto`, empty slots and legacy plans included. Querying `plans` directly needs the same rule:
+  the latest by `created_at` among the plans with `starts_on <= D <= starts_on + 6`.
+- **Replace through the function only**: never change a recipe by updating `plan_slots.recipe_id` directly. A
+  cook's leftovers store the cook's recipe too, so a direct write desyncs them, and the shopping list, totals,
+  servings and rejected recipes are not updated.
 - **Members can write their own household's plan rows directly** (`plans`, `plan_slots`,
   `shopping_list_items` insert/delete and the column updates granted in `0003_plans.sql`). This is by
   design: a household member may already change the household's profile and allergies, so there is
@@ -289,10 +340,11 @@ Family features need a full account (spec §7): anonymous users get `account_req
 
 See [The `plan` function](#the-plan-function) above: `POST /functions/v1/plan` with the user's access
 token, `{ "action": "generate", "occasions"?: [{ day, meal, occasion }] }` or
-`{ "action": "replace", "planId", "day", "meal" }`, returning `{ "plan": PlanDto }`. Errors: 400 `bad_request`
-(with `message`), 400 `not_replaceable`, 409 `plan_outdated` (offer to regenerate), 401 `unauthorized`, 404
-`plan_not_found`, 405 `method_not_allowed`, 409 `no_household`, 500 `internal`. After either call, use the
-returned `PlanDto` (or refetch the plan) rather than patching local state.
+`{ "action": "replace", "planId", "day", "meal" }` or `{ "action": "get", "planId"?, "date"? }`, returning
+`{ "plan": PlanDto }`. Errors: 400 `bad_request` (with `message`), 400 `not_replaceable`, 409 `plan_outdated` (offer
+to regenerate), 401 `unauthorized`, 404 `plan_not_found` (replace), 404 `not_found` (get), 405
+`method_not_allowed`, 409 `no_household`, 500 `internal`. After any call, use the returned `PlanDto` (or `get` the
+plan again) rather than patching local state.
 
 ### Realtime caveats
 
