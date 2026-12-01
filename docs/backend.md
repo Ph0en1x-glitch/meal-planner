@@ -28,7 +28,7 @@ The backend suite starts a throwaway PostgreSQL 16 (`/usr/lib/postgresql/16/bin`
 `packages/backend/test/supabase-shim.sql` (a minimal stand-in for Supabase's `auth` schema, roles and
 `supabase_realtime` publication) and applies every migration. `test/bundle.test.ts` checks that the
 bundle has no `postgres` or Node built-in imports and that the committed `backend.js` is up to date;
-`test/dev-seed.test.ts` checks the dev seed is idempotent and supports a default 3-slot plan plus a
+`test/dev-seed.test.ts` checks the dev seed is idempotent and supports a default week (4 dinner cooks) plus a
 replacement.
 
 ## Scripts
@@ -40,7 +40,7 @@ replacement.
 | `npm run catalog:import [-- --purge-dev-plans]` | Imports the real catalog from `content/` (see [content.md](content.md)). Refuses to run if the content has validation errors. Idempotent: a re-run changes 0 rows. |
 | `npm run auth:configure` | Enables email and anonymous sign-ins. |
 | `npm run fn:deploy` | Runs the bundle, then deploys `plan` with `verify_jwt: true`. Exits 1 unless the response has status `ACTIVE` **and** `verify_jwt === true`. |
-| `npm run smoke` | Fresh anonymous user (default profile: dinner only) → `generate` → `replace` of the first cook slot; prints status codes, slot counts per kind, warnings and total; then deletes the throwaway user (`-- --keep-user` keeps it). Exits non-zero unless both calls return 200 and the cook's recipe changed or `not_enough_recipes` was returned. |
+| `npm run smoke` | Fresh anonymous user (default profile: dinner only, 4 cooks) → `generate` → `replace` of the first cook slot; prints status codes, slot counts per kind, warnings and total; then deletes the throwaway user (`-- --keep-user` keeps it). Exits non-zero unless both calls return 200, the generated week has no `not_enough_cooks` and no empty slot, and the cook's recipe changed or `not_enough_recipes` was returned. |
 
 Set `SUPABASE_PROJECT_REF` to target another project. The scripts use Node 22's `fetch`; the npm
 scripts set `NODE_USE_ENV_PROXY=1` so `fetch` honours `HTTPS_PROXY` where one is configured.
@@ -178,7 +178,9 @@ slot counts on its own date (`starts_on + day`); leftovers do not count. The pla
 omits recipe steps (`steps: []`); the app reads steps from `recipes` directly.
 
 **Errors** (JSON `{ "error": code }`, plus `message` for `bad_request`): 400 `bad_request`, 400
-`not_replaceable` (replace of a leftover or empty slot), 401 `unauthorized`
+`not_replaceable` (replace of a leftover or empty slot), 409 `plan_outdated` (replace on a plan that uses a
+recipe since retired from the catalog: nothing is changed; the app should offer to regenerate the plan), 401
+`unauthorized`
 (missing or malformed token claims; the gateway also returns 401 without a valid JWT), 404
 `plan_not_found`, 405 `method_not_allowed`, 409 `no_household`, 500 `internal`.
 
@@ -205,7 +207,9 @@ role `authenticated`; every row is scoped to the caller's household (`my_househo
 
 - `household_profile.meal_types` (`0007_meals_per_day.sql`): `text[]`, a non-empty subset of `breakfast`, `lunch`,
   `snack`, `dinner` without duplicates (default `{dinner}`); the app edits it like the other profile columns. It
-  applies from the next `generate`.
+  applies from the next `generate`. New profiles default to `cooks_per_week = 4`, the 4 cooks that cover the 7
+  default dinners (a cook feeds its own day and the next); with fewer, the week has empty dinners and
+  `not_enough_cooks`.
 - `plan_slots` rows: `position = day * 4 + index in [breakfast, lunch, snack, dinner]`, `kind` is `cook`, `leftover`
   or `quick`. Empty slots have no row: every (day, meal of `plans.meal_types`) without one is empty. A leftover row
   stores its cook's `recipe_id`, the cook's `position` in `cook_position`, `servings` null and `ingredients` `[]`.
@@ -286,7 +290,7 @@ Family features need a full account (spec §7): anonymous users get `account_req
 See [The `plan` function](#the-plan-function) above: `POST /functions/v1/plan` with the user's access
 token, `{ "action": "generate", "occasions"?: [{ day, meal, occasion }] }` or
 `{ "action": "replace", "planId", "day", "meal" }`, returning `{ "plan": PlanDto }`. Errors: 400 `bad_request`
-(with `message`), 400 `not_replaceable`, 401 `unauthorized`, 404
+(with `message`), 400 `not_replaceable`, 409 `plan_outdated` (offer to regenerate), 401 `unauthorized`, 404
 `plan_not_found`, 405 `method_not_allowed`, 409 `no_household`, 500 `internal`. After either call, use the
 returned `PlanDto` (or refetch the plan) rather than patching local state.
 

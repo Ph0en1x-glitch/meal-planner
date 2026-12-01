@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
-import { generatePlan, replaceSlot, type Catalog, type HouseholdProfile } from "@meal-planner/core";
+import { generateWeek, replaceWeekSlot, type Catalog, type HouseholdProfile } from "@meal-planner/core";
 import { loadCatalog } from "../src/catalog";
 import { db } from "./pg";
 
@@ -12,11 +12,11 @@ const seed = readFileSync(new URL("../../../supabase/seed/dev_seed.sql", import.
 const defaultProfile: HouseholdProfile = {
   adults: 1, children: [], blockedProductIds: [], blockedGroupIds: [], favoriteProductIds: [],
   dislikedProductIds: [], favoriteRecipeIds: [], macroPreference: "balanced", kidMode: false,
-  weeklyBudgetCzk: 1500, cooksPerWeek: 3,
+  weeklyBudgetCzk: 1500, cooksPerWeek: 4, mealTypes: ["dinner"],
 };
 
 describe("dev seed", () => {
-  it("is idempotent and supports a default 3-slot plan plus a replacement", async () => {
+  it("is idempotent and supports a default week (4 dinner cooks) plus a replacement", async () => {
     await sql.unsafe(seed);
     await sql.unsafe(seed);
     const [c] = await sql<{ products: number; recipes: number; unpriced: number }[]>`select
@@ -34,13 +34,15 @@ describe("dev seed", () => {
       recipes: full.recipes.filter((r) => r.id.startsWith("dev_")),
       allergyGroups: [],
     };
-    const input = { catalog, profile: defaultProfile, pantry: [], history: [], today: "2026-11-30", occasions: [], rng: () => 0 };
-    const plan = generatePlan(input);
-    expect(plan.slots).toHaveLength(3);
+    const input = { catalog, profile: defaultProfile, pantry: [], history: [], today: "2026-12-01", occasions: [], rng: () => 0 };
+    const plan = generateWeek(input);
+    expect(plan.slots.map((s) => s.kind)).toEqual(["cook", "leftover", "cook", "leftover", "cook", "leftover", "cook"]);
+    expect(plan.minCooks).toBe(4);
     expect(plan.warnings).toEqual([]);
     expect(plan.overBudgetCzk).toBe(0);
-    const next = replaceSlot(input, plan, 0);
+    const next = replaceWeekSlot(input, plan, { day: 0, meal: "dinner" });
     expect(next.slots[0]!.recipeId).not.toBe(plan.slots[0]!.recipeId);
+    expect(next.slots[1]!.recipeId).toBe(next.slots[0]!.recipeId);
     expect(next.warnings).toEqual([]);
   });
 });

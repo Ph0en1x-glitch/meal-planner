@@ -1,5 +1,6 @@
 // End-to-end smoke test against the deployed `plan` function with a fresh anonymous user:
-// sign up anonymously, generate a week with the default profile (dinner only), replace its first cook slot.
+// sign up anonymously, generate a week with the default profile (dinner only, 4 cooks), replace its first cook
+// slot. The default week must cover every dinner: no `not_enough_cooks` and no empty slot.
 // The anon key stays in memory only.
 import { api, PROJECT_URL, REF, runSql } from "./lib/supabase.mjs";
 
@@ -70,8 +71,12 @@ let ok = false;
 try {
   const gen = await plan({ action: "generate" });
   const cook = gen.status === 200 && Array.isArray(gen.plan?.days) ? slotsOf(gen.plan).find((s) => s.kind === "cook") : undefined;
+  const covered = cook !== undefined && !gen.plan.warnings.includes("not_enough_cooks")
+    && slotsOf(gen.plan).every((s) => s.kind !== "empty");
   if (!cook) {
     console.log("generate: no cook slot to replace");
+  } else if (!covered) {
+    console.log("generate: the default week is not fully covered (not_enough_cooks or an empty slot)");
   } else {
     const rep = await plan({ action: "replace", planId: gen.plan.id, day: cook.day, meal: cook.meal });
     const after = Array.isArray(rep.plan?.days)

@@ -17,6 +17,8 @@ alter table public.household_profile
   add column meal_types text[] not null default '{dinner}',
   add constraint household_profile_meal_types_check check (public.valid_meal_types(meal_types));
 grant update (meal_types) on public.household_profile to authenticated;
+-- 4 cooks cover the 7 dinners of the default meal set (a cook feeds its own day and the next).
+alter table public.household_profile alter column cooks_per_week set default 4;
 
 alter table public.plans
   add column starts_on date,
