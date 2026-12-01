@@ -1,12 +1,11 @@
 {
-  "r_cz_bramboracka": {
+  "r_cz_bramboraky": {
     "pass": 1,
     "verdict": "ok"
   },
-  "r_cz_bramboraky": {
+  "r_cz_bramboracka": {
     "pass": 1,
-    "verdict": "reject",
-    "reason": "bad_cutout:not_round"
+    "verdict": "ok"
   },
   "r_cz_bryndzove_halusky": {
     "pass": 1,
@@ -14,29 +13,22 @@
   },
   "r_cz_bramborovy_gulas": {
     "pass": 1,
-    "verdict": "reject",
-    "reason": "bad_cutout:not_round"
-  },
-  "r_cz_buchty": {
-    "pass": 1,
-    "verdict": "reject",
-    "reason": "bad_cutout:not_round"
+    "verdict": "ok"
   },
   "r_cz_bublanina": {
     "pass": 1,
-    "verdict": "reject",
-    "reason": "bad_cutout:not_round"
+    "verdict": "ok"
   },
-  "r_cz_cesnecka": {
+  "r_cz_buchty": {
     "pass": 1,
     "verdict": "ok"
   },
-  "r_cz_chlebicky": {
+  "r_cz_cesnecka": {
     "pass": 1,
     "verdict": "reject",
-    "reason": "bad_cutout:not_round"
+    "reason": "bad_cutout:touches_edge"
   },
-  "r_cz_cockova_polevka": {
+  "r_cz_chlebicky": {
     "pass": 1,
     "verdict": "ok"
   },
@@ -44,16 +36,15 @@
     "pass": 1,
     "verdict": "ok"
   },
-  "r_cz_gulasova_polevka": {
+  "r_cz_cockova_polevka": {
     "pass": 1,
-    "verdict": "reject",
-    "reason": "bad_cutout:not_round"
+    "verdict": "ok"
   },
   "r_cz_francouzske_brambory": {
     "pass": 1,
     "verdict": "ok"
   },
-  "r_cz_houbova_polevka": {
+  "r_cz_gulasova_polevka": {
     "pass": 1,
     "verdict": "ok"
   },
@@ -61,11 +52,15 @@
     "pass": 1,
     "verdict": "ok"
   },
-  "r_cz_hovezi_vyvar": {
+  "r_cz_houbova_polevka": {
     "pass": 1,
     "verdict": "ok"
   },
   "r_cz_hovezi_gulas": {
+    "pass": 1,
+    "verdict": "ok"
+  },
+  "r_cz_hovezi_vyvar": {
     "pass": 1,
     "verdict": "ok"
   },
@@ -77,12 +72,11 @@
     "pass": 1,
     "verdict": "ok"
   },
-  "r_cz_jahodove_knedliky": {
-    "pass": 1,
-    "verdict": "reject",
-    "reason": "bad_cutout:not_round"
-  },
   "r_cz_jablecny_zavin": {
+    "pass": 1,
+    "verdict": "ok"
+  },
+  "r_cz_jahodove_knedliky": {
     "pass": 1,
     "verdict": "ok"
   },
@@ -101,5 +95,47 @@
   "r_cz_krupicova_kase": {
     "pass": 1,
     "verdict": "ok"
+  },
+  "r_cz_kulajda": {
+    "pass": 1,
+    "verdict": "generated",
+    "model": "fal-ai/flux-2-pro",
+    "originalPath": "r_cz_kulajda/1-flux-2-pro.jpg",
+    "uploaded": true
+  },
+  "r_cz_kuba": {
+    "pass": 1,
+    "verdict": "generated",
+    "model": "fal-ai/flux-2-pro",
+    "originalPath": "r_cz_kuba/1-flux-2-pro.jpg",
+    "uploaded": true
+  },
+  "r_cz_kure_na_paprice": {
+    "pass": 1,
+    "verdict": "generated",
+    "model": "fal-ai/flux-2-pro",
+    "originalPath": "r_cz_kure_na_paprice/1-flux-2-pro.jpg",
+    "uploaded": true
+  },
+  "r_cz_kureci_jatra_na_cibulce": {
+    "pass": 1,
+    "verdict": "generated",
+    "model": "fal-ai/flux-2-pro",
+    "originalPath": "r_cz_kureci_jatra_na_cibulce/1-flux-2-pro.jpg",
+    "uploaded": true
+  },
+  "r_cz_kvetakova_polevka": {
+    "pass": 1,
+    "verdict": "generated",
+    "model": "fal-ai/flux-2-pro",
+    "originalPath": "r_cz_kvetakova_polevka/1-flux-2-pro.jpg",
+    "uploaded": true
+  },
+  "r_cz_kureci_prirodni_rizek": {
+    "pass": 1,
+    "verdict": "generated",
+    "model": "fal-ai/flux-2-pro",
+    "originalPath": "r_cz_kureci_prirodni_rizek/1-flux-2-pro.jpg",
+    "uploaded": true
   }
 }

@@ -4,139 +4,163 @@
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_bramboracka.webp",
-    "sha256": "48ec3d2f374f4d2bc5c329a7380fdb8a3d2a796037268bbae82d3ff49faf7363"
+    "sha256": "b0f5e83f562a43eae90208f01d8f4e2f115540b563d5e0661617996b05df5abc"
   },
   "r_cz_bramboraky": {
-    "status": "missing"
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_bramboraky.webp",
+    "sha256": "2d631202a5d9b82aaab1b62c3b4cc11eb192b1d84f22d9cf2dfe87f5a2b619b2"
   },
   "r_cz_bramborovy_gulas": {
-    "status": "missing"
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_bramborovy_gulas.webp",
+    "sha256": "df2d92049f79764c43e866e1f9d3ba1d7cf5e29c3c855f2f5850b7938e44cf0d"
   },
   "r_cz_bryndzove_halusky": {
     "status": "ok",
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_bryndzove_halusky.webp",
-    "sha256": "3639593376aba346a20c6ec9daef232f546f26393f1b545a8eb0d1e767d90df9"
+    "sha256": "49c62af23c2841d75ebb17371c6b81bdf863acb7826c961dd0f34ab66e7a4e5f"
   },
   "r_cz_bublanina": {
-    "status": "missing"
-  },
-  "r_cz_buchty": {
-    "status": "missing"
-  },
-  "r_cz_cesnecka": {
     "status": "ok",
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
-    "photoPath": "r_cz_cesnecka.webp",
-    "sha256": "ba70d298abb41244ebe627a311e540dbb2eb1659896fdd62e6dbc657b05c2c3f"
+    "photoPath": "r_cz_bublanina.webp",
+    "sha256": "dcd9ba309d3b0ce8c40236b4f5432527f1bec0d88c8acd8518275a7aed025ec3"
+  },
+  "r_cz_buchty": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_buchty.webp",
+    "sha256": "79cef92711954c2930924f2d5fc600485095e8afc89f4512b7df1970cc25c25b"
+  },
+  "r_cz_cesnecka": {
+    "status": "missing"
   },
   "r_cz_chlebicky": {
-    "status": "missing"
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_chlebicky.webp",
+    "sha256": "dc8581429cfc233b91a4b19394730f1e57796b24fec93fc3dd1fbaad56300588"
   },
   "r_cz_cocka_na_kyselo": {
     "status": "ok",
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_cocka_na_kyselo.webp",
-    "sha256": "f972506ba2afee0157e6cee83e19734b91b8e79aff583d929d7983f51b8568e1"
+    "sha256": "0b7163193c92726183fd20b69495333e43b9fe005ba2f6f0f4413193f0dfcb00"
   },
   "r_cz_cockova_polevka": {
     "status": "ok",
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_cockova_polevka.webp",
-    "sha256": "c87e14d0e416a64453b715ec27bfe6417a08a9308988658bd74710989da9f9a0"
+    "sha256": "f3434936d9bf71775969a4b0a1b03fbfdf93c80ee2be4420e5ee30f5bfa91553"
   },
   "r_cz_francouzske_brambory": {
     "status": "ok",
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_francouzske_brambory.webp",
-    "sha256": "e4e32805e7aa2fc1e797b90b1ebe1c5f78b46feb2a57c65a3817bf18df5620b0"
+    "sha256": "e41c007fe6d6cd7ec91cf4f1227c85cf48987864c1e9190c22a8022fe7665b02"
   },
   "r_cz_gulasova_polevka": {
-    "status": "missing"
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_gulasova_polevka.webp",
+    "sha256": "ccde322e1c901aa64ebec7e0a5bb7f31d1b9fa55ddf787163f3b604615a76640"
   },
   "r_cz_houbova_omacka": {
     "status": "ok",
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_houbova_omacka.webp",
-    "sha256": "b07c734acb0baea2df7502af415c8344c9a09e95809a30cd855d74115d46f13c"
+    "sha256": "ab8055e53d86d4599b8d9c7aae39a24dcad376d37882c588d52bb4815d50f5a2"
   },
   "r_cz_houbova_polevka": {
     "status": "ok",
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_houbova_polevka.webp",
-    "sha256": "3c6989758f1b0f723a38e088098c1a2f93a51e5cb7bf426a2b8ddb9683ee3d1c"
+    "sha256": "3062ee5c1d1c735acac43c979257e46618e8bc8fa6c2a9441b9fff420fc3845b"
   },
   "r_cz_hovezi_gulas": {
     "status": "ok",
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_hovezi_gulas.webp",
-    "sha256": "4868b98f4dc3919269b0ae52cc58799d290d066c9eb51005bd5e04a56b49a1c4"
+    "sha256": "c3f8db515c7a709e0e4a37dad5fb00d015bfb18378ce2f7e6aab80acb807e154"
   },
   "r_cz_hovezi_vyvar": {
     "status": "ok",
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_hovezi_vyvar.webp",
-    "sha256": "194f57c3c9e388799a40fe63b9e2a7258d93d80c067a50db7eb98daa6fbcd63c"
+    "sha256": "b82f98a09cc3fd0275e323da9093ca226974226ccdc009c5fe2b17ac483cc7ba"
   },
   "r_cz_hrachova_polevka": {
     "status": "ok",
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_hrachova_polevka.webp",
-    "sha256": "fe79adb7e1da7d8e577856feab363dae0658120dbf95bf7d93182f5a2c2d10c3"
+    "sha256": "31bb974b43f30b02501cbaf8a280eb89a03b439f9f584b488e5e042f7f1d47e9"
   },
   "r_cz_hrnkovy_pernik": {
     "status": "ok",
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_hrnkovy_pernik.webp",
-    "sha256": "858713bc84748e3e50e1726c74646056f692fc1a7458fd58daf9a4526e920b01"
+    "sha256": "7b546ad9f467ebc8360161831451198d56efbad3d5cf2a75ae279b48e73a8c77"
   },
   "r_cz_jablecny_zavin": {
     "status": "ok",
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_jablecny_zavin.webp",
-    "sha256": "7ba60153af50c3e62bf1c7fd6b1ac871a14ff51b9b02655798385a570a5afd1a"
+    "sha256": "7140ecd50d3ab679bf5f8b18cced0cb4fc1ad1cc1820d147901f27d13122f6ce"
   },
   "r_cz_jahodove_knedliky": {
-    "status": "missing"
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_jahodove_knedliky.webp",
+    "sha256": "3d55acef43fe617ed261626e8070188b2f114973a39318801dbbddacc66f841a"
   },
   "r_cz_kapustove_karbanatky": {
     "status": "ok",
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_kapustove_karbanatky.webp",
-    "sha256": "5cc28d0b4dfc890c67c3efeb5145c5175959deb3528b325cc595f7bc49133429"
+    "sha256": "107703ddf266d294ce8e22492715ad161ce668fcd64daf2d562ebc6091c9b5f1"
   },
   "r_cz_karbanatky": {
     "status": "ok",
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_karbanatky.webp",
-    "sha256": "1a2dd220f9d3f0425de98f49fa65fddc725a945acc99a70bbaa63bf0e592e006"
+    "sha256": "9b1ff56ae27c2ea176bb070aa57cbdb36e228cb01c602be08855f15ad7589a34"
   },
   "r_cz_koprovka": {
     "status": "ok",
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_koprovka.webp",
-    "sha256": "24b8ca8bea9616371f900c187759336af0357272cce8606a781af0689baa32ac"
+    "sha256": "0e1081f9634fe8cf0ef80f0d8a874ea15fbeb18ed9cd8f4b7ba288210d677e76"
   },
   "r_cz_krupicova_kase": {
     "status": "ok",
     "model": "fal-ai/flux-2-pro",
     "pass": 1,
     "photoPath": "r_cz_krupicova_kase.webp",
-    "sha256": "4b01247a8173d86785bb39773d3d1cd299168b643f127e139bfe2acd53bec203"
+    "sha256": "925e74f413a1725ef973f3c7fe47782a26865fbd547f01fa7ba54c0d0d904a46"
   }
 }

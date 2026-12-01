@@ -311,6 +311,198 @@
       "model": "fal-ai/flux-2-pro",
       "usd": 0.035,
       "note": "bg-test r_cz_jahodove_knedliky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_bramboracka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_bramboraky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_bramborovy_gulas"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_bryndzove_halusky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_bublanina"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_buchty"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_cesnecka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_chlebicky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_cocka_na_kyselo"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_cockova_polevka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_francouzske_brambory"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_gulasova_polevka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_houbova_omacka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_houbova_polevka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_hovezi_gulas"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_hovezi_vyvar"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_hrachova_polevka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_hrnkovy_pernik"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_jablecny_zavin"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_jahodove_knedliky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_kapustove_karbanatky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_karbanatky"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_koprovka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_krupicova_kase"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_kuba"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_kulajda"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_kure_na_paprice"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_kureci_jatra_na_cibulce"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_kureci_prirodni_rizek"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_kvetakova_polevka"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_leco_s_vejci"
+    },
+    {
+      "at": "2026-12-01",
+      "model": "fal-ai/flux-2-pro",
+      "usd": 0.035,
+      "note": "r_cz_livance"
     }
   ]
 }
