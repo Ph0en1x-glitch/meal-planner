@@ -1,10 +1,10 @@
-import type { Session } from "@supabase/supabase-js";
+import type { AuthChangeEvent, Session, User } from "@supabase/supabase-js";
 import { useSyncExternalStore } from "react";
 import { AppState, Platform } from "react-native";
 
 import { ApiError } from "../data/errors";
 import type { Language } from "../i18n";
-import { supabase } from "../lib/supabase";
+import { AUTH_STORAGE_KEY, authStorage, supabase } from "../lib/supabase";
 
 /**
  * The only module that talks to `supabase.auth`.
@@ -35,10 +35,65 @@ function setState(next: AuthState) {
   listeners.forEach((l) => l());
 }
 
-export function authStateFromSession(session: Session | null): AuthState {
-  if (!session?.user) return { status: "signedOut" };
-  const u = session.user;
+function fromUser(u: Pick<User, "id" | "is_anonymous" | "email">): AuthState {
   return { status: "signedIn", userId: u.id, isAnonymous: u.is_anonymous ?? false, email: u.email || null };
+}
+
+export function authStateFromSession(session: Session | null): AuthState {
+  return session?.user ? fromUser(session.user) : { status: "signedOut" };
+}
+
+/** The session auth-js keeps in storage (possibly with an expired access token), or null. */
+export async function readStoredSession(): Promise<Session | null> {
+  try {
+    const raw = await authStorage.getItem(AUTH_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<Session> | null;
+    return parsed?.user?.id ? (parsed as Session) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Map an auth event to the app's state. A session → signedIn. No session:
+ * - SIGNED_OUT is an explicit sign-out → signedOut;
+ * - otherwise (INITIAL_SESSION(null) when the token refresh failed offline at a cold start) the user
+ *   is still signed in as long as auth-js kept the session in storage: auth-js removes it only when the
+ *   refresh token is rejected, so a stored session means a transient failure, and the next refresh
+ *   (autoRefresh on resume / reconnect) restores it. Empty storage → signedOut.
+ */
+export async function authStateForEvent(event: AuthChangeEvent, session: Session | null): Promise<AuthState> {
+  if (session?.user) return fromUser(session.user);
+  if (event === "SIGNED_OUT") return { status: "signedOut" };
+  const stored = await readStoredSession();
+  return stored ? fromUser(stored.user) : { status: "signedOut" };
+}
+
+const signOutListeners = new Set<(userId: string) => void>();
+
+/** Called with the previous user id after an explicit sign-out (the SIGNED_OUT event). */
+export function onSignedOut(listener: (userId: string) => void): () => void {
+  signOutListeners.add(listener);
+  return () => signOutListeners.delete(listener);
+}
+
+let eventSeq = 0;
+
+/** Apply an auth event; a later event wins over an earlier one still reading storage. */
+export async function handleAuthEvent(event: AuthChangeEvent, session: Session | null): Promise<void> {
+  const seq = ++eventSeq;
+  const prev = state;
+  const next = await authStateForEvent(event, session);
+  if (seq !== eventSeq) return;
+  setState(next);
+  if (event === "SIGNED_OUT" && prev.status === "signedIn") signOutListeners.forEach((l) => l(prev.userId));
+}
+
+/** Tests only: back to the initial loading state. */
+export function resetAuthStateForTests(): void {
+  eventSeq++;
+  state = { status: "loading" };
 }
 
 export function getAuthState(): AuthState {
@@ -56,7 +111,10 @@ export function useAuth(): AuthState {
 
 /** Start following the stored session (fires INITIAL_SESSION) and refresh tokens while in the foreground. */
 export function initAuth(): () => void {
-  const { data } = supabase.auth.onAuthStateChange((_event, session) => setState(authStateFromSession(session)));
+  const { data } = supabase.auth.onAuthStateChange((event, session) => {
+    // Not awaited: auth-js holds its lock while callbacks run.
+    void handleAuthEvent(event, session);
+  });
   let appState: { remove(): void } | undefined;
   if (Platform.OS !== "web") {
     appState = AppState.addEventListener("change", (s) => {

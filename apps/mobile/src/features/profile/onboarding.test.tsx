@@ -36,7 +36,7 @@ import { updateProfile } from "../../data/api/profile";
 import { renderWithProviders } from "./testing/render";
 import { catalogModule } from "./testing/catalogMock";
 import { getDraft, resetDraft, setDraft } from "./onboardingDraft";
-import { ONBOARDING_DONE_KEY } from "./onboardingFlag";
+import { onboardingDoneKey } from "./onboardingFlag";
 import { OnboardingStepScreen } from "./onboarding/OnboardingStepScreen";
 import { StartScreen } from "./onboarding/StartScreen";
 
@@ -104,7 +104,7 @@ describe("finish", () => {
     const generate = (generatePlan as jest.Mock).mock.invocationCallOrder[0]!;
     expect(signIn).toBeLessThan(update);
     expect(update).toBeLessThan(generate);
-    expect(await AsyncStorage.getItem(ONBOARDING_DONE_KEY)).toBe("1");
+    expect(await AsyncStorage.getItem(onboardingDoneKey("u1"))).toBe("1");
   });
 
   it("does not sign in again when already signed in, and shows an error without leaving on failure", async () => {
@@ -115,7 +115,7 @@ describe("finish", () => {
     expect(await screen.findByTestId("onboarding-error")).toHaveTextContent(en.onboarding.error);
     expect(signInAnonymously).not.toHaveBeenCalled();
     expect(mockRouter.replace).not.toHaveBeenCalled();
-    expect(await AsyncStorage.getItem(ONBOARDING_DONE_KEY)).toBeNull();
+    expect(await AsyncStorage.getItem(onboardingDoneKey("u1"))).toBeNull();
   });
 
   it("disables finishing while offline and says why, without calling the server", async () => {

@@ -23,10 +23,19 @@ if (!anonKey && __DEV__) {
   console.warn("Supabase anon key missing: run `npm run app:env` to write apps/mobile/.env.local");
 }
 
+/**
+ * Where auth-js keeps the session. Same as supabase-js's default key, set explicitly so the app can
+ * read the stored session itself (see initAuth: an offline start with an expired token).
+ */
+export const AUTH_STORAGE_KEY = `sb-${new URL(SUPABASE_URL).hostname.split(".")[0]}-auth-token`;
+
+/** SecureStore is native-only; the web build (screenshots) keeps the session in localStorage. */
+export const authStorage = Platform.OS === "web" ? AsyncStorage : chunkedSecureStorage;
+
 export const supabase = createClient(SUPABASE_URL, anonKey || "missing-anon-key", {
   auth: {
-    // SecureStore is native-only; the web build (screenshots) keeps the session in localStorage.
-    storage: Platform.OS === "web" ? AsyncStorage : chunkedSecureStorage,
+    storage: authStorage,
+    storageKey: AUTH_STORAGE_KEY,
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: false,

@@ -101,7 +101,19 @@ export const mockSupabase = {
 };
 
 export const TEST_SUPABASE_URL = "https://ssmrmhapfpoflqtwccgr.supabase.co";
-export const supabaseModule = { supabase: mockSupabase, SUPABASE_URL: TEST_SUPABASE_URL };
+export const TEST_AUTH_STORAGE_KEY = "sb-ssmrmhapfpoflqtwccgr-auth-token";
+/** The auth storage adapter, backed by mockState.storage (as AsyncStorage is). */
+export const mockAuthStorage = {
+  getItem: jest.fn(async (k: string) => mockState.storage.get(k) ?? null),
+  setItem: jest.fn(async (k: string, v: string) => void mockState.storage.set(k, v)),
+  removeItem: jest.fn(async (k: string) => void mockState.storage.delete(k)),
+};
+export const supabaseModule = {
+  supabase: mockSupabase,
+  SUPABASE_URL: TEST_SUPABASE_URL,
+  AUTH_STORAGE_KEY: TEST_AUTH_STORAGE_KEY,
+  authStorage: mockAuthStorage,
+};
 
 export const asyncStorageModule = {
   __esModule: true,

@@ -68,7 +68,7 @@ import { getProfile, updateProfile } from "../../data/api/profile";
 import { resetHouseholdData } from "../../data/reset";
 import { i18n } from "../../i18n";
 import { PROFILE_DEFAULTS } from "../profile/defaults";
-import { ONBOARDING_DONE_KEY } from "../profile/onboardingFlag";
+import { onboardingDoneKey } from "../profile/onboardingFlag";
 import { renderWithProviders } from "../profile/testing/render";
 import { AboutScreen } from "./AboutScreen";
 import { AccountScreen } from "./AccountScreen";
@@ -208,7 +208,7 @@ describe("join with a code", () => {
     await fireEvent.press(screen.getByTestId("join-submit"));
     await waitFor(() => expect(acceptInvite).toHaveBeenCalledWith("ABCD2345"));
     await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith("/menu"));
-    expect(await AsyncStorage.getItem(ONBOARDING_DONE_KEY)).toBe("1");
+    expect(await AsyncStorage.getItem(onboardingDoneKey("u1"))).toBe("1");
   });
 
   it("warns a sole member that their own settings and menu will be deleted", async () => {
@@ -266,7 +266,7 @@ describe("leave", () => {
   it("confirms, then leaves the household (which resets caches)", async () => {
     mockAuth = { status: "signedIn", userId: "u1", isAnonymous: false, email: "anna@example.com" };
     (listMembers as jest.Mock).mockResolvedValue([anna, petr]);
-    await AsyncStorage.setItem(ONBOARDING_DONE_KEY, "1");
+    await AsyncStorage.setItem(onboardingDoneKey("u1"), "1");
     await renderWithProviders(<FamilyScreen />);
     await fireEvent.press(await screen.findByTestId("family-leave"));
     expect(await screen.findByTestId("confirm-dialog")).toBeTruthy();
@@ -275,7 +275,7 @@ describe("leave", () => {
     await waitFor(() => expect(leaveHousehold).toHaveBeenCalledTimes(1));
     expect(isSoleMember).toHaveBeenCalled();
     // The real leaveHousehold resets queue and caches; afterwards onboarding starts again.
-    await waitFor(async () => expect(await AsyncStorage.getItem(ONBOARDING_DONE_KEY)).toBeNull());
+    await waitFor(async () => expect(await AsyncStorage.getItem(onboardingDoneKey("u1"))).toBeNull());
     expect(screen.queryByTestId("family-leave-error")).toBeNull();
   });
 
