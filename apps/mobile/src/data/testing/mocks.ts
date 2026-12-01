@@ -9,11 +9,43 @@ export type QueryCall = { table: string; ops: [string, unknown[]][] };
 
 type MockState = {
   calls: QueryCall[];
-  results: Result[];
+  /** Results for awaited query builders, in order; a function may return a promise (to hold a request). */
+  results: (Result | (() => Promise<Result>))[];
   rpcResults: Result[];
   storage: Map<string, string>;
   netListeners: Set<(s: { isConnected: boolean | null; isInternetReachable: boolean | null }) => void>;
+  channels: MockChannel[];
 };
+
+export type MockChannel = {
+  topic: string;
+  handlers: { filter: Record<string, string>; cb: (payload: unknown) => void }[];
+  statusCb?: (status: string, err?: Error) => void;
+  on: (type: string, filter: Record<string, string>, cb: (payload: unknown) => void) => MockChannel;
+  subscribe: (cb?: (status: string, err?: Error) => void) => MockChannel;
+};
+
+function makeChannel(topic: string): MockChannel {
+  const ch: MockChannel = {
+    topic,
+    handlers: [],
+    on(_type, filter, cb) {
+      ch.handlers.push({ filter, cb });
+      return ch;
+    },
+    subscribe(cb) {
+      ch.statusCb = cb;
+      return ch;
+    },
+  };
+  mockState.channels.push(ch);
+  return ch;
+}
+
+/** Deliver a postgres_changes payload to every handler of `ch` whose event matches. */
+export function emitChange(ch: MockChannel, payload: { eventType: string; new?: unknown; old?: unknown }) {
+  for (const h of ch.handlers) if (h.filter.event === "*" || h.filter.event === payload.eventType) h.cb(payload);
+}
 
 const g = globalThis as unknown as { __mpMock?: MockState };
 export const mockState: MockState = (g.__mpMock ??= {
@@ -22,7 +54,9 @@ export const mockState: MockState = (g.__mpMock ??= {
   rpcResults: [],
   storage: new Map(),
   netListeners: new Set(),
+  channels: [],
 });
+mockState.channels ??= [];
 
 const BUILDER_METHODS = [
   "select", "insert", "update", "delete", "eq", "in", "ilike", "order", "limit", "single", "maybeSingle", "not",
@@ -38,8 +72,12 @@ function builder(table: string) {
       return b;
     };
   }
-  b.then = (onOk: (r: Result) => unknown, onErr?: (e: unknown) => unknown) =>
-    Promise.resolve({ data: null, error: null, status: 200, ...(mockState.results.shift() ?? {}) }).then(onOk, onErr);
+  b.then = (onOk: (r: Result) => unknown, onErr?: (e: unknown) => unknown) => {
+    const next = mockState.results.shift();
+    return Promise.resolve(typeof next === "function" ? next() : next)
+      .then((r) => ({ data: null, error: null, status: 200, ...(r ?? {}) }))
+      .then(onOk, onErr);
+  };
   return b;
 }
 
@@ -47,7 +85,7 @@ export const mockSupabase = {
   from: jest.fn(builder),
   rpc: jest.fn(async (..._args: unknown[]) => ({ data: null, error: null, status: 200, ...(mockState.rpcResults.shift() ?? {}) })),
   functions: { invoke: jest.fn() },
-  channel: jest.fn(),
+  channel: jest.fn((topic: string) => makeChannel(topic)),
   removeChannel: jest.fn(),
   auth: {
     getSession: jest.fn(),
@@ -96,6 +134,7 @@ export function resetMocks() {
   mockState.rpcResults.length = 0;
   mockState.storage.clear();
   mockState.netListeners.clear();
+  mockState.channels.length = 0;
   jest.clearAllMocks();
 }
 

@@ -72,10 +72,17 @@ export function initAuth(): () => void {
 
 type AuthErr = { code?: string; status?: number; message?: string; name?: string } | null;
 
+function toApiError(error: NonNullable<AuthErr>): ApiError {
+  if (error.name === "AuthRetryableFetchError" || error.status === 0) return new ApiError("network", 0, error.message);
+  // Older GoTrue versions answer an existing email with 422 and this message, without a code.
+  if (error.code === "email_exists" || (error.status === 422 && /already (been )?registered/i.test(error.message ?? ""))) {
+    return new ApiError("email_exists", 422, error.message);
+  }
+  return new ApiError(error.code || "auth_error", error.status, error.message);
+}
+
 function check(error: AuthErr): void {
-  if (!error) return;
-  if (error.name === "AuthRetryableFetchError" || error.status === 0) throw new ApiError("network", 0, error.message);
-  throw new ApiError(error.code || "auth_error", error.status, error.message);
+  if (error) throw toApiError(error);
 }
 
 async function currentUserIsAnonymous(): Promise<boolean> {
@@ -91,15 +98,23 @@ export async function signInAnonymously(): Promise<void> {
 }
 
 /**
- * Send a 6-digit code. An anonymous user is upgraded in place (same user id, data kept): updateUser
- * with the email sends the "email change" template; `data.lang` (user metadata) picks its language.
- * Otherwise a sign-in/sign-up code with the "magic link" template (`data.lang` applies to new users).
- * Error codes include `email_exists` (upgrade to an email that already has an account) and
- * `over_email_send_rate_limit`.
+ * How an email code is used:
+ * - "upgrade": the current anonymous user gets this email (same user id, data kept). Fails with
+ *   ApiError("email_exists") when the email already has an account: offer "signIn" instead.
+ * - "signIn": sign in to (or create) the account with this email. Works while an anonymous session
+ *   exists; that session is replaced only when the code is verified (its data stays behind).
  */
-export async function sendEmailCode(email: string, lang: Lang): Promise<void> {
+export type EmailCodeMode = "upgrade" | "signIn";
+
+/**
+ * Send a 6-digit code. "upgrade" uses updateUser (the "email change" template), "signIn" uses
+ * signInWithOtp (the "magic link" template). `data.lang` (user metadata) picks the template language;
+ * for signIn it is stored only for a new user. Other error codes: `over_email_send_rate_limit`, `network`.
+ */
+export async function sendEmailCode(email: string, lang: Lang, mode: EmailCodeMode): Promise<void> {
   const e = normEmail(email);
-  if (await currentUserIsAnonymous()) {
+  if (mode === "upgrade") {
+    if (!(await currentUserIsAnonymous())) throw new ApiError("not_anonymous", undefined, "upgrade needs an anonymous session");
     const { error } = await supabase.auth.updateUser({ email: e, data: { lang } }, { emailRedirectTo: undefined });
     check(error);
     return;
@@ -108,9 +123,9 @@ export async function sendEmailCode(email: string, lang: Lang): Promise<void> {
   check(error);
 }
 
-/** Verify the code from sendEmailCode: `email_change` when upgrading an anonymous user, else `email`. */
-export async function verifyEmailCode(email: string, code: string): Promise<void> {
-  const type = (await currentUserIsAnonymous()) ? "email_change" : "email";
+/** Verify the code from sendEmailCode with the same mode: `email_change` for upgrade, `email` for signIn. */
+export async function verifyEmailCode(email: string, code: string, mode: EmailCodeMode): Promise<void> {
+  const type = mode === "upgrade" ? "email_change" : "email";
   const { error } = await supabase.auth.verifyOtp({ email: normEmail(email), token: code.trim(), type });
   check(error);
 }

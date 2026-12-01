@@ -1,6 +1,7 @@
 import { getAuthState } from "../../auth/auth";
 import { supabase } from "../../lib/supabase";
 import { ApiError, fromPostgrest } from "../errors";
+import { resetHouseholdData } from "../reset";
 
 export interface Member { userId: string; displayName: string | null; isMe: boolean; joinedAt: string }
 export type AcceptInviteResult =
@@ -37,16 +38,24 @@ export function createInvite(): Promise<string> {
   return rpc<string>("create_invite");
 }
 
-/** Join a household. Confirm first when isSoleMember(): the old solo household is deleted. */
+/**
+ * Join a household. Confirm first when isSoleMember(): the old solo household is deleted.
+ * On success the local queue and caches of the old household are reset.
+ */
 export async function acceptInvite(code: string): Promise<AcceptInviteResult> {
   const r = await rpc<{ status: string; household_id?: string }>("accept_invite", { p_code: code.trim() });
-  if (r.status === "joined") return { status: "joined", householdId: r.household_id ?? "" };
+  if (r.status === "joined") {
+    await resetHouseholdData();
+    return { status: "joined", householdId: r.household_id ?? "" };
+  }
   return { status: r.status === "invite_expired" ? "invite_expired" : "invite_not_found" };
 }
 
-/** Leave to a new solo household (returns its id). Confirm first when isSoleMember(). */
-export function leaveHousehold(): Promise<string> {
-  return rpc<string>("leave_household");
+/** Leave to a new solo household (returns its id). Confirm first when isSoleMember(). Resets local data. */
+export async function leaveHousehold(): Promise<string> {
+  const id = await rpc<string>("leave_household");
+  await resetHouseholdData();
+  return id;
 }
 
 /** Delete every invite of the household; returns how many. */

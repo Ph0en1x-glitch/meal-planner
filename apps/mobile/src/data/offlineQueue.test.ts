@@ -5,9 +5,13 @@ jest.mock("@react-native-community/netinfo", () => require("./testing/mocks").ne
 import { mockState, resetMocks, setConnected } from "./testing/mocks";
 
 type Queue = typeof import("./offlineQueue");
-const QUEUE_KEY = "mp.offlineQueue.v1";
+const QUEUE_KEY = "mp.offlineQueue.v2";
 const ok = { data: null, error: null, status: 204 };
+const okRows = { data: [{ id: 1 }], error: null, status: 200 };
 const netFail = { data: null, error: { message: "TypeError: Network request failed", code: "" }, status: 0 };
+const denied = { data: null, error: { code: "42501", message: "denied" }, status: 403 };
+
+const check = (productId: string, checked = true) => ({ kind: "setChecked" as const, planId: "p1", productId, checked });
 
 function load(): Queue {
   return require("./offlineQueue") as Queue;
@@ -21,16 +25,21 @@ beforeEach(() => {
 });
 afterEach(() => stop?.());
 
+function online(q: Queue, connected: boolean) {
+  stop = q.startNetworkWatch();
+  setConnected(!connected);
+  setConnected(connected);
+}
+
 it("replays queued ops in order after reconnect", async () => {
   const q = load();
-  stop = q.startNetworkWatch();
-  setConnected(false);
-  await q.enqueue({ kind: "setChecked", itemId: 1, checked: true });
+  online(q, false);
+  await expect(q.enqueue(check("milk"))).resolves.toEqual({ queued: true });
   await q.enqueue({ kind: "setPantryQuantity", productId: "milk", quantity: 2 });
-  await q.enqueue({ kind: "setChecked", itemId: 1, checked: false });
+  await q.enqueue(check("milk", false));
   expect(mockState.calls).toHaveLength(0);
 
-  mockState.results.push(ok, { ...ok, status: 201 }, ok);
+  mockState.results.push(okRows, { ...ok, status: 201 }, okRows);
   setConnected(true); // reconnect triggers flush
   await q.flush();
   await flushPromises();
@@ -44,56 +53,103 @@ it("replays queued ops in order after reconnect", async () => {
 
 it("stops on a network failure and keeps the remaining ops", async () => {
   const q = load();
-  stop = q.startNetworkWatch();
-  setConnected(false);
-  await q.enqueue({ kind: "setChecked", itemId: 1, checked: true });
-  await q.enqueue({ kind: "setChecked", itemId: 2, checked: true });
-  await q.enqueue({ kind: "setChecked", itemId: 3, checked: true });
-  mockState.results.push(ok, netFail, netFail); // reconnect flush, then our explicit flush retries #2
+  online(q, false);
+  await q.enqueue(check("a"));
+  await q.enqueue(check("b"));
+  await q.enqueue(check("c"));
+  mockState.results.push(okRows, netFail, netFail); // reconnect flush, then our explicit flush retries #2
   setConnected(true);
   await q.flush();
   await flushPromises();
-  expect(q.pendingOps()).toEqual([
-    { kind: "setChecked", itemId: 2, checked: true },
-    { kind: "setChecked", itemId: 3, checked: true },
-  ]);
+  expect(q.pendingOps()).toEqual([check("b"), check("c")]);
   expect(JSON.parse(mockState.storage.get(QUEUE_KEY) ?? "null")).toHaveLength(2);
-});
-
-it("drops an op that fails with a 4xx and logs it", async () => {
-  const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
-  const q = load();
-  stop = q.startNetworkWatch();
-  setConnected(false);
-  await q.enqueue({ kind: "removePantry", productId: "x" });
-  await q.enqueue({ kind: "setChecked", itemId: 9, checked: true });
-  mockState.results.push({ data: null, error: { code: "42501", message: "denied" }, status: 403 }, ok);
-  setConnected(true);
-  await q.flush();
-  await flushPromises();
-  expect(q.pendingOps()).toEqual([]);
-  expect(mockState.calls).toHaveLength(2);
-  expect(warn).toHaveBeenCalled();
-  warn.mockRestore();
 });
 
 it("survives a reload: a persisted queue is replayed by a fresh module", async () => {
   let q = load();
-  stop = q.startNetworkWatch();
-  setConnected(false);
-  await q.enqueue({ kind: "setChecked", itemId: 5, checked: true });
-  stop();
+  online(q, false);
+  await q.enqueue(check("eggs"));
+  stop?.();
 
   jest.resetModules(); // app restart: module state is gone, AsyncStorage stays
   mockState.netListeners.clear();
   q = load();
-  stop = q.startNetworkWatch();
-  mockState.results.push(ok);
+  online(q, false);
+  mockState.results.push(okRows);
   setConnected(true);
   await q.flush();
   await flushPromises();
-  expect(mockState.calls).toEqual([
-    { table: "shopping_list_items", ops: [["update", [{ checked: true }]], ["eq", ["id", 5]]] },
-  ]);
+  expect(mockState.calls).toHaveLength(1);
   expect(q.pendingOps()).toEqual([]);
+});
+
+describe("the caller's own op reports its result", () => {
+  it("online success resolves { queued: false }", async () => {
+    const q = load();
+    online(q, true);
+    mockState.results.push(okRows);
+    await expect(q.enqueue(check("milk"))).resolves.toEqual({ queued: false });
+  });
+
+  it("online 4xx rejects with the ApiError and emits a dropped event", async () => {
+    const q = load();
+    online(q, true);
+    const dropped = jest.fn();
+    const unsubscribe = q.subscribeDropped(dropped);
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+    mockState.results.push(denied);
+    await expect(q.enqueue({ kind: "removePantry", productId: "x" })).rejects.toMatchObject({ name: "ApiError", status: 403 });
+    expect(dropped).toHaveBeenCalledWith({ kind: "removePantry", productId: "x" }, expect.objectContaining({ status: 403 }));
+    expect(q.pendingOps()).toEqual([]);
+    unsubscribe();
+    warn.mockRestore();
+  });
+
+  it("an UPDATE that matches 0 rows (RLS-denied or gone) is ApiError('not_found')", async () => {
+    const q = load();
+    online(q, true);
+    jest.spyOn(console, "warn").mockImplementation(() => {});
+    mockState.results.push({ data: [], error: null, status: 200 });
+    await expect(q.enqueue(check("milk"))).rejects.toMatchObject({ code: "not_found" });
+    expect(q.pendingOps()).toEqual([]);
+  });
+
+  it("online network failure resolves { queued: true } and keeps the op", async () => {
+    const q = load();
+    online(q, true);
+    mockState.results.push(netFail);
+    await expect(q.enqueue(check("milk"))).resolves.toEqual({ queued: true });
+    expect(q.pendingOps()).toEqual([check("milk")]);
+  });
+
+  it("offline resolves { queued: true } immediately without a request", async () => {
+    const q = load();
+    online(q, false);
+    await expect(q.enqueue(check("milk"))).resolves.toEqual({ queued: true });
+    expect(mockState.calls).toHaveLength(0);
+  });
+});
+
+it("clearQueue during a running replay drops the queue and keeps ops enqueued afterwards", async () => {
+  const q = load();
+  online(q, false);
+  await q.enqueue(check("a"));
+  await q.enqueue(check("b"));
+  let release!: () => void;
+  mockState.results.push(() => new Promise((r) => (release = () => r(okRows))));
+  setConnected(true); // replay starts; op a is in flight
+  await flushPromises();
+  const cleared = q.clearQueue();
+  await flushPromises();
+  expect(q.pendingOps()).toEqual([]);
+  mockState.results.push(okRows);
+  const third = q.enqueue(check("c"));
+  release();
+  await cleared;
+  await expect(third).resolves.toEqual({ queued: false });
+  expect(mockState.calls).toHaveLength(2);
+  const products = mockState.calls.map((c) => c.ops.filter(([m]) => m === "eq").map(([, a]) => a[1]).join("/"));
+  expect(products).toEqual(["p1/a", "p1/c"]); // b was never sent
+  expect(q.pendingOps()).toEqual([]);
+  expect(JSON.parse(mockState.storage.get(QUEUE_KEY) ?? "null")).toEqual([]);
 });

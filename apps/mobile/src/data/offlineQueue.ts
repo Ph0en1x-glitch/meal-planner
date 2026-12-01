@@ -3,18 +3,31 @@ import NetInfo from "@react-native-community/netinfo";
 import { useSyncExternalStore } from "react";
 
 import { ApiError, isRetryable } from "./errors";
-import { executeOp, type QueuedOp } from "./ops";
+import { executeOp, isQueuedOp, type QueuedOp } from "./ops";
 
 export type { QueuedOp } from "./ops";
 
 /**
  * Offline write queue (check-offs and pantry edits). Ops are persisted in AsyncStorage and replayed
  * FIFO when online. A network failure (or 5xx/401/408/429) stops the replay and keeps the rest; any
- * other 4xx drops that op with a warning and continues.
+ * other 4xx drops that op (rejecting its caller and emitting a `dropped` event) and continues.
+ *
+ * `enqueue` resolves `{ queued: true }` at once when offline, and otherwise settles with the op's own
+ * result: `{ queued: false }` once written, a rejection with the ApiError if the server refused it,
+ * or `{ queued: true }` if it stays queued (network failure, or an earlier op blocked the replay).
  */
-const QUEUE_KEY = "mp.offlineQueue.v1";
+export type WriteResult = { queued: boolean };
 
-let queue: QueuedOp[] = [];
+const QUEUE_KEY = "mp.offlineQueue.v2";
+
+type Entry = { id: number; op: QueuedOp };
+type Waiter = { resolve: (r: WriteResult) => void; reject: (e: unknown) => void };
+
+let queue: Entry[] = [];
+let nextId = 1;
+/** Bumped by clearQueue; a replay that started under an older generation stops touching the queue. */
+let generation = 0;
+const waiters = new Map<number, Waiter>();
 let loaded: Promise<void> | null = null;
 let persistChain: Promise<void> = Promise.resolve();
 let flushChain: Promise<void> = Promise.resolve();
@@ -23,36 +36,80 @@ function ensureLoaded(): Promise<void> {
   loaded ??= AsyncStorage.getItem(QUEUE_KEY)
     .then((raw) => {
       const saved: unknown = raw ? JSON.parse(raw) : [];
-      if (Array.isArray(saved)) queue = [...(saved as QueuedOp[]), ...queue];
+      if (Array.isArray(saved)) {
+        queue = [...saved.filter(isQueuedOp).map((op) => ({ id: nextId++, op })), ...queue];
+      }
     })
     .catch(() => {});
   return loaded;
 }
 
 function persist(): Promise<void> {
-  const snapshot = JSON.stringify(queue);
+  const snapshot = JSON.stringify(queue.map((e) => e.op));
   persistChain = persistChain.then(() => AsyncStorage.setItem(QUEUE_KEY, snapshot)).catch(() => {});
   return persistChain;
 }
 
-export async function enqueue(op: QueuedOp): Promise<void> {
+function settle(id: number, fn: (w: Waiter) => void) {
+  const w = waiters.get(id);
+  if (!w) return;
+  waiters.delete(id);
+  fn(w);
+}
+
+/** The replay stopped with ops left: their callers learn they are queued. */
+function settleRemainingAsQueued() {
+  for (const e of queue) settle(e.id, (w) => w.resolve({ queued: true }));
+}
+
+// --- dropped events -------------------------------------------------------------------------
+
+type DroppedListener = (op: QueuedOp, error: ApiError) => void;
+const droppedListeners = new Set<DroppedListener>();
+
+/** Notified when the server refuses a queued op (e.g. to toast and invalidate queries). */
+export function subscribeDropped(listener: DroppedListener): () => void {
+  droppedListeners.add(listener);
+  return () => droppedListeners.delete(listener);
+}
+
+// --- queue ----------------------------------------------------------------------------------
+
+export async function enqueue(op: QueuedOp): Promise<WriteResult> {
   await ensureLoaded();
-  queue.push(op);
+  const entry = { id: nextId++, op };
+  queue.push(entry);
   await persist();
+  if (!online) return { queued: true };
+  const result = new Promise<WriteResult>((resolve, reject) => waiters.set(entry.id, { resolve, reject }));
+  void flush();
+  return result;
 }
 
 async function replay(): Promise<void> {
   await ensureLoaded();
-  while (queue.length > 0 && online) {
-    const op = queue[0]!;
+  const gen = generation;
+  while (queue.length > 0) {
+    if (!online) return settleRemainingAsQueued();
+    const entry = queue[0]!;
+    let failure: unknown = null;
     try {
-      await executeOp(op);
+      await executeOp(entry.op);
     } catch (err) {
-      if (isRetryable(err)) return;
-      console.warn(`offlineQueue: dropped ${op.kind} (${err instanceof ApiError ? `${err.status} ${err.code}` : String(err)})`);
+      failure = err;
     }
+    if (gen !== generation) return; // cleared meanwhile: the entry is gone, leave the new queue alone
+    if (failure !== null && isRetryable(failure)) return settleRemainingAsQueued();
     queue.shift();
     await persist();
+    if (failure === null) {
+      settle(entry.id, (w) => w.resolve({ queued: false }));
+      continue;
+    }
+    const error = failure instanceof ApiError ? failure : new ApiError("internal", undefined, String(failure));
+    console.warn(`offlineQueue: dropped ${entry.op.kind} (${error.status} ${error.code})`);
+    settle(entry.id, (w) => w.reject(error));
+    droppedListeners.forEach((l) => l(entry.op, error));
   }
 }
 
@@ -64,13 +121,20 @@ export function flush(): Promise<void> {
 
 /** Queued ops not yet sent (a copy). */
 export function pendingOps(): QueuedOp[] {
-  return [...queue];
+  return queue.map((e) => e.op);
 }
 
-/** Drop every queued op (sign-out or switching user: the ops belong to the previous household). */
+/**
+ * Drop every queued op (sign-out, switching user or household: the ops belong to the previous one).
+ * Safe during a replay: the op in flight finishes, but the replay leaves the queue alone afterwards,
+ * so ops enqueued after this call are kept. Callers still waiting get ApiError("cancelled").
+ */
 export async function clearQueue(): Promise<void> {
   await ensureLoaded();
+  generation++;
+  const cleared = queue;
   queue = [];
+  for (const e of cleared) settle(e.id, (w) => w.reject(new ApiError("cancelled")));
   await persist();
 }
 

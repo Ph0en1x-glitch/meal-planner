@@ -41,9 +41,27 @@ export function createQueryClient(): QueryClient {
   });
 }
 
+let active: { key: string; client: QueryClient } | null = null;
+const SIGNED_OUT = "signed-out";
+
+/**
+ * The app's QueryClient for this user (created on first use, replaced when the user changes).
+ * AuthProvider provides it; resetHouseholdData clears it.
+ */
+export function queryClientFor(userId: string | null): QueryClient {
+  const key = userId ?? SIGNED_OUT;
+  if (active?.key !== key) active = { key, client: createQueryClient() };
+  return active.client;
+}
+
+/** The active client and the user id its cache is persisted under, if any client exists yet. */
+export function activeQueryClient(): { userId: string; client: QueryClient } | null {
+  return active ? { userId: active.key, client: active.client } : null;
+}
+
 /** One persister per user, so a different account on the same device never sees another's cache. */
-export function createPersister(userId: string) {
-  return createAsyncStoragePersister({ storage: AsyncStorage, key: cacheKey(userId), throttleTime: 1000 });
+export function createPersister(userId: string | null) {
+  return createAsyncStoragePersister({ storage: AsyncStorage, key: cacheKey(userId ?? SIGNED_OUT), throttleTime: 1000 });
 }
 
 /** Let React Query pause/resume with NetInfo connectivity. */

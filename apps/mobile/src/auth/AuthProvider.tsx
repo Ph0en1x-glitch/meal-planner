@@ -3,7 +3,7 @@ import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client
 import { type ReactNode, useEffect, useMemo, useRef } from "react";
 
 import { clearQueue, flush, startNetworkWatch } from "../data/offlineQueue";
-import { CACHE_BUSTER, CACHE_MAX_AGE, cacheKey, createPersister, createQueryClient, wireOnlineManager } from "../data/queryClient";
+import { CACHE_BUSTER, CACHE_MAX_AGE, cacheKey, createPersister, queryClientFor, wireOnlineManager } from "../data/queryClient";
 import { initAuth, useAuth } from "./auth";
 
 /**
@@ -39,9 +39,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (userId) void flush();
   }, [auth.status, userId]);
 
-  const client = useMemo(() => createQueryClient(), [userId]);
+  const client = useMemo(() => queryClientFor(userId), [userId]);
   const persistOptions = useMemo(
-    () => ({ persister: createPersister(userId ?? "signed-out"), maxAge: CACHE_MAX_AGE, buster: CACHE_BUSTER }),
+    () => ({ persister: createPersister(userId), maxAge: CACHE_MAX_AGE, buster: CACHE_BUSTER }),
     [userId],
   );
 
