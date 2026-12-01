@@ -14,11 +14,12 @@ const DEBOUNCE_MS = 250;
 const MIN_QUERY = 2;
 
 /**
- * Names of products seen in search results, so picked products keep their label after the query
- * changes. Products picked in an earlier session show their id until searched again (there is no
- * products-by-id API yet).
+ * Names of products seen in search results or fetched by id, keyed by `${lang}:${id}`, so picked
+ * products keep their label after the query changes. Ids saved in an earlier session that are not
+ * known yet are fetched with getProducts.
  */
 const names = new Map<string, string>();
+const nameKey = (lang: string, id: string) => `${lang}:${id}`;
 
 function useDebounced(value: string, ms: number) {
   const [v, setV] = useState(value);
@@ -46,10 +47,16 @@ export function ProductPicker({ selected, onChange, placeholder, tone = "olive",
   const q = useDebounced(query.trim(), DEBOUNCE_MS);
   const enabled = q.length >= MIN_QUERY;
   const results = useQuery({ ...catalogQueries.products(q, lang), enabled });
+  const unknown = selected.filter((id) => !names.has(nameKey(lang, id)));
+  const saved = useQuery({ ...catalogQueries.productsByIds(unknown, lang), enabled: unknown.length > 0 });
 
   useEffect(() => {
-    for (const p of results.data ?? []) names.set(p.id, p.name);
-  }, [results.data]);
+    for (const p of results.data ?? []) names.set(nameKey(lang, p.id), p.name);
+  }, [results.data, lang]);
+  useEffect(() => {
+    for (const p of saved.data ?? []) names.set(nameKey(lang, p.id), p.name);
+  }, [saved.data, lang]);
+  const nameOf = (id: string) => names.get(nameKey(lang, id)) ?? saved.data?.find((p) => p.id === id)?.name ?? id;
 
   const ink = tone === "tomato" ? tokens.tomatoInk : tokens.oliveDark;
   return (
@@ -57,7 +64,7 @@ export function ProductPicker({ selected, onChange, placeholder, tone = "olive",
       {selected.length > 0 ? (
         <ChipGroup>
           {selected.map((id) => {
-            const name = names.get(id) ?? id;
+            const name = nameOf(id);
             return (
               <Chip
                 key={id}

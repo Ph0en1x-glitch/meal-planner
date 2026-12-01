@@ -106,6 +106,15 @@ describe("allergies section", () => {
   });
 });
 
+describe("saved product ids", () => {
+  it("show product names (fetched by id) instead of ids", async () => {
+    catalogModule.getProducts.mockResolvedValue([{ id: "tvaroh", name: "Quark", unit: "g", department: "dairy" }]);
+    await renderSection("allergies", { blocked_product_ids: ["tvaroh"] });
+    await waitFor(() => expect(screen.getByTestId("allergy-products-picked-tvaroh")).toHaveTextContent("Quark"));
+    expect(catalogModule.getProducts).toHaveBeenCalledWith(["tvaroh"], "en");
+  });
+});
+
 describe("household section", () => {
   it("'just me' sets one adult and no children; 'family' shows the steppers", async () => {
     await renderSection("household", { adults: 3, children: ["3-7"] });

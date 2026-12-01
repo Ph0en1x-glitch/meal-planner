@@ -76,6 +76,22 @@ export async function searchProducts(q: string, lang: Lang): Promise<ProductHit[
     .sort((a, b) => a.name.localeCompare(b.name, lang));
 }
 
+/** Products by id, localized (e.g. to label saved profile ids). Unknown ids are left out. */
+export async function getProducts(ids: readonly string[], lang: Lang): Promise<ProductHit[]> {
+  if (ids.length === 0) return [];
+  const { data, error, status } = await supabase
+    .from("products")
+    .select("id, name, unit, department")
+    .in("id", [...new Set(ids)]);
+  if (error) throw fromPostgrest(error, status);
+  return ((data ?? []) as { id: string; name: Localized; unit: Unit; department: string }[]).map((p) => ({
+    id: p.id,
+    name: p.name[lang],
+    unit: p.unit,
+    department: p.department,
+  }));
+}
+
 export async function getAllergyGroups(lang: Lang): Promise<AllergyGroup[]> {
   const { data, error, status } = await supabase.from("allergy_groups").select("id, name");
   if (error) throw fromPostgrest(error, status);
@@ -100,6 +116,11 @@ export const catalogQueries = {
   products: (q: string, lang: Lang) => ({
     queryKey: queryKeys.products(q.trim(), lang),
     queryFn: () => searchProducts(q, lang),
+    staleTime: CATALOG_STALE_TIME,
+  }),
+  productsByIds: (ids: readonly string[], lang: Lang) => ({
+    queryKey: ["catalog", "productsByIds", lang, [...new Set(ids)].sort()] as const,
+    queryFn: () => getProducts(ids, lang),
     staleTime: CATALOG_STALE_TIME,
   }),
   allergyGroups: (lang: Lang) => ({
