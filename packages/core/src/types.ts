@@ -32,6 +32,8 @@ export interface HouseholdProfile {
   blockedGroupIds: string[]; favoriteProductIds: ProductId[]; dislikedProductIds: ProductId[];
   favoriteRecipeIds: RecipeId[]; macroPreference: MacroPreference; kidMode: boolean;
   weeklyBudgetCzk: number; cooksPerWeek: number;
+  /** Meals planned every day; absent means ["dinner"]. */
+  mealTypes?: MealType[];
 }
 export interface PantryItem { productId: ProductId; quantity: number }
 export interface Catalog {
