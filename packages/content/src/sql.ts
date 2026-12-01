@@ -148,24 +148,25 @@ function recipeChunks(c: Content): string[] {
     row: {
       id: r.id, name: r.name, steps: r.steps, minutes: r.minutes, servings: r.servings, kid_friendly: r.kidFriendly,
       occasions: r.occasions, meal_types: r.mealTypes, cuisine: r.cuisine,
+      photo_path: c.photos[r.id]?.status === "ok" ? c.photos[r.id]!.photoPath ?? null : null,
     },
     ingredients: r.ingredients.map((i) => ({ recipe_id: r.id, product_id: i.productId, quantity: i.quantity })),
   }));
   const groups = batches(items, (i) => jsonBytes(i.row) + jsonBytes(i.ingredients), RECIPES_PER_CHUNK);
   return groups.map((g, n) => chunk(`recipes-${n + 1}`, [
     tempFrom("_r", g.map((i) => i.row), "id text, name jsonb, steps jsonb, minutes integer, servings integer, " +
-      "kid_friendly boolean, occasions text[], meal_types text[], cuisine text"),
+      "kid_friendly boolean, occasions text[], meal_types text[], cuisine text, photo_path text"),
     tempFrom("_ri", g.flatMap((i) => i.ingredients), "recipe_id text, product_id text, quantity numeric"),
     // Every recipe in the content is live: retired = false (a recipe that comes back is un-retired).
     tracked("recipes upserted", `insert into public.recipes as r
-    (id, name, steps, minutes, servings, kid_friendly, occasions, meal_types, cuisine, retired)
-  select id, name, steps, minutes, servings, kid_friendly, occasions, meal_types, cuisine, false from _r
+    (id, name, steps, minutes, servings, kid_friendly, occasions, meal_types, cuisine, photo_path, retired)
+  select id, name, steps, minutes, servings, kid_friendly, occasions, meal_types, cuisine, photo_path, false from _r
   on conflict (id) do update set name = excluded.name, steps = excluded.steps, minutes = excluded.minutes,
     servings = excluded.servings, kid_friendly = excluded.kid_friendly, occasions = excluded.occasions,
-    meal_types = excluded.meal_types, cuisine = excluded.cuisine, retired = false
-  where (r.name, r.steps, r.minutes, r.servings, r.kid_friendly, r.occasions, r.meal_types, r.cuisine, r.retired)
+    meal_types = excluded.meal_types, cuisine = excluded.cuisine, photo_path = excluded.photo_path, retired = false
+  where (r.name, r.steps, r.minutes, r.servings, r.kid_friendly, r.occasions, r.meal_types, r.cuisine, r.photo_path, r.retired)
     is distinct from (excluded.name, excluded.steps, excluded.minutes, excluded.servings, excluded.kid_friendly,
-      excluded.occasions, excluded.meal_types, excluded.cuisine, false)`),
+      excluded.occasions, excluded.meal_types, excluded.cuisine, excluded.photo_path, false)`),
     tracked("ingredients deleted", `delete from public.recipe_ingredients ri using _r
   where ri.recipe_id = _r.id
     and not exists (select 1 from _ri where _ri.recipe_id = ri.recipe_id and _ri.product_id = ri.product_id)`),

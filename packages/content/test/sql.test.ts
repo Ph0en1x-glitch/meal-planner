@@ -169,6 +169,40 @@ describe("catalog import (local Postgres)", () => {
     expect((await sql`select name from products where id = ${c.products[0]!.id}`)[0]!.name).toEqual(c.products[0]!.name);
   });
 
+  it("imports photo_path from the manifest: ok -> {id}.webp, missing or absent -> null, other rows untouched", async () => {
+    const [a, b, d] = c.recipes.slice(0, 3).map((r) => r.id) as [string, string, string];
+    // a non-catalog row (kept because a plan uses it) with a photo_path the import must leave alone
+    await sql`insert into recipes (id, name, steps, minutes, servings, photo_path)
+      values ('r_t_photo_stale', ${sql.json({ ru: "x", cs: "x", en: "x" })}, '[]', 10, 2, 'r_t_photo_stale.webp')`;
+    const plan = await planIn(await newHousehold());
+    await sql`insert into plan_slots (plan_id, position, day, meal, kind, recipe_id, ingredients)
+      values (${plan}, 0, 0, 'dinner', 'cook', 'r_t_photo_stale', '[]')`;
+    const withPhotos: Content = {
+      ...c,
+      photos: { [a]: { status: "ok", photoPath: `${a}.webp` }, [b]: { status: "missing" } },
+    };
+    try {
+      const results = await importAll(withPhotos);
+      expect(results.flat().find((r) => r.step === "recipes upserted")!.n).toBe(1);
+      const photo = async (id: string) => (await sql`select photo_path from recipes where id = ${id}`)[0]!.photo_path;
+      expect(await photo(a)).toBe(`${a}.webp`);
+      expect(await photo(b)).toBeNull();
+      expect(await photo(d)).toBeNull();
+      expect(await photo("r_t_photo_stale")).toBe("r_t_photo_stale.webp");
+      // re-import changes nothing
+      for (const rows of await importAll(withPhotos)) {
+        for (const r of rows.filter((x) => !x.step.startsWith("skipped"))) expect([r.step, r.n]).toEqual([r.step, 0]);
+      }
+      // dropping the entry clears it again
+      await importAll(c);
+      expect(await photo(a)).toBeNull();
+      expect(await photo("r_t_photo_stale")).toBe("r_t_photo_stale.webp");
+    } finally {
+      await sql`delete from plans where id = ${plan}`;
+      await sql`delete from recipes where id = 'r_t_photo_stale'`;
+    }
+  });
+
   it("keeps a stale non-dev_ product used by a kept recipe, with its components recursively", async () => {
     // Stale chain outside content: t_stale_base -> t_stale_mid -> t_stale_leaf (components), used by a
     // stale recipe a plan still references. Plus an unused stale product with a component: both go.

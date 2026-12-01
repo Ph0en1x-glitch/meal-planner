@@ -99,4 +99,26 @@ describe("catalog schema", () => {
         values (${`r-${uid()}`}, ${sql.json(loc("x"))}, '[]', 10, 2, 'french')`,
     ).rejects.toThrow(/recipes_cuisine_check/);
   });
+
+  it("recipes.photo_path is select-only for clients and matches ^[a-z0-9_]+\\.webp$", async () => {
+    const user = await createUser(sql);
+    const id = `r-${uid()}`;
+    await sql`insert into recipes (id, name, steps, minutes, servings, photo_path)
+      values (${id}, ${sql.json(loc("x"))}, '[]', 10, 2, 'r_ok_1.webp')`;
+    expect(await asUser(sql, user, (tx) => tx`select photo_path from recipes where id = ${id}`))
+      .toEqual([{ photo_path: "r_ok_1.webp" }]);
+    expect(await asUser(sql, null, (tx) => tx`select photo_path from recipes where id = ${id}`)).toHaveLength(1);
+    await expect(
+      asUser(sql, user, (tx) => tx`update recipes set photo_path = 'x.webp' where id = ${id}`),
+    ).rejects.toThrow(/permission denied/);
+    const [cols] = await sql<{ anon: boolean; auth: boolean }[]>`
+      select has_column_privilege('anon', 'public.recipes', 'photo_path', 'insert,update') as anon,
+        has_column_privilege('authenticated', 'public.recipes', 'photo_path', 'insert,update') as auth`;
+    expect(cols).toEqual({ anon: false, auth: false });
+    for (const bad of ["a.png", "A.webp", "a/b.webp", ".webp", "a.webp.png", "a b.webp"]) {
+      await expect(
+        sql`update recipes set photo_path = ${bad} where id = ${id}`, bad,
+      ).rejects.toThrow(/recipes_photo_path_check/);
+    }
+  });
 });

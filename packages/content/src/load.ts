@@ -1,7 +1,10 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { validateCatalog, type AllergyGroup, type CatalogIssue, type Product } from "@meal-planner/core";
-import type { Content, Cuisine, Department, MealType, ProductRecord, RecipeRecord } from "./types";
+import type { Content, Cuisine, Department, MealType, PhotoEntry, ProductRecord, RecipeRecord } from "./types";
+
+/** Task 4 sets this to true: until then missing prompts are reported by validatePhotos but not fatal. */
+export const PHOTOS_REQUIRED = false;
 
 const DEPARTMENT_SET = {
   produce: true, dairy: true, meat: true, fish: true, bakery: true, dry: true, canned: true, frozen: true,
@@ -31,6 +34,19 @@ function readArray<T>(file: string): T[] {
   return data as T[];
 }
 
+/** A JSON object file; an absent file is {}. */
+function readObject<T>(file: string): Record<string, T> {
+  if (!existsSync(file)) return {};
+  let data: unknown;
+  try {
+    data = JSON.parse(readFileSync(file, "utf8"));
+  } catch (e) {
+    throw new Error(`invalid JSON in ${file}: ${(e as Error).message}`);
+  }
+  if (data === null || typeof data !== "object" || Array.isArray(data)) throw new Error(`${file}: top level must be an object`);
+  return data as Record<string, T>;
+}
+
 function readDir<T>(dir: string): T[] {
   if (!existsSync(dir)) return [];
   return readdirSync(dir).filter((f) => f.endsWith(".json")).sort().flatMap((f) => readArray<T>(join(dir, f)));
@@ -55,8 +71,10 @@ export function loadContent(dir: string): Content {
   const products = readDir<ProductRecord>(join(dir, "products"));
   const recipes = readDir<RecipeRecord>(join(dir, "recipes"));
   const allergyGroups = readArray<AllergyGroup>(join(dir, "allergy-groups.json"));
+  const photos = readObject<PhotoEntry>(join(dir, "photos", "manifest.json"));
+  const photoPrompts = readObject<string>(join(dir, "photos", "prompts.json"));
   return {
-    products, recipes, allergyGroups,
+    products, recipes, allergyGroups, photos, photoPrompts,
     catalog: {
       products: new Map(products.map((p) => [p.id, toProduct(p)])),
       recipes, allergyGroups,
@@ -110,15 +128,44 @@ export function validateContent(c: Content): CatalogIssue[] {
   return issues.sort((a, b) => level(a) - level(b) || cmp(a.code, b.code) || cmp(a.id, b.id));
 }
 
+/** Error messages for content/photos: manifest and prompts against the recipe catalog. */
+export function validatePhotos(c: Content): string[] {
+  const errors: string[] = [];
+  const ids = new Set(c.recipes.map((r) => r.id));
+  for (const [id, e] of Object.entries(c.photos)) {
+    if (!ids.has(id)) {
+      errors.push(`manifest: ${id} is not a recipe in the catalog`);
+      continue;
+    }
+    if (e?.status !== "ok" && e?.status !== "missing") {
+      errors.push(`manifest: ${id} has unknown status ${JSON.stringify(e?.status)}`);
+    } else if (e.status === "ok" && e.photoPath !== `${id}.webp`) {
+      errors.push(`manifest: ${id} is ok but photoPath is ${JSON.stringify(e.photoPath)}, expected ${id}.webp`);
+    }
+  }
+  for (const id of Object.keys(c.photoPrompts)) {
+    if (!ids.has(id)) errors.push(`prompts: ${id} is not a recipe in the catalog`);
+  }
+  for (const id of ids) {
+    const d = c.photoPrompts[id];
+    if (d === undefined) errors.push(`prompts: missing prompt for ${id}`);
+    else if (typeof d !== "string" || d.trim() === "") errors.push(`prompts: empty description for ${id}`);
+  }
+  return errors;
+}
+
 /**
  * The importer's gate: null when the content may be imported (warnings are allowed), otherwise the lines to print:
  * up to `maxListed` errors as `code id: message`, then a REFUSED summary with the total error count.
  */
 export function importRefusal(c: Content, maxListed = 50): string[] | null {
   const errors = validateContent(c).filter((i) => i.level === "error");
-  if (errors.length === 0) return null;
+  const lines = errors.map((e) => `${e.code} ${e.id}: ${e.message}`);
+  // Until PHOTOS_REQUIRED, "missing prompt" is not fatal; every other photo error is.
+  for (const m of validatePhotos(c)) if (PHOTOS_REQUIRED || !/^prompts: missing prompt /.test(m)) lines.push(`photos: ${m}`);
+  if (lines.length === 0) return null;
   return [
-    ...errors.slice(0, maxListed).map((e) => `${e.code} ${e.id}: ${e.message}`),
-    `REFUSED: content has ${errors.length} validation error(s); nothing was imported.`,
+    ...lines.slice(0, maxListed),
+    `REFUSED: content has ${lines.length} validation error(s); nothing was imported.`,
   ];
 }
