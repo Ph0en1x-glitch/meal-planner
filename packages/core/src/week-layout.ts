@@ -44,6 +44,68 @@ function validate(mealTypes: MealType[], cooksPerWeek: number, occasions: WeekOc
   }
 }
 
+interface Cook { at: number; leftovers: number }
+
+/**
+ * Too few cooks for the week: the minimum cover placed forward (longest chains that keep it minimal), then
+ * every fixed (occasion) cook plus the earliest others; the slots after them stay empty.
+ */
+function shortCooks(n: number, reach: number[], f: number[], fixed: boolean[], target: number): Cook[] {
+  const cooks: Cook[] = [];
+  for (let i = 0; i < n;) {
+    let k = reach[i]!;
+    while (k > 0 && 1 + f[i + 1 + k]! !== f[i]) k--;
+    cooks.push({ at: i, leftovers: k });
+    i += 1 + k;
+  }
+  let free = target - fixed.filter(Boolean).length;
+  return cooks.filter((c) => fixed[c.at] || free-- > 0);
+}
+
+/**
+ * Exactly `target` cooks (minCooks <= target <= main slots) covering every main slot, by a DP over
+ * (first uncovered slot, cooks left). A cook at slot i takes a chain of 1..reach[i]+1 slots; reach stops before
+ * a fixed slot, so every occasion slot starts a chain. Lexicographic objective, all minimised:
+ * (a) lunch cooks, when both lunch and dinner are planned (cook on dinner, eat it for lunch the next day);
+ * (b) the sum of squared chain lengths (even leftovers);
+ * (c) the squared distance of each cook from evenly spaced slots across the week (spread, not bunched);
+ * then the longest chain first, for determinism.
+ */
+function spreadCooks(meals: MealType[], reach: number[], target: number, both: boolean): Cook[] {
+  const n = meals.length;
+  type Cost = [number, number, number];
+  const less = (a: Cost, b: Cost) => a[0] !== b[0] ? a[0] < b[0] : a[1] !== b[1] ? a[1] < b[1] : a[2] < b[2];
+  // best[i][c]: cost of covering main[i..] with exactly c cooks; choice[i][c]: the first chain's length.
+  const best: (Cost | null)[][] = Array.from({ length: n + 1 }, () => new Array<Cost | null>(target + 1).fill(null));
+  const choice: number[][] = Array.from({ length: n + 1 }, () => new Array<number>(target + 1).fill(0));
+  best[n]![0] = [0, 0, 0];
+  for (let i = n - 1; i >= 0; i--) {
+    for (let c = 1; c <= target; c++) {
+      const k = target - c; // index of this cook in the week
+      const ideal = target > 1 ? k * (n - 1) : 0; // ideal slot × (target - 1), kept integral
+      const off = i * Math.max(target - 1, 1) - ideal;
+      // Longest first: a later equal cost does not replace it.
+      for (let len = reach[i]! + 1; len >= 1; len--) {
+        const rest = best[i + len]?.[c - 1];
+        if (!rest) continue;
+        const cost: Cost = [rest[0] + (both && meals[i] === "lunch" ? 1 : 0), rest[1] + len * len, rest[2] + off * off];
+        const cur = best[i]![c];
+        if (!cur || less(cost, cur)) {
+          best[i]![c] = cost;
+          choice[i]![c] = len;
+        }
+      }
+    }
+  }
+  const cooks: Cook[] = [];
+  for (let i = 0, c = target; c > 0; c--) {
+    const len = choice[i]![c]!;
+    cooks.push({ at: i, leftovers: len - 1 });
+    i += len;
+  }
+  return cooks;
+}
+
 /**
  * Lays out a 7-day grid: lunch/dinner are main slots covered by cooks and their leftovers,
  * breakfast/snack are quick. Pure and deterministic.
@@ -91,41 +153,11 @@ export function layoutWeek(mealTypes: MealType[], cooksPerWeek: number, occasion
   }
   const minCooks = f[0]!;
 
-  // Forward placement: at the first uncovered slot place a cook with the longest chain
-  // that keeps the total optimal.
-  let cooks: { at: number; leftovers: number }[] = [];
-  for (let i = 0; i < n;) {
-    let k = reach[i]!;
-    while (k > 0 && 1 + f[i + 1 + k]! !== f[i]) k--;
-    cooks.push({ at: i, leftovers: k });
-    i += 1 + k;
-  }
-
   const fixedCount = fixed.filter(Boolean).length;
   const target = Math.min(Math.max(cooksPerWeek, fixedCount), n);
-  if (target < cooks.length) {
-    // Too few cooks: keep every fixed cook plus the earliest others; the rest stay empty.
-    let free = target - fixedCount;
-    cooks = cooks.filter(c => fixed[c.at] || free-- > 0);
-  } else {
-    // Spare cooks: split the longest chain by turning its last leftover into a cook.
-    while (cooks.length < target) {
-      let pick: { at: number; leftovers: number } | undefined;
-      const score = (c: { at: number; leftovers: number }) => {
-        const newAt = c.at + c.leftovers;
-        return [c.leftovers, main[newAt]!.meal === "dinner" ? 1 : 0, -newAt] as const;
-      };
-      for (const c of cooks) {
-        if (c.leftovers === 0) continue;
-        if (!pick) { pick = c; continue; }
-        const a = score(c), b = score(pick);
-        if (a[0] > b[0] || (a[0] === b[0] && (a[1] > b[1] || (a[1] === b[1] && a[2] > b[2])))) pick = c;
-      }
-      if (!pick) break;
-      cooks.push({ at: pick.at + pick.leftovers, leftovers: 0 });
-      pick.leftovers--;
-    }
-  }
+  const cooks = target < minCooks
+    ? shortCooks(n, reach, f, fixed, target)
+    : spreadCooks(main.map((s) => s.meal), reach, target, mealTypes.includes("lunch") && mealTypes.includes("dinner"));
 
   for (const c of cooks) {
     const cook = main[c.at]!;
