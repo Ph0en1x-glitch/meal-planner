@@ -1,5 +1,6 @@
 // End-to-end smoke test against the deployed `plan` function with a fresh anonymous user:
-// sign up anonymously, generate a plan, replace slot 0. The anon key stays in memory only.
+// sign up anonymously, generate a week with the default profile (dinner only), replace its first cook slot.
+// The anon key stays in memory only.
 import { api, PROJECT_URL, REF, runSql } from "./lib/supabase.mjs";
 
 const { body: keys } = await api(`/projects/${REF}/api-keys`);
@@ -53,21 +54,33 @@ async function plan(payload) {
     /* not JSON */
   }
   const p = body?.plan;
-  console.log(`${payload.action}: HTTP ${res.status}` + (p
-    ? `, slots=${p.slots.length} [${p.slots.map((s) => s.recipeId).join(", ")}], warnings=${JSON.stringify(p.warnings)}, total=${p.shopping.totalCzk} CZK`
-    : `, body=${text.slice(0, 500)}`));
+  console.log(`${payload.action}: HTTP ${res.status}` + (p ? `, ${describe(p)}` : `, body=${text.slice(0, 500)}`));
   return { status: res.status, plan: p };
+}
+
+const slotsOf = (p) => p.days.flatMap((d) => d.slots);
+function describe(p) {
+  const counts = {};
+  for (const s of slotsOf(p)) counts[s.kind] = (counts[s.kind] ?? 0) + 1;
+  const kinds = Object.entries(counts).map(([k, n]) => `${k}=${n}`).join(" ");
+  return `slots: ${kinds}, warnings=${JSON.stringify(p.warnings)}, total=${p.shopping.totalCzk} CZK`;
 }
 
 let ok = false;
 try {
   const gen = await plan({ action: "generate" });
-  if (gen.status === 200 && gen.plan?.slots.length >= 1) {
-    const rep = await plan({ action: "replace", planId: gen.plan.id, slot: 0 });
-    const changed = rep.plan && rep.plan.slots[0].recipeId !== gen.plan.slots[0].recipeId;
+  const cook = gen.status === 200 && Array.isArray(gen.plan?.days) ? slotsOf(gen.plan).find((s) => s.kind === "cook") : undefined;
+  if (!cook) {
+    console.log("generate: no cook slot to replace");
+  } else {
+    const rep = await plan({ action: "replace", planId: gen.plan.id, day: cook.day, meal: cook.meal });
+    const after = Array.isArray(rep.plan?.days)
+      ? slotsOf(rep.plan).find((s) => s.day === cook.day && s.meal === cook.meal) : undefined;
+    const changed = after !== undefined && after.recipeId !== cook.recipeId;
     const noMore = rep.plan?.warnings.includes("not_enough_recipes");
     ok = rep.status === 200 && (changed || noMore);
-    console.log(`replace slot 0: ${changed ? `${gen.plan.slots[0].recipeId} -> ${rep.plan.slots[0].recipeId}` : noMore ? "unchanged (not_enough_recipes)" : "NOT changed"}`);
+    const label = `replace day ${cook.day} ${cook.meal}`;
+    console.log(`${label}: ${changed ? `${cook.recipeId} -> ${after.recipeId}` : noMore ? "unchanged (not_enough_recipes)" : "NOT changed"}`);
   }
 } finally {
   await cleanup();

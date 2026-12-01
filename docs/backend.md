@@ -40,7 +40,7 @@ replacement.
 | `npm run catalog:import [-- --purge-dev-plans]` | Imports the real catalog from `content/` (see [content.md](content.md)). Refuses to run if the content has validation errors. Idempotent: a re-run changes 0 rows. |
 | `npm run auth:configure` | Enables email and anonymous sign-ins. |
 | `npm run fn:deploy` | Runs the bundle, then deploys `plan` with `verify_jwt: true`. Exits 1 unless the response has status `ACTIVE` **and** `verify_jwt === true`. |
-| `npm run smoke` | Fresh anonymous user → `generate` → `replace` slot 0; prints status codes, slot count, warnings and total; then deletes the throwaway user (`-- --keep-user` keeps it). Exits non-zero unless both calls return 200 and slot 0 changed or `not_enough_recipes` was returned. |
+| `npm run smoke` | Fresh anonymous user (default profile: dinner only) → `generate` → `replace` of the first cook slot; prints status codes, slot counts per kind, warnings and total; then deletes the throwaway user (`-- --keep-user` keeps it). Exits non-zero unless both calls return 200 and the cook's recipe changed or `not_enough_recipes` was returned. |
 
 Set `SUPABASE_PROJECT_REF` to target another project. The scripts use Node 22's `fetch`; the npm
 scripts set `NODE_USE_ENV_PROXY=1` so `fetch` honours `HTTPS_PROXY` where one is configured.
@@ -115,38 +115,70 @@ re-verifying them and runs each request in one transaction as role `authenticate
 `Content-Type: application/json`. `OPTIONS` returns 204 with CORS headers.
 
 ```jsonc
-{ "action": "generate", "occasions": [{ "slot": 0, "occasion": "romantic_dinner" }] } // occasions optional
-{ "action": "replace", "planId": "<uuid>", "slot": 0 }
+{ "action": "generate", "occasions": [{ "day": 1, "meal": "dinner", "occasion": "romantic_dinner" }] } // occasions optional
+{ "action": "replace", "planId": "<uuid>", "day": 0, "meal": "dinner" }
 ```
 
-Occasions: `birthday`, `guests`, `holiday`, `kids_party`, `romantic_dinner`, `movie_night`,
-`picnic`, `breakfast_in_bed`. For `generate`, slots must be unique and within the household's
-`cooks_per_week`.
+A plan is a week: day 0 is the day after the request (Prague calendar), days run 0..6. Each day has one slot per
+meal of the plan's `mealTypes` (the household's `household_profile.meal_types` at creation, a non-empty subset of
+`breakfast`, `lunch`, `snack`, `dinner`), in that grid order.
+
+Validation (400 `bad_request`, with a `message` that names the field and never echoes input):
+- `day`: an integer 0..6; `meal`: `breakfast`, `lunch`, `snack` or `dinner`; for `replace` also one of the plan's meals.
+- Occasions: `birthday`, `guests`, `holiday`, `kids_party`, `romantic_dinner`, `movie_night`, `picnic`,
+  `breakfast_in_bed`. At most one per (day, meal); the meal must be one of the household's `meal_types`; never on a
+  `snack`; `breakfast_in_bed` only on `breakfast`, and `breakfast` takes no other occasion. On `lunch`/`dinner` the
+  slot becomes a cook of a recipe with that occasion; `breakfast_in_bed` makes a quick breakfast.
 
 **Response 200**: `{ "plan": PlanDto }`
 
-```jsonc
-{
-  "id": "<uuid>", "createdOn": "YYYY-MM-DD",              // Prague date
-  "slots": [{ "position": 0, "recipeId": "r_cz_bramboracka", "occasion": null }],
-  "shopping": { "items": [/* productId, department, needed, packs, costCzk, checked */],
-                "totalCzk": 526.7, "leftovers": [], "warnings": [] },
-  "overBudgetCzk": 0,
-  "warnings": []                                          // not_enough_recipes | repeats_allowed | missing_price
+```ts
+interface WeekSlotDto {
+  day: number; date: string;              // date = startsOn + day
+  meal: "breakfast" | "lunch" | "snack" | "dinner";
+  kind: "cook" | "leftover" | "quick" | "empty";
+  recipeId: string | null;                // leftover: its cook's recipe; empty: null
+  servings: number | null;                // cook: household × (1 + its leftovers); quick: household; else null
+  cookOf: { day: number; meal: MealType } | null; // leftover: the slot of its cook; else null
+  occasion: Occasion | null;
+}
+interface PlanDto {
+  id: string; createdOn: string;          // Prague date of the request
+  startsOn: string;                       // createdOn + 1 day
+  mealTypes: MealType[]; minCooks: number;
+  days: { day: number; date: string; slots: WeekSlotDto[] }[]; // 7 days, slots in grid order
+  shopping: { items: /* productId, department, needed, packs, costCzk, checked */ []; totalCzk: number;
+              leftovers: []; warnings: [] };
+  overBudgetCzk: number;
+  warnings: string[];                     // not_enough_recipes | repeats_allowed | missing_price | not_enough_cooks
 }
 ```
 
-`generate` saves a new plan for the caller's household (the household its profile was read from; if the
-caller switched household meanwhile, the insert is rejected and the call returns 500); `replace` swaps one slot for the next best
-recipe not already in the plan or previously rejected for that slot (or returns the plan unchanged
-with `not_enough_recipes`). On replace the shopping items are rebuilt (new ids); a product stays ticked
-only if it was ticked before and its new `needed` is not larger than before.
+Slot kinds:
+- **cook**: lunch or dinner, cooked that day. It may cover up to 2 following lunch/dinner slots on its own day or
+  the next one as **leftover** slots (none for a day-6 cook); its servings and ingredients include them.
+- **leftover**: eats its cook's dish (`cookOf`); it adds nothing to the shopping list or the history.
+- **quick**: breakfast or snack, a recipe of that meal taking at most 20 minutes; the same one at most twice a week
+  and not on adjacent days (relaxed with `repeats_allowed` if the pool is too small).
+- **empty**: nothing planned. A lunch/dinner the household's `cooks_per_week` cannot cover is empty, with warning
+  `not_enough_cooks`; `minCooks` is the smallest number of cooks that would cover every lunch/dinner (occasion
+  slots fixed as cooks). A slot no recipe fits is also empty, with `not_enough_recipes`.
 
-Planning history (to avoid repeats) covers the last 21 days and counts only the latest plan
-(by `created_at`) per `created_on` date, so discarded regenerations do not count. The planning catalog
+The shopping list covers every cook and quick slot. `generate` saves a new plan for the caller's household (the
+household its profile was read from; if the caller switched household meanwhile, the insert is rejected and the
+call returns 500). `replace` swaps the recipe of one **cook** or **quick** slot for the next best recipe not
+already in the week or previously rejected for that slot (or returns the plan unchanged with
+`not_enough_recipes`); a cook's leftovers follow the new recipe and its servings stay. Replacing a leftover or an
+empty slot returns 400 `not_replaceable`. On replace the shopping items are rebuilt (new ids); a product stays
+ticked only if it was ticked before and its new `needed` is not larger than before.
+
+Planning history (to avoid repeats) covers the 21 days before the new plan's first day and counts only the
+latest plan (by `created_at`) per `created_on` date, so discarded regenerations do not count. Each cook and quick
+slot counts on its own date (`starts_on + day`); leftovers do not count. The planning catalog
 omits recipe steps (`steps: []`); the app reads steps from `recipes` directly.
 
-**Errors** (JSON `{ "error": code }`, plus `message` for 400): 400 `bad_request`, 401 `unauthorized`
+**Errors** (JSON `{ "error": code }`, plus `message` for `bad_request`): 400 `bad_request`, 400
+`not_replaceable` (replace of a leftover or empty slot), 401 `unauthorized`
 (missing or malformed token claims; the gateway also returns 401 without a valid JWT), 404
 `plan_not_found`, 405 `method_not_allowed`, 409 `no_household`, 500 `internal`.
 
@@ -162,18 +194,33 @@ role `authenticated`; every row is scoped to the caller's household (`my_househo
 | --- | --- | --- |
 | `households` | `id, name, mode, created_at` | `update` of `name` only |
 | `household_members` | members of the caller's household | none (use the RPCs) |
-| `household_profile` | all columns | `update` of `adults, children, blocked_product_ids, blocked_group_ids, favorite_product_ids, disliked_product_ids, favorite_recipe_ids, store_ids, macro_preference, kid_mode, weekly_budget_czk, cooks_per_week` |
+| `household_profile` | all columns | `update` of `adults, children, blocked_product_ids, blocked_group_ids, favorite_product_ids, disliked_product_ids, favorite_recipe_ids, store_ids, macro_preference, kid_mode, weekly_budget_czk, cooks_per_week, meal_types` |
 | `pantry_items` | all columns | `insert (product_id, quantity)` (`household_id` defaults to the caller's), `update` of `quantity`, `delete` |
 | `shopping_list_items` | all columns | `update` of `checked` only |
-| `plans` | all columns; the shopping-list leftovers are `plans.leftovers` | normally written by the `plan` function |
-| `plan_slots` | `plan_id, position, recipe_id, occasion, ingredients` (with `recipes` for recipe views) | normally written by the `plan` function |
+| `plans` | all columns; the shopping-list leftovers are `plans.leftovers`; `starts_on` (day 0), `meal_types` (the meals at creation), `min_cooks` | normally written by the `plan` function |
+| `plan_slots` | `plan_id, position, day, meal, kind, recipe_id, occasion, cook_position, servings, ingredients` (with `recipes` for recipe views); one row per non-empty slot | normally written by the `plan` function |
 | `recipes`, `recipe_ingredients`, `products`, `product_packs`, `allergy_groups`, `allergy_group_products`, `stores` | all columns (catalog; also readable by `anon`); recipe steps come from `recipes.steps` | none |
+
+### Meals and week slots
+
+- `household_profile.meal_types` (`0007_meals_per_day.sql`): `text[]`, a non-empty subset of `breakfast`, `lunch`,
+  `snack`, `dinner` without duplicates (default `{dinner}`); the app edits it like the other profile columns. It
+  applies from the next `generate`.
+- `plan_slots` rows: `position = day * 4 + index in [breakfast, lunch, snack, dinner]`, `kind` is `cook`, `leftover`
+  or `quick`. Empty slots have no row: every (day, meal of `plans.meal_types`) without one is empty. A leftover row
+  stores its cook's `recipe_id`, the cook's `position` in `cook_position`, `servings` null and `ingredients` `[]`.
+  Cook and quick rows store `servings` and the scaled `ingredients`. Plans stored before 0007 have only `cook`
+  rows (dinners on positions 0..6, lunches 7..13, breakfasts 14..20) without `servings`, and `meal_types` `{dinner}`;
+  the `plan` function also shows the meals their rows have.
+- Clients have no update grant on `plans.starts_on, meal_types, min_cooks` or `plan_slots.day, meal, kind,
+  cook_position, servings`.
 
 ### Catalog columns
 
 - `recipes.meal_types`: `text[]`, a subset of `breakfast`, `lunch`, `dinner`, `snack`, `dessert`. Every
-  imported recipe has at least one; `'{}'` only on rows written outside the importer. Regular plan slots
-  use `lunch`/`dinner` recipes, `breakfast_in_bed` uses `breakfast`, other occasions are unfiltered.
+  imported recipe has at least one; `'{}'` only on rows written outside the importer (such a recipe fits every
+  meal). A plan slot uses a recipe with its own meal (a lunch cook a `lunch` recipe, a quick snack a `snack`
+  recipe of at most 20 minutes), occasion slots included.
 - `recipes.cuisine`: `international`, `slavic`, `czech` or `ukrainian` (null only outside the importer).
 - `recipes.retired` (`0006_recipe_retired.sql`): `true` for a recipe that was dropped from the content but
   is kept because old plans still reference it. The planner never picks it. The app must hide retired
@@ -237,8 +284,9 @@ Family features need a full account (spec §7): anonymous users get `account_req
 ### The `plan` function
 
 See [The `plan` function](#the-plan-function) above: `POST /functions/v1/plan` with the user's access
-token, `{ "action": "generate", "occasions"?: [...] }` or `{ "action": "replace", "planId", "slot" }`,
-returning `{ "plan": PlanDto }`. Errors: 400 `bad_request` (with `message`), 401 `unauthorized`, 404
+token, `{ "action": "generate", "occasions"?: [{ day, meal, occasion }] }` or
+`{ "action": "replace", "planId", "day", "meal" }`, returning `{ "plan": PlanDto }`. Errors: 400 `bad_request`
+(with `message`), 400 `not_replaceable`, 401 `unauthorized`, 404
 `plan_not_found`, 405 `method_not_allowed`, 409 `no_household`, 500 `internal`. After either call, use the
 returned `PlanDto` (or refetch the plan) rather than patching local state.
 
