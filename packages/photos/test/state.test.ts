@@ -1,0 +1,37 @@
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, expect, it, vi } from "vitest";
+import { RunState } from "../src/state.js";
+
+const dir = () => mkdtempSync(join(tmpdir(), "run-"));
+const rec = { model: "fal-ai/flux-2-pro", pass: 1 as const, photoPath: "a.webp", sha256: "abc" };
+
+describe("RunState", () => {
+  it("resumes without re-billing", () => {
+    const d = dir();
+    const fetchSpy = vi.fn();
+    const s = new RunState(d);
+    expect(s.pending(1, ["a", "b"])).toEqual(["a", "b"]);
+    s.record("a", rec);
+    const s2 = new RunState(d);
+    const todo = s2.pending(1, ["a", "b"]);
+    expect(todo).toEqual(["b"]);
+    for (const id of todo) if (id === "a") fetchSpy();
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(s2.entry("a")).toEqual({ status: "ok", ...rec });
+  });
+  it("markReject moves the id to the next pass, persisted", () => {
+    const d = dir();
+    const s = new RunState(d);
+    s.record("a", rec);
+    s.markReject("a", "extra cutlery");
+    const s2 = new RunState(d);
+    expect(s2.pending(1, ["a"])).toEqual([]);
+    expect(s2.pending(2, ["a"])).toEqual(["a"]);
+    expect(s2.entry("a")).toEqual({ status: "missing" });
+    s2.record("a", { ...rec, pass: 2 });
+    expect(s2.pending(2, ["a"])).toEqual([]);
+    expect(s2.pending(3, ["a"])).toEqual([]);
+  });
+});
