@@ -3,6 +3,14 @@ import type { MealType, Occasion } from "./types";
 /** Grid order of meals within a day. Slot position = day * 4 + index in this list. */
 export const MEAL_ORDER = ["breakfast", "lunch", "snack", "dinner"] as const;
 
+/** Every `Occasion`, in one list for runtime validation (core and the backend). */
+export const OCCASIONS = [
+  "birthday", "guests", "holiday", "kids_party", "romantic_dinner", "movie_night", "picnic", "breakfast_in_bed",
+] as const satisfies readonly Occasion[];
+// Compile-time check that the list covers every Occasion.
+const _allOccasions: Exclude<Occasion, (typeof OCCASIONS)[number]> extends never ? true : never = true;
+void _allOccasions;
+
 export interface WeekOccasion { day: number; meal: MealType; occasion: Occasion }
 export type SlotKind = "cook" | "leftover" | "quick" | "empty";
 export interface LayoutSlot {
@@ -18,8 +26,6 @@ export interface WeekLayout { slots: LayoutSlot[]; minCooks: number; notEnoughCo
 const DAYS = 7;
 const MAX_LEFTOVERS = 2;
 const MAIN_MEALS: readonly MealType[] = ["lunch", "dinner"];
-const OCCASIONS: readonly Occasion[] = ["birthday", "guests", "holiday", "kids_party", "romantic_dinner",
-  "movie_night", "picnic", "breakfast_in_bed"];
 
 const isMain = (meal: MealType) => MAIN_MEALS.includes(meal);
 const mealIndex = (meal: MealType) => (MEAL_ORDER as readonly MealType[]).indexOf(meal);
@@ -32,7 +38,7 @@ function validate(mealTypes: MealType[], cooksPerWeek: number, occasions: WeekOc
   const seen = new Set<number>();
   for (const o of occasions) {
     if (!Number.isInteger(o.day) || o.day < 0 || o.day >= DAYS) throw new Error(`occasion day out of range: ${o.day}`);
-    if (!OCCASIONS.includes(o.occasion)) throw new Error(`unknown occasion: ${String(o.occasion)}`);
+    if (!(OCCASIONS as readonly Occasion[]).includes(o.occasion)) throw new Error(`unknown occasion: ${String(o.occasion)}`);
     if (!mealTypes.includes(o.meal)) throw new Error(`occasion on a meal that is not selected: ${String(o.meal)}`);
     if (o.meal === "snack") throw new Error("occasion on a snack is not allowed");
     if ((o.occasion === "breakfast_in_bed") !== (o.meal === "breakfast")) {

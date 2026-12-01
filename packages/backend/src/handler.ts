@@ -1,5 +1,5 @@
 import {
-  generateWeek, householdServings, MEAL_ORDER, replaceWeekSlot, type MealType, type Occasion, type WeekInput,
+  generateWeek, householdServings, MEAL_ORDER, OCCASIONS, replaceWeekSlot, type MealType, type Occasion, type WeekInput,
   type WeekOccasion,
 } from "@meal-planner/core";
 import type { Sql } from "postgres";
@@ -16,13 +16,7 @@ const CORS = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-const OCCASION_LIST = [
-  "birthday", "guests", "holiday", "kids_party", "romantic_dinner", "movie_night", "picnic", "breakfast_in_bed",
-] as const satisfies readonly Occasion[];
-// Compile-time check that the list covers every core Occasion.
-const _allOccasions: Exclude<Occasion, (typeof OCCASION_LIST)[number]> extends never ? true : never = true;
-void _allOccasions;
-const OCCASIONS = new Set<string>(OCCASION_LIST);
+const OCCASION_SET = new Set<string>(OCCASIONS);
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -88,7 +82,7 @@ function parseBody(text: string): Body {
       const { day, meal, occasion } = o as Record<string, unknown>;
       if (!isDay(day)) throw badRequest(`occasions[${i}].day must be an integer 0..6`);
       if (!isMeal(meal)) throw badRequest(`occasions[${i}].meal ${MEAL_MESSAGE}`);
-      if (typeof occasion !== "string" || !OCCASIONS.has(occasion)) {
+      if (typeof occasion !== "string" || !OCCASION_SET.has(occasion)) {
         throw badRequest(`occasions[${i}].occasion is not a known occasion`);
       }
       const key = `${day}|${meal}`;

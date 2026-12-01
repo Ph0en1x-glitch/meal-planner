@@ -472,9 +472,6 @@ function swapTowardBudget(ctx, chosen, allowed) {
 
 // packages/core/src/week-layout.ts
 var MEAL_ORDER = ["breakfast", "lunch", "snack", "dinner"];
-var DAYS = 7;
-var MAX_LEFTOVERS = 2;
-var MAIN_MEALS = ["lunch", "dinner"];
 var OCCASIONS = [
   "birthday",
   "guests",
@@ -485,6 +482,9 @@ var OCCASIONS = [
   "picnic",
   "breakfast_in_bed"
 ];
+var DAYS = 7;
+var MAX_LEFTOVERS = 2;
+var MAIN_MEALS = ["lunch", "dinner"];
 var isMain = (meal) => MAIN_MEALS.includes(meal);
 var mealIndex = (meal) => MEAL_ORDER.indexOf(meal);
 function validate2(mealTypes, cooksPerWeek, occasions) {
@@ -505,6 +505,48 @@ function validate2(mealTypes, cooksPerWeek, occasions) {
     if (seen.has(key)) throw new Error(`duplicate occasion slot: day ${o.day} ${o.meal}`);
     seen.add(key);
   }
+}
+function shortCooks(n, reach, f, fixed, target) {
+  const cooks = [];
+  for (let i = 0; i < n; ) {
+    let k = reach[i];
+    while (k > 0 && 1 + f[i + 1 + k] !== f[i]) k--;
+    cooks.push({ at: i, leftovers: k });
+    i += 1 + k;
+  }
+  let free = target - fixed.filter(Boolean).length;
+  return cooks.filter((c) => fixed[c.at] || free-- > 0);
+}
+function spreadCooks(meals, reach, target, both) {
+  const n = meals.length;
+  const less = (a, b) => a[0] !== b[0] ? a[0] < b[0] : a[1] !== b[1] ? a[1] < b[1] : a[2] < b[2];
+  const best = Array.from({ length: n + 1 }, () => new Array(target + 1).fill(null));
+  const choice = Array.from({ length: n + 1 }, () => new Array(target + 1).fill(0));
+  best[n][0] = [0, 0, 0];
+  for (let i = n - 1; i >= 0; i--) {
+    for (let c = 1; c <= target; c++) {
+      const k = target - c;
+      const ideal = target > 1 ? k * (n - 1) : 0;
+      const off = i * Math.max(target - 1, 1) - ideal;
+      for (let len = reach[i] + 1; len >= 1; len--) {
+        const rest = best[i + len]?.[c - 1];
+        if (!rest) continue;
+        const cost = [rest[0] + (both && meals[i] === "lunch" ? 1 : 0), rest[1] + len * len, rest[2] + off * off];
+        const cur = best[i][c];
+        if (!cur || less(cost, cur)) {
+          best[i][c] = cost;
+          choice[i][c] = len;
+        }
+      }
+    }
+  }
+  const cooks = [];
+  for (let i = 0, c = target; c > 0; c--) {
+    const len = choice[i][c];
+    cooks.push({ at: i, leftovers: len - 1 });
+    i += len;
+  }
+  return cooks;
 }
 function layoutWeek(mealTypes, cooksPerWeek, occasions) {
   validate2(mealTypes, cooksPerWeek, occasions);
@@ -539,39 +581,9 @@ function layoutWeek(mealTypes, cooksPerWeek, occasions) {
     f[i] = best;
   }
   const minCooks = f[0];
-  let cooks = [];
-  for (let i = 0; i < n; ) {
-    let k = reach[i];
-    while (k > 0 && 1 + f[i + 1 + k] !== f[i]) k--;
-    cooks.push({ at: i, leftovers: k });
-    i += 1 + k;
-  }
   const fixedCount = fixed.filter(Boolean).length;
   const target = Math.min(Math.max(cooksPerWeek, fixedCount), n);
-  if (target < cooks.length) {
-    let free = target - fixedCount;
-    cooks = cooks.filter((c) => fixed[c.at] || free-- > 0);
-  } else {
-    while (cooks.length < target) {
-      let pick;
-      const score = (c) => {
-        const newAt = c.at + c.leftovers;
-        return [c.leftovers, main[newAt].meal === "dinner" ? 1 : 0, -newAt];
-      };
-      for (const c of cooks) {
-        if (c.leftovers === 0) continue;
-        if (!pick) {
-          pick = c;
-          continue;
-        }
-        const a = score(c), b = score(pick);
-        if (a[0] > b[0] || a[0] === b[0] && (a[1] > b[1] || a[1] === b[1] && a[2] > b[2])) pick = c;
-      }
-      if (!pick) break;
-      cooks.push({ at: pick.at + pick.leftovers, leftovers: 0 });
-      pick.leftovers--;
-    }
-  }
+  const cooks = target < minCooks ? shortCooks(n, reach, f, fixed, target) : spreadCooks(main.map((s) => s.meal), reach, target, mealTypes.includes("lunch") && mealTypes.includes("dinner"));
   for (const c of cooks) {
     const cook = main[c.at];
     cook.kind = "cook";
@@ -589,18 +601,26 @@ function layoutWeek(mealTypes, cooksPerWeek, occasions) {
 var DEFAULT_MEALS = ["dinner"];
 var MAX_QUICK_USES = 2;
 var QUICK_LEVELS = [
-  { maxUses: MAX_QUICK_USES, adjacent: false },
-  { maxUses: MAX_QUICK_USES, adjacent: true },
-  { maxUses: Infinity, adjacent: false },
-  { maxUses: Infinity, adjacent: true }
+  { maxUses: MAX_QUICK_USES, adjacent: false, sameDay: false },
+  { maxUses: MAX_QUICK_USES, adjacent: true, sameDay: false },
+  { maxUses: Infinity, adjacent: false, sameDay: false },
+  { maxUses: Infinity, adjacent: true, sameDay: false },
+  { maxUses: Infinity, adjacent: true, sameDay: true }
 ];
 function quickAllowed(r, slot, level, others) {
   let uses = 0;
+  const days = /* @__PURE__ */ new Set([slot.day]);
   for (const f of others) {
     if (f.slot.position === slot.position || f.recipe.id !== r.id) continue;
     if (f.slot.kind === "cook") return false;
     uses++;
-    if (!level.adjacent && f.slot.meal === slot.meal && Math.abs(f.slot.day - slot.day) === 1) return false;
+    const gap = Math.abs(f.slot.day - slot.day);
+    if (gap === 0 && !level.sameDay) return false;
+    if (gap === 1 && !level.adjacent) return false;
+    days.add(f.slot.day);
+  }
+  if (!level.sameDay) {
+    for (let d = slot.day - 2; d <= slot.day; d++) if (days.has(d) && days.has(d + 1) && days.has(d + 2)) return false;
   }
   return uses < level.maxUses;
 }
@@ -667,9 +687,16 @@ function fillQuick(ctx, layout, fills, warnings) {
 }
 function generateWeek(input) {
   validateProfile(input.profile);
-  const layout = layoutWeek(input.profile.mealTypes ?? DEFAULT_MEALS, input.profile.cooksPerWeek, input.occasions);
+  const mealTypes = input.profile.mealTypes ?? DEFAULT_MEALS;
   const ctx = createContext(input);
+  let layout = layoutWeek(mealTypes, input.profile.cooksPerWeek, input.occasions);
   const warnings = layout.notEnoughCooks ? ["not_enough_cooks"] : [];
+  const pool = new Set(mealTypes.filter((m) => m === "lunch" || m === "dinner").flatMap((meal) => ctx.eligible({ meal }).map((r) => r.id)));
+  const cap = Math.max(pool.size, layout.minCooks);
+  if (input.profile.cooksPerWeek > cap && layout.slots.filter((s) => s.kind === "cook").length > cap) {
+    warnings.push("not_enough_recipes");
+    layout = layoutWeek(mealTypes, cap, input.occasions);
+  }
   const fills = [];
   fillCooks(ctx, layout.slots, fills, warnings);
   fillQuick(ctx, layout.slots, fills, warnings);
@@ -1086,17 +1113,7 @@ var CORS = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS"
 };
-var OCCASION_LIST = [
-  "birthday",
-  "guests",
-  "holiday",
-  "kids_party",
-  "romantic_dinner",
-  "movie_night",
-  "picnic",
-  "breakfast_in_bed"
-];
-var OCCASIONS2 = new Set(OCCASION_LIST);
+var OCCASION_SET = new Set(OCCASIONS);
 var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 var HttpError = class extends Error {
   constructor(status, code, message) {
@@ -1147,7 +1164,7 @@ function parseBody(text) {
       const { day, meal, occasion } = o;
       if (!isDay(day)) throw badRequest(`occasions[${i}].day must be an integer 0..6`);
       if (!isMeal(meal)) throw badRequest(`occasions[${i}].meal ${MEAL_MESSAGE}`);
-      if (typeof occasion !== "string" || !OCCASIONS2.has(occasion)) {
+      if (typeof occasion !== "string" || !OCCASION_SET.has(occasion)) {
         throw badRequest(`occasions[${i}].occasion is not a known occasion`);
       }
       const key = `${day}|${meal}`;

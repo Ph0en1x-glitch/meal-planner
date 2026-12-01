@@ -12,6 +12,6 @@ export {
   generateWeek, replaceWeekSlot, type WeekInput, type WeekPlan, type WeekSlot, type WeekWarning,
 } from "./week";
 export {
-  layoutWeek, MEAL_ORDER, type LayoutSlot, type SlotKind, type WeekLayout, type WeekOccasion,
+  layoutWeek, MEAL_ORDER, OCCASIONS, type LayoutSlot, type SlotKind, type WeekLayout, type WeekOccasion,
 } from "./week-layout";
 export { validateCatalog, type CatalogIssue } from "./validate";
