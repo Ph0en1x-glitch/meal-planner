@@ -1,0 +1,156 @@
+import type { EligibilityOptions } from "./eligibility";
+import {
+  createContext, pickFrom, round2, shoppingFor, swapTowardBudget, validateProfile, type PlanContext, type SwapSlot,
+} from "./plan-context";
+import type { PlanInput, PlanWarning } from "./planner";
+import type { ShoppingResult } from "./shopping";
+import type { MealType, Recipe, RecipeId, RecipeIngredient } from "./types";
+import { layoutWeek, type LayoutSlot, type WeekOccasion } from "./week-layout";
+
+export interface WeekInput extends Omit<PlanInput, "occasions"> { occasions: WeekOccasion[] }
+/**
+ * cook → `recipeId`, `servings` = household × (1 + leftovers), `ingredients` scaled to them.
+ * quick → `recipeId`, household `servings` and `ingredients`. leftover → the cook's `recipeId` only.
+ * empty, or a slot nothing fits → no recipe.
+ */
+export interface WeekSlot extends LayoutSlot { recipeId?: RecipeId; servings?: number; ingredients?: RecipeIngredient[] }
+export type WeekWarning = PlanWarning | "not_enough_cooks";
+export interface WeekPlan {
+  slots: WeekSlot[]; shopping: ShoppingResult; overBudgetCzk: number; warnings: WeekWarning[]; minCooks: number;
+}
+
+const DEFAULT_MEALS: MealType[] = ["dinner"];
+const MAX_QUICK_USES = 2;
+/**
+ * Quick repeat rules, strictest first. Adjacent days are relaxed before a third use; with a third
+ * use allowed, non-adjacent candidates are still tried first.
+ */
+const QUICK_LEVELS = [
+  { maxUses: MAX_QUICK_USES, adjacent: false },
+  { maxUses: MAX_QUICK_USES, adjacent: true },
+  { maxUses: Infinity, adjacent: false },
+  { maxUses: Infinity, adjacent: true },
+] as const;
+type QuickLevel = (typeof QUICK_LEVELS)[number];
+
+/** A cook or quick slot with its recipe, as filled and as the budget swap sees it. */
+interface Fill extends SwapSlot { slot: LayoutSlot }
+
+const optsKey = (o: EligibilityOptions) => `${o.occasion ?? ""}|${o.meal ?? ""}|${o.quick ? 1 : 0}`;
+
+/** Whether `r` may go into quick slot `slot` under `level`, given the other filled slots. */
+function quickAllowed(r: Recipe, slot: LayoutSlot, level: QuickLevel, others: readonly Fill[]): boolean {
+  let uses = 0;
+  for (const f of others) {
+    if (f.slot.position === slot.position || f.recipe.id !== r.id) continue;
+    if (f.slot.kind === "cook") return false; // a cook recipe is never also a quick one
+    uses++;
+    if (!level.adjacent && f.slot.meal === slot.meal && Math.abs(f.slot.day - slot.day) === 1) return false;
+  }
+  return uses < level.maxUses;
+}
+
+/** No cook recipe appears in any other slot (cook or quick). */
+function cookAllowed(r: Recipe, slot: LayoutSlot, others: readonly Fill[]): boolean {
+  return !others.some((f) => f.slot.position !== slot.position && f.recipe.id === r.id);
+}
+
+/** Occasion slots first, so a plain slot cannot take the only matching occasion recipe; then position order. */
+const fillOrder = (slots: LayoutSlot[]) =>
+  [...slots.filter((s) => s.occasion !== undefined), ...slots.filter((s) => s.occasion === undefined)];
+
+function fillCooks(ctx: PlanContext, layout: LayoutSlot[], fills: Fill[], warnings: WeekWarning[]): void {
+  for (const slot of fillOrder(layout.filter((s) => s.kind === "cook"))) {
+    const opts: EligibilityOptions = { occasion: slot.occasion, meal: slot.meal };
+    const pick = pickFrom(ctx, ctx.eligible(opts).filter((r) => cookAllowed(r, slot, fills)));
+    if (!pick) {
+      warnings.push("not_enough_recipes");
+      continue;
+    }
+    if (pick.allowRecent) warnings.push("repeats_allowed");
+    fills.push({
+      slot, recipe: pick.recipe, servings: ctx.servings * (1 + (slot.leftovers ?? 0)), allowRecent: pick.allowRecent,
+      locked: slot.occasion !== undefined, poolKey: `cook|${optsKey(opts)}`, pool: () => ctx.eligible(opts),
+    });
+  }
+}
+
+function fillQuick(ctx: PlanContext, layout: LayoutSlot[], fills: Fill[], warnings: WeekWarning[]): void {
+  for (const slot of fillOrder(layout.filter((s) => s.kind === "quick"))) {
+    let opts: EligibilityOptions = { occasion: slot.occasion, meal: slot.meal, quick: true };
+    if (slot.occasion !== undefined && ctx.eligible(opts).length === 0) {
+      // No quick recipe carries the tag: a plain quick recipe of the meal, with a warning.
+      warnings.push("not_enough_recipes");
+      opts = { meal: slot.meal, quick: true };
+    }
+    const pool = ctx.eligible(opts);
+    let picked: { pick: { recipe: Recipe; allowRecent: boolean }; relaxed: boolean } | undefined;
+    for (const [i, level] of QUICK_LEVELS.entries()) {
+      const pick = pickFrom(ctx, pool.filter((r) => quickAllowed(r, slot, level, fills)));
+      if (pick) {
+        picked = { pick, relaxed: i > 0 };
+        break;
+      }
+    }
+    if (!picked) {
+      warnings.push("not_enough_recipes");
+      continue;
+    }
+    if (picked.relaxed || picked.pick.allowRecent) warnings.push("repeats_allowed");
+    fills.push({
+      slot, recipe: picked.pick.recipe, servings: ctx.servings, allowRecent: picked.pick.allowRecent,
+      locked: slot.occasion !== undefined, poolKey: `quick|${optsKey(opts)}`, pool: () => ctx.eligible(opts),
+    });
+  }
+}
+
+/**
+ * Plans a week: lays out cooks, leftovers and quick slots (`layoutWeek`), then picks recipes.
+ * - Cooks: a recipe of the slot's meal (and occasion), never repeated in the week, scaled to
+ *   household × (1 + leftovers). Leftovers copy the cook's recipe and add no ingredients.
+ * - Quick slots: a quick recipe of the meal, ≤ 2 uses a week, not the same meal on adjacent days,
+ *   never a cook's recipe; relaxed with `repeats_allowed` (adjacent days first, then a third use).
+ * - All picks prefer recipes outside the 21-day history (`repeats_allowed` otherwise) and use the
+ *   score, tie window and `rng` of `generatePlan`.
+ * - Shopping covers every cook and quick slot; budget swaps run over unlocked (non-occasion) cook
+ *   and quick slots and keep all of the rules above.
+ */
+export function generateWeek(input: WeekInput): WeekPlan {
+  validateProfile(input.profile);
+  const layout = layoutWeek(input.profile.mealTypes ?? DEFAULT_MEALS, input.profile.cooksPerWeek, input.occasions);
+  const ctx = createContext(input);
+  const warnings: WeekWarning[] = layout.notEnoughCooks ? ["not_enough_cooks"] : [];
+
+  const fills: Fill[] = [];
+  fillCooks(ctx, layout.slots, fills, warnings);
+  fillQuick(ctx, layout.slots, fills, warnings);
+  // Slot order fixes the summation order, so the swap's costs match the final shopping list.
+  fills.sort((a, b) => a.slot.position - b.slot.position);
+
+  // The authoritative list also validates the pantry and products before swapping.
+  shoppingFor(ctx, fills);
+  const final = swapTowardBudget(ctx, fills, (r, i, slots) => {
+    const { slot } = slots[i] as Fill;
+    return slot.kind === "cook" ? cookAllowed(r, slot, slots) : quickAllowed(r, slot, QUICK_LEVELS[0], slots);
+  });
+  const shopping = shoppingFor(ctx, final);
+  warnings.push(...shopping.warnings);
+
+  const byPosition = new Map(final.map((f) => [f.slot.position, f]));
+  const slots = layout.slots.map((slot): WeekSlot => {
+    if (slot.kind === "leftover") {
+      const cook = byPosition.get(slot.cookPosition as number);
+      return cook ? { ...slot, recipeId: cook.recipe.id } : { ...slot };
+    }
+    const f = byPosition.get(slot.position);
+    return f ? { ...slot, recipeId: f.recipe.id, servings: f.servings, ingredients: ctx.scaled(f.recipe, f.servings) } : { ...slot };
+  });
+
+  return {
+    slots,
+    shopping,
+    overBudgetCzk: round2(Math.max(0, shopping.totalCzk - input.profile.weeklyBudgetCzk)),
+    warnings: [...new Set(warnings)],
+    minCooks: layout.minCooks,
+  };
+}
