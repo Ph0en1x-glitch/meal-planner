@@ -20,6 +20,7 @@
     "auth:configure": "NODE_USE_ENV_PROXY=1 node --no-warnings=UNDICI-EHPA scripts/configure-auth.mjs",
     "smoke": "NODE_USE_ENV_PROXY=1 node --no-warnings=UNDICI-EHPA scripts/smoke.mjs",
     "app:test": "npm test -w @meal-planner/mobile",
+    "app:env": "NODE_USE_ENV_PROXY=1 node --no-warnings=UNDICI-EHPA scripts/app-env.mjs",
     "app:web": "npm run web:export -w @meal-planner/mobile",
     "app:screens": "node scripts/app-screens.mjs"
   }

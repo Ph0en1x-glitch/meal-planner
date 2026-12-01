@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { I18nextProvider } from "react-i18next";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { AuthProvider } from "../src/auth/AuthProvider";
 import { i18n, initI18n } from "../src/i18n";
 import { fontAssets, tokens } from "../src/theme";
 
@@ -32,10 +33,12 @@ export default function RootLayout() {
   return (
     <I18nextProvider i18n={i18n}>
       <SafeAreaProvider>
-        <StatusBar style="dark" />
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: tokens.bg } }}>
-          <Stack.Screen name="(tabs)" />
-        </Stack>
+        <AuthProvider>
+          <StatusBar style="dark" />
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: tokens.bg } }}>
+            <Stack.Screen name="(tabs)" />
+          </Stack>
+        </AuthProvider>
       </SafeAreaProvider>
     </I18nextProvider>
   );
