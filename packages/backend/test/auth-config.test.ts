@@ -9,11 +9,12 @@ describe("buildAuthConfig", () => {
     const c = buildAuthConfig({ senderEmail: undefined, template: T });
     expect(c).not.toHaveProperty("smtp_admin_email");
     expect(c).not.toHaveProperty("smtp_sender_name");
-    expect(c).toMatchObject({ mailer_otp_exp: 600, mailer_otp_length: 6, rate_limit_email_sent: 30, external_anonymous_users_enabled: true });
+    expect(c).not.toHaveProperty("rate_limit_email_sent"); // the API requires custom SMTP for these
+    expect(c).toMatchObject({ mailer_otp_exp: 600, mailer_otp_length: 6, external_anonymous_users_enabled: true });
   });
   it("sets the sender and both templates when configured, never SMTP credentials", () => {
     const c = buildAuthConfig({ senderEmail: "a@b.cz", template: T });
-    expect(c).toMatchObject({ smtp_admin_email: "a@b.cz", smtp_sender_name: "Planeat",
+    expect(c).toMatchObject({ smtp_admin_email: "a@b.cz", smtp_sender_name: "Planeat", rate_limit_email_sent: 30,
       mailer_templates_magic_link_content: T, mailer_templates_email_change_content: T });
     expect(JSON.stringify(c)).not.toMatch(/smtp_pass|smtp_user/);
   });

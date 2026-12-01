@@ -7,7 +7,7 @@ import { applyAuthConfig, buildAuthConfig } from "./lib/auth-config.mjs";
 import { api, REF, ROOT } from "./lib/supabase.mjs";
 
 const senderEmail = process.env.AUTH_SENDER_EMAIL || undefined;
-if (!senderEmail) console.log("AUTH_SENDER_EMAIL is not set: skipping smtp_admin_email and smtp_sender_name.");
+if (!senderEmail) console.log("AUTH_SENDER_EMAIL is not set: skipping smtp_admin_email, smtp_sender_name and rate_limit_email_sent until custom SMTP is set in the dashboard.");
 const config = buildAuthConfig({ senderEmail, template: readFileSync(`${ROOT}/supabase/templates/otp.html`, "utf8") });
 
 const { status, problems, error } = await applyAuthConfig(api, REF, config);

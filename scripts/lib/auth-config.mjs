@@ -18,11 +18,12 @@ export function buildAuthConfig({ senderEmail, template }) {
     mailer_templates_magic_link_content: template,
     mailer_subjects_email_change: SUBJECT,
     mailer_templates_email_change_content: template,
-    rate_limit_email_sent: 30,
   };
   if (senderEmail) {
     config.smtp_admin_email = senderEmail;
     config.smtp_sender_name = SENDER.NAME;
+    // The API accepts smtp_sender_name and rate_limit_email_sent only with custom SMTP configured.
+    config.rate_limit_email_sent = 30;
   }
   return config;
 }
