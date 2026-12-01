@@ -1,0 +1,50 @@
+[
+  {
+    "id": "r_t_banana_berry_orange_smoothie",
+    "name": {
+      "ru": "Смузи из банана и ягод на апельсиновом соке",
+      "cs": "Banánové smoothie s lesním ovocem a pomerančovým džusem",
+      "en": "Banana, berry and orange smoothie"
+    },
+    "steps": [
+      {
+        "ru": "Очистите бананы и разломите их на куски.",
+        "cs": "Banány oloupejte a nalámejte na kousky.",
+        "en": "Peel the bananas and break them into chunks."
+      },
+      {
+        "ru": "Сложите бананы и замороженные ягоды в блендер, влейте апельсиновый сок и взбивайте 1–2 минуты до однородности.",
+        "cs": "Banány a mražené lesní plody dejte do mixéru, zalijte pomerančovým džusem a mixujte 1–2 minuty dohladka.",
+        "en": "Put the bananas and frozen berries in a blender, pour in the orange juice and blend for 1–2 minutes until smooth."
+      },
+      {
+        "ru": "Разлейте по стаканам и сразу подавайте.",
+        "cs": "Rozlijte do sklenic a hned podávejte.",
+        "en": "Pour into glasses and serve straight away."
+      }
+    ],
+    "minutes": 5,
+    "servings": 2,
+    "ingredients": [
+      {
+        "productId": "banana",
+        "quantity": 240
+      },
+      {
+        "productId": "frozen_berries",
+        "quantity": 200
+      },
+      {
+        "productId": "orange_juice",
+        "quantity": 300
+      }
+    ],
+    "kidFriendly": true,
+    "occasions": [],
+    "mealTypes": [
+      "breakfast",
+      "snack"
+    ],
+    "cuisine": "international"
+  }
+]

@@ -28,7 +28,7 @@ describe("households", () => {
       );
       expect(p).toMatchObject({
         mode: "solo", adults: 1, children: [], macro_preference: "balanced",
-        kid_mode: false, cooks_per_week: 3, blocked_product_ids: [], store_ids: [],
+        kid_mode: false, cooks_per_week: 4, blocked_product_ids: [], store_ids: [],
       });
       expect(Number(p!.weekly_budget_czk)).toBe(1500);
     }

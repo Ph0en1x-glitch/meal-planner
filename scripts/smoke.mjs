@@ -1,5 +1,8 @@
 // End-to-end smoke test against the deployed `plan` function with a fresh anonymous user:
-// sign up anonymously, generate a plan, replace slot 0. The anon key stays in memory only.
+// sign up anonymously, generate a week with the default profile (dinner only, 4 cooks), read it back with `get`,
+// replace its first cook slot, and read it back again. The default week must cover every dinner: no
+// `not_enough_cooks` and no empty slot.
+// The anon key stays in memory only.
 import { api, PROJECT_URL, REF, runSql } from "./lib/supabase.mjs";
 
 const { body: keys } = await api(`/projects/${REF}/api-keys`);
@@ -53,21 +56,51 @@ async function plan(payload) {
     /* not JSON */
   }
   const p = body?.plan;
-  console.log(`${payload.action}: HTTP ${res.status}` + (p
-    ? `, slots=${p.slots.length} [${p.slots.map((s) => s.recipeId).join(", ")}], warnings=${JSON.stringify(p.warnings)}, total=${p.shopping.totalCzk} CZK`
-    : `, body=${text.slice(0, 500)}`));
+  console.log(`${payload.action}: HTTP ${res.status}` + (p ? `, ${describe(p)}` : `, body=${text.slice(0, 500)}`));
   return { status: res.status, plan: p };
+}
+
+const slotsOf = (p) => p.days.flatMap((d) => d.slots);
+function describe(p) {
+  const counts = {};
+  for (const s of slotsOf(p)) counts[s.kind] = (counts[s.kind] ?? 0) + 1;
+  const kinds = Object.entries(counts).map(([k, n]) => `${k}=${n}`).join(" ");
+  return `slots: ${kinds}, warnings=${JSON.stringify(p.warnings)}, total=${p.shopping.totalCzk} CZK`;
 }
 
 let ok = false;
 try {
   const gen = await plan({ action: "generate" });
-  if (gen.status === 200 && gen.plan?.slots.length >= 1) {
-    const rep = await plan({ action: "replace", planId: gen.plan.id, slot: 0 });
-    const changed = rep.plan && rep.plan.slots[0].recipeId !== gen.plan.slots[0].recipeId;
-    const noMore = rep.plan?.warnings.includes("not_enough_recipes");
-    ok = rep.status === 200 && (changed || noMore);
-    console.log(`replace slot 0: ${changed ? `${gen.plan.slots[0].recipeId} -> ${rep.plan.slots[0].recipeId}` : noMore ? "unchanged (not_enough_recipes)" : "NOT changed"}`);
+  const cook = gen.status === 200 && Array.isArray(gen.plan?.days) ? slotsOf(gen.plan).find((s) => s.kind === "cook") : undefined;
+  const covered = cook !== undefined && !gen.plan.warnings.includes("not_enough_cooks")
+    && slotsOf(gen.plan).every((s) => s.kind !== "empty");
+  if (!cook) {
+    console.log("generate: no cook slot to replace");
+  } else if (!covered) {
+    console.log("generate: the default week is not fully covered (not_enough_cooks or an empty slot)");
+  } else {
+    // The new week starts tomorrow, so no plan covers today: `get` without args falls back to the latest plan.
+    const got = await plan({ action: "get" });
+    const gotOk = got.status === 200 && got.plan?.id === gen.plan.id;
+    if (!gotOk) console.log(`get: expected plan ${gen.plan.id}, got ${got.plan?.id ?? "none"}`);
+    const rep = await plan({ action: "replace", planId: gen.plan.id, day: cook.day, meal: cook.meal });
+    const after = Array.isArray(rep.plan?.days)
+      ? slotsOf(rep.plan).find((s) => s.day === cook.day && s.meal === cook.meal) : undefined;
+    const changed = after !== undefined && after.recipeId !== cook.recipeId;
+    // Judged on this replace's own effect: a new recipe whose leftovers follow it, or an unchanged slot with a
+    // not_enough_recipes the generated plan did not already carry.
+    const leftoversFollow = changed && slotsOf(rep.plan)
+      .filter((s) => s.kind === "leftover" && s.cookOf?.day === cook.day && s.cookOf?.meal === cook.meal)
+      .every((s) => s.recipeId === after.recipeId);
+    const noMore = after !== undefined && !changed && !gen.plan.warnings.includes("not_enough_recipes")
+      && rep.plan.warnings.includes("not_enough_recipes");
+    const reread = rep.status === 200 ? await plan({ action: "get", planId: gen.plan.id }) : undefined;
+    const rereadOk = reread?.status === 200 && JSON.stringify(reread.plan) === JSON.stringify(rep.plan);
+    if (reread && !rereadOk) console.log("get after replace: differs from the replace response");
+    ok = gotOk && rep.status === 200 && ((changed && leftoversFollow) || noMore) && rereadOk;
+    const label = `replace day ${cook.day} ${cook.meal}`;
+    console.log(`${label}: ${changed ? `${cook.recipeId} -> ${after.recipeId}${leftoversFollow ? "" : " (leftovers NOT updated)"}`
+      : noMore ? "unchanged (new not_enough_recipes)" : "NOT changed"}`);
   }
 } finally {
   await cleanup();

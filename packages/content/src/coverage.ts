@@ -1,5 +1,6 @@
 import {
-  generatePlan, macrosPerServing, resolveBlocked, type HouseholdProfile, type Occasion, type PlanResult,
+  generatePlan, generateWeek, macrosPerServing, resolveBlocked, type HouseholdProfile, type Occasion, type PlanResult,
+  type WeekPlan,
 } from "@meal-planner/core";
 import type { Content, Cuisine, MealType, RecipeRecord } from "./types";
 
@@ -73,5 +74,13 @@ export function simulatePlan(c: Content, partial: Partial<HouseholdProfile> = {}
   return generatePlan({
     catalog: c.catalog, profile: simulationProfile(partial), pantry: [], history: [],
     today: "2026-12-07", occasions: [], rng: () => 0.5,
+  });
+}
+
+/** The real week planner over the catalog: rng 0.5, plan created 2026-12-08, empty history and pantry, no occasions. */
+export function simulateWeek(c: Content, partial: Partial<HouseholdProfile> = {}): WeekPlan {
+  return generateWeek({
+    catalog: c.catalog, profile: simulationProfile(partial), pantry: [], history: [],
+    today: "2026-12-08", occasions: [], rng: () => 0.5,
   });
 }

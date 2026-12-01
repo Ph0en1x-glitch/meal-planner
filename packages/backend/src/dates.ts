@@ -13,3 +13,7 @@ export function minusDays(isoDate: string, days: number): string {
   d.setUTCDate(d.getUTCDate() - days);
   return d.toISOString().slice(0, 10);
 }
+
+export function plusDays(isoDate: string, days: number): string {
+  return minusDays(isoDate, -days);
+}

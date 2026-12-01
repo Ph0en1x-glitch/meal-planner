@@ -1,9 +1,12 @@
-import { generatePlan, replaceSlot, type Occasion, type PlanInput } from "@meal-planner/core";
+import {
+  generateWeek, householdServings, MEAL_ORDER, OCCASIONS, replaceWeekSlot, type MealType, type Occasion, type WeekInput,
+  type WeekOccasion,
+} from "@meal-planner/core";
 import type { Sql } from "postgres";
 import { loadCatalog, type Tx } from "./catalog";
-import { pragueToday } from "./dates";
+import { plusDays, pragueToday } from "./dates";
 import { loadPlanningContext } from "./household";
-import { loadPlan, readPlanDto, saveReplacement, savePlan, type PlanDto } from "./plans";
+import { findPlanId, loadPlan, readPlanDto, saveReplacement, savePlan, type PlanDto } from "./plans";
 
 export interface HandlerDeps { sql: Sql; now: () => Date; rng: () => number }
 
@@ -13,13 +16,7 @@ const CORS = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-const OCCASION_LIST = [
-  "birthday", "guests", "holiday", "kids_party", "romantic_dinner", "movie_night", "picnic", "breakfast_in_bed",
-] as const satisfies readonly Occasion[];
-// Compile-time check that the list covers every core Occasion.
-const _allOccasions: Exclude<Occasion, (typeof OCCASION_LIST)[number]> extends never ? true : never = true;
-void _allOccasions;
-const OCCASIONS = new Set<string>(OCCASION_LIST);
+const OCCASION_SET = new Set<string>(OCCASIONS);
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -57,11 +54,24 @@ function readClaims(req: Request): Claims | null {
   }
 }
 
-type Body =
-  | { action: "generate"; occasions: { slot: number; occasion: Occasion }[] }
-  | { action: "replace"; planId: string; slot: number };
+const MEALS: readonly MealType[] = MEAL_ORDER;
+const MEAL_MESSAGE = "must be breakfast, lunch, snack or dinner";
+const isDay = (v: unknown): v is number => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 6;
+const isMeal = (v: unknown): v is MealType => typeof v === "string" && (MEALS as readonly string[]).includes(v);
 
-/** Shape checks that need no data; profile/plan-dependent checks happen in the transaction. */
+type Body =
+  | { action: "generate"; occasions: WeekOccasion[] }
+  | { action: "replace"; planId: string; day: number; meal: MealType }
+  | { action: "get"; planId?: string; date?: string };
+
+/** A real calendar date as YYYY-MM-DD. */
+function isIsoDate(v: unknown): v is string {
+  if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const d = new Date(`${v}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
+}
+
+/** Shape checks that need no data; profile/plan-dependent checks happen in the transaction. Messages never echo input. */
 function parseBody(text: string): Body {
   let body: unknown;
   try {
@@ -72,60 +82,124 @@ function parseBody(text: string): Body {
   if (typeof body !== "object" || body === null || Array.isArray(body)) throw badRequest("Body must be a JSON object");
   const b = body as Record<string, unknown>;
   if (b.action === "generate") {
-    const occasions = b.occasions ?? [];
-    if (!Array.isArray(occasions)) throw badRequest("occasions must be an array");
-    occasions.forEach((o, i) => {
-      if (typeof o !== "object" || o === null || !Number.isInteger(o.slot) || !OCCASIONS.has(o.occasion)) {
-        throw badRequest(`occasions[${i}] is invalid`);
+    const raw = b.occasions ?? [];
+    if (!Array.isArray(raw)) throw badRequest("occasions must be an array");
+    const seen = new Set<string>();
+    const occasions = raw.map((o: unknown, i): WeekOccasion => {
+      if (typeof o !== "object" || o === null || Array.isArray(o)) throw badRequest(`occasions[${i}] must be an object`);
+      const { day, meal, occasion } = o as Record<string, unknown>;
+      if (!isDay(day)) throw badRequest(`occasions[${i}].day must be an integer 0..6`);
+      if (!isMeal(meal)) throw badRequest(`occasions[${i}].meal ${MEAL_MESSAGE}`);
+      if (typeof occasion !== "string" || !OCCASION_SET.has(occasion)) {
+        throw badRequest(`occasions[${i}].occasion is not a known occasion`);
       }
+      const key = `${day}|${meal}`;
+      if (seen.has(key)) throw badRequest(`occasions[${i}] is a duplicate slot`);
+      seen.add(key);
+      return { day, meal, occasion: occasion as Occasion };
     });
-    return { action: "generate", occasions: occasions.map((o) => ({ slot: o.slot, occasion: o.occasion })) };
+    return { action: "generate", occasions };
   }
   if (b.action === "replace") {
     if (typeof b.planId !== "string" || !UUID.test(b.planId)) throw badRequest("planId must be a UUID");
-    if (!Number.isInteger(b.slot)) throw badRequest("slot must be an integer");
-    return { action: "replace", planId: b.planId, slot: b.slot as number };
+    if (!isDay(b.day)) throw badRequest("day must be an integer 0..6");
+    if (!isMeal(b.meal)) throw badRequest(`meal ${MEAL_MESSAGE}`);
+    return { action: "replace", planId: b.planId, day: b.day, meal: b.meal };
   }
-  throw badRequest('action must be "generate" or "replace"');
+  if (b.action === "get") {
+    if (b.planId !== undefined && b.date !== undefined) throw badRequest("give planId or date, not both");
+    if (b.planId !== undefined) {
+      if (typeof b.planId !== "string" || !UUID.test(b.planId)) throw badRequest("planId must be a UUID");
+      return { action: "get", planId: b.planId };
+    }
+    if (b.date !== undefined) {
+      if (!isIsoDate(b.date)) throw badRequest("date must be YYYY-MM-DD");
+      return { action: "get", date: b.date };
+    }
+    return { action: "get" };
+  }
+  throw badRequest('action must be "generate", "replace" or "get"');
 }
 
-async function planInput(tx: Tx, deps: HandlerDeps, occasions: PlanInput["occasions"]) {
-  const today = pragueToday(deps.now());
+/** The Global Constraints occasion rules that depend on the household's meals (core would only throw). */
+function checkOccasions(occasions: WeekOccasion[], mealTypes: MealType[]): void {
+  occasions.forEach(({ meal, occasion }, i) => {
+    if (!mealTypes.includes(meal)) throw badRequest(`occasions[${i}].meal is not a selected meal`);
+    if (meal === "snack") throw badRequest(`occasions[${i}] is not allowed on a snack`);
+    if ((occasion === "breakfast_in_bed") !== (meal === "breakfast")) {
+      throw badRequest(`occasions[${i}].occasion is not allowed on this meal`);
+    }
+  });
+}
+
+/**
+ * Loads what core needs for a week starting on `startsOn`. Core's `today` is that start, so the 21-day
+ * recency window is measured from the plan's first day.
+ */
+async function weekInput(tx: Tx, deps: HandlerDeps, startsOn: string, occasions: WeekOccasion[]) {
   const [catalog, ctx] = await Promise.all([
     loadCatalog(tx),
-    loadPlanningContext(tx, today).catch((e: unknown) => {
+    loadPlanningContext(tx, startsOn).catch((e: unknown) => {
       throw e instanceof Error && e.message === "no_household" ? new HttpError(409, "no_household") : e;
     }),
   ]);
-  const input: PlanInput = {
-    catalog, profile: ctx.profile, pantry: ctx.pantry, history: ctx.history, today, occasions, rng: deps.rng,
+  const input: WeekInput = {
+    catalog, profile: ctx.profile, pantry: ctx.pantry, history: ctx.history, today: startsOn, occasions, rng: deps.rng,
   };
   return { input, householdId: ctx.householdId };
 }
 
-async function generate(tx: Tx, deps: HandlerDeps, occasions: PlanInput["occasions"]): Promise<PlanDto> {
-  const { input, householdId } = await planInput(tx, deps, occasions);
-  const n = input.profile.cooksPerWeek;
-  const seen = new Set<number>();
-  occasions.forEach(({ slot }, i) => {
-    if (slot < 0 || slot >= n) throw badRequest(`occasions[${i}].slot is out of range (cooks per week: ${n})`);
-    if (seen.has(slot)) throw badRequest(`occasions[${i}].slot is a duplicate`);
-    seen.add(slot);
-  });
-  const result = generatePlan(input);
-  return readPlanDto(tx, await savePlan(tx, householdId, input.today, input.profile.weeklyBudgetCzk, result));
+async function generate(tx: Tx, deps: HandlerDeps, occasions: WeekOccasion[]): Promise<PlanDto> {
+  // The week starts the day after today (Prague).
+  const createdOn = pragueToday(deps.now());
+  const startsOn = plusDays(createdOn, 1);
+  const { input, householdId } = await weekInput(tx, deps, startsOn, occasions);
+  const mealTypes = input.profile.mealTypes ?? ["dinner"];
+  checkOccasions(occasions, mealTypes);
+  const week = generateWeek(input);
+  const meta = { createdOn, startsOn, mealTypes, weeklyBudgetCzk: input.profile.weeklyBudgetCzk };
+  return readPlanDto(tx, await savePlan(tx, householdId, meta, week));
 }
 
-async function replace(tx: Tx, deps: HandlerDeps, planId: string, slot: number): Promise<PlanDto> {
+async function replace(tx: Tx, deps: HandlerDeps, planId: string, at: { day: number; meal: MealType }): Promise<PlanDto> {
   const stored = await loadPlan(tx, planId);
   if (!stored) throw new HttpError(404, "plan_not_found");
-  const slots = stored.plan.slots;
-  if (slot < 0 || slot >= slots.length) throw badRequest(`slot is out of range (plan has ${slots.length})`);
-  const occasions = slots.flatMap((s, i) => (s.occasion ? [{ slot: i, occasion: s.occasion }] : []));
-  const { input } = await planInput(tx, deps, occasions);
-  const next = replaceSlot(input, stored.plan, slot, stored.rejected[slot]);
-  await saveReplacement(tx, stored, slot, next);
+  if (!stored.meals.includes(at.meal)) throw badRequest("meal is not in the plan");
+  const target = stored.plan.slots.find((s) => s.day === at.day && s.meal === at.meal);
+  if (!target || (target.kind !== "cook" && target.kind !== "quick")) throw new HttpError(400, "not_replaceable");
+  const occasions = stored.plan.slots.flatMap((s) => (s.occasion ? [{ day: s.day, meal: s.meal, occasion: s.occasion }] : []));
+  const { input } = await weekInput(tx, deps, stored.startsOn, occasions);
+  // Cooks stored before 0007 have no servings; they were planned for the household.
+  const servings = householdServings(input.profile);
+  const plan = {
+    ...stored.plan,
+    slots: stored.plan.slots.map((s) =>
+      (s.kind === "cook" || s.kind === "quick") && s.servings === undefined ? { ...s, servings } : s),
+  };
+  let next;
+  try {
+    next = replaceWeekSlot(input, plan, at, stored.rejected.get(target.position) ?? []);
+  } catch (e) {
+    if (e instanceof Error && e.message === "not_replaceable") throw new HttpError(400, "not_replaceable");
+    // The plan uses a recipe the planning catalog no longer has (retired): the app should offer to regenerate.
+    if (e instanceof Error && e.message === "recipe_not_in_catalog") throw new HttpError(409, "plan_outdated");
+    throw e;
+  }
+  await saveReplacement(tx, { ...stored, plan }, at, next);
   return readPlanDto(tx, planId);
+}
+
+/**
+ * Reads one of the caller's household's plans: by `planId`, the plan covering `date`, or (neither) the plan
+ * covering today in Prague, else the latest. 404 not_found when there is none.
+ */
+async function get(tx: Tx, deps: HandlerDeps, q: { planId?: string; date?: string }): Promise<PlanDto> {
+  const [h] = await tx<{ id: string | null }[]>`select public.my_household_id() as id`;
+  if (!h?.id) throw new HttpError(409, "no_household");
+  const id = await findPlanId(tx, h.id,
+    q.planId !== undefined ? { planId: q.planId } : q.date !== undefined ? { date: q.date } : { today: pragueToday(deps.now()) });
+  if (!id) throw new HttpError(404, "not_found");
+  return readPlanDto(tx, id);
 }
 
 export async function handleRequest(req: Request, deps: HandlerDeps): Promise<Response> {
@@ -140,9 +214,11 @@ export async function handleRequest(req: Request, deps: HandlerDeps): Promise<Re
     const plan = await deps.sql.begin(async (tx) => {
       await tx`select set_config('request.jwt.claims', ${jwtClaims}, true)`;
       await tx`set local role authenticated`;
-      return body.action === "generate"
-        ? generate(tx, deps, body.occasions)
-        : replace(tx, deps, body.planId, body.slot);
+      switch (body.action) {
+        case "generate": return generate(tx, deps, body.occasions);
+        case "replace": return replace(tx, deps, body.planId, { day: body.day, meal: body.meal });
+        case "get": return get(tx, deps, body);
+      }
     });
     return json(200, { plan });
   } catch (e) {

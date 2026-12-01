@@ -39,6 +39,38 @@ describe("eligibleRecipes", () => {
   });
 });
 
+describe("eligibleRecipes meal and quick options", () => {
+  const typed = {
+    ...catalog,
+    recipes: [
+      recipe([["egg", 2]], { id: "e_breakfast", minutes: 10, mealTypes: ["breakfast"] }),
+      recipe([["egg", 2]], { id: "e_slow_breakfast", minutes: 30, mealTypes: ["breakfast"] }),
+      recipe([["rice", 100]], { id: "e_dinner", minutes: 20, mealTypes: ["dinner"] }),
+      recipe([["rice", 100]], { id: "e_untyped", minutes: 21 }),
+      recipe([["rice", 100]], { id: "e_bday_dinner", minutes: 50, mealTypes: ["dinner"], occasions: ["birthday"] }),
+      recipe([["rice", 100]], { id: "e_bday_lunch", minutes: 50, mealTypes: ["lunch"], occasions: ["birthday"] }),
+      recipe([["rice", 100]], { id: "e_bday_untyped", minutes: 50, occasions: ["birthday"] }),
+    ],
+  };
+  const ids = (opts: Parameters<typeof eligibleRecipes>[2]) =>
+    eligibleRecipes(typed, baseProfile(), opts).map((r) => r.id).sort();
+
+  it("meal requires that meal type and keeps untyped recipes", () => {
+    expect(ids({ meal: "breakfast" })).toEqual(["e_bday_untyped", "e_breakfast", "e_slow_breakfast", "e_untyped"]);
+    expect(ids({ meal: "dinner" })).toEqual(["e_bday_dinner", "e_bday_untyped", "e_dinner", "e_untyped"]);
+  });
+  it("quick requires minutes <= 20", () => {
+    expect(ids({ meal: "breakfast", quick: true })).toEqual(["e_breakfast"]);
+    expect(ids({ quick: true })).toEqual(["e_dinner"]); // no meal: the lunch/dinner slot rule still applies
+  });
+  it("occasion with meal intersects the tag with the meal type; untyped occasion recipes stay", () => {
+    expect(ids({ occasion: "birthday", meal: "dinner" })).toEqual(["e_bday_dinner", "e_bday_untyped"]);
+  });
+  it("without meal the existing slot rule applies", () => {
+    expect(ids({})).toEqual(["e_bday_dinner", "e_bday_lunch", "e_bday_untyped", "e_dinner", "e_untyped"]);
+  });
+});
+
 describe("isRecent", () => {
   const h = (d: string) => [{ recipeId: "r1", cookedOn: d }];
   it("20 days ago is recent", () => expect(isRecent("r1", h("2026-11-10"), "2026-11-30")).toBe(true));

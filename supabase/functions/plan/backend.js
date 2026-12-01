@@ -195,6 +195,7 @@ function buildShoppingList(ingredients, pantry, products) {
 
 // packages/core/src/eligibility.ts
 var RECENT_DAYS = 21;
+var QUICK_MINUTES = 20;
 var MS_PER_DAY = 864e5;
 function fitsSlot(r, occasion) {
   if (!r.mealTypes || r.mealTypes.length === 0) return true;
@@ -202,9 +203,12 @@ function fitsSlot(r, occasion) {
   if (occasion === "breakfast_in_bed") return r.mealTypes.includes("breakfast");
   return true;
 }
+function hasMeal(r, meal) {
+  return !r.mealTypes || r.mealTypes.length === 0 || r.mealTypes.includes(meal);
+}
 function eligibleRecipes(catalog, profile, opts) {
   const blocked = resolveBlocked(profile, catalog);
-  return catalog.recipes.filter((r) => isRecipeSafe(r, blocked) && (!profile.kidMode || r.kidFriendly) && (!opts.occasion || r.occasions.includes(opts.occasion)) && fitsSlot(r, opts.occasion));
+  return catalog.recipes.filter((r) => isRecipeSafe(r, blocked) && (!profile.kidMode || r.kidFriendly) && (!opts.occasion || r.occasions.includes(opts.occasion)) && (opts.meal ? hasMeal(r, opts.meal) : fitsSlot(r, opts.occasion)) && (!opts.quick || r.minutes <= QUICK_MINUTES));
 }
 function parseIsoDay(value) {
   const ms = /^\d{4}-\d{2}-\d{2}$/.test(value) ? Date.parse(`${value}T00:00:00Z`) : NaN;
@@ -238,7 +242,7 @@ function scoreRecipe(recipe, ctx) {
   return score + 2 * macroFit(macrosPerServing(recipe, products), profile.macroPreference);
 }
 
-// packages/core/src/planner.ts
+// packages/core/src/plan-context.ts
 var TIE_WINDOW = 0.25;
 var round22 = (n) => Math.round(n * 100) / 100;
 var toCents = (czk) => Math.round(czk * 100);
@@ -250,6 +254,7 @@ function memo(fn) {
     return cache.get(key);
   };
 }
+var optsKey = (o) => `${o.occasion ?? ""}|${o.meal ?? ""}|${o.quick ? 1 : 0}`;
 function createContext(input) {
   const products = input.catalog.products;
   const servings = householdServings(input.profile);
@@ -257,10 +262,11 @@ function createContext(input) {
   for (const { productId, quantity } of input.pantry) {
     pantryQty.set(productId, (pantryQty.get(productId) ?? 0) + quantity);
   }
-  const scaled = memo((r) => scaleIngredients(r, servings, products));
-  const lines = memo((r) => {
+  const scaledAt = memo((s) => memo((r) => scaleIngredients(r, s, products)));
+  const scaled = (r, s = servings) => scaledAt(s)(r);
+  const linesAt = memo((s) => memo((r) => {
     const byProduct = /* @__PURE__ */ new Map();
-    for (const { productId, quantity } of scaled(r)) {
+    for (const { productId, quantity } of scaled(r, s)) {
       if (!Number.isFinite(quantity) || quantity < 0) {
         throw new Error(`Invalid quantity for ${productId}: ${quantity}`);
       }
@@ -269,7 +275,8 @@ function createContext(input) {
       else byProduct.set(productId, [quantity]);
     }
     return byProduct;
-  });
+  }));
+  const lines = (r, s = servings) => linesAt(s)(r);
   const productCost = /* @__PURE__ */ new Map();
   const productCents = (id, total) => {
     const key = `${id}|${total}`;
@@ -280,6 +287,12 @@ function createContext(input) {
     }
     return cents;
   };
+  const standaloneAt = memo((s) => memo((r) => {
+    let cents = 0;
+    for (const [id, qs] of lines(r, s)) cents += productCents(id, qs.reduce((sum, q) => sum + q, 0));
+    return cents;
+  }));
+  const eligibleCache = /* @__PURE__ */ new Map();
   const scoreCtx = { profile: input.profile, pantry: input.pantry, products };
   return {
     input,
@@ -289,19 +302,23 @@ function createContext(input) {
     scaled,
     lines,
     productCents,
-    eligible: memo((occasion) => eligibleRecipes(input.catalog, input.profile, { occasion })),
+    eligible: (opts) => {
+      const key = optsKey(opts);
+      let pool = eligibleCache.get(key);
+      if (!pool) {
+        pool = eligibleRecipes(input.catalog, input.profile, opts);
+        eligibleCache.set(key, pool);
+      }
+      return pool;
+    },
     recent: memo((id) => isRecent(id, input.history, input.today)),
     score: memo((r) => scoreRecipe(r, scoreCtx)),
-    standaloneCents: memo((r) => {
-      let cents = 0;
-      for (const [id, qs] of lines(r)) cents += productCents(id, qs.reduce((s, q) => s + q, 0));
-      return cents;
-    })
+    standaloneCents: (r, s = servings) => standaloneAt(s)(r)
   };
 }
 var AGE_GROUPS = /* @__PURE__ */ new Set(["under3", "3-7", "8-12", "13+"]);
-function validate(input) {
-  const { adults, children, weeklyBudgetCzk, cooksPerWeek: n } = input.profile;
+function validateProfile(profile) {
+  const { adults, children, weeklyBudgetCzk, cooksPerWeek: n } = profile;
   if (!Number.isInteger(adults) || adults < 0) throw new Error(`Invalid adults: ${adults}`);
   for (const age of children) {
     if (!AGE_GROUPS.has(age)) throw new Error(`Unknown child age group: ${JSON.stringify(age)}`);
@@ -310,22 +327,11 @@ function validate(input) {
     throw new Error(`Invalid weeklyBudgetCzk: ${weeklyBudgetCzk}`);
   }
   if (!Number.isInteger(n) || n < 0) throw new Error(`Invalid cooksPerWeek: ${n}`);
-  const seen = /* @__PURE__ */ new Set();
-  for (const { slot } of input.occasions) {
-    if (!Number.isInteger(slot) || slot < 0 || slot >= n) {
-      throw new Error(`Invalid occasion slot ${slot} (cooksPerWeek ${n})`);
-    }
-    if (seen.has(slot)) throw new Error(`Duplicate occasion slot: ${slot}`);
-    seen.add(slot);
-  }
 }
 function rankCandidates(pool, isRecentId, compare) {
   const fresh = pool.filter((r) => !isRecentId(r.id)).sort(compare);
   const recent = pool.filter((r) => isRecentId(r.id)).sort(compare);
   return [...fresh, ...recent];
-}
-function slotPool(ctx, occasion, used, allowRecent) {
-  return ctx.eligible(occasion).filter((r) => !used.has(r.id) && (allowRecent || !ctx.recent(r.id)));
 }
 function rngIndex(rng, n) {
   const i = Math.floor(rng() * n);
@@ -342,69 +348,116 @@ function pickBest(ctx, pool) {
   const near = group.filter((r) => ctx.score(r) >= top - TIE_WINDOW).sort(byId);
   return near[rngIndex(ctx.input.rng, near.length)];
 }
-function pickForSlot(ctx, occasion, used) {
-  for (const allowRecent of [false, true]) {
-    const pool = slotPool(ctx, occasion, used, allowRecent);
-    if (pool.length > 0) return { recipe: pickBest(ctx, pool), occasion, allowRecent };
-  }
+function pickFrom(ctx, candidates) {
+  const fresh = candidates.filter((r) => !ctx.recent(r.id));
+  if (fresh.length > 0) return { recipe: pickBest(ctx, fresh), allowRecent: false };
+  if (candidates.length > 0) return { recipe: pickBest(ctx, candidates), allowRecent: true };
   return null;
 }
-function shoppingFor(ctx, recipes) {
-  return buildShoppingList(recipes.flatMap((r) => ctx.scaled(r)), ctx.input.pantry, ctx.products);
+function shoppingFor(ctx, portions) {
+  return buildShoppingList(portions.flatMap((p) => ctx.scaled(p.recipe, p.servings)), ctx.input.pantry, ctx.products);
 }
 var WeekCost = class {
-  constructor(ctx, recipes) {
+  constructor(ctx, portions) {
     this.ctx = ctx;
-    this.recipes = recipes;
-    for (const r of recipes) for (const id of ctx.lines(r).keys()) this.cents.set(id, 0);
+    this.servings = portions.map((p) => p.servings);
+    this.slotLines = portions.map((p) => ctx.lines(p.recipe, p.servings));
+    this.slotLines.forEach((lines, i) => {
+      for (const id of lines.keys()) this.hold(id, i);
+    });
+    for (const id of this.holders.keys()) this.cents.set(id, 0);
     for (const id of this.cents.keys()) this.reprice(id);
   }
   cents = /* @__PURE__ */ new Map();
+  servings;
+  /** Per slot: its recipe's scaled lines at that slot's servings. */
+  slotLines;
+  /** Per product: ascending indices of the slots whose lines contain it. */
+  holders = /* @__PURE__ */ new Map();
   total = 0;
-  need(id, recipes) {
+  hold(id, i) {
+    const list = this.holders.get(id);
+    if (!list) {
+      this.holders.set(id, [i]);
+      return;
+    }
+    let k = list.length;
+    while (k > 0 && list[k - 1] > i) k--;
+    list.splice(k, 0, i);
+  }
+  release(id, i) {
+    const list = this.holders.get(id);
+    list.splice(list.indexOf(i), 1);
+  }
+  /**
+   * Need of a product summed in slot and line order, with slot `at` holding `override`
+   * (null = removed). Only slots containing the product are visited; the order is unchanged.
+   */
+  need(id, at = -1, override = null) {
+    const extra = at >= 0 ? override?.get(id) : void 0;
     let sum = 0;
-    for (const r of recipes) for (const q of (r && this.ctx.lines(r).get(id)) ?? []) sum += q;
+    let placed = extra === void 0;
+    for (const i of this.holders.get(id) ?? []) {
+      if (!placed && at <= i) {
+        for (const q of extra) sum += q;
+        placed = true;
+      }
+      if (i === at) continue;
+      for (const q of this.slotLines[i].get(id)) sum += q;
+    }
+    if (!placed) for (const q of extra) sum += q;
     return sum;
   }
   reprice(id) {
-    const next = this.ctx.productCents(id, this.need(id, this.recipes));
+    const next = this.ctx.productCents(id, this.need(id));
     this.total += next - (this.cents.get(id) ?? 0);
     this.cents.set(id, next);
   }
   /** Change in total (cents) if slot `i` held `incoming` (null = removed). */
   delta(i, incoming) {
-    const outgoing = this.recipes[i];
-    const next = this.recipes.map((r, j) => j === i ? incoming : r);
-    const affected = new Set(this.ctx.lines(outgoing).keys());
-    if (incoming) for (const id of this.ctx.lines(incoming).keys()) affected.add(id);
+    const outgoing = this.slotLines[i];
+    const lines = incoming ? this.ctx.lines(incoming, this.servings[i]) : null;
     let d = 0;
-    for (const id of affected) d += this.ctx.productCents(id, this.need(id, next)) - (this.cents.get(id) ?? 0);
+    for (const id of outgoing.keys()) d += this.ctx.productCents(id, this.need(id, i, lines)) - (this.cents.get(id) ?? 0);
+    if (lines) {
+      for (const id of lines.keys()) {
+        if (!outgoing.has(id)) d += this.ctx.productCents(id, this.need(id, i, lines)) - (this.cents.get(id) ?? 0);
+      }
+    }
     return d;
   }
   replace(i, incoming) {
-    const outgoing = this.recipes[i];
-    this.recipes[i] = incoming;
-    for (const id of /* @__PURE__ */ new Set([...this.ctx.lines(outgoing).keys(), ...this.ctx.lines(incoming).keys()])) {
-      this.reprice(id);
-    }
+    const outgoing = this.slotLines[i];
+    const lines = this.ctx.lines(incoming, this.servings[i]);
+    this.slotLines[i] = lines;
+    for (const id of outgoing.keys()) this.release(id, i);
+    for (const id of lines.keys()) this.hold(id, i);
+    for (const id of /* @__PURE__ */ new Set([...outgoing.keys(), ...lines.keys()])) this.reprice(id);
   }
 };
-function swapTowardBudget(ctx, chosen) {
+function swapTowardBudget(ctx, chosen, allowed) {
   const slots = [...chosen];
-  const week = new WeekCost(ctx, slots.map((s) => s.recipe));
+  const week = new WeekCost(ctx, slots);
   const budgetCents = toCents(ctx.input.profile.weeklyBudgetCzk);
   const disliked = new Set(ctx.input.profile.dislikedProductIds);
   const hasDisliked = memo((r) => r.ingredients.some((i) => disliked.has(i.productId)) ? 1 : 0);
-  const byPreference = (a, b) => hasDisliked(a) - hasDisliked(b) || ctx.standaloneCents(a) - ctx.standaloneCents(b) || byId(a, b);
-  let ranked;
+  const rankings = /* @__PURE__ */ new Map();
+  const rankingFor = (s) => {
+    const key = `${s.poolKey}#${s.servings}`;
+    let ranked = rankings.get(key);
+    if (!ranked) {
+      const byPreference = (a, b) => hasDisliked(a) - hasDisliked(b) || ctx.standaloneCents(a, s.servings) - ctx.standaloneCents(b, s.servings) || byId(a, b);
+      ranked = rankCandidates(s.pool(), ctx.recent, byPreference);
+      rankings.set(key, ranked);
+    }
+    return ranked;
+  };
   while (week.total > budgetCents) {
-    ranked ??= rankCandidates(ctx.eligible(void 0), ctx.recent, byPreference);
-    const order = slots.map((s, i) => ({ s, i })).filter(({ s }) => s.occasion === void 0).map(({ i }) => ({ i, contribution: -week.delta(i, null) })).sort((a, b) => b.contribution - a.contribution || a.i - b.i);
+    const order = slots.map((s, i) => ({ s, i })).filter(({ s }) => !s.locked).map(({ i }) => ({ i, contribution: -week.delta(i, null) })).sort((a, b) => b.contribution - a.contribution || a.i - b.i);
     let improved = false;
     for (const { i } of order) {
       const current = slots[i];
-      const used = new Set(slots.map((s) => s.recipe.id));
-      const candidate = ranked.find((r) => !used.has(r.id) && (current.allowRecent || !ctx.recent(r.id)) && week.delta(i, r) < 0);
+      const candidate = rankingFor(current).find((r) => allowed(r, i, slots) && (current.allowRecent || !ctx.recent(r.id)) && week.delta(i, r) < 0);
       if (candidate) {
         week.replace(i, candidate);
         slots[i] = { ...current, recipe: candidate };
@@ -416,66 +469,336 @@ function swapTowardBudget(ctx, chosen) {
   }
   return slots;
 }
-function generatePlan(input) {
-  validate(input);
-  const ctx = createContext(input);
-  const occasionBySlot = new Map(input.occasions.map((o) => [o.slot, o.occasion]));
-  const warnings = [];
-  const bySlot = /* @__PURE__ */ new Map();
-  const used = /* @__PURE__ */ new Set();
-  const allSlots = Array.from({ length: input.profile.cooksPerWeek }, (_, i) => i);
-  const fillOrder = [...allSlots.filter((i) => occasionBySlot.has(i)), ...allSlots.filter((i) => !occasionBySlot.has(i))];
-  for (const slot of fillOrder) {
-    const pick = pickForSlot(ctx, occasionBySlot.get(slot), used);
+
+// packages/core/src/week-layout.ts
+var MEAL_ORDER = ["breakfast", "lunch", "snack", "dinner"];
+var OCCASIONS = [
+  "birthday",
+  "guests",
+  "holiday",
+  "kids_party",
+  "romantic_dinner",
+  "movie_night",
+  "picnic",
+  "breakfast_in_bed"
+];
+var DAYS = 7;
+var MAX_LEFTOVERS = 2;
+var MAIN_MEALS = ["lunch", "dinner"];
+var isMain = (meal) => MAIN_MEALS.includes(meal);
+var mealIndex = (meal) => MEAL_ORDER.indexOf(meal);
+function validate2(mealTypes, cooksPerWeek, occasions) {
+  if (mealTypes.length === 0) throw new Error("mealTypes must not be empty");
+  for (const m of mealTypes) if (mealIndex(m) < 0) throw new Error(`unknown meal type: ${String(m)}`);
+  if (new Set(mealTypes).size !== mealTypes.length) throw new Error("duplicate meal type");
+  if (!Number.isInteger(cooksPerWeek) || cooksPerWeek < 0) throw new Error("cooksPerWeek must be an integer >= 0");
+  const seen = /* @__PURE__ */ new Set();
+  for (const o of occasions) {
+    if (!Number.isInteger(o.day) || o.day < 0 || o.day >= DAYS) throw new Error(`occasion day out of range: ${o.day}`);
+    if (!OCCASIONS.includes(o.occasion)) throw new Error(`unknown occasion: ${String(o.occasion)}`);
+    if (!mealTypes.includes(o.meal)) throw new Error(`occasion on a meal that is not selected: ${String(o.meal)}`);
+    if (o.meal === "snack") throw new Error("occasion on a snack is not allowed");
+    if (o.occasion === "breakfast_in_bed" !== (o.meal === "breakfast")) {
+      throw new Error("breakfast_in_bed is only allowed on breakfast, and breakfast only allows breakfast_in_bed");
+    }
+    const key = o.day * MEAL_ORDER.length + mealIndex(o.meal);
+    if (seen.has(key)) throw new Error(`duplicate occasion slot: day ${o.day} ${o.meal}`);
+    seen.add(key);
+  }
+}
+function shortCooks(n, reach, f, fixed, target) {
+  const cooks = [];
+  for (let i = 0; i < n; ) {
+    let k = reach[i];
+    while (k > 0 && 1 + f[i + 1 + k] !== f[i]) k--;
+    cooks.push({ at: i, leftovers: k });
+    i += 1 + k;
+  }
+  let free = target - fixed.filter(Boolean).length;
+  return cooks.filter((c) => fixed[c.at] || free-- > 0);
+}
+function spreadCooks(meals, reach, target, both) {
+  const n = meals.length;
+  const less = (a, b) => a[0] !== b[0] ? a[0] < b[0] : a[1] !== b[1] ? a[1] < b[1] : a[2] < b[2];
+  const best = Array.from({ length: n + 1 }, () => new Array(target + 1).fill(null));
+  const choice = Array.from({ length: n + 1 }, () => new Array(target + 1).fill(0));
+  best[n][0] = [0, 0, 0];
+  for (let i = n - 1; i >= 0; i--) {
+    for (let c = 1; c <= target; c++) {
+      const k = target - c;
+      const ideal = target > 1 ? k * (n - 1) : 0;
+      const off = i * Math.max(target - 1, 1) - ideal;
+      for (let len = reach[i] + 1; len >= 1; len--) {
+        const rest = best[i + len]?.[c - 1];
+        if (!rest) continue;
+        const cost = [rest[0] + (both && meals[i] === "lunch" ? 1 : 0), rest[1] + len * len, rest[2] + off * off];
+        const cur = best[i][c];
+        if (!cur || less(cost, cur)) {
+          best[i][c] = cost;
+          choice[i][c] = len;
+        }
+      }
+    }
+  }
+  const cooks = [];
+  for (let i = 0, c = target; c > 0; c--) {
+    const len = choice[i][c];
+    cooks.push({ at: i, leftovers: len - 1 });
+    i += len;
+  }
+  return cooks;
+}
+function layoutWeek(mealTypes, cooksPerWeek, occasions) {
+  validate2(mealTypes, cooksPerWeek, occasions);
+  const occasionAt = /* @__PURE__ */ new Map();
+  for (const o of occasions) occasionAt.set(o.day * MEAL_ORDER.length + mealIndex(o.meal), o.occasion);
+  const slots = [];
+  for (let day = 0; day < DAYS; day++) {
+    for (const meal of MEAL_ORDER) {
+      if (!mealTypes.includes(meal)) continue;
+      const position = day * MEAL_ORDER.length + mealIndex(meal);
+      const occasion = occasionAt.get(position);
+      slots.push({ day, meal, position, kind: isMain(meal) ? "empty" : "quick", ...occasion ? { occasion } : {} });
+    }
+  }
+  const main = slots.filter((s) => isMain(s.meal));
+  const n = main.length;
+  const fixed = main.map((s) => s.occasion !== void 0);
+  const reach = main.map((s, i) => {
+    if (s.day === DAYS - 1) return 0;
+    let k = 0;
+    while (k < MAX_LEFTOVERS && i + k + 1 < n) {
+      const next = main[i + k + 1];
+      if (next.day > s.day + 1 || fixed[i + k + 1]) break;
+      k++;
+    }
+    return k;
+  });
+  const f = new Array(n + 1).fill(0);
+  for (let i = n - 1; i >= 0; i--) {
+    let best = Infinity;
+    for (let k = 0; k <= reach[i]; k++) best = Math.min(best, 1 + f[i + 1 + k]);
+    f[i] = best;
+  }
+  const minCooks = f[0];
+  const fixedCount = fixed.filter(Boolean).length;
+  const target = Math.min(Math.max(cooksPerWeek, fixedCount), n);
+  const cooks = target < minCooks ? shortCooks(n, reach, f, fixed, target) : spreadCooks(main.map((s) => s.meal), reach, target, mealTypes.includes("lunch") && mealTypes.includes("dinner"));
+  for (const c of cooks) {
+    const cook = main[c.at];
+    cook.kind = "cook";
+    cook.leftovers = c.leftovers;
+    for (let j = 1; j <= c.leftovers; j++) {
+      const s = main[c.at + j];
+      s.kind = "leftover";
+      s.cookPosition = cook.position;
+    }
+  }
+  return { slots, minCooks, notEnoughCooks: main.some((s) => s.kind === "empty") };
+}
+
+// packages/core/src/week.ts
+var DEFAULT_MEALS = ["dinner"];
+var MAX_QUICK_USES = 2;
+var QUICK_LEVELS = [
+  { maxUses: MAX_QUICK_USES, adjacent: false, sameDay: false },
+  { maxUses: MAX_QUICK_USES, adjacent: true, sameDay: false },
+  { maxUses: Infinity, adjacent: false, sameDay: false },
+  { maxUses: Infinity, adjacent: true, sameDay: false },
+  { maxUses: Infinity, adjacent: true, sameDay: true }
+];
+function quickAllowed(r, slot, level, others) {
+  let uses = 0;
+  const days = /* @__PURE__ */ new Set([slot.day]);
+  for (const f of others) {
+    if (f.slot.position === slot.position || f.recipe.id !== r.id) continue;
+    if (f.slot.kind === "cook") return false;
+    uses++;
+    const gap = Math.abs(f.slot.day - slot.day);
+    if (gap === 0 && !level.sameDay) return false;
+    if (gap === 1 && !level.adjacent) return false;
+    days.add(f.slot.day);
+  }
+  if (!level.sameDay) {
+    for (let d = slot.day - 2; d <= slot.day; d++) if (days.has(d) && days.has(d + 1) && days.has(d + 2)) return false;
+  }
+  return uses < level.maxUses;
+}
+function cookAllowed(r, slot, others) {
+  return !others.some((f) => f.slot.position !== slot.position && f.recipe.id === r.id);
+}
+var fillOrder = (slots) => [...slots.filter((s) => s.occasion !== void 0), ...slots.filter((s) => s.occasion === void 0)];
+function fillCooks(ctx, layout, fills, warnings) {
+  for (const slot of fillOrder(layout.filter((s) => s.kind === "cook"))) {
+    let opts = { occasion: slot.occasion, meal: slot.meal };
+    let pick = pickFrom(ctx, ctx.eligible(opts).filter((r) => cookAllowed(r, slot, fills)));
+    if (!pick && slot.occasion !== void 0) {
+      warnings.push("not_enough_recipes");
+      opts = { meal: slot.meal };
+      pick = pickFrom(ctx, ctx.eligible(opts).filter((r) => cookAllowed(r, slot, fills)));
+    }
     if (!pick) {
       warnings.push("not_enough_recipes");
       continue;
     }
     if (pick.allowRecent) warnings.push("repeats_allowed");
-    bySlot.set(slot, pick);
-    used.add(pick.recipe.id);
+    fills.push({
+      slot,
+      recipe: pick.recipe,
+      servings: ctx.servings * (1 + (slot.leftovers ?? 0)),
+      allowRecent: pick.allowRecent,
+      locked: slot.occasion !== void 0,
+      poolKey: `cook|${optsKey(opts)}`,
+      pool: () => ctx.eligible(opts)
+    });
   }
-  const chosen = allSlots.flatMap((i) => bySlot.get(i) ?? []);
-  shoppingFor(ctx, chosen.map((c) => c.recipe));
-  const final = swapTowardBudget(ctx, chosen);
-  const shopping = shoppingFor(ctx, final.map((c) => c.recipe));
+}
+function fillQuick(ctx, layout, fills, warnings) {
+  for (const slot of fillOrder(layout.filter((s) => s.kind === "quick"))) {
+    let opts = { occasion: slot.occasion, meal: slot.meal, quick: true };
+    if (slot.occasion !== void 0 && ctx.eligible(opts).length === 0) {
+      warnings.push("not_enough_recipes");
+      opts = { meal: slot.meal, quick: true };
+    }
+    const pool = ctx.eligible(opts);
+    let picked;
+    for (const [i, level] of QUICK_LEVELS.entries()) {
+      const pick = pickFrom(ctx, pool.filter((r) => quickAllowed(r, slot, level, fills)));
+      if (pick) {
+        picked = { pick, relaxed: i > 0 };
+        break;
+      }
+    }
+    if (!picked) {
+      warnings.push("not_enough_recipes");
+      continue;
+    }
+    if (picked.relaxed || picked.pick.allowRecent) warnings.push("repeats_allowed");
+    fills.push({
+      slot,
+      recipe: picked.pick.recipe,
+      servings: ctx.servings,
+      allowRecent: picked.pick.allowRecent,
+      locked: slot.occasion !== void 0,
+      poolKey: `quick|${optsKey(opts)}`,
+      pool: () => ctx.eligible(opts)
+    });
+  }
+}
+function generateWeek(input) {
+  validateProfile(input.profile);
+  const mealTypes = input.profile.mealTypes ?? DEFAULT_MEALS;
+  const ctx = createContext(input);
+  let layout = layoutWeek(mealTypes, input.profile.cooksPerWeek, input.occasions);
+  const warnings = layout.notEnoughCooks ? ["not_enough_cooks"] : [];
+  const pool = new Set(mealTypes.filter((m) => m === "lunch" || m === "dinner").flatMap((meal) => ctx.eligible({ meal }).map((r) => r.id)));
+  const cap = Math.max(pool.size, layout.minCooks);
+  if (input.profile.cooksPerWeek > cap && layout.slots.filter((s) => s.kind === "cook").length > cap) {
+    warnings.push("not_enough_recipes");
+    layout = layoutWeek(mealTypes, cap, input.occasions);
+  }
+  const fills = [];
+  fillCooks(ctx, layout.slots, fills, warnings);
+  fillQuick(ctx, layout.slots, fills, warnings);
+  fills.sort((a, b) => a.slot.position - b.slot.position);
+  shoppingFor(ctx, fills);
+  const final = swapTowardBudget(ctx, fills, (r, i, slots2) => {
+    const { slot } = slots2[i];
+    return slot.kind === "cook" ? cookAllowed(r, slot, slots2) : quickAllowed(r, slot, QUICK_LEVELS[0], slots2);
+  });
+  const shopping = shoppingFor(ctx, final);
   warnings.push(...shopping.warnings);
+  const byPosition = new Map(final.map((f) => [f.slot.position, f]));
+  const empty = ({ day, meal, position }) => ({ day, meal, position, kind: "empty" });
+  const slots = layout.slots.map((slot) => {
+    if (slot.kind === "empty") return empty(slot);
+    if (slot.kind === "leftover") {
+      const cook = byPosition.get(slot.cookPosition);
+      return cook ? { ...slot, recipeId: cook.recipe.id } : empty(slot);
+    }
+    const f = byPosition.get(slot.position);
+    return f ? { ...slot, recipeId: f.recipe.id, servings: f.servings, ingredients: ctx.scaled(f.recipe, f.servings) } : empty(slot);
+  });
   return {
-    slots: final.map((c) => ({
-      recipeId: c.recipe.id,
-      ...c.occasion !== void 0 ? { occasion: c.occasion } : {},
-      ingredients: ctx.scaled(c.recipe)
-    })),
+    slots,
     shopping,
     overBudgetCzk: round22(Math.max(0, shopping.totalCzk - input.profile.weeklyBudgetCzk)),
-    warnings: [...new Set(warnings)]
+    warnings: [...new Set(warnings)],
+    minCooks: layout.minCooks
   };
 }
-function replaceSlot(input, plan, slot, exclude = []) {
-  if (!Number.isInteger(slot) || slot < 0 || slot >= plan.slots.length) {
-    throw new Error(`Invalid slot ${slot} (plan has ${plan.slots.length})`);
-  }
+function replaceWeekSlot(input, plan, at, exclude = []) {
+  const target = plan.slots.find((s) => s.day === at.day && s.meal === at.meal);
+  if (!target || target.kind !== "cook" && target.kind !== "quick") throw new Error("not_replaceable");
+  validateProfile(input.profile);
   const ctx = createContext(input);
-  const current = plan.slots[slot];
-  const pick = pickForSlot(ctx, current.occasion, /* @__PURE__ */ new Set([...plan.slots.map((s) => s.recipeId), ...exclude]));
+  const byRecipeId = new Map(input.catalog.recipes.map((r) => [r.id, r]));
+  const recipes = {
+    get(id) {
+      const r = id === void 0 ? void 0 : byRecipeId.get(id);
+      if (!r) throw new Error("recipe_not_in_catalog");
+      return r;
+    }
+  };
+  const skip = /* @__PURE__ */ new Set([target.recipeId, ...exclude]);
+  const others = [];
+  for (const s of plan.slots) {
+    if (s.kind !== "cook" && s.kind !== "quick" || s.position === target.position) continue;
+    others.push({
+      slot: s,
+      recipe: recipes.get(s.recipeId),
+      servings: s.servings,
+      allowRecent: false,
+      locked: false,
+      poolKey: "",
+      pool: () => []
+    });
+  }
   const added = [];
+  let picked = null;
+  if (target.kind === "cook") {
+    const tryOpts = (opts) => pickFrom(ctx, ctx.eligible(opts).filter((r) => !skip.has(r.id) && cookAllowed(r, target, others)));
+    let pick = tryOpts({ occasion: target.occasion, meal: target.meal });
+    if (!pick && target.occasion !== void 0) {
+      added.push("not_enough_recipes");
+      pick = tryOpts({ meal: target.meal });
+    }
+    if (pick) picked = { ...pick, relaxed: false };
+  } else {
+    let opts = { occasion: target.occasion, meal: target.meal, quick: true };
+    if (target.occasion !== void 0 && ctx.eligible(opts).length === 0) {
+      added.push("not_enough_recipes");
+      opts = { meal: target.meal, quick: true };
+    }
+    const pool = ctx.eligible(opts).filter((r) => !skip.has(r.id));
+    for (const [i, level] of QUICK_LEVELS.entries()) {
+      const pick = pickFrom(ctx, pool.filter((r) => quickAllowed(r, target, level, others)));
+      if (pick) {
+        picked = { ...pick, relaxed: i > 0 };
+        break;
+      }
+    }
+  }
   let slots = plan.slots;
   let shopping = plan.shopping;
   let overBudgetCzk = plan.overBudgetCzk;
-  if (!pick) {
+  if (!picked) {
     added.push("not_enough_recipes");
   } else {
-    if (pick.allowRecent) added.push("repeats_allowed");
-    slots = plan.slots.map((s, i) => i === slot ? {
-      recipeId: pick.recipe.id,
-      ...current.occasion !== void 0 ? { occasion: current.occasion } : {},
-      ingredients: ctx.scaled(pick.recipe)
-    } : s);
-    shopping = buildShoppingList(slots.flatMap((s) => s.ingredients), input.pantry, ctx.products);
+    const { recipe } = picked;
+    if (picked.relaxed || picked.allowRecent) added.push("repeats_allowed");
+    const servings = target.servings;
+    slots = plan.slots.map((s) => {
+      if (s.position === target.position) return { ...s, recipeId: recipe.id, servings, ingredients: ctx.scaled(recipe, servings) };
+      if (s.kind === "leftover" && s.cookPosition === target.position) return { ...s, recipeId: recipe.id };
+      return s;
+    });
+    const portions = slots.flatMap((s) => s.kind === "cook" || s.kind === "quick" ? [{ recipe: recipes.get(s.recipeId), servings: s.servings }] : []);
+    shopping = shoppingFor(ctx, portions);
     overBudgetCzk = round22(Math.max(0, shopping.totalCzk - input.profile.weeklyBudgetCzk));
   }
   const warnings = [...plan.warnings.filter((w) => w !== "missing_price"), ...added, ...shopping.warnings];
-  return { slots, shopping, overBudgetCzk, warnings: [...new Set(warnings)] };
+  return { ...plan, slots, shopping, overBudgetCzk, warnings: [...new Set(warnings)] };
 }
 
 // packages/backend/src/catalog.ts
@@ -556,6 +879,9 @@ function minusDays(isoDate, days) {
   d.setUTCDate(d.getUTCDate() - days);
   return d.toISOString().slice(0, 10);
 }
+function plusDays(isoDate, days) {
+  return minusDays(isoDate, -days);
+}
 
 // packages/backend/src/household.ts
 async function loadPlanningContext(tx, today) {
@@ -566,14 +892,15 @@ async function loadPlanningContext(tx, today) {
   const pantry = await tx`
     select product_id, quantity from pantry_items where household_id = ${h.id} order by product_id`;
   const history = await tx`
-    select s.recipe_id, p.created_on::text as cooked_on
+    select s.recipe_id, (p.starts_on + s.day)::text as cooked_on
     from plan_slots s
     join (
-      select distinct on (created_on) id, created_on from plans
-      where household_id = ${h.id} and created_on >= ${minusDays(today, 21)}::date
+      select distinct on (created_on) id, starts_on from plans
+      where household_id = ${h.id} and created_on >= ${minusDays(today, 28)}::date
       order by created_on, created_at desc, id desc
     ) p on p.id = s.plan_id
-    order by p.created_on, s.position`;
+    where s.kind in ('cook', 'quick') and p.starts_on + s.day >= ${minusDays(today, 21)}::date
+    order by p.starts_on + s.day, s.position`;
   return {
     householdId: h.id,
     profile: {
@@ -587,7 +914,8 @@ async function loadPlanningContext(tx, today) {
       macroPreference: p.macro_preference,
       kidMode: p.kid_mode,
       weeklyBudgetCzk: Number(p.weekly_budget_czk),
-      cooksPerWeek: p.cooks_per_week
+      cooksPerWeek: p.cooks_per_week,
+      mealTypes: MEAL_ORDER.filter((m) => p.meal_types.includes(m))
     },
     pantry: pantry.map((r) => ({ productId: r.product_id, quantity: Number(r.quantity) })),
     history: history.map((r) => ({ recipeId: r.recipe_id, cookedOn: r.cooked_on }))
@@ -595,7 +923,10 @@ async function loadPlanningContext(tx, today) {
 }
 
 // packages/backend/src/plans.ts
+var DAYS2 = 7;
 var jsonb = (tx, value) => tx.json(value);
+var gridPosition = (day, meal) => day * MEAL_ORDER.length + MEAL_ORDER.indexOf(meal);
+var EMPTY_POSITION_OFFSET = 1e3;
 async function insertItems(tx, planId, householdId, shopping, checked) {
   if (shopping.items.length === 0) return;
   const rows = shopping.items.map((i) => ({
@@ -611,40 +942,66 @@ async function insertItems(tx, planId, householdId, shopping, checked) {
     from jsonb_to_recordset(${jsonb(tx, rows)}) as x(product_id text, department text, needed numeric, packs jsonb,
       cost_czk numeric, checked boolean)`;
 }
-async function savePlan(tx, householdId, today, weeklyBudgetCzk, result) {
+async function savePlan(tx, householdId, meta, week) {
   const [plan] = await tx`
-    insert into plans (household_id, created_on, weekly_budget_czk, total_czk, over_budget_czk, warnings, leftovers)
-    values (${householdId}, ${today}, ${weeklyBudgetCzk}, ${result.shopping.totalCzk}, ${result.overBudgetCzk},
-      ${result.warnings}, ${jsonb(tx, result.shopping.leftovers)})
+    insert into plans (household_id, created_on, starts_on, meal_types, min_cooks, weekly_budget_czk, total_czk,
+      over_budget_czk, warnings, leftovers)
+    values (${householdId}, ${meta.createdOn}, ${meta.startsOn}, ${meta.mealTypes}, ${week.minCooks},
+      ${meta.weeklyBudgetCzk}, ${week.shopping.totalCzk}, ${week.overBudgetCzk}, ${week.warnings},
+      ${jsonb(tx, week.shopping.leftovers)})
     returning id`;
   const { id } = plan;
-  if (result.slots.length > 0) {
-    const slots = result.slots.map((s, position) => ({
-      position,
+  const slots = week.slots.filter((s) => s.kind !== "empty").map((s) => {
+    if (s.recipeId === void 0) throw new Error(`${s.kind} slot at position ${s.position} has no recipe`);
+    const leftover = s.kind === "leftover";
+    return {
+      position: s.position,
+      day: s.day,
+      meal: s.meal,
+      kind: s.kind,
       recipe_id: s.recipeId,
       occasion: s.occasion ?? null,
-      ingredients: s.ingredients
-    }));
-    await tx`insert into plan_slots (plan_id, position, recipe_id, occasion, ingredients)
-      select ${id}, x.position, x.recipe_id, x.occasion, x.ingredients
-      from jsonb_to_recordset(${jsonb(tx, slots)}) as x(position integer, recipe_id text, occasion text, ingredients jsonb)`;
+      cook_position: leftover ? s.cookPosition : null,
+      servings: leftover ? null : s.servings,
+      ingredients: leftover ? [] : s.ingredients
+    };
+  });
+  if (slots.length > 0) {
+    await tx`insert into plan_slots (plan_id, position, day, meal, kind, recipe_id, occasion, cook_position, servings,
+        ingredients)
+      select ${id}, x.position, x.day, x.meal, x.kind, x.recipe_id, x.occasion, x.cook_position, x.servings, x.ingredients
+      from jsonb_to_recordset(${jsonb(tx, slots)}) as x(position integer, day integer, meal text, kind text,
+        recipe_id text, occasion text, cook_position integer, servings numeric, ingredients jsonb)`;
   }
-  await insertItems(tx, id, householdId, result.shopping, /* @__PURE__ */ new Set());
+  await insertItems(tx, id, householdId, week.shopping, /* @__PURE__ */ new Set());
   return id;
 }
 async function loadRows(tx, planId, lock = false) {
   const [plan] = await tx`
-    select id, household_id, created_on::text as created_on, total_czk, over_budget_czk, warnings, leftovers
+    select id, household_id, created_on::text as created_on, starts_on::text as starts_on, meal_types, min_cooks,
+      total_czk, over_budget_czk, warnings, leftovers
     from plans where id = ${planId} ${lock ? tx`for update` : tx``}`;
   if (!plan) return null;
   const [slots, items] = await Promise.all([
-    tx`select position, recipe_id, occasion, ingredients, rejected_recipe_ids
+    tx`select position, day, meal, kind, recipe_id, occasion, cook_position, servings, ingredients,
+        rejected_recipe_ids
       from plan_slots where plan_id = ${planId} order by position`,
     tx`select product_id, department, needed, packs, cost_czk, checked
       from shopping_list_items where plan_id = ${planId}
       order by department collate "C", product_id collate "C"`
   ]);
   return { plan, slots, items };
+}
+function mealsOf(plan, slots) {
+  return MEAL_ORDER.filter((m) => plan.meal_types.includes(m) || slots.some((s) => s.meal === m));
+}
+function grid(meals, slots) {
+  const at = new Map(slots.map((s) => [`${s.day}|${s.meal}`, s]));
+  const cells = [];
+  for (let day = 0; day < DAYS2; day++) {
+    for (const meal of meals) cells.push({ day, meal, row: at.get(`${day}|${meal}`) });
+  }
+  return cells;
 }
 function toShopping(plan, items) {
   return {
@@ -661,35 +1018,56 @@ function toShopping(plan, items) {
     warnings: plan.warnings.includes("missing_price") ? ["missing_price"] : []
   };
 }
+function toWeekSlot(r, slots) {
+  const base = {
+    day: r.day,
+    meal: r.meal,
+    position: r.position,
+    kind: r.kind,
+    recipeId: r.recipe_id,
+    ...r.occasion !== null ? { occasion: r.occasion } : {}
+  };
+  if (r.kind === "leftover") return { ...base, cookPosition: r.cook_position };
+  return {
+    ...base,
+    ...r.kind === "cook" ? { leftovers: slots.filter((s) => s.kind === "leftover" && s.cook_position === r.position).length } : {},
+    ...r.servings !== null ? { servings: Number(r.servings) } : {},
+    ingredients: r.ingredients
+  };
+}
 async function loadPlan(tx, planId) {
   const rows = await loadRows(tx, planId, true);
   if (!rows) return null;
   const { plan, slots, items } = rows;
+  const meals = mealsOf(plan, slots);
   return {
     id: plan.id,
     householdId: plan.household_id,
+    startsOn: plan.starts_on,
+    meals,
     plan: {
-      slots: slots.map((s) => ({
-        recipeId: s.recipe_id,
-        ...s.occasion !== null ? { occasion: s.occasion } : {},
-        ingredients: s.ingredients
-      })),
+      slots: grid(meals, slots).map(({ day, meal, row }) => row ? toWeekSlot(row, slots) : { day, meal, position: EMPTY_POSITION_OFFSET + gridPosition(day, meal), kind: "empty" }),
       shopping: toShopping(plan, items),
       overBudgetCzk: Number(plan.over_budget_czk),
-      warnings: plan.warnings
+      warnings: plan.warnings,
+      minCooks: plan.min_cooks
     },
-    rejected: slots.map((s) => s.rejected_recipe_ids)
+    rejected: new Map(slots.map((s) => [s.position, s.rejected_recipe_ids]))
   };
 }
-async function saveReplacement(tx, stored, slot, next) {
+async function saveReplacement(tx, stored, at, next) {
   await tx`update plans set total_czk = ${next.shopping.totalCzk}, over_budget_czk = ${next.overBudgetCzk},
       warnings = ${next.warnings}, leftovers = ${jsonb(tx, next.shopping.leftovers)}
     where id = ${stored.id}`;
-  const before = stored.plan.slots[slot], after = next.slots[slot];
-  if (after.recipeId === before.recipeId) return;
+  const find = (p) => p.slots.find((s) => s.day === at.day && s.meal === at.meal);
+  const before = find(stored.plan), after = find(next);
+  if (!before || !after || before.recipeId === void 0 || after.recipeId === before.recipeId) return;
+  const rejected = [...stored.rejected.get(before.position) ?? [], before.recipeId];
   await tx`update plan_slots set recipe_id = ${after.recipeId}, ingredients = ${jsonb(tx, after.ingredients)},
-      rejected_recipe_ids = ${[...stored.rejected[slot], before.recipeId]}
-    where plan_id = ${stored.id} and position = ${slot}`;
+      rejected_recipe_ids = ${rejected}
+    where plan_id = ${stored.id} and position = ${before.position}`;
+  await tx`update plan_slots set recipe_id = ${after.recipeId}
+    where plan_id = ${stored.id} and kind = 'leftover' and cook_position = ${before.position}`;
   const old = await tx`
     delete from shopping_list_items where plan_id = ${stored.id} returning product_id, checked, needed`;
   const tickedNeed = new Map(old.filter((r) => r.checked).map((r) => [r.product_id, Number(r.needed)]));
@@ -700,14 +1078,48 @@ async function readPlanDto(tx, planId) {
   const rows = await loadRows(tx, planId);
   if (!rows) throw new Error(`plan ${planId} vanished`);
   const { plan, slots, items } = rows;
+  const meals = mealsOf(plan, slots);
+  const byPosition = new Map(slots.map((s) => [s.position, s]));
+  const days = Array.from({ length: DAYS2 }, (_, day) => ({ day, date: plusDays(plan.starts_on, day), slots: [] }));
+  for (const { day, meal, row } of grid(meals, slots)) {
+    const cook = row?.kind === "leftover" ? byPosition.get(row.cook_position) : void 0;
+    days[day].slots.push({
+      day,
+      date: days[day].date,
+      meal,
+      kind: row?.kind ?? "empty",
+      recipeId: row?.recipe_id ?? null,
+      servings: row && row.kind !== "leftover" && row.servings !== null ? Number(row.servings) : null,
+      cookOf: cook ? { day: cook.day, meal: cook.meal } : null,
+      occasion: row?.occasion ?? null
+    });
+  }
   return {
     id: plan.id,
     createdOn: plan.created_on,
-    slots: slots.map((s) => ({ position: s.position, recipeId: s.recipe_id, occasion: s.occasion })),
+    startsOn: plan.starts_on,
+    mealTypes: meals,
+    minCooks: plan.min_cooks,
+    days,
     shopping: toShopping(plan, items),
     overBudgetCzk: Number(plan.over_budget_czk),
     warnings: plan.warnings
   };
+}
+async function findPlanId(tx, householdId, lookup) {
+  const first = (rows) => rows[0]?.id ?? null;
+  if ("planId" in lookup) {
+    return first(await tx`
+      select id from plans where id = ${lookup.planId} and household_id = ${householdId}`);
+  }
+  const date = "date" in lookup ? lookup.date : lookup.today;
+  const covering = first(await tx`
+    select id from plans
+    where household_id = ${householdId} and starts_on <= ${date}::date and ${date}::date <= starts_on + 6
+    order by created_at desc, id desc limit 1`);
+  if (covering || "date" in lookup) return covering;
+  return first(await tx`
+    select id from plans where household_id = ${householdId} order by created_at desc, id desc limit 1`);
 }
 
 // packages/backend/src/handler.ts
@@ -716,17 +1128,7 @@ var CORS = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS"
 };
-var OCCASION_LIST = [
-  "birthday",
-  "guests",
-  "holiday",
-  "kids_party",
-  "romantic_dinner",
-  "movie_night",
-  "picnic",
-  "breakfast_in_bed"
-];
-var OCCASIONS = new Set(OCCASION_LIST);
+var OCCASION_SET = new Set(OCCASIONS);
 var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 var HttpError = class extends Error {
   constructor(status, code, message) {
@@ -755,6 +1157,15 @@ function readClaims(req) {
     return null;
   }
 }
+var MEALS = MEAL_ORDER;
+var MEAL_MESSAGE = "must be breakfast, lunch, snack or dinner";
+var isDay = (v) => Number.isInteger(v) && v >= 0 && v <= 6;
+var isMeal = (v) => typeof v === "string" && MEALS.includes(v);
+function isIsoDate(v) {
+  if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const d = /* @__PURE__ */ new Date(`${v}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
+}
 function parseBody(text) {
   let body;
   try {
@@ -765,27 +1176,57 @@ function parseBody(text) {
   if (typeof body !== "object" || body === null || Array.isArray(body)) throw badRequest("Body must be a JSON object");
   const b = body;
   if (b.action === "generate") {
-    const occasions = b.occasions ?? [];
-    if (!Array.isArray(occasions)) throw badRequest("occasions must be an array");
-    occasions.forEach((o, i) => {
-      if (typeof o !== "object" || o === null || !Number.isInteger(o.slot) || !OCCASIONS.has(o.occasion)) {
-        throw badRequest(`occasions[${i}] is invalid`);
+    const raw = b.occasions ?? [];
+    if (!Array.isArray(raw)) throw badRequest("occasions must be an array");
+    const seen = /* @__PURE__ */ new Set();
+    const occasions = raw.map((o, i) => {
+      if (typeof o !== "object" || o === null || Array.isArray(o)) throw badRequest(`occasions[${i}] must be an object`);
+      const { day, meal, occasion } = o;
+      if (!isDay(day)) throw badRequest(`occasions[${i}].day must be an integer 0..6`);
+      if (!isMeal(meal)) throw badRequest(`occasions[${i}].meal ${MEAL_MESSAGE}`);
+      if (typeof occasion !== "string" || !OCCASION_SET.has(occasion)) {
+        throw badRequest(`occasions[${i}].occasion is not a known occasion`);
       }
+      const key = `${day}|${meal}`;
+      if (seen.has(key)) throw badRequest(`occasions[${i}] is a duplicate slot`);
+      seen.add(key);
+      return { day, meal, occasion };
     });
-    return { action: "generate", occasions: occasions.map((o) => ({ slot: o.slot, occasion: o.occasion })) };
+    return { action: "generate", occasions };
   }
   if (b.action === "replace") {
     if (typeof b.planId !== "string" || !UUID.test(b.planId)) throw badRequest("planId must be a UUID");
-    if (!Number.isInteger(b.slot)) throw badRequest("slot must be an integer");
-    return { action: "replace", planId: b.planId, slot: b.slot };
+    if (!isDay(b.day)) throw badRequest("day must be an integer 0..6");
+    if (!isMeal(b.meal)) throw badRequest(`meal ${MEAL_MESSAGE}`);
+    return { action: "replace", planId: b.planId, day: b.day, meal: b.meal };
   }
-  throw badRequest('action must be "generate" or "replace"');
+  if (b.action === "get") {
+    if (b.planId !== void 0 && b.date !== void 0) throw badRequest("give planId or date, not both");
+    if (b.planId !== void 0) {
+      if (typeof b.planId !== "string" || !UUID.test(b.planId)) throw badRequest("planId must be a UUID");
+      return { action: "get", planId: b.planId };
+    }
+    if (b.date !== void 0) {
+      if (!isIsoDate(b.date)) throw badRequest("date must be YYYY-MM-DD");
+      return { action: "get", date: b.date };
+    }
+    return { action: "get" };
+  }
+  throw badRequest('action must be "generate", "replace" or "get"');
 }
-async function planInput(tx, deps, occasions) {
-  const today = pragueToday(deps.now());
+function checkOccasions(occasions, mealTypes) {
+  occasions.forEach(({ meal, occasion }, i) => {
+    if (!mealTypes.includes(meal)) throw badRequest(`occasions[${i}].meal is not a selected meal`);
+    if (meal === "snack") throw badRequest(`occasions[${i}] is not allowed on a snack`);
+    if (occasion === "breakfast_in_bed" !== (meal === "breakfast")) {
+      throw badRequest(`occasions[${i}].occasion is not allowed on this meal`);
+    }
+  });
+}
+async function weekInput(tx, deps, startsOn, occasions) {
   const [catalog, ctx] = await Promise.all([
     loadCatalog(tx),
-    loadPlanningContext(tx, today).catch((e) => {
+    loadPlanningContext(tx, startsOn).catch((e) => {
       throw e instanceof Error && e.message === "no_household" ? new HttpError(409, "no_household") : e;
     })
   ]);
@@ -794,34 +1235,56 @@ async function planInput(tx, deps, occasions) {
     profile: ctx.profile,
     pantry: ctx.pantry,
     history: ctx.history,
-    today,
+    today: startsOn,
     occasions,
     rng: deps.rng
   };
   return { input, householdId: ctx.householdId };
 }
 async function generate(tx, deps, occasions) {
-  const { input, householdId } = await planInput(tx, deps, occasions);
-  const n = input.profile.cooksPerWeek;
-  const seen = /* @__PURE__ */ new Set();
-  occasions.forEach(({ slot }, i) => {
-    if (slot < 0 || slot >= n) throw badRequest(`occasions[${i}].slot is out of range (cooks per week: ${n})`);
-    if (seen.has(slot)) throw badRequest(`occasions[${i}].slot is a duplicate`);
-    seen.add(slot);
-  });
-  const result = generatePlan(input);
-  return readPlanDto(tx, await savePlan(tx, householdId, input.today, input.profile.weeklyBudgetCzk, result));
+  const createdOn = pragueToday(deps.now());
+  const startsOn = plusDays(createdOn, 1);
+  const { input, householdId } = await weekInput(tx, deps, startsOn, occasions);
+  const mealTypes = input.profile.mealTypes ?? ["dinner"];
+  checkOccasions(occasions, mealTypes);
+  const week = generateWeek(input);
+  const meta = { createdOn, startsOn, mealTypes, weeklyBudgetCzk: input.profile.weeklyBudgetCzk };
+  return readPlanDto(tx, await savePlan(tx, householdId, meta, week));
 }
-async function replace(tx, deps, planId, slot) {
+async function replace(tx, deps, planId, at) {
   const stored = await loadPlan(tx, planId);
   if (!stored) throw new HttpError(404, "plan_not_found");
-  const slots = stored.plan.slots;
-  if (slot < 0 || slot >= slots.length) throw badRequest(`slot is out of range (plan has ${slots.length})`);
-  const occasions = slots.flatMap((s, i) => s.occasion ? [{ slot: i, occasion: s.occasion }] : []);
-  const { input } = await planInput(tx, deps, occasions);
-  const next = replaceSlot(input, stored.plan, slot, stored.rejected[slot]);
-  await saveReplacement(tx, stored, slot, next);
+  if (!stored.meals.includes(at.meal)) throw badRequest("meal is not in the plan");
+  const target = stored.plan.slots.find((s) => s.day === at.day && s.meal === at.meal);
+  if (!target || target.kind !== "cook" && target.kind !== "quick") throw new HttpError(400, "not_replaceable");
+  const occasions = stored.plan.slots.flatMap((s) => s.occasion ? [{ day: s.day, meal: s.meal, occasion: s.occasion }] : []);
+  const { input } = await weekInput(tx, deps, stored.startsOn, occasions);
+  const servings = householdServings(input.profile);
+  const plan = {
+    ...stored.plan,
+    slots: stored.plan.slots.map((s) => (s.kind === "cook" || s.kind === "quick") && s.servings === void 0 ? { ...s, servings } : s)
+  };
+  let next;
+  try {
+    next = replaceWeekSlot(input, plan, at, stored.rejected.get(target.position) ?? []);
+  } catch (e) {
+    if (e instanceof Error && e.message === "not_replaceable") throw new HttpError(400, "not_replaceable");
+    if (e instanceof Error && e.message === "recipe_not_in_catalog") throw new HttpError(409, "plan_outdated");
+    throw e;
+  }
+  await saveReplacement(tx, { ...stored, plan }, at, next);
   return readPlanDto(tx, planId);
+}
+async function get(tx, deps, q) {
+  const [h] = await tx`select public.my_household_id() as id`;
+  if (!h?.id) throw new HttpError(409, "no_household");
+  const id = await findPlanId(
+    tx,
+    h.id,
+    q.planId !== void 0 ? { planId: q.planId } : q.date !== void 0 ? { date: q.date } : { today: pragueToday(deps.now()) }
+  );
+  if (!id) throw new HttpError(404, "not_found");
+  return readPlanDto(tx, id);
 }
 async function handleRequest(req, deps) {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
@@ -834,7 +1297,14 @@ async function handleRequest(req, deps) {
     const plan = await deps.sql.begin(async (tx) => {
       await tx`select set_config('request.jwt.claims', ${jwtClaims}, true)`;
       await tx`set local role authenticated`;
-      return body.action === "generate" ? generate(tx, deps, body.occasions) : replace(tx, deps, body.planId, body.slot);
+      switch (body.action) {
+        case "generate":
+          return generate(tx, deps, body.occasions);
+        case "replace":
+          return replace(tx, deps, body.planId, { day: body.day, meal: body.meal });
+        case "get":
+          return get(tx, deps, body);
+      }
     });
     return json(200, { plan });
   } catch (e) {
