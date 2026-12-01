@@ -5,17 +5,21 @@ import { applyAuthConfig, buildAuthConfig } from "../../../scripts/lib/auth-conf
 const T = "<html>{{ .Token }}</html>\n";
 
 describe("buildAuthConfig", () => {
-  it("skips the sender fields when no sender email is set", () => {
+  it("without a sender email sends only the base fields", () => {
     const c = buildAuthConfig({ senderEmail: undefined, template: T });
-    expect(c).not.toHaveProperty("smtp_admin_email");
-    expect(c).not.toHaveProperty("smtp_sender_name");
-    expect(c).not.toHaveProperty("rate_limit_email_sent"); // the API requires custom SMTP for these
-    expect(c).toMatchObject({ mailer_otp_exp: 600, mailer_otp_length: 6, external_anonymous_users_enabled: true });
+    expect(c).toEqual({
+      external_email_enabled: true, external_anonymous_users_enabled: true, mailer_otp_exp: 600, mailer_otp_length: 6,
+    });
   });
-  it("sets the sender and both templates when configured, never SMTP credentials", () => {
+  it("with a sender email (custom SMTP) adds subjects, both templates, sender and rate limit, never SMTP credentials", () => {
     const c = buildAuthConfig({ senderEmail: "a@b.cz", template: T });
-    expect(c).toMatchObject({ smtp_admin_email: "a@b.cz", smtp_sender_name: "Planeat", rate_limit_email_sent: 30,
-      mailer_templates_magic_link_content: T, mailer_templates_email_change_content: T });
+    expect(c).toMatchObject({
+      external_email_enabled: true, mailer_otp_exp: 600, mailer_otp_length: 6,
+      smtp_admin_email: "a@b.cz", smtp_sender_name: "Planeat", rate_limit_email_sent: 30,
+      mailer_templates_magic_link_content: T, mailer_templates_email_change_content: T,
+    });
+    expect(c.mailer_subjects_magic_link).toBeTruthy();
+    expect(c.mailer_subjects_email_change).toBeTruthy();
     expect(JSON.stringify(c)).not.toMatch(/smtp_pass|smtp_user/);
   });
 });

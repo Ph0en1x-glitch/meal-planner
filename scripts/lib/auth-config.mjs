@@ -5,24 +5,27 @@
 export const SENDER = { NAME: "Planeat" };
 export const SUBJECT = "Код входа · Login code";
 
-/** The auth config to PATCH. Sender fields are included only when `senderEmail` is set. */
+/**
+ * The auth config to PATCH. The base fields always go out. Everything else (email templates and subjects,
+ * sender, email rate limit) is sent only when `senderEmail` is set, i.e. custom SMTP is configured: without it the
+ * API refuses them (HTTP 400 entitlement_required "auth.email_templates", 401 "Custom SMTP required ...").
+ */
 export function buildAuthConfig({ senderEmail, template }) {
   const config = {
     external_email_enabled: true,
     external_anonymous_users_enabled: true,
     mailer_otp_exp: 600,
     mailer_otp_length: 6,
-    // signInWithOtp({email}) uses the magic link template; an anonymous user upgrading via
-    // updateUser({email}) uses the email change template. Both show {{ .Token }}.
-    mailer_subjects_magic_link: SUBJECT,
-    mailer_templates_magic_link_content: template,
-    mailer_subjects_email_change: SUBJECT,
-    mailer_templates_email_change_content: template,
   };
   if (senderEmail) {
+    // signInWithOtp({email}) uses the magic link template; an anonymous user upgrading via
+    // updateUser({email}) uses the email change template. Both show {{ .Token }}.
+    config.mailer_subjects_magic_link = SUBJECT;
+    config.mailer_templates_magic_link_content = template;
+    config.mailer_subjects_email_change = SUBJECT;
+    config.mailer_templates_email_change_content = template;
     config.smtp_admin_email = senderEmail;
     config.smtp_sender_name = SENDER.NAME;
-    // The API accepts smtp_sender_name and rate_limit_email_sent only with custom SMTP configured.
     config.rate_limit_email_sent = 30;
   }
   return config;

@@ -38,7 +38,7 @@ replacement.
 | `npm run bundle` | esbuild `packages/backend/src/index.ts` → `supabase/functions/plan/backend.js` (ESM, platform neutral, `postgres` external). Fails if the bundle imports `postgres` or a Node built-in. Commit the result. |
 | `npm run db:migrate [-- --seed]` | Applies pending migrations in name order, each in one request with its tracking row and sha256 checksum. Re-running applies nothing. Exits 1 if an applied file's checksum changed. `--seed` also runs `supabase/seed/dev_seed.sql`: **dev only**, never on the live project (the next `catalog:import` deletes those rows again). |
 | `npm run catalog:import [-- --purge-dev-plans]` | Imports the real catalog from `content/` (see [content.md](content.md)). Refuses to run if the content has validation or photo errors (photo warnings are printed). Idempotent: a re-run changes 0 rows. |
-| `npm run auth:configure` | Enables email and anonymous sign-ins and applies the OTP email template, code length/expiry (6 digits, 600 s) and, when `AUTH_SENDER_EMAIL` is set (custom SMTP must already be configured in the dashboard), the sender and the email rate limit (30/h). Exits 1 unless the response echoes every field. See [Email and sign-in](#email-and-sign-in). |
+| `npm run auth:configure` | Enables email and anonymous sign-ins and sets the OTP length and expiry (6 digits, 600 s). When `AUTH_SENDER_EMAIL` is set (custom SMTP must already be configured in the dashboard) it also applies the email templates and subjects, the sender and the email rate limit (30/h). Exits 1 unless the response echoes every field. See [Email and sign-in](#email-and-sign-in). |
 | `npm run fn:deploy` | Runs the bundle, then deploys `plan` with `verify_jwt: true`. Exits 1 unless the response has status `ACTIVE` **and** `verify_jwt === true`. |
 | `npm run smoke` | Fresh anonymous user (default profile: dinner only, 4 cooks) → `generate` → `get` (no args) → `replace` of the first cook slot → `get` by `planId`; prints status codes, slot counts per kind, warnings and total; then deletes the throwaway user (`-- --keep-user` keeps it). Exits non-zero unless every call returns 200, the generated week has no `not_enough_cooks` and no empty slot, the first `get` returns the generated plan's id, the replace changed the cook's recipe with its leftovers following it (or left it unchanged with a `not_enough_recipes` the generated plan did not already have), and the second `get` equals the replace response. |
 | `npm run photos:generate -- --pass 1\|2\|3 [--limit N] [--ids a,b] [--concurrency 1\|2] [--prompt-overrides f.json]` | Paid. Generates recipe photos on fal.ai (pass 1 `fal-ai/flux-2-pro`, passes 2–3 `fal-ai/nano-banana-2` for QA rejects) from `content/photos/prompts.json`. Every call is reserved first in `content/photos/spend.json` and refused past the $37 cap. Each image is saved to `.photos-cache/originals` before it is uploaded to the private `photo-originals` bucket, so a crash never re-bills it. Stops on a balance error, when the next call would pass the $37 cap, or after 3 consecutive failures. |
@@ -78,11 +78,13 @@ Email OTP sign-in (the app's code entry) sends a 6-digit code valid for 10 minut
 
 - The SMTP provider (Brevo) is entered by the author in the Supabase dashboard (Authentication, SMTP). The
   scripts never read or send `smtp_user` / `smtp_pass`.
-- `npm run auth:configure` applies the template `supabase/templates/otp.html` (shows `{{ .Token }}`, language
-  from `{{ .Data.lang }}`: `ru`, `cs`, default `en`), the subject, and the code length and expiry; with `AUTH_SENDER_EMAIL` set it also applies the sender and the
-  email rate limit (the API accepts those only once custom SMTP is configured in the dashboard). The template is set for both "magic link" (`signInWithOtp`) and "email change" (an anonymous
-  user upgrading with `updateUser({email})`). The sender is applied only when `AUTH_SENDER_EMAIL` is set; the
-  sender name and subject live in the `SENDER` block of `scripts/lib/auth-config.mjs`, the address in `AUTH_SENDER_EMAIL`.
+- `npm run auth:configure` always sets email and anonymous sign-ins and the OTP length and expiry. The Management
+  API refuses email templates, the sender and the email rate limit until custom SMTP is configured, so those are
+  sent only when `AUTH_SENDER_EMAIL` is set (after the author has entered SMTP in the dashboard): the template
+  `supabase/templates/otp.html` (shows `{{ .Token }}`, language from `.Data.lang`: `ru`, `cs`, default `en`)
+  and subject for both "magic link" (`signInWithOtp`) and "email change" (an anonymous user upgrading with
+  `updateUser({email})`), `smtp_admin_email`, `smtp_sender_name` and `rate_limit_email_sent`. The sender name and
+  subject live in the `SENDER` block of `scripts/lib/auth-config.mjs`, the address in `AUTH_SENDER_EMAIL`.
 - Moving to a custom domain: verify the domain in the SMTP provider, change `SENDER` (and
   `AUTH_SENDER_EMAIL`), and re-run `npm run auth:configure`.
 - Apple and Google sign-in come later as extra providers; nothing here needs to change for them.
@@ -102,7 +104,7 @@ All under `https://api.supabase.com/v1`:
 | Purpose | Request |
 | --- | --- |
 | Run SQL (as `postgres`) | `POST /projects/{ref}/database/query`, JSON `{"query": "<sql>"}`; returns the rows of the last statement (HTTP 201). Each migration is sent as `begin; <file>; insert into app_private.schema_migrations(name) values ('<file>'); commit;`. |
-| Auth config | `PATCH /projects/{ref}/config/auth`, JSON with `external_email_enabled`, `external_anonymous_users_enabled`, `mailer_otp_exp`, `mailer_otp_length`, `mailer_subjects_magic_link`, `mailer_templates_magic_link_content`, `mailer_subjects_email_change`, `mailer_templates_email_change_content`, and, with a sender (the API rejects these without custom SMTP), `rate_limit_email_sent`, `smtp_admin_email`, `smtp_sender_name` (HTTP 200). Field names are not yet verified against the live API. SMTP credentials are never sent. |
+| Auth config | `PATCH /projects/{ref}/config/auth`, JSON with `external_email_enabled`, `external_anonymous_users_enabled`, `mailer_otp_exp`, `mailer_otp_length`; and, with a sender (the API refuses the rest without custom SMTP), `mailer_subjects_magic_link`, `mailer_templates_magic_link_content`, `mailer_subjects_email_change`, `mailer_templates_email_change_content`, `rate_limit_email_sent`, `smtp_admin_email`, `smtp_sender_name` (HTTP 200). Field names are not yet verified against the live API. SMTP credentials are never sent. |
 | Deploy function | `POST /projects/{ref}/functions/deploy?slug=plan`, multipart: part `metadata` = `{"entrypoint_path":"index.ts","name":"plan","verify_jwt":true}`, then one `file` part per source file with the file name as its path (`index.ts`, `backend.js`) (HTTP 201, body has `status: "ACTIVE"`). |
 | API keys | `GET /projects/{ref}/api-keys`; the smoke test uses the entry named `anon`. |
 | List functions | `GET /projects/{ref}/functions` (for checking status). |
