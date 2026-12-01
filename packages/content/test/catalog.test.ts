@@ -68,3 +68,51 @@ describe("real product catalog", () => {
     }
   });
 });
+
+describe("product-level blocking through components", () => {
+  const c = loadContent(CONTENT_DIR);
+  const blockedBy = (productIds: string[]) =>
+    resolveBlocked({ ...profileBlocking([]), blockedProductIds: productIds }, c.catalog);
+  const unsafeRecipes = (productIds: string[]) => {
+    const blocked = blockedBy(productIds);
+    return new Set(c.recipes.filter((r) => r.ingredients.some((i) => blocked.has(i.productId))).map((r) => r.id));
+  };
+  const expectBlocked = (productIds: string[], ids: string[]) => {
+    const blocked = blockedBy(productIds);
+    for (const id of ids) expect(blocked.has(id), `${productIds.join("+")}: ${id}`).toBe(true);
+  };
+
+  it("sesame_seeds blocks tahini, sesame oil and the recipes that use them", () => {
+    expectBlocked(["sesame_seeds"], ["tahini", "sesame_oil", "hummus"]);
+    const recipes = unsafeRecipes(["sesame_seeds"]);
+    for (const id of ["r_i2_hummus_spiced_beef", "r_i2_baked_falafel_pita", "r_i2_baba_ganoush",
+      "r_i2_egg_fried_rice", "r_i2_chicken_ramen", "r_i2_vegetable_chow_mein"]) {
+      expect(recipes.has(id), id).toBe(true);
+    }
+  });
+
+  it("pollock_fillet, eggs or wheat_flour each block crab sticks", () => {
+    for (const p of ["pollock_fillet", "eggs", "wheat_flour"]) expectBlocked([p], ["crab_sticks"]);
+  });
+
+  it("salmon_fillet blocks smoked salmon", () => {
+    expectBlocked(["salmon_fillet"], ["smoked_salmon"]);
+  });
+
+  it("celeriac blocks the stock cubes and vegetable seasoning", () => {
+    expectBlocked(["celeriac"], ["bouillon_chicken", "bouillon_veg", "bouillon_beef", "veg_seasoning"]);
+  });
+
+  it("wheat_flour blocks semolina, couscous, bulgur and pasta", () => {
+    expectBlocked(["wheat_flour"], ["semolina", "couscous", "bulgur", "spaghetti", "penne", "lasagne_sheets"]);
+  });
+
+  it("milk blocks cheeses, yogurts, creams and quark", () => {
+    expectBlocked(["milk"], [
+      "whole_milk", "lactose_free_milk", "kefir", "buttermilk", "yogurt_plain", "greek_yogurt", "skyr", "fruit_yogurt",
+      "tvaroh_low_fat", "tvaroh_half_fat", "tvaroh_full_fat", "sour_cream", "whipping_cream", "cooking_cream", "butter",
+      "ghee", "edam", "gouda", "emmental", "cheddar", "mozzarella", "grana_padano", "feta", "bryndza", "cottage_cheese",
+      "ricotta", "mascarpone", "hermelin", "olomoucke_tvaruzky", "halloumi", "processed_cheese", "tzatziki",
+    ]);
+  });
+});
