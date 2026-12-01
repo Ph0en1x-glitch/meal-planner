@@ -117,6 +117,8 @@ if (fs.existsSync(reportPath)) {
   const old = fs.readFileSync(reportPath, 'utf8');
   const m = old.match(/## Fixed after review[\s\S]*?(?=\n## |$)/); // hand-written section, preserved
   if (m) fixedSection = m[0].trimEnd() + '\n\n';
+  const m2 = old.match(/## Rows removed by null-macro migration[\s\S]*?(?=\n## |$)/); // hand-written, preserved
+  if (m2) fixedSection += m2[0].trimEnd() + '\n\n';
   for (const line of old.split('\n')) {
     const cells = line.split('|').map((x) => x.trim());
     if (cells.length >= 8 && cells[1] && cells[6]) resolutions[cells[1]] = cells[6];
