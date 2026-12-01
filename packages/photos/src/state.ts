@@ -5,7 +5,11 @@ import { join } from "node:path";
 export type PhotoEntry = {
   status: "ok" | "missing"; model?: string; pass?: 1 | 2 | 3; photoPath?: string; sha256?: string;
 };
-export interface RunRecord { pass: 1 | 2 | 3; verdict: "ok" | "reject"; reason?: string }
+/** "generated" = paid original exists (locally and/or in storage) but is not processed yet; the manifest has no entry. */
+export interface RunRecord {
+  pass: 1 | 2 | 3; verdict: "ok" | "reject" | "generated"; reason?: string;
+  model?: string; originalPath?: string; uploaded?: boolean;
+}
 
 function readJson<T>(path: string): T {
   return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as T) : ({} as T);
@@ -43,6 +47,18 @@ export class RunState {
     this.runs[id] = { pass: e.pass, verdict: "ok" };
     this.save();
   }
+  /** The paid original exists; the manifest is untouched until process. uploaded=false means storage still lacks it. */
+  recordGenerated(id: string, g: { pass: 1 | 2 | 3; model: string; originalPath: string; uploaded: boolean }): void {
+    this.runs[id] = { pass: g.pass, verdict: "generated", model: g.model, originalPath: g.originalPath, uploaded: g.uploaded };
+    delete this.manifest[id];
+    this.save();
+  }
+  setUploaded(id: string): void {
+    const r = this.runs[id];
+    if (r) { r.uploaded = true; this.save(); }
+  }
+  /** Ids (of `ids`) generated but not yet processed. */
+  generated(ids: string[]): string[] { return ids.filter((id) => this.runs[id]?.verdict === "generated"); }
   markReject(id: string, reason: string): void {
     const prev = this.runs[id];
     this.runs[id] = { pass: prev?.pass ?? 1, verdict: "reject", reason };

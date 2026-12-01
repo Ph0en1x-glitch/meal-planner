@@ -93,6 +93,14 @@ describe("note and Retry-After", () => {
     await falGenerate(M, {}, ledger().l, f as any, { sleep });
     expect(sleep).toHaveBeenCalledWith(7000);
   });
+  it("caps Retry-After at 60 seconds", async () => {
+    const sleep = vi.fn(async () => {});
+    const f = vi.fn()
+      .mockResolvedValueOnce(new Response("slow", { status: 429, headers: { "retry-after": "3600" } }))
+      .mockResolvedValueOnce(img());
+    await falGenerate(M, {}, ledger().l, f as any, { sleep });
+    expect(sleep).toHaveBeenCalledWith(60000);
+  });
 });
 
 describe("falRemoveBackground", () => {

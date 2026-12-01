@@ -46,3 +46,17 @@ describe("RunState", () => {
     expect(readdirSync(d).sort()).toEqual(["manifest.json", "run-state.json"]);
   });
 });
+
+describe("generated state", () => {
+  it("is done for generate, absent from the manifest, and rejectable", () => {
+    const dir = mkdtempSync(join(tmpdir(), "st-"));
+    const s = new RunState(dir);
+    s.recordGenerated("a", { pass: 1, model: "m", originalPath: "a/1-m.jpg", uploaded: false });
+    expect(s.pending(1, ["a"])).toEqual([]);
+    expect(s.entry("a")).toBeUndefined();
+    expect(s.generated(["a", "b"])).toEqual(["a"]);
+    s.markReject("a", "cropped");
+    expect(s.pending(2, ["a"])).toEqual(["a"]);
+    expect(new RunState(dir).run("a")?.verdict).toBe("reject");
+  });
+});

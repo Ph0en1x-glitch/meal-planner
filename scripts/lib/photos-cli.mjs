@@ -2,14 +2,13 @@
 // they can be tested with a fake fetch. Scripts run under vite-node, which resolves the TypeScript sources.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import sharp from "sharp";
 import {
   BudgetExceeded, FalBalanceError, buildPrompt, contactSheet, downloadObject, falGenerate, falRemoveBackground,
   normalizeCutout, uploadObject,
 } from "../../packages/photos/src/index.ts";
 
-export const PENDING_SHA = "pending";
 export const REJECT_REASONS = [
   "wrong_dish", "extra_ingredient", "artifact_or_text", "cropped", "not_top_down", "multiple_plates", "bad_cutout",
 ];
@@ -37,6 +36,7 @@ export function parsePass(v) {
 export const modelFor = (pass) => (pass === 1 ? "fal-ai/flux-2-pro" : "fal-ai/nano-banana-2");
 export const modelSlug = (model) => model.replace(/^fal-ai\//, "").replace(/[^a-z0-9]+/gi, "-");
 export const extFor = (mime) => (mime.includes("png") ? "png" : mime.includes("webp") ? "webp" : "jpg");
+export const originalLocal = (cacheDir, key) => join(cacheDir, "originals", key);
 export const cutoutPath = (cacheDir, id, pass) => join(cacheDir, "cutouts", `${id}-${pass}.png`);
 
 function inputFor(pass) {
@@ -53,7 +53,7 @@ async function pool(items, concurrency, stop, fn) {
 }
 
 export async function runGenerate({
-  pass, ids, limit, concurrency = 2, prompts, overrides = {}, ledger, state, serviceKey, fetchImpl = fetch,
+  pass, ids, limit, concurrency = 2, prompts, overrides = {}, ledger, state, serviceKey, cacheDir, fetchImpl = fetch,
   falOpts = {}, log = console.log,
 }) {
   const model = modelFor(pass);
@@ -68,10 +68,19 @@ export async function runGenerate({
         model, { prompt: buildPrompt(description), ...inputFor(pass) }, ledger, fetchImpl, falOpts, id,
       );
       const key = `${id}/${pass}-${modelSlug(model)}.${extFor(mime)}`;
-      await uploadObject("photo-originals", key, bytes, mime, serviceKey, fetchImpl);
-      state.record(id, { model, pass, photoPath: `${id}.webp`, sha256: PENDING_SHA });
+      // The image is paid for: persist it locally first, record it, only then try the upload.
+      const local = originalLocal(cacheDir, key);
+      mkdirSync(dirname(local), { recursive: true });
+      writeFileSync(local, bytes);
+      state.recordGenerated(id, { model, pass, originalPath: key, uploaded: false });
       ok++;
-      log(`${id} pass ${pass} OK`);
+      try {
+        await uploadObject("photo-originals", key, bytes, mime, serviceKey, fetchImpl);
+        state.setUploaded(id);
+        log(`${id} pass ${pass} OK`);
+      } catch (e) {
+        log(`${id} pass ${pass} OK (original upload failed, kept locally; process retries): ${e.message}`);
+      }
     } catch (e) {
       if (e instanceof BudgetExceeded || e instanceof FalBalanceError) {
         fatal ??= e;
@@ -90,25 +99,22 @@ export async function runProcess({
   ids, pass, state, ledger, serviceKey, cacheDir, fetchImpl = fetch, falOpts = {}, log = console.log, allIds,
 }) {
   const wanted = ids ?? allIds;
-  const todo = wanted.filter((id) => {
-    const e = state.entry(id);
-    return e?.status === "ok" && e.sha256 === PENDING_SHA && (pass === undefined || e.pass === pass);
-  });
+  const todo = state.generated(wanted).filter((id) => pass === undefined || state.run(id).pass === pass);
   let ok = 0, rejected = 0, failed = 0, fatal = null;
   for (const id of todo) {
     if (fatal) break;
-    const e = state.entry(id);
+    const e = state.run(id);
     const cache = cutoutPath(cacheDir, id, e.pass);
     try {
       let cutout;
+      const local = originalLocal(cacheDir, e.originalPath);
+      if (e.uploaded === false && existsSync(local)) {
+        await uploadObject("photo-originals", e.originalPath, readFileSync(local), "application/octet-stream", serviceKey, fetchImpl);
+        state.setUploaded(id);
+      }
       if (existsSync(cache)) cutout = readFileSync(cache);
       else {
-        const key = `${id}/${e.pass}-${modelSlug(e.model)}`;
-        let original;
-        for (const ext of ["jpg", "png", "webp"]) {
-          try { original = await downloadObject("photo-originals", `${key}.${ext}`, serviceKey, fetchImpl); break; }
-          catch (err) { if (ext === "webp") throw err; }
-        }
+        const original = existsSync(local) ? readFileSync(local) : await downloadObject("photo-originals", e.originalPath, serviceKey, fetchImpl);
         const png = await sharp(original).png().toBuffer();
         cutout = await falRemoveBackground(png, ledger, fetchImpl, falOpts, id);
         mkdirSync(join(cacheDir, "cutouts"), { recursive: true });

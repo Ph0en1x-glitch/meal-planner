@@ -30,7 +30,7 @@ async function post(model: string, body: unknown, fetchImpl: FetchLike, opts: Fa
     if (res.status === 429 && attempt < MAX_RETRIES) {
       // ASSUMPTION: fal does not bill 429 responses, so retries reuse the single reservation.
       const ra = Number(res.headers.get("retry-after"));
-      await sleep(Number.isFinite(ra) && ra > 0 ? ra * 1000 : 1000 * 2 ** attempt);
+      await sleep(Number.isFinite(ra) && ra > 0 ? Math.min(ra, 60) * 1000 : 1000 * 2 ** attempt);
       continue;
     }
     throw new FalError(`fal ${res.status}: ${text.slice(0, 200)}`, res.status);

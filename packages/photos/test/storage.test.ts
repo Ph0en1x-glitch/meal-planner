@@ -22,6 +22,16 @@ describe("uploadObject", () => {
     await uploadObject("b", "p", Buffer.from("x"), "image/webp", "KEY", f as any, noSleep);
     expect(f).toHaveBeenCalledTimes(3);
   });
+  it("drains the 5xx body before the retry sleep", async () => {
+    const order: string[] = [];
+    const bad = json({}, 503);
+    const orig = bad.arrayBuffer.bind(bad);
+    Object.defineProperty(bad, "arrayBuffer", { value: async () => { order.push("drain"); return orig(); } });
+    const f = vi.fn().mockResolvedValueOnce(bad).mockResolvedValueOnce(json({}));
+    const sleep = vi.fn(async () => { order.push("sleep"); });
+    await uploadObject("b", "p", Buffer.from("x"), "image/webp", "KEY", f as any, { sleep });
+    expect(order).toEqual(["drain", "sleep"]);
+  });
   it("gives up after 3 attempts and does not leak the key", async () => {
     const f = vi.fn(async () => json({ error: "bad" }, 502));
     const err = await uploadObject("b", "p", Buffer.from("x"), "image/webp", "SECRETKEY", f as any, noSleep).catch((e) => e);

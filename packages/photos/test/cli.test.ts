@@ -43,10 +43,12 @@ describe("photo CLI logic", () => {
     const store = new Map<string, Buffer>(); const calls: string[] = [];
     const f = fakeFetch(img, store, calls);
     const prompts = { a: "dish a", b: "dish b" };
-    const g = await runGenerate({ pass: 1, prompts, ledger, state, serviceKey: "k", fetchImpl: f, log: () => {} });
+    const g = await runGenerate({ pass: 1, prompts, ledger, state, serviceKey: "k", cacheDir: cache, fetchImpl: f, log: () => {} });
     expect(g.ok).toBe(2);
     expect([...store.keys()].sort()).toEqual(["photo-originals/a/1-flux-2-pro.jpg", "photo-originals/b/1-flux-2-pro.jpg"]);
     expect(state.pending(1, ["a", "b"])).toEqual([]);
+    expect(state.entry("a")).toBeUndefined();
+    expect(state.generated(["a", "b"])).toEqual(["a", "b"]);
     const p = await runProcess({ allIds: ["a", "b"], state, ledger, serviceKey: "k", cacheDir: cache, fetchImpl: f, log: () => {} });
     expect(p.ok).toBe(2);
     expect(store.has("recipe-photos/full/a.webp") && store.has("recipe-photos/thumb/b.webp")).toBe(true);
@@ -67,15 +69,38 @@ describe("photo CLI logic", () => {
   });
 
   it("stops on budget exceeded", async () => {
-    const { state, ledger } = setup(0.05);
+    const { state, ledger, cache } = setup(0.05);
     const img = await plate();
     const logs: string[] = [];
     const g = await runGenerate({
-      pass: 1, prompts: { a: "x", b: "y", c: "z" }, ledger, state, serviceKey: "k", concurrency: 1,
+      pass: 1, prompts: { a: "x", b: "y", c: "z" }, ledger, state, serviceKey: "k", cacheDir: cache, concurrency: 1,
       fetchImpl: fakeFetch(img, new Map(), []), log: (l: string) => logs.push(l),
     });
     expect(g.fatal?.name).toBe("BudgetExceeded");
     expect(g.ok).toBe(1);
+  });
+
+  it("keeps a paid image when the upload fails; rerun does not call fal; process retries the upload", async () => {
+    const { state, ledger, cache } = setup();
+    const img = await plate();
+    const store = new Map<string, Buffer>(); const calls: string[] = [];
+    const inner = fakeFetch(img, store, calls);
+    let failUploads = true;
+    const f = (async (url: string, init?: RequestInit) =>
+      failUploads && init?.method === "PUT" ? new Response("no", { status: 400 }) : inner(url as any, init)) as unknown as typeof fetch;
+    const g = await runGenerate({ pass: 1, prompts: { a: "x" }, ledger, state, serviceKey: "k", cacheDir: cache, fetchImpl: f, log: () => {} });
+    expect(g.ok).toBe(1);
+    expect(existsSync(join(cache, "originals", "a", "1-flux-2-pro.jpg"))).toBe(true);
+    expect(state.run("a")).toMatchObject({ verdict: "generated", uploaded: false });
+    const falCalls = () => calls.filter((c) => c.includes("fal.run")).length;
+    expect(falCalls()).toBe(1);
+    await runGenerate({ pass: 1, prompts: { a: "x" }, ledger, state, serviceKey: "k", cacheDir: cache, fetchImpl: f, log: () => {} });
+    expect(falCalls()).toBe(1);
+    failUploads = false;
+    const p = await runProcess({ allIds: ["a"], state, ledger, serviceKey: "k", cacheDir: cache, fetchImpl: f, log: () => {} });
+    expect(p.ok).toBe(1);
+    expect(store.has("photo-originals/a/1-flux-2-pro.jpg")).toBe(true);
+    expect(state.entry("a")?.status).toBe("ok");
   });
 
   it("applies verdicts and finalizes", async () => {

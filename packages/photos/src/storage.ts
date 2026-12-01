@@ -29,6 +29,7 @@ async function call(label: string, url: string, init: RequestInit, f: FetchLike,
       const text = res ? await res.text().catch(() => "") : netErr;
       throw new Error(`${label} -> ${res ? `HTTP ${res.status}` : "failed"} after ${attempt} attempts: ${text.slice(0, 200)}`);
     }
+    if (res) await res.arrayBuffer().catch(() => {});
     await sleep(500 * 2 ** (attempt - 1));
   }
 }
