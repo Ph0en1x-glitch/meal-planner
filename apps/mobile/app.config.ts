@@ -42,7 +42,11 @@ const config: ExpoConfig = {
   experiments: {
     typedRoutes: false,
   },
-  extra: {},
+  runtimeVersion: { policy: "appVersion" },
+  // `eas init` writes the real project id (into app.json/app.config); until then both are empty.
+  // EAS_PROJECT_ID can also be provided via the environment.
+  updates: process.env.EAS_PROJECT_ID ? { url: `https://u.expo.dev/${process.env.EAS_PROJECT_ID}` } : {},
+  extra: process.env.EAS_PROJECT_ID ? { eas: { projectId: process.env.EAS_PROJECT_ID } } : {},
 };
 
 export default config;
