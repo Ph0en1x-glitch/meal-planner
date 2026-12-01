@@ -76,14 +76,18 @@ failed batch leaves no open aborted transaction, and nothing from it persists (a
 
 Email OTP sign-in (the app's code entry) sends a 6-digit code valid for 10 minutes.
 
+**Email sign-in, and therefore families (an invite needs an email account), works only after Brevo SMTP is
+entered in the dashboard and `npm run auth:configure` is re-run with `AUTH_SENDER_EMAIL`.** Until then the
+default templates send links, not codes, and the built-in sender is heavily rate-limited.
+
 - The SMTP provider (Brevo) is entered by the author in the Supabase dashboard (Authentication, SMTP). The
   scripts never read or send `smtp_user` / `smtp_pass`.
 - `npm run auth:configure` always sets email and anonymous sign-ins and the OTP length and expiry. The Management
   API refuses email templates, the sender and the email rate limit until custom SMTP is configured, so those are
   sent only when `AUTH_SENDER_EMAIL` is set (after the author has entered SMTP in the dashboard): the template
   `supabase/templates/otp.html` (shows `{{ .Token }}`, language from `.Data.lang`: `ru`, `cs`, default `en`)
-  and subject for both "magic link" (`signInWithOtp`) and "email change" (an anonymous user upgrading with
-  `updateUser({email})`), `smtp_admin_email`, `smtp_sender_name` and `rate_limit_email_sent`. The sender name and
+  and subject for "magic link" (`signInWithOtp`, existing user), "confirmation" (`signInWithOtp` creating a
+  new user) and "email change" (an anonymous user upgrading with `updateUser({email})`), `smtp_admin_email`, `smtp_sender_name` and `rate_limit_email_sent`. The sender name and
   subject live in the `SENDER` block of `scripts/lib/auth-config.mjs`, the address in `AUTH_SENDER_EMAIL`.
 - Moving to a custom domain: verify the domain in the SMTP provider, change `SENDER` (and
   `AUTH_SENDER_EMAIL`), and re-run `npm run auth:configure`.
@@ -104,7 +108,7 @@ All under `https://api.supabase.com/v1`:
 | Purpose | Request |
 | --- | --- |
 | Run SQL (as `postgres`) | `POST /projects/{ref}/database/query`, JSON `{"query": "<sql>"}`; returns the rows of the last statement (HTTP 201). Each migration is sent as `begin; <file>; insert into app_private.schema_migrations(name) values ('<file>'); commit;`. |
-| Auth config | `PATCH /projects/{ref}/config/auth`, JSON with `external_email_enabled`, `external_anonymous_users_enabled`, `mailer_otp_exp`, `mailer_otp_length`; and, with a sender (the API refuses the rest without custom SMTP), `mailer_subjects_magic_link`, `mailer_templates_magic_link_content`, `mailer_subjects_email_change`, `mailer_templates_email_change_content`, `rate_limit_email_sent`, `smtp_admin_email`, `smtp_sender_name` (HTTP 200). Field names are not yet verified against the live API. SMTP credentials are never sent. |
+| Auth config | `PATCH /projects/{ref}/config/auth`, JSON with `external_email_enabled`, `external_anonymous_users_enabled`, `mailer_otp_exp`, `mailer_otp_length`; and, with a sender (the API refuses the rest without custom SMTP), `mailer_subjects_confirmation`, `mailer_templates_confirmation_content`, `mailer_subjects_magic_link`, `mailer_templates_magic_link_content`, `mailer_subjects_email_change`, `mailer_templates_email_change_content`, `rate_limit_email_sent`, `smtp_admin_email`, `smtp_sender_name` (HTTP 200). The base fields are accepted and echoed by the live API. The sender-gated fields have not been sent yet (no custom SMTP so far); the script's echo check confirms them on the first run with `AUTH_SENDER_EMAIL` and exits 1 if one is not echoed. SMTP credentials are never sent. |
 | Deploy function | `POST /projects/{ref}/functions/deploy?slug=plan`, multipart: part `metadata` = `{"entrypoint_path":"index.ts","name":"plan","verify_jwt":true}`, then one `file` part per source file with the file name as its path (`index.ts`, `backend.js`) (HTTP 201, body has `status: "ACTIVE"`). |
 | API keys | `GET /projects/{ref}/api-keys`; the smoke test uses the entry named `anon`. |
 | List functions | `GET /projects/{ref}/functions` (for checking status). |

@@ -18,8 +18,11 @@ export function buildAuthConfig({ senderEmail, template }) {
     mailer_otp_length: 6,
   };
   if (senderEmail) {
-    // signInWithOtp({email}) uses the magic link template; an anonymous user upgrading via
-    // updateUser({email}) uses the email change template. Both show {{ .Token }}.
+    // signInWithOtp({email}) uses the magic link template for an existing user and the confirmation
+    // (signup) template for a new one; an anonymous user upgrading via updateUser({email}) uses the
+    // email change template. All three show {{ .Token }}, so every path gets a code.
+    config.mailer_subjects_confirmation = SUBJECT;
+    config.mailer_templates_confirmation_content = template;
     config.mailer_subjects_magic_link = SUBJECT;
     config.mailer_templates_magic_link_content = template;
     config.mailer_subjects_email_change = SUBJECT;
