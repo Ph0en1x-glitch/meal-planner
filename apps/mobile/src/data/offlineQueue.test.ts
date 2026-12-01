@@ -91,17 +91,13 @@ describe("the caller's own op reports its result", () => {
     await expect(q.enqueue(check("milk"))).resolves.toEqual({ queued: false });
   });
 
-  it("online 4xx rejects with the ApiError and emits a dropped event", async () => {
+  it("online 4xx rejects with the ApiError and drops the op", async () => {
     const q = load();
     online(q, true);
-    const dropped = jest.fn();
-    const unsubscribe = q.subscribeDropped(dropped);
     const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
     mockState.results.push(denied);
     await expect(q.enqueue({ kind: "removePantry", productId: "x" })).rejects.toMatchObject({ name: "ApiError", status: 403 });
-    expect(dropped).toHaveBeenCalledWith({ kind: "removePantry", productId: "x" }, expect.objectContaining({ status: 403 }));
     expect(q.pendingOps()).toEqual([]);
-    unsubscribe();
     warn.mockRestore();
   });
 

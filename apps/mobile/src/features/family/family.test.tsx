@@ -280,20 +280,9 @@ describe("leave", () => {
     expect(leaveHousehold).not.toHaveBeenCalled();
     await fireEvent.press(screen.getByTestId("confirm-ok"));
     await waitFor(() => expect(leaveHousehold).toHaveBeenCalledTimes(1));
-    expect(isSoleMember).toHaveBeenCalled();
     // The real leaveHousehold resets queue and caches; afterwards onboarding starts again.
     await waitFor(async () => expect(await AsyncStorage.getItem(onboardingDoneKey("u1"))).toBeNull());
     expect(screen.queryByTestId("family-leave-error")).toBeNull();
-  });
-
-  it("warns a sole member that the family's settings and menu are deleted", async () => {
-    mockAuth = { status: "signedIn", userId: "u1", isAnonymous: false, email: "anna@example.com" };
-    (listMembers as jest.Mock).mockResolvedValue([anna, petr]);
-    (isSoleMember as jest.Mock).mockResolvedValue(true);
-    await renderWithProviders(<FamilyScreen />);
-    await fireEvent.press(await screen.findByTestId("family-leave"));
-    await screen.findByTestId("confirm-dialog");
-    expect(screen.getByText(i18n.t("family.leave.soleBody"))).toBeTruthy();
   });
 
   it("cancel does not leave", async () => {

@@ -266,7 +266,6 @@
       "button": "Opustit rodinu",
       "title": "Opustit rodinu?",
       "body": "Budete mít vlastní rodinu s novým nastavením a menu. Ostatním vše zůstane.",
-      "soleBody": "Jste jediný člen. Nastavení a menu rodiny budou smazány.",
       "confirm": "Opustit",
       "error": "Rodinu se nepodařilo opustit. Zkuste to znovu."
     },

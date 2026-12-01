@@ -10,7 +10,7 @@ export type { QueuedOp } from "./ops";
 /**
  * Offline write queue (check-offs and pantry edits). Ops are persisted in AsyncStorage and replayed
  * FIFO when online. A network failure (or 5xx/401/408/429) stops the replay and keeps the rest; any
- * other 4xx drops that op (rejecting its caller and emitting a `dropped` event) and continues.
+ * other 4xx drops that op (rejecting its caller with the ApiError, logged with console.warn) and continues.
  *
  * `enqueue` resolves `{ queued: true }` at once when offline, and otherwise settles with the op's own
  * result: `{ queued: false }` once written, a rejection with the ApiError if the server refused it,
@@ -62,17 +62,6 @@ function settleRemainingAsQueued() {
   for (const e of queue) settle(e.id, (w) => w.resolve({ queued: true }));
 }
 
-// --- dropped events -------------------------------------------------------------------------
-
-type DroppedListener = (op: QueuedOp, error: ApiError) => void;
-const droppedListeners = new Set<DroppedListener>();
-
-/** Notified when the server refuses a queued op (e.g. to toast and invalidate queries). */
-export function subscribeDropped(listener: DroppedListener): () => void {
-  droppedListeners.add(listener);
-  return () => droppedListeners.delete(listener);
-}
-
 // --- queue ----------------------------------------------------------------------------------
 
 export async function enqueue(op: QueuedOp): Promise<WriteResult> {
@@ -112,7 +101,6 @@ async function replay(): Promise<void> {
     const error = failure instanceof ApiError ? failure : new ApiError("internal", undefined, String(failure));
     console.warn(`offlineQueue: dropped ${entry.op.kind} (${error.status} ${error.code})`);
     settle(entry.id, (w) => w.reject(error));
-    droppedListeners.forEach((l) => l(entry.op, error));
   }
 }
 

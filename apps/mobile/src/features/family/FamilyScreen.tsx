@@ -10,7 +10,7 @@ import { Screen } from "../../components/Screen";
 import { ScreenHeader } from "../../components/ScreenHeader";
 import { SectionTitle } from "../../components/SectionTitle";
 import { TextField } from "../../components/TextField";
-import { isSoleMember, leaveHousehold, listMembers, type Member, setMyName } from "../../data/api/family";
+import { leaveHousehold, listMembers, type Member, setMyName } from "../../data/api/family";
 import { useHouseholdEpoch } from "../../data/householdEpoch";
 import { queryKeys } from "../../data/queryClient";
 import { useTranslation } from "../../i18n";
@@ -53,10 +53,10 @@ function FamilyContent() {
     setLeaveError(null);
     setLeaving(true);
     try {
-      const sole = await isSoleMember();
+      // Leave is offered only with other members (list.length > 1), so the household stays with them.
       const ok = await ask({
         title: t("family.leave.title"),
-        body: sole ? t("family.leave.soleBody") : t("family.leave.body"),
+        body: t("family.leave.body"),
         confirmLabel: t("family.leave.confirm"),
         destructive: true,
       });

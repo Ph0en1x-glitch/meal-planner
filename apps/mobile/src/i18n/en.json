@@ -266,7 +266,6 @@
       "button": "Leave the family",
       "title": "Leave the family?",
       "body": "You'll start your own family with fresh settings and menu. The others keep theirs.",
-      "soleBody": "You're the only member. Your family's settings and menu will be deleted.",
       "confirm": "Leave",
       "error": "Couldn't leave the family. Try again."
     },
