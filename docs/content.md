@@ -98,10 +98,28 @@ Czechia (`product_packs.source = 'estimate'`). They are good enough for a weekly
 receipts. Real prices may later be stored under another `source`; the importer only replaces `estimate`
 packs.
 
-## Open Food Facts
+## Open Food Facts cross-check
 
-Product data is cross-checked against Open Food Facts. Only numbers and OFF product codes are cached,
-never OFF text.
+Product nutrition is cross-checked against Open Food Facts (OFF) with `npm run off:check`
+(`scripts/off-check.mjs`).
 
 **Attribution:** «Data from Open Food Facts (ODbL)». The app must show this attribution (noted for
 Plan 4).
+
+- **How to run:** `npm run off:check`. It is resumable: results are cached in `content/off-cache.json`
+  after every lookup, so an interrupted run continues where it stopped (products cached as `error` are
+  retried). A full run takes about 17 minutes. It then writes `content/off-report.md`. Resolutions typed in
+  the report's last column are preserved on re-runs.
+- **Endpoint:** the search-a-licious API, `https://search.openfoodfacts.org/search?q=<name>&fields=code,nutriments,countries_tags`.
+  The product's `cs` name is queried first (the `en` name if that gives no usable hit). Hits without kcal are
+  ignored; hits tagged `en:czech-republic` are preferred; the median of up to 5 hits is compared.
+- **Throttle:** at most 30 requests per minute, with User-Agent `meal-planner-catalog-check/1.0`. On
+  429/5xx it backs off exponentially (5 s, 10 s, 20 s) and gives up after 3 retries (product marked `error`).
+- **Network:** Node needs `NODE_USE_ENV_PROXY=1` (the npm script sets it); only `search.openfoodfacts.org`
+  must be reachable.
+- **What is cached:** only numbers (per 100 g or ml) and OFF product codes, never OFF text (ODbL).
+- **Report:** lists products whose kcal differs by more than 25%, or protein/fat/carbs by more than 5 g per
+  100 g, or that have no match. Composite products are skipped. Every row carries a resolution
+  (`fixed`, `kept: wrong match`, `no match`).
+- **Caveat:** OFF text search is noisy for generic items; it often returns dried, prepared or branded
+  variants. Flags are a prompt for review, not automatic corrections.
