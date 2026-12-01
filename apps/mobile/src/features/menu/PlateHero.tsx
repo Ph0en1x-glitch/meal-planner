@@ -14,7 +14,7 @@ import Animated, {
 import { scheduleOnRN } from "react-native-worklets";
 
 import { useTranslation } from "../../i18n";
-import { launchFlight } from "../recipe/flight";
+import { launchFlight } from "../../lib/flight";
 import { MacroChips, type MacroValues } from "./MacroChips";
 import { Plate } from "./Plate";
 import { releaseTarget } from "./swipe";

@@ -1,4 +1,4 @@
-import { type ComponentRef, type RefObject, useEffect, useRef } from "react";
+import { type ComponentRef, type RefObject, useEffect, useRef, useState } from "react";
 import { Platform, StyleSheet, Text, View } from "react-native";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from "react-native-reanimated";
 
@@ -6,7 +6,7 @@ import type { Macros } from "../../data/api/catalog";
 import { useTranslation } from "../../i18n";
 import { font, tokens } from "../../theme";
 import { Plate, type PlateRecipe } from "../menu/Plate";
-import { flightStart, hasFlight, takeFlight } from "./flight";
+import { flightStart, hasFlight, takeFlight } from "../../lib/flight";
 
 /** `D-Recipe` hero: a 270-high stage around a 240 plate. */
 export const HERO_HEIGHT = 270;
@@ -35,6 +35,8 @@ export function RecipeHero({ recipe, macros, rootRef, name }: RecipeHeroProps) {
   const plateRef = useRef<ComponentRef<typeof View>>(null);
   const flying = useRef(Platform.OS !== "web" && recipeId !== null && hasFlight(recipeId));
   const landed = useRef(false);
+  // Hidden from screen readers too while the plate waits for its flight.
+  const [waiting, setWaiting] = useState(flying.current);
   const tx = useSharedValue(0);
   const ty = useSharedValue(0);
   const scale = useSharedValue(flying.current ? 1 : 0.86);
@@ -46,6 +48,7 @@ export function RecipeHero({ recipe, macros, rootRef, name }: RecipeHeroProps) {
   };
   const fadeIn = () => {
     landed.current = true;
+    setWaiting(false);
     scale.value = 0.86;
     opacity.value = withTiming(1, { duration: 260, easing: Easing.out(Easing.cubic) });
     scale.value = withSpring(1, FLY_SPRING);
@@ -90,6 +93,7 @@ export function RecipeHero({ recipe, macros, rootRef, name }: RecipeHeroProps) {
       (x, y, width, height) => {
         if (landed.current) return;
         landed.current = true;
+        setWaiting(false);
         const start = flightStart(from, { x, y, width, height });
         tx.value = start.dx;
         ty.value = start.dy;
@@ -114,7 +118,10 @@ export function RecipeHero({ recipe, macros, rootRef, name }: RecipeHeroProps) {
     <View style={styles.stage} testID="recipe-hero">
       <Animated.View
         ref={plateRef}
+        testID="recipe-plate"
         onLayout={onLayout}
+        accessibilityElementsHidden={waiting}
+        importantForAccessibility={waiting ? "no-hide-descendants" : "auto"}
         style={[styles.plate, plateStyle]}
         accessible
         accessibilityRole="image"

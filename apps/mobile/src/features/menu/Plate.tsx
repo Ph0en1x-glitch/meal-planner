@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Image, type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
-import Animated from "react-native-reanimated";
 
 import type { Recipe } from "../../data/api/catalog";
 import { photoUrl } from "../../data/photos";
@@ -22,13 +21,10 @@ export type PlateProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-/** The shared-transition tag of a recipe's plate (home → recipe screen). */
-export const plateTag = (recipeId: string) => `plate-${recipeId}`;
-
 /**
  * A round plate seen from above: the recipe's transparent photo (the app draws the shadow), or a
- * drawn plate when there is no photo or it fails to load. Exposes
- * `sharedTransitionTag={`plate-${recipeId}`}` so the recipe screen can fly it into its big plate.
+ * drawn plate when there is no photo or it fails to load. The home → recipe plate flight is a
+ * manual animation of the wrapping views (see src/lib/flight.ts), not a Reanimated shared transition.
  */
 export function Plate({ recipe, size, photo, shadow = "soft", testID, style }: PlateProps) {
   const uri = recipe ? photoUrl(recipe.photoPath, photo ?? (size > 160 ? "full" : "thumb")) : null;
@@ -36,9 +32,8 @@ export function Plate({ recipe, size, photo, shadow = "soft", testID, style }: P
   useEffect(() => setState("loading"), [uri]);
   const round = { width: size, height: size, borderRadius: size / 2 };
   return (
-    <Animated.View
+    <View
       testID={testID}
-      sharedTransitionTag={recipe ? plateTag(recipe.id) : undefined}
       style={[round, shadow !== "none" && { boxShadow: shadowFor(size, shadow) }, style]}
     >
       {!uri || state !== "loaded" ? (
@@ -54,7 +49,7 @@ export function Plate({ recipe, size, photo, shadow = "soft", testID, style }: P
           accessibilityIgnoresInvertColors
         />
       ) : null}
-    </Animated.View>
+    </View>
   );
 }
 

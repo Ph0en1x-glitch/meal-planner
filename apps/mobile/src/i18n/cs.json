@@ -13,7 +13,14 @@
     "back": "Zpět",
     "decrease": "Méně: {{label}}",
     "increase": "Více: {{label}}",
-    "remove": "Odebrat: {{label}}"
+    "remove": "Odebrat: {{label}}",
+    "units": {
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "l": "l",
+      "pcs": "ks"
+    }
   },
   "tabs": {
     "menu": "Menu",
@@ -151,13 +158,6 @@
       "sweets": "Sladké",
       "drinks": "Nápoje",
       "other": "Ostatní"
-    },
-    "units": {
-      "g": "g",
-      "kg": "kg",
-      "ml": "ml",
-      "l": "l",
-      "pcs": "ks"
     },
     "writeError": "Odškrtnutí se nepodařilo uložit. Zobrazujeme stav ze serveru.",
     "dismiss": "Skrýt"
@@ -470,13 +470,6 @@
     "atHome": "doma",
     "noIngredients": "Suroviny zatím nejsou uvedené",
     "noSteps": "Postup zatím chybí",
-    "units": {
-      "g": "g",
-      "ml": "ml",
-      "pcs": "ks",
-      "kg": "kg",
-      "l": "l"
-    },
     "replace": "Jiná varianta",
     "cook": "Vařit",
     "leftoverHint": "Zbytky se mění spolu s vařením",

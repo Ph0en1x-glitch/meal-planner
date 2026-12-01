@@ -83,7 +83,9 @@ export function RecipeScreen() {
         <RecipeHero recipe={slot.recipe ?? { id: slot.recipeId, photoPath: null }} macros={recipe?.macros ?? null} rootRef={rootRef} name={recipe?.name} />
         <View style={[styles.pad, styles.details]}>
           <RecipeHeader
-            name={recipe?.name ?? t("common.loading")}
+            name={recipe?.name ?? t(
+              week.recipesStatus === "loading" ? "common.loading" : week.recipesStatus === "error" ? "recipe.loadError" : "menu.recipeMissing",
+            )}
             minutes={recipe?.minutes ?? null}
             servings={servings}
             kidFriendly={recipe?.kidFriendly ?? false}

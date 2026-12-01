@@ -6,7 +6,7 @@ import { Stepper } from "../../components/Stepper";
 import { useLanguage, useTranslation } from "../../i18n";
 import { tokens } from "../../theme";
 import type { Unit } from "../../data/types";
-import { formatQuantity } from "../list/format";
+import { formatQuantity } from "../../lib/format";
 import { STEP } from "./usePantry";
 
 export type PantryItemProps = {

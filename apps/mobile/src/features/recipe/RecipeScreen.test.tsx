@@ -16,14 +16,18 @@ let mockOnline = true;
 jest.mock("../../data/offlineQueue", () => ({ useOnline: () => mockOnline, isOnline: () => mockOnline }));
 
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react-native";
+import { useState } from "react";
+import { Pressable } from "react-native";
 
 import type { Recipe } from "../../data/api/catalog";
 import { ApiError } from "../../data/errors";
 import { i18n } from "../../i18n";
+import { launchFlight, resetFlight } from "../../lib/flight";
 import { catalogModule, pantryModule, planModule } from "../menu/testing/mocks";
 import { dinnerWeek, recipe, RECIPES } from "../menu/testing/fixtures";
 import { renderMenu } from "../menu/testing/render";
 import { resetWeekSelection } from "../menu/useWeek";
+import { RecipeHero } from "./RecipeHeader";
 import { RecipeScreen } from "./RecipeScreen";
 import { profileModule, routeParams, routerMock } from "./testing/mocks";
 
@@ -69,6 +73,23 @@ beforeEach(() => {
   profileModule.getProfile.mockResolvedValue({ favorite_recipe_ids: ["r-other"] });
   planModule.getPlan.mockResolvedValue(dinnerWeek()); // day 2 dinner: cook of r-soup for 2 servings
 });
+
+afterEach(async () => {
+  jest.useRealTimers();
+  resetFlight();
+  await i18n.changeLanguage("en");
+});
+
+/** The recipe screen, remounted (with the current route params) on a press of "remount". */
+function Remountable() {
+  const [n, setN] = useState(0);
+  return (
+    <>
+      <Pressable testID="remount" onPress={() => setN(n + 1)} />
+      <RecipeScreen key={n} />
+    </>
+  );
+}
 
 const show = async (lang: "en" | "ru" = "en") => {
   await renderMenu(<RecipeScreen />, { lang });
@@ -132,6 +153,38 @@ describe("replace", () => {
     expect(await screen.findByText("Pasta primavera")).toBeTruthy();
   });
 
+  it("updates the leftover with its cook", async () => {
+    const next = dinnerWeek();
+    next.days[2]!.slots[0]!.recipeId = "r-pasta";
+    next.days[3]!.slots[0]!.recipeId = "r-pasta";
+    planModule.replaceSlot.mockResolvedValue(next);
+    await renderMenu(<Remountable />);
+    await screen.findByText("Lentil soup");
+    await fireEvent.press(screen.getByTestId("recipe-replace"));
+    await screen.findByText("Pasta primavera");
+    // The server now has the new plan: a refetch on remount must not bring the old week back.
+    planModule.getPlan.mockResolvedValue(next);
+    routeParams.day = "3";
+    await fireEvent.press(screen.getByTestId("remount"));
+    expect(await screen.findByText("Pasta primavera")).toBeTruthy();
+    expect(screen.getByText("Leftovers change together with the cook")).toBeTruthy();
+  });
+
+  it("explains not_replaceable", async () => {
+    planModule.replaceSlot.mockRejectedValue(new ApiError("not_replaceable", 409));
+    await show();
+    await fireEvent.press(screen.getByTestId("recipe-replace"));
+    expect(await screen.findByText("This dish can't be swapped")).toBeTruthy();
+  });
+
+  it("treats a network error as offline", async () => {
+    planModule.replaceSlot.mockRejectedValue(new ApiError("network", 0));
+    await show();
+    await fireEvent.press(screen.getByTestId("recipe-replace"));
+    expect(await screen.findByText("You're offline: dishes can be swapped once you're back online")).toBeTruthy();
+    expect(screen.getByText("Lentil soup")).toBeTruthy();
+  });
+
   it("is disabled on a leftover with the changes-with-the-cook text", async () => {
     routeParams.day = "3";
     await show();
@@ -148,9 +201,14 @@ describe("replace", () => {
     await fireEvent.press(screen.getByTestId("recipe-replace"));
     const dialog = await screen.findByTestId("outdated-dialog");
     expect(within(dialog).getByText("This menu is out of date")).toBeTruthy();
+    const fresh = dinnerWeek();
+    fresh.id = "plan-2";
+    fresh.days[2]!.slots[0]!.recipeId = "r-salad";
+    planModule.generatePlan.mockResolvedValue(fresh);
     await fireEvent.press(within(dialog).getByTestId("outdated-regenerate"));
     expect(planModule.generatePlan).toHaveBeenCalled();
     await waitFor(() => expect(screen.queryByTestId("outdated-dialog")).toBeNull());
+    expect(await screen.findByText("Greek salad")).toBeTruthy();
   });
 
   it("shows an error for another refusal", async () => {
@@ -200,6 +258,45 @@ describe("language", () => {
     expect(await screen.findByText("Чечевичный суп")).toBeTruthy();
     expect(screen.getByText("Промойте чечевицу.")).toBeTruthy();
     expect(screen.queryByText("Rinse the lentils.")).toBeNull();
+  });
+});
+
+describe("recipes that fail to load", () => {
+  it("says so instead of loading forever", async () => {
+    catalogModule.getRecipes.mockRejectedValue(new ApiError("internal", 500));
+    await renderMenu(<RecipeScreen />);
+    expect(await screen.findByText("Couldn't load the recipe")).toBeTruthy();
+    expect(screen.queryByText("Loading…")).toBeNull();
+  });
+
+  it("names a recipe missing from the catalog", async () => {
+    catalogModule.getRecipes.mockResolvedValue(RECIPES.filter((r) => r.id !== "r-soup"));
+    await renderMenu(<RecipeScreen />);
+    expect(await screen.findByText("Recipe unavailable")).toBeTruthy();
+  });
+});
+
+describe("hero plate", () => {
+  const rootRef = { current: null };
+
+  it("waits hidden for a pending flight, then fades in after 250 ms without a layout", async () => {
+    jest.useFakeTimers();
+    launchFlight("r-soup", { x: 77, y: 300, width: 236, height: 236 });
+    await renderMenu(<RecipeHero recipe={{ id: "r-soup", photoPath: null }} macros={null} rootRef={rootRef} name="Soup" />);
+    expect(screen.getByTestId("recipe-plate", { includeHiddenElements: true })).toHaveProp("accessibilityElementsHidden", true);
+    await act(async () => {
+      jest.advanceTimersByTime(249);
+    });
+    expect(screen.getByTestId("recipe-plate", { includeHiddenElements: true })).toHaveProp("accessibilityElementsHidden", true);
+    await act(async () => {
+      jest.advanceTimersByTime(1);
+    });
+    expect(screen.getByTestId("recipe-plate", { includeHiddenElements: true })).toHaveProp("accessibilityElementsHidden", false);
+  });
+
+  it("shows the plate at once without a flight", async () => {
+    await renderMenu(<RecipeHero recipe={{ id: "r-soup", photoPath: null }} macros={null} rootRef={rootRef} name="Soup" />);
+    expect(screen.getByTestId("recipe-plate", { includeHiddenElements: true })).toHaveProp("accessibilityElementsHidden", false);
   });
 });
 

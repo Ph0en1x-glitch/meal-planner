@@ -1,18 +1,5 @@
-import type { TFunction } from "i18next";
-
 import type { PlanShoppingItem, Unit } from "../../data/types";
-import type { Language } from "../../i18n";
-
-/**
- * A sensible kitchen amount: g and ml to 5 (to the gram below 10, never rounded away to 0),
- * pcs to 0.5 (at least 0.5).
- */
-export function roundQuantity(q: number, unit: Unit): number {
-  if (!(q > 0)) return 0;
-  if (unit === "pcs") return Math.max(0.5, Math.round(q * 2) / 2);
-  if (q < 10) return Math.max(1, Math.round(q));
-  return Math.round(q / 5) * 5;
-}
+import { roundQuantity } from "../../lib/format";
 
 /** An ingredient amount for the slot: `quantity × servings / recipeServings`, rounded per unit. */
 export function scaleQuantity(quantity: number, unit: Unit, servings: number | null | undefined, recipeServings: number): number {
@@ -20,23 +7,12 @@ export function scaleQuantity(quantity: number, unit: Unit, servings: number | n
   return roundQuantity(quantity * k, unit);
 }
 
-const decimal = (n: number, lang: Language) => {
-  const s = String(Math.round(n * 10) / 10);
-  return lang === "en" ? s : s.replace(".", ",");
-};
-
-/** 150 g → "150 г", 1.5 pcs → "1,5 шт", 1500 g → "1,5 кг", 1000 ml → "1 л". */
-export function formatQuantity(n: number, unit: Unit, t: TFunction, lang: Language): string {
-  if (unit !== "pcs" && n >= 1000) return `${decimal(n / 1000, lang)} ${t(unit === "g" ? "recipe.units.kg" : "recipe.units.l")}`;
-  return `${decimal(n, lang)} ${t(`recipe.units.${unit}`)}`;
-}
-
 type PricedItem = Pick<PlanShoppingItem, "productId" | "packs" | "costCzk">;
 
 /**
- * Crowns per serving at the plan's shopping-list prices (each product's cost over the amount bought).
- * Null when an ingredient is not priced there (at home, no price), so the chip is left out rather
- * than showing a wrong number.
+ * Crowns per serving at this week's shopping-list prices (each product's cost over the amount bought).
+ * Shown only when every ingredient is on this week's list: an ingredient that is not (at home, no
+ * price) makes it null and the chip is left out, rather than showing an understated number.
  */
 export function pricePerServing(
   ingredients: readonly { productId: string; quantity: number }[],

@@ -8,7 +8,7 @@ import { TextField } from "../../components/TextField";
 import { catalogQueries, type ProductHit } from "../../data/api/catalog";
 import { useLanguage, useTranslation } from "../../i18n";
 import { font, radius, tokens } from "../../theme";
-import { formatQuantity } from "../list/format";
+import { formatQuantity } from "../../lib/format";
 
 const DEBOUNCE_MS = 250;
 const MIN_QUERY = 2;

@@ -29,6 +29,11 @@ export function hasFlight(recipeId: string, now = Date.now()): boolean {
   return fresh(recipeId, now) !== null;
 }
 
+/** Forget any pending flight (tests; sign-out). */
+export function resetFlight(): void {
+  pending = null;
+}
+
 /** The start rect of a fresh flight for `recipeId`, consumed (null when there is none). */
 export function takeFlight(recipeId: string, now = Date.now()): Rect | null {
   const f = fresh(recipeId, now);
@@ -36,7 +41,13 @@ export function takeFlight(recipeId: string, now = Date.now()): Rect | null {
   return f ? f.rect : null;
 }
 
-/** The transform that puts a plate laid out at `to` over `from` (centre offset and scale). */
+/**
+ * The transform that puts a plate laid out at `to` over `from` (centre offset and scale).
+ * Both rects must be in the same frame with the same origin: `from` is the home plate in window
+ * coordinates (`measureInWindow`), `to` is the recipe plate relative to the recipe screen's root view
+ * (`measureLayout`). The recipe screen is full-screen at the window's origin once shown, so the two
+ * agree, and measuring against the root keeps `to` correct while a screen transition moves the screen.
+ */
 export function flightStart(from: Rect, to: Rect): { dx: number; dy: number; scale: number } {
   return {
     dx: from.x + from.width / 2 - (to.x + to.width / 2),

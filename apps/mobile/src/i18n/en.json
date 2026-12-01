@@ -13,7 +13,14 @@
     "back": "Back",
     "decrease": "Fewer: {{label}}",
     "increase": "More: {{label}}",
-    "remove": "Remove {{label}}"
+    "remove": "Remove {{label}}",
+    "units": {
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "l": "l",
+      "pcs": "pcs"
+    }
   },
   "tabs": {
     "menu": "Menu",
@@ -151,13 +158,6 @@
       "sweets": "Sweets",
       "drinks": "Drinks",
       "other": "Other"
-    },
-    "units": {
-      "g": "g",
-      "kg": "kg",
-      "ml": "ml",
-      "l": "l",
-      "pcs": "pcs"
     },
     "writeError": "Couldn't save the tick. Showing what the server has now.",
     "dismiss": "Dismiss"
@@ -470,13 +470,6 @@
     "atHome": "at home",
     "noIngredients": "No ingredients listed yet",
     "noSteps": "No steps yet",
-    "units": {
-      "g": "g",
-      "ml": "ml",
-      "pcs": "pcs",
-      "kg": "kg",
-      "l": "l"
-    },
     "replace": "Another option",
     "cook": "Cook",
     "leftoverHint": "Leftovers change together with the cook",

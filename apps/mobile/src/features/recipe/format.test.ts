@@ -1,8 +1,4 @@
-import { flightStart, hasFlight, launchFlight, takeFlight } from "./flight";
-import { formatQuantity, pricePerServing, roundQuantity, scaleQuantity } from "./format";
-
-const t = ((key: string) => ({ "recipe.units.g": "g", "recipe.units.ml": "ml", "recipe.units.pcs": "pcs",
-  "recipe.units.kg": "kg", "recipe.units.l": "l" })[key] ?? key) as never;
+import { pricePerServing, scaleQuantity } from "./format";
 
 describe("scaleQuantity", () => {
   it("scales by slot servings over recipe servings", () => {
@@ -34,21 +30,7 @@ describe("scaleQuantity", () => {
   });
 
   it("leaves zero as zero", () => {
-    expect(roundQuantity(0, "g")).toBe(0);
-    expect(roundQuantity(0, "pcs")).toBe(0);
-  });
-});
-
-describe("formatQuantity", () => {
-  it("prints the localized unit and the decimal mark of the language", () => {
-    expect(formatQuantity(250, "g", t, "en")).toBe("250 g");
-    expect(formatQuantity(1.5, "pcs", t, "en")).toBe("1.5 pcs");
-    expect(formatQuantity(1.5, "pcs", t, "ru")).toBe("1,5 pcs");
-  });
-
-  it("switches to kg and l from 1000", () => {
-    expect(formatQuantity(1500, "g", t, "cs")).toBe("1,5 kg");
-    expect(formatQuantity(1000, "ml", t, "en")).toBe("1 l");
+    expect(scaleQuantity(0, "g", 2, 4)).toBe(0);
   });
 });
 
@@ -66,26 +48,5 @@ describe("pricePerServing", () => {
   it("is null when an ingredient has no price (e.g. it is at home, so not on the list)", () => {
     expect(pricePerServing([{ productId: "tvaroh", quantity: 500 }, { productId: "salt", quantity: 5 }], 4, items)).toBeNull();
     expect(pricePerServing([], 4, items)).toBeNull();
-  });
-});
-
-describe("plate flight", () => {
-  const rect = { x: 77, y: 300, width: 236, height: 236 };
-
-  it("hands a fresh rect to the matching recipe once", () => {
-    launchFlight("r1", rect, 1000);
-    expect(hasFlight("r2", 1100)).toBe(false);
-    expect(hasFlight("r1", 1100)).toBe(true);
-    expect(takeFlight("r1", 1200)).toEqual(rect);
-    expect(takeFlight("r1", 1200)).toBeNull();
-  });
-
-  it("drops a stale rect", () => {
-    launchFlight("r1", rect, 1000);
-    expect(takeFlight("r1", 5000)).toBeNull();
-  });
-
-  it("computes the start offset and scale between the two plates", () => {
-    expect(flightStart(rect, { x: 75, y: 120, width: 240, height: 240 })).toEqual({ dx: 0, dy: 178, scale: 236 / 240 });
   });
 });

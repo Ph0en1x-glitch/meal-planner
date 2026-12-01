@@ -36,7 +36,9 @@ export function useReplace({ plan, slot, online }: { plan: PlanDto | null; slot:
   const queryClient = useQueryClient();
   const [outdated, setOutdated] = useState(false);
 
-  const showPlan = (next: PlanDto) => {
+  const showPlan = async (next: PlanDto) => {
+    // A plan refetch in flight would overwrite the new plan with the old one.
+    await queryClient.cancelQueries({ queryKey: queryKeys.plan() });
     queryClient.setQueryData<PlanDto | null>(queryKeys.plan(), next);
     void queryClient.invalidateQueries({ queryKey: ["shopping"] });
   };
@@ -50,9 +52,9 @@ export function useReplace({ plan, slot, online }: { plan: PlanDto | null; slot:
   });
   const regenerate = useMutation({
     mutationFn: () => generatePlan(),
-    onSuccess: (next) => {
+    onSuccess: async (next) => {
       resetWeekSelection();
-      showPlan(next);
+      await showPlan(next);
       setOutdated(false);
       swap.reset();
     },

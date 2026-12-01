@@ -3,7 +3,8 @@ import { StyleSheet, Text, View } from "react-native";
 import type { RecipeIngredient } from "../../data/api/catalog";
 import { useLanguage, useTranslation } from "../../i18n";
 import { font, tokens } from "../../theme";
-import { formatQuantity, scaleQuantity } from "./format";
+import { formatQuantity } from "../../lib/format";
+import { scaleQuantity } from "./format";
 
 /**
  * The ingredients for the slot's servings (`quantity × servings / recipeServings`, rounded per unit),

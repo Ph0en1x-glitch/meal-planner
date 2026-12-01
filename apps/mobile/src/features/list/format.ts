@@ -2,8 +2,8 @@ import type { TFunction } from "i18next";
 
 import type { ShoppingItem } from "../../data/api/shopping";
 import type { Member } from "../../data/api/family";
-import type { Unit } from "../../data/types";
 import type { Language } from "../../i18n";
+import { formatQuantity } from "../../lib/format";
 
 /** Departments in the order of a walk through a Czech supermarket; unknown ones come last. */
 export const DEPARTMENT_ORDER = [
@@ -45,17 +45,6 @@ export function summarize(items: readonly ShoppingItem[]): ListSummary {
 }
 
 type T = TFunction;
-
-const decimal = (n: number, lang: Language) => {
-  const s = String(Math.round(n * 10) / 10);
-  return lang === "en" ? s : s.replace(".", ",");
-};
-
-/** 250 g → "250 г", 2000 g → "2 кг", 1500 ml → "1,5 л", 10 pcs → "10 шт". */
-export function formatQuantity(n: number, unit: Unit, t: T, lang: Language): string {
-  if (unit !== "pcs" && n >= 1000) return `${decimal(n / 1000, lang)} ${t(unit === "g" ? "list.units.kg" : "list.units.l")}`;
-  return `${decimal(n, lang)} ${t(`list.units.${unit}`)}`;
-}
 
 /** The packs to buy: "250 г × 2", "1 л + 500 мл"; without packs (no price) the needed amount. */
 export function packsText(item: ShoppingItem, t: T, lang: Language): string {

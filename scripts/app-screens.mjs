@@ -30,7 +30,7 @@ const ONBOARDING_ROUTES = [
   "family/join",
 ];
 // Stack screens of an onboarded user (no tab bar).
-const STACK_ROUTES = ["family/account", "family/settings", "family/about", "recipe/2/dinner"];
+const STACK_ROUTES = ["family/account", "family/settings", "family/about", "recipe/2/dinner", "recipe/2/breakfast"];
 // Routes reachable before onboarding; every other route is shot as an onboarded, signed-in user.
 const isPreOnboarding = (route) => route === "onboarding" || route.startsWith("onboarding/") || route === "family/join";
 const SUPABASE_REF = "ssmrmhapfpoflqtwccgr";
@@ -101,7 +101,9 @@ FIXTURES.recipes = [
   recipeRow("oatmeal", L("Овсянка с яблоком", "Ovesná kaše s jablkem", "Oatmeal with apple"), 10),
   recipeRow("omelette", L("Омлет с зеленью", "Omeleta s bylinkami", "Herb omelette"), 10),
 ];
-// The recipe screen (Task 6): day 2's dinner with its ingredients (nutrition per 100 base units) and steps.
+// The recipe screen (Task 6), nutrition per 100 base units. The price chip shows only when every
+// ingredient is on this week's list: day 2's dinner uses only listed products that are not at home (price
+// shown); day 2's breakfast uses pantry products that are not on the list ("at home", no price).
 const product = (name, unit, protein, fat, carbs, kcal) => ({ name, unit, protein, fat, carbs, kcal });
 Object.assign(FIXTURES.recipes.find((r) => r.id === "chicken_rice"), {
   steps: [
@@ -115,7 +117,19 @@ Object.assign(FIXTURES.recipes.find((r) => r.id === "chicken_rice"), {
     { product_id: "chicken", quantity: 600, products: product(L("Куриное филе", "Kuřecí prsa", "Chicken breast"), "g", 23, 1.5, 0, 110) },
     { product_id: "rice", quantity: 300, products: product(L("Рис", "Rýže", "Rice"), "g", 7, 0.6, 78, 350) },
     { product_id: "paprika", quantity: 300, products: product(L("Паприка красная", "Paprika červená", "Red pepper"), "g", 1, 0.3, 6, 31) },
-    { product_id: "onion", quantity: 150, products: product(L("Лук репчатый", "Cibule", "Onions"), "g", 1.1, 0.1, 9, 40) },
+  ],
+});
+Object.assign(FIXTURES.recipes.find((r) => r.id === "syrniki"), {
+  steps: [
+    L("Разомните творог вилкой.", "Tvaroh rozmačkejte vidličkou.", "Mash the quark with a fork."),
+    L("Добавьте муку и перемешайте.", "Přidejte mouku a promíchejte.", "Add the flour and mix."),
+    L("Сформуйте сырники и обжарьте по 3 минуты с каждой стороны.", "Vytvarujte placky a smažte 3 minuty z každé strany.", "Shape the pancakes and fry 3 minutes a side."),
+    L("Подавайте со сметаной.", "Podávejte se zakysanou smetanou.", "Serve with sour cream."),
+  ],
+  recipe_ingredients: [
+    { product_id: "tvaroh", quantity: 500, products: product(L("Творог", "Tvaroh", "Quark"), "g", 18, 5, 3, 125) },
+    { product_id: "flour", quantity: 80, products: product(L("Мука", "Mouka", "Flour"), "g", 10, 1, 72, 340) },
+    { product_id: "sour_cream", quantity: 200, products: product(L("Сметана", "Zakysaná smetana", "Sour cream"), "g", 3, 15, 4, 160) },
   ],
 });
 FIXTURES.household_profile = {
