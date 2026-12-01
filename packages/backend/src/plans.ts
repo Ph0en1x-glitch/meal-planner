@@ -50,6 +50,11 @@ async function insertItems(
 }
 
 const LEGACY_MEALS = ["dinner", "lunch", "breakfast"];
+function legacyMeal(position: number): string {
+  const meal = LEGACY_MEALS[Math.floor(position / 7)];
+  if (!meal) throw new Error(`legacy plan has too many slots: position ${position}`);
+  return meal;
+}
 
 /**
  * Stores a freshly generated plan for `householdId` (the household its profile was loaded from); returns its id.
@@ -69,7 +74,7 @@ export async function savePlan(
     // Transitional (until the week protocol): one dinner cook per day, day = position. The day check allows
     // 7 days only, so cooks beyond the 7th (cooksPerWeek goes to 21) take the other meals of days 0..6.
     const slots = result.slots.map((s, position) => ({
-      position, day: position % 7, meal: LEGACY_MEALS[Math.floor(position / 7)] ?? "dinner",
+      position, day: position % 7, meal: legacyMeal(position),
       recipe_id: s.recipeId, occasion: s.occasion ?? null, ingredients: s.ingredients,
     }));
     await tx`insert into plan_slots (plan_id, position, day, meal, kind, recipe_id, occasion, ingredients)

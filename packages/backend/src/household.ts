@@ -26,6 +26,8 @@ export async function loadPlanningContext(tx: Tx, today: string): Promise<Planni
   const pantry = await tx<{ product_id: string; quantity: string }[]>`
     select product_id, quantity from pantry_items where household_id = ${h.id} order by product_id`;
   // Only the latest plan of each day counts: earlier same-day plans were discarded regenerations.
+  // The created_on >= today-28 prefilter bounds the scan: a plan starts at most a day after creation and its
+  // last day is 6 later, so anything created earlier than 28 days back is outside the 21-day window.
   // Leftovers add no history; a cook or quick slot counts on the day it falls (starts_on + day).
   const history = await tx<{ recipe_id: string; cooked_on: string }[]>`
     select s.recipe_id, (p.starts_on + s.day)::text as cooked_on

@@ -184,15 +184,19 @@ describe("meals per day schema (0007)", () => {
       const [p] = await scratch`insert into plans (household_id, created_on, weekly_budget_czk, total_czk, over_budget_czk)
         values (${h!.id}, '2026-11-02', 1000, 0, 0) returning id`;
       await scratch`insert into plan_slots (plan_id, position, recipe_id, ingredients)
-        values (${p!.id}, 3, 'r1', '[]'), (${p!.id}, 5, 'r1', '[]')`;
+        values (${p!.id}, 3, 'r1', '[]'), (${p!.id}, 5, 'r1', '[]'), (${p!.id}, 0, 'r1', '[]'), (${p!.id}, 6, 'r1', '[]'),
+        (${p!.id}, 7, 'r1', '[]'), (${p!.id}, 13, 'r1', '[]'), (${p!.id}, 14, 'r1', '[]'), (${p!.id}, 20, 'r1', '[]')`;
       for (const f of files.filter((n) => n >= "0007")) await scratch.unsafe(readFileSync(resolve(dir, f), "utf8"));
       expect(await scratch`select starts_on::text, meal_types, min_cooks from plans`).toEqual([
         { starts_on: "2026-11-02", meal_types: ["dinner"], min_cooks: 0 },
       ]);
-      expect(await scratch`select position, day, meal, kind, cook_position, servings from plan_slots order by position`).toEqual([
-        { position: 3, day: 3, meal: "dinner", kind: "cook", cook_position: null, servings: null },
-        { position: 5, day: 5, meal: "dinner", kind: "cook", cook_position: null, servings: null },
+      const rows = await scratch`select position, day, meal, kind, cook_position, servings from plan_slots order by position`;
+      expect(rows.map((r) => [r.position, r.day, r.meal])).toEqual([
+        [0, 0, "dinner"], [3, 3, "dinner"], [5, 5, "dinner"], [6, 6, "dinner"], [7, 0, "lunch"], [13, 6, "lunch"],
+        [14, 0, "breakfast"], [20, 6, "breakfast"],
       ]);
+      expect(rows.every((r) => r.kind === "cook" && r.cook_position === null && r.servings === null)).toBe(true);
+      expect(await scratch`select 1 from pg_indexes where indexname = 'plan_slots_day_meal_idx'`).toHaveLength(1);
     } finally {
       await scratch.end();
       const a2 = postgres(inject("pgUrl"), { max: 1, onnotice: () => {} });

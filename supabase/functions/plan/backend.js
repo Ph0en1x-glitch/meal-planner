@@ -693,6 +693,11 @@ async function insertItems(tx, planId, householdId, shopping, checked) {
       cost_czk numeric, checked boolean)`;
 }
 var LEGACY_MEALS = ["dinner", "lunch", "breakfast"];
+function legacyMeal(position) {
+  const meal = LEGACY_MEALS[Math.floor(position / 7)];
+  if (!meal) throw new Error(`legacy plan has too many slots: position ${position}`);
+  return meal;
+}
 async function savePlan(tx, householdId, today, weeklyBudgetCzk, result) {
   const [plan] = await tx`
     insert into plans (household_id, created_on, starts_on, weekly_budget_czk, total_czk, over_budget_czk, warnings, leftovers)
@@ -704,7 +709,7 @@ async function savePlan(tx, householdId, today, weeklyBudgetCzk, result) {
     const slots = result.slots.map((s, position) => ({
       position,
       day: position % 7,
-      meal: LEGACY_MEALS[Math.floor(position / 7)] ?? "dinner",
+      meal: legacyMeal(position),
       recipe_id: s.recipeId,
       occasion: s.occasion ?? null,
       ingredients: s.ingredients

@@ -4,10 +4,12 @@
 -- Clients get no update grant on the new plan / plan_slots columns; only household_profile.meal_types is client-writable.
 
 create function public.valid_meal_types(t text[]) returns boolean
-  language sql immutable parallel safe
+  language sql immutable parallel safe set search_path = ''
   as $$ select t is not null and cardinality(t) >= 1
     and t <@ array['breakfast', 'lunch', 'snack', 'dinner']
     and cardinality(array(select distinct unnest(t))) = cardinality(t) $$;
+
+grant execute on function public.valid_meal_types(text[]) to anon, authenticated, service_role;
 
 alter table public.household_profile
   add column meal_types text[] not null default '{dinner}',
@@ -27,7 +29,15 @@ alter table public.plan_slots
   add column kind text,
   add column cook_position integer,
   add column servings numeric;
-update public.plan_slots set day = position, meal = 'dinner', kind = 'cook';
+-- Old plans had one cook per position (up to 21, cooks_per_week <= 21) and no day grid. Mirror the legacy
+-- savePlan mapping: positions 0..6 are dinners on days 0..6, 7..13 lunches, 14..20 breakfasts.
+do $$ begin
+  if exists (select 1 from public.plan_slots where position >= 21) then
+    raise exception 'plan_slots has position >= 21; cannot map legacy slots onto the week grid';
+  end if;
+end $$;
+update public.plan_slots
+  set day = position % 7, meal = (array['dinner', 'lunch', 'breakfast'])[position / 7 + 1], kind = 'cook';
 alter table public.plan_slots
   alter column day set not null,
   alter column meal set not null,
