@@ -220,6 +220,7 @@ describe("join with a code", () => {
 
   it("warns a sole member that their own settings and menu will be deleted", async () => {
     (isSoleMember as jest.Mock).mockResolvedValue(true);
+    (getPlan as jest.Mock).mockResolvedValue({ id: "p-mine" });
     (acceptInvite as jest.Mock).mockResolvedValue({ status: "joined", householdId: "h9" });
     await renderWithProviders(<JoinScreen />);
     await fireEvent.changeText(screen.getByTestId("join-code"), "ABCD2345");
@@ -231,8 +232,19 @@ describe("join with a code", () => {
     await waitFor(() => expect(acceptInvite).toHaveBeenCalledWith("ABCD2345"));
   });
 
+  it("skips the warning when the sole member's household has no plan", async () => {
+    (isSoleMember as jest.Mock).mockResolvedValue(true);
+    (acceptInvite as jest.Mock).mockResolvedValue({ status: "joined", householdId: "h9" });
+    await renderWithProviders(<JoinScreen />);
+    await fireEvent.changeText(screen.getByTestId("join-code"), "ABCD2345");
+    await fireEvent.press(screen.getByTestId("join-submit"));
+    await waitFor(() => expect(acceptInvite).toHaveBeenCalledWith("ABCD2345"));
+    expect(screen.queryByTestId("confirm-dialog")).toBeNull();
+  });
+
   it("cancelling the warning does not join", async () => {
     (isSoleMember as jest.Mock).mockResolvedValue(true);
+    (getPlan as jest.Mock).mockResolvedValue({ id: "p-mine" });
     await renderWithProviders(<JoinScreen />);
     await fireEvent.changeText(screen.getByTestId("join-code"), "ABCD2345");
     await fireEvent.press(screen.getByTestId("join-submit"));

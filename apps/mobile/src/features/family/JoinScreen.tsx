@@ -7,6 +7,7 @@ import { PrimaryButton } from "../../components/PrimaryButton";
 import { Screen } from "../../components/Screen";
 import { ScreenHeader } from "../../components/ScreenHeader";
 import { acceptInvite, isSoleMember } from "../../data/api/family";
+import { getPlan } from "../../data/api/plan";
 import { useTranslation } from "../../i18n";
 import { font, tokens } from "../../theme";
 import { markOnboardingDone, useOnboardingDone } from "../profile/onboardingFlag";
@@ -28,7 +29,8 @@ async function finish() {
 
 /**
  * /family/join. A family needs an account: an anonymous (or signed-out) user first runs the account
- * step, then enters the 8-character code. A sole member confirms that their household is deleted.
+ * step, then enters the 8-character code. A sole member whose household has a plan confirms that it is
+ * deleted (a household without a plan has nothing to lose: no confirm).
  * acceptInvite resets the local household data itself.
  */
 export function JoinScreen() {
@@ -53,7 +55,8 @@ function CodeStep() {
     setError(null);
     setBusy(true);
     try {
-      if (await isSoleMember()) {
+      // A sole member's household is deleted on join: confirm, unless it has nothing to lose (no plan).
+      if ((await isSoleMember()) && (await getPlan().catch(() => true)) !== null) {
         const ok = await ask({
           title: t("family.join.soleTitle"),
           body: t("family.join.soleBody"),
