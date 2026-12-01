@@ -51,7 +51,8 @@ export function memo<K, V>(fn: (key: K) => V): (key: K) => V {
   };
 }
 
-const optsKey = (o: EligibilityOptions) => `${o.occasion ?? ""}|${o.meal ?? ""}|${o.quick ? 1 : 0}`;
+/** Cache key of an eligibility query. */
+export const optsKey = (o: EligibilityOptions) => `${o.occasion ?? ""}|${o.meal ?? ""}|${o.quick ? 1 : 0}`;
 
 export function createContext(input: ContextInput): PlanContext {
   const products = input.catalog.products;

@@ -48,6 +48,39 @@ const weekInput = (
   };
 };
 
+/**
+ * Invariants of every generated week: cook/quick slots carry a recipe, servings and ingredients;
+ * leftovers point to a filled cook and carry nothing else; empty slots carry only day, meal,
+ * position and kind.
+ */
+function expectWeekInvariants(w: WeekPlan): void {
+  const byPos = new Map(w.slots.map((s) => [s.position, s]));
+  for (const s of w.slots) {
+    const at = `slot ${s.position} (${s.kind})`;
+    if (s.kind === "cook" || s.kind === "quick") {
+      expect(s.recipeId, at).toBeDefined();
+      expect(typeof s.servings, at).toBe("number");
+      expect(s.ingredients, at).toBeDefined();
+    } else if (s.kind === "leftover") {
+      const cook = byPos.get(s.cookPosition as number);
+      expect(cook?.kind, at).toBe("cook");
+      expect(cook?.recipeId, at).toBeDefined();
+      expect(s.recipeId, at).toBe(cook?.recipeId);
+      expect(s.servings, at).toBeUndefined();
+      expect("ingredients" in s, at).toBe(false);
+    } else {
+      expect(Object.keys(s).sort(), at).toEqual(["day", "kind", "meal", "position"]);
+    }
+  }
+}
+
+/** generateWeek plus the shared invariants. */
+function gen(input: WeekInput): WeekPlan {
+  const w = generateWeek(input);
+  expectWeekInvariants(w);
+  return w;
+}
+
 const cooks = (w: WeekPlan) => w.slots.filter((s) => s.kind === "cook");
 const quicks = (w: WeekPlan, meal?: MealType) => w.slots.filter((s) => s.kind === "quick" && (!meal || s.meal === meal));
 
@@ -70,7 +103,7 @@ function expectQuickRules(w: WeekPlan): void {
 
 describe("generateWeek (brief)", () => {
   it("cook servings include leftovers; leftovers share the cook recipe and add no ingredients", () => {
-    const w = generateWeek(weekInput({ mealTypes: ["dinner"], cooksPerWeek: 4 }));
+    const w = gen(weekInput({ mealTypes: ["dinner"], cooksPerWeek: 4 }));
     const cook = w.slots[0]!, left = w.slots[1]!;
     expect(cook.servings).toBe(householdServings(baseProfile()) * 2);
     expect(left).toMatchObject({ kind: "leftover", recipeId: cook.recipeId, cookPosition: cook.position });
@@ -82,7 +115,7 @@ describe("generateWeek (brief)", () => {
   });
 
   it("quick slots use quick recipes of that meal, ≤2 uses, never on adjacent days", () => {
-    const w = generateWeek(weekInput({ mealTypes: ["breakfast", "dinner"], cooksPerWeek: 4 }));
+    const w = gen(weekInput({ mealTypes: ["breakfast", "dinner"], cooksPerWeek: 4 }));
     const breakfasts = quicks(w, "breakfast");
     expect(breakfasts).toHaveLength(7);
     expect(breakfasts.map((s) => s.day)).toEqual([0, 1, 2, 3, 4, 5, 6]);
@@ -96,7 +129,7 @@ describe("generateWeek (brief)", () => {
   });
 
   it("no cook recipe repeats within the week", () => {
-    const w = generateWeek(weekInput({ mealTypes: ["lunch", "dinner"], cooksPerWeek: 7 }));
+    const w = gen(weekInput({ mealTypes: ["lunch", "dinner"], cooksPerWeek: 7 }));
     const ids = cooks(w).map((s) => s.recipeId);
     expect(ids).toHaveLength(7);
     expect(ids.every((id) => id !== undefined)).toBe(true);
@@ -108,7 +141,7 @@ describe("generateWeek (brief)", () => {
 
   it("blocked products never appear in any slot", () => {
     const profile = { ...baseProfile(), blockedProductIds: ["wheat"], mealTypes: ["breakfast", "lunch", "snack", "dinner"] as MealType[], cooksPerWeek: 7 };
-    const w = generateWeek({ ...weekInput(), profile });
+    const w = gen({ ...weekInput(), profile });
     expect(w.slots).toHaveLength(28);
     for (const s of w.slots) {
       if (s.recipeId === undefined) continue;
@@ -120,7 +153,7 @@ describe("generateWeek (brief)", () => {
   });
 
   it("not_enough_cooks carries minCooks and leaves empty slots", () => {
-    const w = generateWeek(weekInput({ mealTypes: ["dinner"], cooksPerWeek: 3 }));
+    const w = gen(weekInput({ mealTypes: ["dinner"], cooksPerWeek: 3 }));
     expect(w.warnings).toContain("not_enough_cooks");
     expect(w.minCooks).toBe(4);
     const empty = w.slots.filter((s) => s.kind === "empty");
@@ -138,8 +171,8 @@ describe("generateWeek (brief)", () => {
       { day: 0, meal: "breakfast" as const, occasion: "breakfast_in_bed" as const },
     ];
     const all: MealType[] = ["breakfast", "lunch", "snack", "dinner"];
-    const loose = generateWeek(weekInput({ mealTypes: all, cooksPerWeek: 7, weeklyBudgetCzk: 100_000, occasions }));
-    const tight = generateWeek(weekInput({ mealTypes: all, cooksPerWeek: 7, weeklyBudgetCzk: 1, occasions }));
+    const loose = gen(weekInput({ mealTypes: all, cooksPerWeek: 7, weeklyBudgetCzk: 100_000, occasions }));
+    const tight = gen(weekInput({ mealTypes: all, cooksPerWeek: 7, weeklyBudgetCzk: 1, occasions }));
     expect(loose.overBudgetCzk).toBe(0);
     // Four quick snacks and five quick breakfasts are enough for the strict repeat rules.
     expect(loose.warnings).not.toContain("repeats_allowed");
@@ -165,7 +198,7 @@ describe("generateWeek (brief)", () => {
   });
 
   it("day-6 occasion cook has household servings", () => {
-    const w = generateWeek(weekInput({
+    const w = gen(weekInput({
       mealTypes: ["dinner"], cooksPerWeek: 4, occasions: [{ day: 6, meal: "dinner", occasion: "birthday" }],
     }));
     const s = w.slots.find((x) => x.day === 6)!;
@@ -197,7 +230,7 @@ describe("generateWeek (rulings)", () => {
   it("relaxes quick repeats with repeats_allowed when the pool is small, still filling every slot", () => {
     const small: Catalog = { ...weekCatalog, recipes: weekCatalog.recipes.filter((r) =>
       !(r.mealTypes ?? []).includes("breakfast") || ["qb_milk_rice", "qb_cheese_tomato"].includes(r.id)) };
-    const w = generateWeek({ ...weekInput({ mealTypes: ["breakfast", "dinner"], cooksPerWeek: 4 }), catalog: small });
+    const w = gen({ ...weekInput({ mealTypes: ["breakfast", "dinner"], cooksPerWeek: 4 }), catalog: small });
     const b = quicks(w, "breakfast");
     expect(b.every((s) => s.recipeId === "qb_milk_rice" || s.recipeId === "qb_cheese_tomato")).toBe(true);
     expect(w.warnings).toContain("repeats_allowed");
@@ -208,22 +241,24 @@ describe("generateWeek (rulings)", () => {
   it("allows a third use only when adjacent-day relaxation is not enough", () => {
     const one: Catalog = { ...weekCatalog, recipes: weekCatalog.recipes.filter((r) =>
       !(r.mealTypes ?? []).includes("snack") || r.id === "qs_cheese") };
-    const w = generateWeek({ ...weekInput({ mealTypes: ["snack", "dinner"], cooksPerWeek: 4 }), catalog: one });
+    const w = gen({ ...weekInput({ mealTypes: ["snack", "dinner"], cooksPerWeek: 4 }), catalog: one });
     expect(quicks(w, "snack").map((s) => s.recipeId)).toEqual(Array(7).fill("qs_cheese"));
     expect(w.warnings).toContain("repeats_allowed");
   });
 
-  it("an empty quick pool leaves the slot without a recipe and warns not_enough_recipes", () => {
+  it("an empty quick pool turns the quick slots empty and warns not_enough_recipes", () => {
     const none: Catalog = { ...weekCatalog, recipes: weekCatalog.recipes.filter((r) => !(r.mealTypes ?? []).includes("snack")) };
-    const w = generateWeek({ ...weekInput({ mealTypes: ["snack", "dinner"], cooksPerWeek: 4 }), catalog: none });
-    expect(quicks(w, "snack").every((s) => s.recipeId === undefined && s.ingredients === undefined)).toBe(true);
+    const w = gen({ ...weekInput({ mealTypes: ["snack", "dinner"], cooksPerWeek: 4 }), catalog: none });
+    const snacks = w.slots.filter((s) => s.meal === "snack");
+    expect(snacks).toHaveLength(7);
+    expect(snacks.every((s) => s.kind === "empty" && s.recipeId === undefined)).toBe(true);
     expect(w.warnings).toContain("not_enough_recipes");
   });
 
   it("cooks and quick slots avoid recipes from the last 21 days", () => {
     const history = ["chicken_rice", "potato_cheese", "qb_egg_toast"]
       .map((recipeId) => ({ recipeId, cookedOn: "2026-11-25" }));
-    const w = generateWeek(weekInput({ mealTypes: ["breakfast", "dinner"], cooksPerWeek: 4, history }));
+    const w = gen(weekInput({ mealTypes: ["breakfast", "dinner"], cooksPerWeek: 4, history }));
     const used = new Set(w.slots.map((s) => s.recipeId));
     for (const id of history.map((h) => h.recipeId)) expect(used.has(id)).toBe(false);
     expect(w.warnings).not.toContain("repeats_allowed");
@@ -231,7 +266,7 @@ describe("generateWeek (rulings)", () => {
 
   it("falls back to quick breakfasts without the tag when breakfast_in_bed has no recipe", () => {
     const profile = { ...baseProfile(), blockedProductIds: ["wheat"], mealTypes: ["breakfast", "dinner"] as MealType[], cooksPerWeek: 4 };
-    const w = generateWeek({ ...weekInput(), profile, occasions: [{ day: 3, meal: "breakfast", occasion: "breakfast_in_bed" }] });
+    const w = gen({ ...weekInput(), profile, occasions: [{ day: 3, meal: "breakfast", occasion: "breakfast_in_bed" }] });
     const s = w.slots.find((x) => x.day === 3 && x.meal === "breakfast")!;
     expect(s.occasion).toBe("breakfast_in_bed");
     expect(s.recipeId).toBeDefined();
@@ -241,7 +276,7 @@ describe("generateWeek (rulings)", () => {
   });
 
   it("an occasion cook uses a recipe tagged with that occasion and the slot's meal", () => {
-    const w = generateWeek(weekInput({ mealTypes: ["lunch", "dinner"], cooksPerWeek: 5,
+    const w = gen(weekInput({ mealTypes: ["lunch", "dinner"], cooksPerWeek: 5,
       occasions: [{ day: 1, meal: "lunch", occasion: "guests" }] }));
     const s = w.slots.find((x) => x.day === 1 && x.meal === "lunch")!;
     expect(s.kind).toBe("cook");
@@ -254,14 +289,41 @@ describe("generateWeek (rulings)", () => {
       ...weekCatalog.recipes.map((r) => (r.mealTypes?.includes("dinner") ? { ...r, mealTypes: ["lunch"] as MealType[] } : r)),
       recipe([["rice", 100]], { id: "untyped_rice" }),
     ] };
-    const w = generateWeek({ ...weekInput({ mealTypes: ["dinner"], cooksPerWeek: 7 }), catalog: typed });
-    expect(cooks(w).flatMap((s) => s.recipeId ?? [])).toEqual(["untyped_rice"]);
+    const w = gen({ ...weekInput({ mealTypes: ["dinner"], cooksPerWeek: 7 }), catalog: typed });
+    expect(cooks(w).map((s) => s.recipeId)).toEqual(["untyped_rice"]);
+    expect(w.slots.filter((s) => s.kind === "empty")).toHaveLength(6);
     expect(w.warnings).toContain("not_enough_recipes");
+  });
+
+  it("an occasion cook without an occasion recipe falls back to a plain recipe of its meal, keeping the occasion", () => {
+    // chicken_pasta is the only birthday recipe; blocking chicken removes it.
+    const profile = { ...baseProfile(), blockedProductIds: ["chicken"], mealTypes: ["dinner"] as MealType[], cooksPerWeek: 4 };
+    const w = gen({ ...weekInput(), profile, occasions: [{ day: 2, meal: "dinner", occasion: "birthday" }] });
+    const s = w.slots.find((x) => x.day === 2)!;
+    expect(s).toMatchObject({ kind: "cook", occasion: "birthday" });
+    expect(rec(s.recipeId).occasions).not.toContain("birthday");
+    expect(rec(s.recipeId).mealTypes).toContain("dinner");
+    expect(rec(s.recipeId).ingredients.some((i) => i.productId === "chicken")).toBe(false);
+    expect(w.warnings).toContain("not_enough_recipes");
+    const ids = cooks(w).map((c) => c.recipeId);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("unfillable cooks become empty together with their leftovers; filled cooks keep their servings", () => {
+    const two: Catalog = { ...weekCatalog, recipes: weekCatalog.recipes.filter((r) =>
+      !(r.mealTypes ?? []).includes("dinner") || ["rice_veg", "potato_cheese"].includes(r.id)) };
+    const w = gen({ ...weekInput({ mealTypes: ["dinner"], cooksPerWeek: 4 }), catalog: two });
+    // Layout: cooks on days 0, 2, 4 (each with one leftover) and 6; only the first two get recipes.
+    expect(w.slots.map((s) => s.kind)).toEqual(["cook", "leftover", "cook", "leftover", "empty", "empty", "empty"]);
+    expect(cooks(w).map((s) => s.servings)).toEqual([4, 4]);
+    expect(w.warnings).toContain("not_enough_recipes");
+    expect(w.warnings).not.toContain("not_enough_cooks");
+    expect(w.minCooks).toBe(4);
   });
 
   it("defaults to dinner when the profile has no mealTypes", () => {
     const profile = { ...baseProfile(), cooksPerWeek: 4 };
-    const w = generateWeek({ ...weekInput(), profile });
+    const w = gen({ ...weekInput(), profile });
     expect(w.slots.map((s) => s.meal)).toEqual(Array(7).fill("dinner"));
     expect(w.minCooks).toBe(4);
   });
@@ -269,14 +331,14 @@ describe("generateWeek (rulings)", () => {
   it("is deterministic for the same rng and input", () => {
     const mk = () => {
       let seed = 3;
-      return generateWeek(weekInput({ mealTypes: ["breakfast", "lunch", "snack", "dinner"], cooksPerWeek: 6,
+      return gen(weekInput({ mealTypes: ["breakfast", "lunch", "snack", "dinner"], cooksPerWeek: 6,
         rng: () => (seed = (seed * 16807) % 2147483647) / 2147483647 }));
     };
     expect(mk()).toEqual(mk());
   });
 
   it("returns slots in position order with layout fields intact", () => {
-    const w = generateWeek(weekInput({ mealTypes: ["breakfast", "lunch", "snack", "dinner"], cooksPerWeek: 7 }));
+    const w = gen(weekInput({ mealTypes: ["breakfast", "lunch", "snack", "dinner"], cooksPerWeek: 7 }));
     expect(w.slots.map((s) => s.position)).toEqual([...w.slots.map((s) => s.position)].sort((a, b) => a - b));
     for (const s of w.slots) expect(s.position).toBe(s.day * 4 + ["breakfast", "lunch", "snack", "dinner"].indexOf(s.meal));
     for (const s of cooks(w)) expect(s.servings).toBe(2 * (1 + (s.leftovers ?? 0)));
@@ -284,20 +346,20 @@ describe("generateWeek (rulings)", () => {
 
   describe("validation", () => {
     it("throws on an occasion on a snack (layoutWeek)", () => {
-      expect(() => generateWeek(weekInput({ mealTypes: ["snack", "dinner"],
+      expect(() => gen(weekInput({ mealTypes: ["snack", "dinner"],
         occasions: [{ day: 0, meal: "snack", occasion: "picnic" }] }))).toThrow(/snack/);
     });
     it("throws on an occasion on an unselected meal", () => {
-      expect(() => generateWeek(weekInput({ mealTypes: ["dinner"],
+      expect(() => gen(weekInput({ mealTypes: ["dinner"],
         occasions: [{ day: 0, meal: "lunch", occasion: "guests" }] }))).toThrow(/not selected/);
     });
     it("throws on invalid profile fields via the shared validation", () => {
-      expect(() => generateWeek({ ...weekInput(), profile: { ...baseProfile(), adults: -1 } })).toThrow(/Invalid adults/);
-      expect(() => generateWeek({ ...weekInput(), profile: { ...baseProfile(), weeklyBudgetCzk: NaN } }))
+      expect(() => gen({ ...weekInput(), profile: { ...baseProfile(), adults: -1 } })).toThrow(/Invalid adults/);
+      expect(() => gen({ ...weekInput(), profile: { ...baseProfile(), weeklyBudgetCzk: NaN } }))
         .toThrow(/Invalid weeklyBudgetCzk/);
     });
     it("cooksPerWeek 0 gives a week of empty main slots", () => {
-      const w = generateWeek(weekInput({ mealTypes: ["dinner"], cooksPerWeek: 0 }));
+      const w = gen(weekInput({ mealTypes: ["dinner"], cooksPerWeek: 0 }));
       expect(w.slots.every((s: WeekSlot) => s.kind === "empty" && s.recipeId === undefined)).toBe(true);
       expect(w.warnings).toContain("not_enough_cooks");
       expect(w.shopping.totalCzk).toBe(0);
@@ -322,7 +384,7 @@ describe("generateWeek (rulings)", () => {
     const big = syntheticCatalog();
     const timed = () => {
       const t0 = performance.now();
-      const w = generateWeek({ ...weekInput({ mealTypes: ["breakfast", "lunch", "snack", "dinner"], cooksPerWeek: 7,
+      const w = gen({ ...weekInput({ mealTypes: ["breakfast", "lunch", "snack", "dinner"], cooksPerWeek: 7,
         weeklyBudgetCzk: 1 }), catalog: big });
       return { w, ms: performance.now() - t0 };
     };
