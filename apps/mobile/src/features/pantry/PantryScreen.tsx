@@ -7,6 +7,7 @@ import { Screen } from "../../components/Screen";
 import { ScreenHeader } from "../../components/ScreenHeader";
 import { useLanguage, useTranslation } from "../../i18n";
 import { font, tokens } from "../../theme";
+import { DismissibleNotice } from "../list/DismissibleNotice";
 import { AddProductSheet } from "./AddProductSheet";
 import { PantryItem } from "./PantryItem";
 import { usePantry } from "./usePantry";
@@ -33,6 +34,14 @@ export function PantryScreen() {
       footer={<PrimaryButton testID="pantry-add" label={t("pantry.add")} onPress={() => setAdding(true)} />}
     >
       <ScreenHeader title={t("tabs.pantry")} subtitle={t("pantry.subtitle")} />
+      {pantry.writeError ? (
+        <DismissibleNotice
+          testID="pantry-write-error"
+          text={t("pantry.writeError")}
+          dismissLabel={t("pantry.dismiss")}
+          onDismiss={pantry.dismissWriteError}
+        />
+      ) : null}
       {pantry.isPending ? <ActivityIndicator color={tokens.olive} style={{ marginTop: 24 }} /> : null}
       {pantry.isError && !pantry.data ? (
         <View style={styles.block}>

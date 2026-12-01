@@ -1,5 +1,5 @@
 import { type QueryClient, type QueryKey, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { getAuthState } from "../../auth/auth";
 import {
@@ -41,13 +41,15 @@ function mergeRow(client: QueryClient, key: QueryKey, row: ShoppingItemRow): boo
  * The plan's shopping list, kept live:
  * - a Realtime UPDATE is merged into the cache (no refetch); a RESYNC, or a re-subscription after a
  *   channel error, refetches;
- * - `toggle` ticks optimistically; a refused tick refetches the server state;
+ * - `toggle` ticks optimistically; a refused tick refetches the server state and sets `writeError`
+ *   (cleared by `dismissWriteError` or the next tick);
  * - after a reconnect the queued ticks are flushed and the list is refetched, so the server's state
  *   after the flush wins.
  */
 export function useShoppingList(planId: string | undefined) {
   const client = useQueryClient();
   const key = queryKeys.shopping(planId ?? "");
+  const [writeError, setWriteError] = useState(false);
 
   const query = useQuery({
     queryKey: key,
@@ -91,6 +93,7 @@ export function useShoppingList(planId: string | undefined) {
       const k = queryKeys.shopping(planId);
       const checked = !item.checked;
       const me = getAuthState();
+      setWriteError(false);
       await client.cancelQueries({ queryKey: k });
       client.setQueryData<ShoppingItem[]>(k, (items) =>
         items?.map((i) =>
@@ -102,11 +105,13 @@ export function useShoppingList(planId: string | undefined) {
       try {
         await setChecked(planId, item.product_id, checked);
       } catch {
+        setWriteError(true);
         void client.invalidateQueries({ queryKey: k });
       }
     },
     [client, planId],
   );
+  const dismissWriteError = useCallback(() => setWriteError(false), []);
 
-  return { ...query, toggle };
+  return { ...query, toggle, writeError, dismissWriteError };
 }

@@ -96,6 +96,18 @@ it("adds a new product", async () => {
   expect(mockState.calls[0]).toEqual({ table: "pantry_items", ops: [["insert", [{ product_id: "flour", quantity: 500 }]]] });
 });
 
+it("a refused edit rolls back to the server state and tells the user", async () => {
+  jest.spyOn(console, "warn").mockImplementation(() => {});
+  await renderPantry();
+  mockState.results.push({ data: null, error: { code: "42501", message: "denied" }, status: 403 });
+  await fireEvent.press(screen.getByTestId("pantry-eggs-plus"));
+  expect(await screen.findByText("Не удалось сохранить изменение. Показываем, как сейчас на сервере.")).toBeTruthy();
+  await waitFor(() => expect(screen.getByTestId("pantry-eggs-value")).toHaveTextContent("6 шт"));
+  await fireEvent.press(screen.getByTestId("pantry-write-error-dismiss"));
+  expect(screen.queryByText("Не удалось сохранить изменение. Показываем, как сейчас на сервере.")).toBeNull();
+  (console.warn as jest.Mock).mockRestore();
+});
+
 it("removing deletes the item", async () => {
   await renderPantry();
   mockState.results.push({ data: null, error: null, status: 204 });

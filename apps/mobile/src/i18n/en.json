@@ -158,7 +158,9 @@
       "ml": "ml",
       "l": "l",
       "pcs": "pcs"
-    }
+    },
+    "writeError": "Couldn't save the tick. Showing what the server has now.",
+    "dismiss": "Dismiss"
   },
   "pantry": {
     "subtitle": "These stay off the next menu's shopping list.",
@@ -170,7 +172,9 @@
     "noResults": "Nothing found",
     "have": "You have: {{quantity}}",
     "close": "Close",
-    "error": "Couldn't load the products"
+    "error": "Couldn't load the products",
+    "writeError": "Couldn't save the change. Showing what the server has now.",
+    "dismiss": "Dismiss"
   },
   "family": {
     "title": "Family",

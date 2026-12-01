@@ -158,7 +158,9 @@
       "ml": "ml",
       "l": "l",
       "pcs": "ks"
-    }
+    },
+    "writeError": "Odškrtnutí se nepodařilo uložit. Zobrazujeme stav ze serveru.",
+    "dismiss": "Skrýt"
   },
   "pantry": {
     "subtitle": "Tohle se v dalším nákupním seznamu neobjeví.",
@@ -170,7 +172,9 @@
     "noResults": "Nic jsme nenašli",
     "have": "Už máte: {{quantity}}",
     "close": "Zavřít",
-    "error": "Produkty se nepodařilo načíst"
+    "error": "Produkty se nepodařilo načíst",
+    "writeError": "Změnu se nepodařilo uložit. Zobrazujeme stav ze serveru.",
+    "dismiss": "Skrýt"
   },
   "family": {
     "title": "Rodina",

@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import type { ProductHit } from "../../data/api/catalog";
 import { getPantry, removePantry, setPantryQuantity, type PantryItem } from "../../data/api/pantry";
@@ -28,11 +28,13 @@ function withPendingEdits(items: PantryItem[]): PantryItem[] {
 
 /**
  * The household's pantry with optimistic edits (queued while offline). A refused edit, and every
- * reconnect after its flush, refetches so the server's state wins.
+ * reconnect after its flush, refetches so the server's state wins; a refused edit also sets
+ * `writeError` (cleared by `dismissWriteError` or the next edit).
  */
 export function usePantry() {
   const client = useQueryClient();
   const key = queryKeys.pantry();
+  const [writeError, setWriteError] = useState(false);
   const query = useQuery({ queryKey: key, queryFn: async () => withPendingEdits(await getPantry()) });
 
   useEffect(
@@ -46,16 +48,19 @@ export function usePantry() {
   const write = useCallback(
     async (update: (items: PantryItem[]) => PantryItem[], send: () => Promise<unknown>) => {
       const k = queryKeys.pantry();
+      setWriteError(false);
       await client.cancelQueries({ queryKey: k });
       client.setQueryData<PantryItem[]>(k, (items) => update(items ?? []));
       try {
         await send();
       } catch {
+        setWriteError(true);
         void client.invalidateQueries({ queryKey: k });
       }
     },
     [client],
   );
+  const dismissWriteError = useCallback(() => setWriteError(false), []);
 
   const setQuantity = useCallback(
     (productId: string, quantity: number) =>
@@ -102,5 +107,5 @@ export function usePantry() {
     [client, write],
   );
 
-  return { ...query, setQuantity, remove, add };
+  return { ...query, setQuantity, remove, add, writeError, dismissWriteError };
 }

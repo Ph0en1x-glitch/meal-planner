@@ -136,6 +136,9 @@ it("rolls back to the server state when a tick is refused", async () => {
   mocked(getShoppingList).mockResolvedValue(ITEMS.map((i) => ({ ...i })));
   await fireEvent.press(row("Яйца"));
   await waitFor(() => expect(isChecked("Яйца")).toBe(false));
+  expect(await screen.findByText("Не удалось сохранить отметку. Показываем, как сейчас на сервере.")).toBeTruthy();
+  await fireEvent.press(screen.getByTestId("list-write-error-dismiss"));
+  expect(screen.queryByText("Не удалось сохранить отметку. Показываем, как сейчас на сервере.")).toBeNull();
 });
 
 it("applies a realtime update to another item without a refetch", async () => {

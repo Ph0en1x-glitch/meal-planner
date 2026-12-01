@@ -15,6 +15,7 @@ import { useLanguage, useTranslation } from "../../i18n";
 import { font, tokens } from "../../theme";
 import { usePantry } from "../pantry/usePantry";
 import { DepartmentSection } from "./DepartmentSection";
+import { DismissibleNotice } from "./DismissibleNotice";
 import { groupByDepartment, itemName, KNOWN_DEPARTMENTS, memberLabel, packsText, summarize } from "./format";
 import { ListItem } from "./ListItem";
 import { ListProgress } from "./ListProgress";
@@ -112,6 +113,14 @@ export function ShoppingListScreen() {
     <Screen testID="list-screen">
       {header}
       {!online ? <Notice text={t("list.offline")} testID="list-offline" /> : null}
+      {list.writeError ? (
+        <DismissibleNotice
+          testID="list-write-error"
+          text={t("list.writeError")}
+          dismissLabel={t("list.dismiss")}
+          onDismiss={list.dismissWriteError}
+        />
+      ) : null}
       {body}
     </Screen>
   );
