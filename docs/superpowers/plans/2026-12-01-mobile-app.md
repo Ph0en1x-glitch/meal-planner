@@ -231,7 +231,7 @@
   - The 7 mini plates show the days of the plan.
   - The budget card shows a progress bar (total vs budget).
   - The "Есть дома" banner links to the pantry tab.
-  - The "New menu for the week" button confirms, then calls `generatePlan`, and is disabled offline.
+  - The "New menu for the week" button opens a sheet with optional occasions (day + meal + occasion from the core `OCCASIONS` list; `breakfast_in_bed` only on breakfast), then confirms and calls `generatePlan(occasions)`. It is disabled offline. Test: the sheet passes the chosen occasions to `generatePlan`.
 - [ ] **Step 4: Screenshots and commit.** Run `npm run app:screens` and compare the home screen with `D-Home` side by side. Commit `feat(app): week menu with plate hero and swipe`.
 
 ### Task 6: Recipe screen and replace
