@@ -3465,7 +3465,6 @@
       "guests"
     ],
     "mealTypes": [
-      "lunch",
       "snack"
     ],
     "cuisine": "international"
@@ -4634,14 +4633,14 @@
         "en": "Fry the onion and pepper in the olive oil for 5 minutes, add the garlic and spices for a minute."
       },
       {
-        "ru": "Добавьте батат, помидоры и 300 мл воды с бульонным кубиком и тушите 20 минут до мягкости батата.",
-        "cs": "Přidáme batáty, rajčata a 300 ml vody s bujonem a dusíme 20 minut, až batáty změknou.",
-        "en": "Add the sweet potato, tomatoes and 300 ml water with the stock cube and simmer for 20 minutes until tender."
+        "ru": "Добавьте батат, помидоры, 300 мл воды и раскрошенные пальцами сушёные грибы и тушите 20 минут до мягкости батата.",
+        "cs": "Přidáme batáty, rajčata, 300 ml vody a mezi prsty rozdrobené sušené houby a dusíme 20 minut, až batáty změknou.",
+        "en": "Add the sweet potato, tomatoes, 300 ml water and the dried mushrooms crumbled between your fingers, and simmer for 20 minutes until tender."
       },
       {
-        "ru": "Всыпьте промытую фасоль и кукурузу и готовьте ещё 8 минут. Заправьте соком лайма и посыпьте кинзой.",
-        "cs": "Přidáme propláchnuté fazole a kukuřici a vaříme dalších 8 minut. Dochutíme limetkou a posypeme koriandrem.",
-        "en": "Stir in the rinsed beans and corn and cook for 8 minutes more. Finish with lime juice and coriander."
+        "ru": "Всыпьте промытую фасоль и кукурузу и готовьте ещё 8 минут. Посолите, заправьте соком лайма и посыпьте кинзой.",
+        "cs": "Přidáme propláchnuté fazole a kukuřici a vaříme dalších 8 minut. Osolíme, dochutíme limetkou a posypeme koriandrem.",
+        "en": "Stir in the rinsed beans and corn and cook for 8 minutes more. Season with salt and finish with lime juice and coriander."
       }
     ],
     "minutes": 45,
@@ -4696,7 +4695,7 @@
         "quantity": 30
       },
       {
-        "productId": "bouillon_veg",
+        "productId": "dried_mushrooms",
         "quantity": 10
       },
       {
@@ -4709,7 +4708,7 @@
       },
       {
         "productId": "salt",
-        "quantity": 4
+        "quantity": 7
       }
     ],
     "kidFriendly": false,

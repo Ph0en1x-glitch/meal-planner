@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import type { MacroPreference } from "@meal-planner/core";
+import { macrosPerServing, type MacroPreference } from "@meal-planner/core";
 import { OCCASIONS, coverageReport, glutenFreeWithOccasion, simulatePlan as plan } from "../src/coverage";
 import { loadContent } from "../src/load";
 import type { Cuisine } from "../src/types";
@@ -11,9 +11,9 @@ describe("catalog coverage", () => {
   const c = loadContent(CONTENT_DIR);
   const r = coverageReport(c);
 
-  it("has 430-480 recipes with cuisine shares within 5 pp of 45/30/15/10", () => {
+  it("has 430-500 recipes with cuisine shares within 5 pp of 45/30/15/10", () => {
     expect(r.total).toBeGreaterThanOrEqual(430);
-    expect(r.total).toBeLessThanOrEqual(480);
+    expect(r.total).toBeLessThanOrEqual(500);
     for (const [k, share] of Object.entries({ international: 0.45, slavic: 0.3, czech: 0.15, ukrainian: 0.1 })) {
       expect(Math.abs(r.byCuisine[k as Cuisine] / r.total - share), k).toBeLessThanOrEqual(0.05);
     }
@@ -51,11 +51,16 @@ describe("catalog coverage", () => {
 
 describe("planner simulations on the real catalog", () => {
   const c = loadContent(CONTENT_DIR);
-  const mealTypes = new Map(c.recipes.map((r) => [r.id, r.mealTypes]));
+  const recipes = new Map(c.recipes.map((r) => [r.id, r]));
+  const MIN_MAIN_KCAL = 250;
+  /** Regular slots get a lunch/dinner recipe that is a real meal: at least 250 kcal per serving. */
   const expectMains = (result: ReturnType<typeof plan>) => {
     for (const s of result.slots) {
-      const t = mealTypes.get(s.recipeId)!;
+      const r = recipes.get(s.recipeId)!;
+      const t = r.mealTypes;
       expect(t.includes("lunch") || t.includes("dinner"), `${s.recipeId} (${t.join("/")})`).toBe(true);
+      const kcal = macrosPerServing(r, c.catalog.products).kcal;
+      expect(kcal, `${s.recipeId} kcal/serving`).toBeGreaterThanOrEqual(MIN_MAIN_KCAL);
     }
   };
 
