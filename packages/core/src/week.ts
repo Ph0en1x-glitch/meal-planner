@@ -163,3 +163,86 @@ export function generateWeek(input: WeekInput): WeekPlan {
     minCooks: layout.minCooks,
   };
 }
+
+/**
+ * Replaces the recipe of one cook or quick slot of `plan`, found by `{day, meal}`.
+ * - Cook: the same meal/occasion pool and fallback as `generateWeek`; never a recipe used by another
+ *   cook or quick slot, the current one, or in `exclude`. Servings are kept, ingredients rescaled,
+ *   and its leftovers follow the new recipe.
+ * - Quick: the same quick pool under the repeat rules against the rest of the week (relaxed with
+ *   `repeats_allowed` as in `generateWeek`), never the current recipe or one in `exclude`.
+ * - Leftover, empty or missing slot: throws `Error("not_replaceable")`.
+ * - No alternative: the plan is returned unchanged plus `not_enough_recipes`.
+ * Shopping and `overBudgetCzk` are rebuilt; no budget swap runs. Warnings follow `replaceSlot`.
+ */
+export function replaceWeekSlot(
+  input: WeekInput, plan: WeekPlan, at: { day: number; meal: MealType }, exclude: RecipeId[] = [],
+): WeekPlan {
+  const target = plan.slots.find((s) => s.day === at.day && s.meal === at.meal);
+  if (!target || (target.kind !== "cook" && target.kind !== "quick")) throw new Error("not_replaceable");
+  validateProfile(input.profile);
+  const ctx = createContext(input);
+  const recipes = new Map(input.catalog.recipes.map((r) => [r.id, r]));
+  const skip = new Set<RecipeId>([target.recipeId as RecipeId, ...exclude]);
+
+  // The rest of the week as fills (the target itself is skipped by position inside the rule checks).
+  const others: Fill[] = [];
+  for (const s of plan.slots) {
+    if ((s.kind !== "cook" && s.kind !== "quick") || s.position === target.position) continue;
+    others.push({
+      slot: s, recipe: recipes.get(s.recipeId as RecipeId) as Recipe, servings: s.servings as number,
+      allowRecent: false, locked: false, poolKey: "", pool: () => [],
+    });
+  }
+
+  const added: WeekWarning[] = [];
+  let picked: { recipe: Recipe; allowRecent: boolean; relaxed: boolean } | null = null;
+  if (target.kind === "cook") {
+    const tryOpts = (opts: EligibilityOptions) =>
+      pickFrom(ctx, ctx.eligible(opts).filter((r) => !skip.has(r.id) && cookAllowed(r, target, others)));
+    let pick = tryOpts({ occasion: target.occasion, meal: target.meal });
+    if (!pick && target.occasion !== undefined) {
+      added.push("not_enough_recipes");
+      pick = tryOpts({ meal: target.meal });
+    }
+    if (pick) picked = { ...pick, relaxed: false };
+  } else {
+    let opts: EligibilityOptions = { occasion: target.occasion, meal: target.meal, quick: true };
+    if (target.occasion !== undefined && ctx.eligible(opts).length === 0) {
+      added.push("not_enough_recipes");
+      opts = { meal: target.meal, quick: true };
+    }
+    const pool = ctx.eligible(opts).filter((r) => !skip.has(r.id));
+    for (const [i, level] of QUICK_LEVELS.entries()) {
+      const pick = pickFrom(ctx, pool.filter((r) => quickAllowed(r, target, level, others)));
+      if (pick) {
+        picked = { ...pick, relaxed: i > 0 };
+        break;
+      }
+    }
+  }
+
+  let slots = plan.slots;
+  let shopping = plan.shopping;
+  let overBudgetCzk = plan.overBudgetCzk;
+  if (!picked) {
+    added.push("not_enough_recipes");
+  } else {
+    const { recipe } = picked;
+    if (picked.relaxed || picked.allowRecent) added.push("repeats_allowed");
+    const servings = target.servings as number;
+    slots = plan.slots.map((s): WeekSlot => {
+      if (s.position === target.position) return { ...s, recipeId: recipe.id, servings, ingredients: ctx.scaled(recipe, servings) };
+      if (s.kind === "leftover" && s.cookPosition === target.position) return { ...s, recipeId: recipe.id };
+      return s;
+    });
+    const portions = slots.flatMap((s) =>
+      (s.kind === "cook" || s.kind === "quick")
+        ? [{ recipe: recipes.get(s.recipeId as RecipeId) as Recipe, servings: s.servings as number }] : []);
+    shopping = shoppingFor(ctx, portions);
+    overBudgetCzk = round2(Math.max(0, shopping.totalCzk - input.profile.weeklyBudgetCzk));
+  }
+
+  const warnings = [...plan.warnings.filter((w) => w !== "missing_price"), ...added, ...shopping.warnings];
+  return { ...plan, slots, shopping, overBudgetCzk, warnings: [...new Set(warnings)] };
+}

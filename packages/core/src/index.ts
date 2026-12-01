@@ -9,7 +9,7 @@ export {
   generatePlan, replaceSlot, type PlanInput, type PlanResult, type PlanSlot, type PlanWarning,
 } from "./planner";
 export {
-  generateWeek, type WeekInput, type WeekPlan, type WeekSlot, type WeekWarning,
+  generateWeek, replaceWeekSlot, type WeekInput, type WeekPlan, type WeekSlot, type WeekWarning,
 } from "./week";
 export {
   layoutWeek, MEAL_ORDER, type LayoutSlot, type SlotKind, type WeekLayout, type WeekOccasion,
