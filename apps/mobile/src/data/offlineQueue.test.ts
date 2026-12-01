@@ -153,3 +153,30 @@ it("clearQueue during a running replay drops the queue and keeps ops enqueued af
   expect(q.pendingOps()).toEqual([]);
   expect(JSON.parse(mockState.storage.get(QUEUE_KEY) ?? "null")).toEqual([]);
 });
+
+it("an op cleared while its own persist is still pending settles its caller (no hang)", async () => {
+  const q = load();
+  online(q, true);
+  await flushPromises(); // the reconnect replay (empty queue) is over
+  const storage = require("@react-native-async-storage/async-storage").default as { setItem: jest.Mock };
+  let releaseWrite!: () => void;
+  storage.setItem.mockImplementationOnce(
+    (k: string, v: string) => new Promise<void>((r) => (releaseWrite = () => r(void mockState.storage.set(k, v)))),
+  );
+  const pending = q.enqueue(check("milk"));
+  await flushPromises(); // the op is queued, its persist is held
+  expect(q.pendingOps()).toEqual([check("milk")]);
+  const cleared = q.clearQueue();
+  await flushPromises();
+  releaseWrite();
+  await cleared;
+  const settled = await Promise.race([
+    pending.then(
+      () => "resolved",
+      (e: { code?: string }) => `rejected:${e.code}`,
+    ),
+    new Promise((r) => setTimeout(() => r("hung"), 50)),
+  ]);
+  expect(settled).toBe("rejected:cancelled");
+  expect(mockState.calls).toHaveLength(0);
+});

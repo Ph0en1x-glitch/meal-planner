@@ -79,9 +79,12 @@ export async function enqueue(op: QueuedOp): Promise<WriteResult> {
   await ensureLoaded();
   const entry = { id: nextId++, op };
   queue.push(entry);
+  // Register the waiter before awaiting the persist: meanwhile a running replay may send this op, or
+  // clearQueue may drop it, and either settles the waiter (a waiter added later would never settle).
+  const result = online ? new Promise<WriteResult>((resolve, reject) => waiters.set(entry.id, { resolve, reject })) : null;
+  result?.catch(() => {}); // may reject before the caller awaits it; the caller still gets the rejection
   await persist();
-  if (!online) return { queued: true };
-  const result = new Promise<WriteResult>((resolve, reject) => waiters.set(entry.id, { resolve, reject }));
+  if (!result) return { queued: true };
   void flush();
   return result;
 }
