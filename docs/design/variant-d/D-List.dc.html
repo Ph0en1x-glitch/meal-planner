@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>D · Список покупок</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4E7A26}a:hover{color:#3B5E1C}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: Manrope, system-ui, sans-serif; color: #1D2618; display: flex; flex-direction: column; overflow: hidden">
+  <div style="padding: 52px 20px 0; display: flex; flex-direction: column; gap: 14px; flex-grow: 1">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <h1 style="margin: 0; font-family: Unbounded, Manrope, sans-serif; font-size: 25px; font-weight: 700">Покупки</h1>
+      <div style="display: flex" role="img" aria-label="Список общий: Аня и Пётр">
+        <span style="width: 34px; height: 34px; border-radius: 17px; background: #4E7A26; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; border: 2px solid #FFFFFF">А</span>
+        <span style="width: 34px; height: 34px; border-radius: 17px; background: #FDE8DF; color: #9A3412; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; border: 2px solid #FFFFFF; margin-left: -10px">П</span>
+      </div>
+    </div>
+    <div style="border: 1px solid #E3E8DE; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 15px; font-weight: 800">Осталось 15 позиций</span><span style="font-size: 15px; font-weight: 800">≈ 746 Kč</span></div>
+      <div style="height: 10px; border-radius: 5px; background: #EEF4E6; overflow: hidden" role="img" aria-label="Куплено 9 из 24"><div style="width: 38%; height: 10px; border-radius: 5px; background: #4E7A26"></div></div>
+      <span style="font-size: 13px; color: #5B6654">9 из 24 уже в корзине · Пётр сейчас в Lidl</span>
+    </div>
+    <div style="background: #F4F5F2; border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; gap: 10px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4E7A26" stroke-width="2" aria-hidden="true"><path d="M3 10l9-6 9 6v10H3z"></path><path d="M9 20v-6h6v6"></path></svg>
+      <span style="font-size: 14px; font-weight: 700; flex-grow: 1">Есть дома: сметана, мука, лук</span>
+      <a href="D-List.dc.html" style="font-size: 14px; font-weight: 800; text-decoration: none">Изменить</a>
+    </div>
+    <h2 style="margin: 4px 0 0; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6654">Молочное</h2>
+    <div style="display: flex; flex-direction: column">
+      <label style="display: flex; align-items: center; gap: 12px; min-height: 52px"><input type="checkbox" checked style="width: 22px; height: 22px; accent-color: #4E7A26"><span style="flex-grow: 1; display: flex; flex-direction: column"><span style="font-size: 15px; text-decoration: line-through; color: #5B6654">Творог 250 г × 2</span><span style="font-size: 12px; font-weight: 700; color: #9A3412">Пётр взял</span></span><span style="font-size: 14px; color: #5B6654">58 Kč</span></label>
+      <label style="display: flex; align-items: center; gap: 12px; min-height: 52px"><input type="checkbox" style="width: 22px; height: 22px; accent-color: #4E7A26"><span style="flex-grow: 1; font-size: 15px">Яйца M × 10</span><span style="font-size: 14px; color: #5B6654">49 Kč</span></label>
+    </div>
+    <h2 style="margin: 4px 0 0; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5B6654">Овощи и фрукты</h2>
+    <div style="display: flex; flex-direction: column">
+      <label style="display: flex; align-items: center; gap: 12px; min-height: 52px"><input type="checkbox" style="width: 22px; height: 22px; accent-color: #4E7A26"><span style="flex-grow: 1; font-size: 15px">Картофель 2 кг</span><span style="font-size: 14px; color: #5B6654">39 Kč</span></label>
+      <label style="display: flex; align-items: center; gap: 12px; min-height: 52px"><input type="checkbox" style="width: 22px; height: 22px; accent-color: #4E7A26"><span style="flex-grow: 1; font-size: 15px">Паприка красная 500 г</span><span style="font-size: 14px; color: #5B6654">45 Kč</span></label>
+    </div>
+  </div>
+  <nav style="height: 84px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0 12px 18px; box-sizing: border-box; align-items: center">
+    <a href="D-Home.dc.html" aria-label="Меню" style="display: flex; align-items: center; justify-content: center; color: #5B6654; height: 46px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18"></path></svg></a>
+    <a href="D-Recipe.dc.html" aria-label="Рецепты" style="display: flex; align-items: center; justify-content: center; color: #5B6654; height: 46px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"></path></svg></a>
+    <a href="D-List.dc.html" style="height: 46px; border-radius: 23px; background: #EEF4E6; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 800; color: #3B5E1C; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 7h14l-1.5 12h-11z"></path></svg>Покупки</a>
+    <a href="D-Home.dc.html" aria-label="Семья" style="display: flex; align-items: center; justify-content: center; color: #5B6654; height: 46px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3 3-5 6-5s6 2 6 5"></path></svg></a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
