@@ -29,6 +29,8 @@ const ONBOARDING_ROUTES = [
   "onboarding/budget",
   "family/join",
 ];
+// Stack screens of an onboarded user (no tab bar).
+const STACK_ROUTES = ["family/account", "family/settings", "family/about"];
 // Routes reachable before onboarding; every other route is shot as an onboarded, signed-in user.
 const isPreOnboarding = (route) => route === "onboarding" || route.startsWith("onboarding/") || route === "family/join";
 const SUPABASE_REF = "ssmrmhapfpoflqtwccgr";
@@ -95,6 +97,13 @@ const FUNCTION_FIXTURES = {
     },
   },
 };
+// RPC results served instead of the live project.
+const RPC_FIXTURES = {
+  household_member_list: [
+    { user_id: "00000000-0000-4000-8000-000000000001", display_name: "Аня", is_me: true, joined_at: "2026-11-01T00:00:00Z" },
+    { user_id: "00000000-0000-4000-8000-000000000002", display_name: "Пётр", is_me: false, joined_at: "2026-11-02T00:00:00Z" },
+  ],
+};
 
 const { values } = parseArgs({
   options: {
@@ -109,7 +118,7 @@ const lang = values.lang;
 if (!["ru", "cs", "en"].includes(lang)) throw new Error(`app-screens: --lang must be ru, cs or en, got ${lang}`);
 const routes = values.routes
   ? values.routes.split(",").map((r) => r.trim()).filter(Boolean)
-  : [...TAB_ROUTES, ...ONBOARDING_ROUTES];
+  : [...TAB_ROUTES, ...ONBOARDING_ROUTES, ...STACK_ROUTES];
 
 if (values.build || !existsSync(join(DIST, "index.html"))) {
   console.log("app-screens: exporting web build…");
@@ -176,6 +185,8 @@ try {
     if (table && FIXTURES[table]) return r.fulfill({ json: FIXTURES[table] });
     const fn = new URL(r.request().url()).pathname.match(/^\/functions\/v1\/(\w+)/)?.[1];
     if (fn && FUNCTION_FIXTURES[fn]) return r.fulfill({ json: FUNCTION_FIXTURES[fn] });
+    const rpc = new URL(r.request().url()).pathname.match(/^\/rest\/v1\/rpc\/(\w+)/)?.[1];
+    if (rpc && RPC_FIXTURES[rpc]) return r.fulfill({ json: RPC_FIXTURES[rpc] });
     return r.abort();
   });
   // Realtime is never connected: the socket is mocked and left silent.
@@ -212,6 +223,8 @@ try {
     if (preOnboarding) {
       await page.waitForURL((u) => u.pathname === `/${route}`, { timeout: 30_000 });
       await page.waitForSelector('[data-testid^="onboarding-"], [data-testid="header-back"]', { timeout: 30_000 });
+    } else if (STACK_ROUTES.includes(route)) {
+      await page.waitForSelector('[data-testid="header-back"]', { timeout: 30_000 });
     } else {
       await page.waitForSelector('[role="tablist"]', { timeout: 30_000 });
     }

@@ -1,0 +1,328 @@
+jest.mock("@react-native-async-storage/async-storage", () =>
+  require("@react-native-async-storage/async-storage/jest/async-storage-mock"),
+);
+jest.mock("expo-localization", () => ({ getLocales: () => [{ languageTag: "en-US", languageCode: "en" }] }));
+jest.mock("react-native-safe-area-context", () => require("react-native-safe-area-context/jest/mock").default);
+jest.mock("../../lib/supabase", () => require("../../data/testing/mocks").supabaseModule);
+jest.mock("../../data/api/catalog", () => require("../profile/testing/catalogMock").catalogModule);
+jest.mock("../../data/api/profile", () => ({ updateProfile: jest.fn(async () => {}), getProfile: jest.fn() }));
+jest.mock("../../data/reset", () => ({ resetHouseholdData: jest.fn(async () => {}) }));
+jest.mock("../../data/api/family", () => ({
+  listMembers: jest.fn(),
+  setMyName: jest.fn(async () => {}),
+  createInvite: jest.fn(async () => "ABCD2345"),
+  acceptInvite: jest.fn(),
+  leaveHousehold: jest.fn(async () => "h2"),
+  revokeInvites: jest.fn(async () => 1),
+  isSoleMember: jest.fn(async () => false),
+}));
+jest.mock("expo-clipboard", () => ({ setStringAsync: jest.fn(async () => true) }));
+
+// A tiny auth store so screens re-render when a verify upgrades the user, like the real module.
+type MockAuth =
+  | { status: "signedOut" }
+  | { status: "signedIn"; userId: string; isAnonymous: boolean; email: string | null };
+let mockAuth: MockAuth = { status: "signedIn", userId: "u1", isAnonymous: true, email: null };
+const mockAuthListeners = new Set<() => void>();
+function mockSetAuth(next: MockAuth) {
+  mockAuth = next;
+  mockAuthListeners.forEach((l) => l());
+}
+jest.mock("../../auth/auth", () => {
+  const { useSyncExternalStore } = require("react");
+  const subscribe = (l: () => void) => {
+    mockAuthListeners.add(l);
+    return () => mockAuthListeners.delete(l);
+  };
+  return {
+    getAuthState: () => mockAuth,
+    useAuth: () => useSyncExternalStore(subscribe, () => mockAuth, () => mockAuth),
+    signInAnonymously: jest.fn(async () => {}),
+    sendEmailCode: jest.fn(async () => {}),
+    verifyEmailCode: jest.fn(async (email: string, _code: string, _mode: string) => {
+      mockSetAuth({ status: "signedIn", userId: "u1", isAnonymous: false, email });
+    }),
+    signOut: jest.fn(async () => {}),
+  };
+});
+
+let mockParams: Record<string, string> = {};
+const mockRouter = { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: jest.fn(() => true), setParams: jest.fn() };
+jest.mock("expo-router", () => ({
+  useRouter: () => mockRouter,
+  get router() {
+    return mockRouter;
+  },
+  useLocalSearchParams: () => mockParams,
+}));
+
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as Clipboard from "expo-clipboard";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react-native";
+import { Linking, Share } from "react-native";
+
+import { sendEmailCode, verifyEmailCode } from "../../auth/auth";
+import { ApiError } from "../../data/errors";
+import { acceptInvite, createInvite, isSoleMember, leaveHousehold, listMembers, setMyName } from "../../data/api/family";
+import { getProfile, updateProfile } from "../../data/api/profile";
+import { resetHouseholdData } from "../../data/reset";
+import { i18n } from "../../i18n";
+import { PROFILE_DEFAULTS } from "../profile/defaults";
+import { ONBOARDING_DONE_KEY } from "../profile/onboardingFlag";
+import { renderWithProviders } from "../profile/testing/render";
+import { AboutScreen } from "./AboutScreen";
+import { AccountScreen } from "./AccountScreen";
+import { FamilyScreen } from "./FamilyScreen";
+import { JoinScreen } from "./JoinScreen";
+import { initials } from "./MemberAvatars";
+import { SettingsScreen } from "./SettingsScreen";
+
+const anna = { userId: "u1", displayName: "Anna", isMe: true, joinedAt: "2026-11-01T00:00:00Z" };
+const petr = { userId: "u2", displayName: "Petr Novák", isMe: false, joinedAt: "2026-11-02T00:00:00Z" };
+
+beforeEach(async () => {
+  jest.clearAllMocks();
+  mockParams = {};
+  mockAuth = { status: "signedIn", userId: "u1", isAnonymous: true, email: null };
+  await AsyncStorage.clear();
+  (listMembers as jest.Mock).mockResolvedValue([anna]);
+  (isSoleMember as jest.Mock).mockResolvedValue(false);
+  (getProfile as jest.Mock).mockResolvedValue({ household_id: "h1", favorite_recipe_ids: [], ...PROFILE_DEFAULTS });
+});
+
+async function enterEmailAndCode(email = "anna@example.com", code = "123456") {
+  await fireEvent.changeText(await screen.findByTestId("account-email"), email);
+  await fireEvent.press(screen.getByTestId("account-send"));
+  await fireEvent.changeText(await screen.findByTestId("account-code"), code);
+  await fireEvent.press(screen.getByTestId("account-verify"));
+}
+
+describe("invite", () => {
+  it("routes an anonymous user to the account step instead of creating an invite", async () => {
+    await renderWithProviders(<FamilyScreen />);
+    await fireEvent.press(await screen.findByTestId("invite-create"));
+    expect(mockRouter.push).toHaveBeenCalledWith("/family/account?next=invite");
+    expect(createInvite).not.toHaveBeenCalled();
+  });
+
+  it("account step (email → code) then creates the invite and shows the code with share", async () => {
+    mockParams = { next: "invite" };
+    const share = jest.spyOn(Share, "share").mockResolvedValue({ action: "sharedAction" } as never);
+    await renderWithProviders(<AccountScreen />);
+    await fireEvent.changeText(screen.getByTestId("account-email"), " Anna@Example.com ");
+    await fireEvent.press(screen.getByTestId("account-send"));
+    expect(sendEmailCode).toHaveBeenCalledWith("Anna@Example.com", "en", "upgrade");
+    expect(await screen.findByText(/Anna@Example.com/)).toBeTruthy();
+    await fireEvent.changeText(screen.getByTestId("account-code"), "123456");
+    await fireEvent.press(screen.getByTestId("account-verify"));
+    expect(verifyEmailCode).toHaveBeenCalledWith("Anna@Example.com", "123456", "upgrade");
+
+    expect(await screen.findByTestId("invite-code")).toHaveTextContent(/ABCD\s?2345/);
+    expect(createInvite).toHaveBeenCalledTimes(1);
+    await fireEvent.press(screen.getByTestId("invite-share"));
+    expect(share).toHaveBeenCalledWith(expect.objectContaining({ message: expect.stringContaining("ABCD2345") }));
+    await fireEvent.press(screen.getByTestId("invite-copy"));
+    expect(Clipboard.setStringAsync).toHaveBeenCalledWith("ABCD2345");
+  });
+
+  it("a signed-in user creates the invite right on the family tab", async () => {
+    mockAuth = { status: "signedIn", userId: "u1", isAnonymous: false, email: "anna@example.com" };
+    await renderWithProviders(<FamilyScreen />);
+    await fireEvent.press(await screen.findByTestId("invite-create"));
+    expect(await screen.findByTestId("invite-code")).toHaveTextContent(/ABCD\s?2345/);
+    expect(mockRouter.push).not.toHaveBeenCalled();
+  });
+
+  it("the code step has a 60 s resend timer", async () => {
+    jest.useFakeTimers();
+    try {
+      await renderWithProviders(<AccountScreen />);
+      await fireEvent.changeText(screen.getByTestId("account-email"), "anna@example.com");
+      await fireEvent.press(screen.getByTestId("account-send"));
+      const resend = await screen.findByTestId("account-resend");
+      expect(resend).toBeDisabled();
+      expect(resend).toHaveTextContent(/60/);
+      await act(async () => {
+        jest.advanceTimersByTime(60_000);
+      });
+      expect(screen.getByTestId("account-resend")).toBeEnabled();
+      await fireEvent.press(screen.getByTestId("account-resend"));
+      expect(sendEmailCode).toHaveBeenCalledTimes(2);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it("email_exists on upgrade offers signIn after a warning that this phone's data is replaced", async () => {
+    (sendEmailCode as jest.Mock).mockRejectedValueOnce(new ApiError("email_exists", 422));
+    await renderWithProviders(<AccountScreen />);
+    await fireEvent.changeText(screen.getByTestId("account-email"), "anna@example.com");
+    await fireEvent.press(screen.getByTestId("account-send"));
+    await fireEvent.press(await screen.findByTestId("account-sign-in-instead"));
+    expect(screen.getByTestId("confirm-dialog")).toHaveTextContent(/replaced/i);
+    await fireEvent.press(screen.getByTestId("confirm-ok"));
+    await waitFor(() => expect(sendEmailCode).toHaveBeenLastCalledWith("anna@example.com", "en", "signIn"));
+    await fireEvent.changeText(await screen.findByTestId("account-code"), "654321");
+    await fireEvent.press(screen.getByTestId("account-verify"));
+    await waitFor(() => expect(verifyEmailCode).toHaveBeenCalledWith("anna@example.com", "654321", "signIn"));
+    await waitFor(() => expect(resetHouseholdData).toHaveBeenCalledTimes(1));
+  });
+
+  it("a wrong code shows a localized message", async () => {
+    (verifyEmailCode as jest.Mock).mockRejectedValueOnce(new ApiError("otp_expired", 403));
+    await renderWithProviders(<AccountScreen />);
+    await enterEmailAndCode();
+    expect(await screen.findByTestId("account-error")).toHaveTextContent(i18n.t("family.account.errors.wrongCode"));
+  });
+});
+
+describe("join with a code", () => {
+  beforeEach(() => {
+    mockAuth = { status: "signedIn", userId: "u1", isAnonymous: false, email: "anna@example.com" };
+  });
+
+  it("an anonymous user first saves an account (upgrade), then enters the code", async () => {
+    mockAuth = { status: "signedIn", userId: "u1", isAnonymous: true, email: null };
+    (acceptInvite as jest.Mock).mockResolvedValue({ status: "joined", householdId: "h9" });
+    await renderWithProviders(<JoinScreen />);
+    expect(screen.queryByTestId("join-code")).toBeNull();
+    await enterEmailAndCode();
+    expect(verifyEmailCode).toHaveBeenCalledWith("anna@example.com", "123456", "upgrade");
+    await fireEvent.changeText(await screen.findByTestId("join-code"), "abcd-2345");
+    await fireEvent.press(screen.getByTestId("join-submit"));
+    await waitFor(() => expect(acceptInvite).toHaveBeenCalledWith("ABCD2345"));
+    await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith("/menu"));
+    expect(await AsyncStorage.getItem(ONBOARDING_DONE_KEY)).toBe("1");
+  });
+
+  it("warns a sole member that their own settings and menu will be deleted", async () => {
+    (isSoleMember as jest.Mock).mockResolvedValue(true);
+    (acceptInvite as jest.Mock).mockResolvedValue({ status: "joined", householdId: "h9" });
+    await renderWithProviders(<JoinScreen />);
+    await fireEvent.changeText(screen.getByTestId("join-code"), "ABCD2345");
+    await fireEvent.press(screen.getByTestId("join-submit"));
+    await screen.findByTestId("confirm-dialog");
+    expect(screen.getByText(i18n.t("family.join.soleBody"))).toBeTruthy();
+    expect(acceptInvite).not.toHaveBeenCalled();
+    await fireEvent.press(screen.getByTestId("confirm-ok"));
+    await waitFor(() => expect(acceptInvite).toHaveBeenCalledWith("ABCD2345"));
+  });
+
+  it("cancelling the warning does not join", async () => {
+    (isSoleMember as jest.Mock).mockResolvedValue(true);
+    await renderWithProviders(<JoinScreen />);
+    await fireEvent.changeText(screen.getByTestId("join-code"), "ABCD2345");
+    await fireEvent.press(screen.getByTestId("join-submit"));
+    await fireEvent.press(await screen.findByTestId("confirm-cancel"));
+    expect(acceptInvite).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["invite_not_found", "family.join.errors.notFound"],
+    ["invite_expired", "family.join.errors.expired"],
+  ])("status %s shows a localized message", async (status, key) => {
+    (acceptInvite as jest.Mock).mockResolvedValue({ status });
+    await renderWithProviders(<JoinScreen />, { lang: "cs" });
+    await fireEvent.changeText(screen.getByTestId("join-code"), "ABCD2345");
+    await fireEvent.press(screen.getByTestId("join-submit"));
+    expect(await screen.findByTestId("join-error")).toHaveTextContent(i18n.t(key, { lng: "cs" }));
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+  });
+
+  it("too_many_attempts shows a localized message", async () => {
+    (acceptInvite as jest.Mock).mockRejectedValue(new ApiError("too_many_attempts", 400));
+    await renderWithProviders(<JoinScreen />, { lang: "ru" });
+    await fireEvent.changeText(screen.getByTestId("join-code"), "ABCD2345");
+    await fireEvent.press(screen.getByTestId("join-submit"));
+    expect(await screen.findByTestId("join-error")).toHaveTextContent(i18n.t("family.join.errors.tooManyAttempts", { lng: "ru" }));
+  });
+});
+
+describe("leave", () => {
+  it("confirms, then leaves the household (which resets caches)", async () => {
+    mockAuth = { status: "signedIn", userId: "u1", isAnonymous: false, email: "anna@example.com" };
+    (listMembers as jest.Mock).mockResolvedValue([anna, petr]);
+    await AsyncStorage.setItem(ONBOARDING_DONE_KEY, "1");
+    await renderWithProviders(<FamilyScreen />);
+    await fireEvent.press(await screen.findByTestId("family-leave"));
+    expect(await screen.findByTestId("confirm-dialog")).toBeTruthy();
+    expect(leaveHousehold).not.toHaveBeenCalled();
+    await fireEvent.press(screen.getByTestId("confirm-ok"));
+    await waitFor(() => expect(leaveHousehold).toHaveBeenCalledTimes(1));
+    expect(isSoleMember).toHaveBeenCalled();
+    // The real leaveHousehold resets queue and caches; afterwards onboarding starts again.
+    await waitFor(async () => expect(await AsyncStorage.getItem(ONBOARDING_DONE_KEY)).toBeNull());
+  });
+});
+
+describe("name and avatars", () => {
+  it("initials: first letters of up to two words", () => {
+    expect(initials("Anna")).toBe("A");
+    expect(initials("petr novák")).toBe("PN");
+    expect(initials("  ")).toBe("?");
+    expect(initials(null)).toBe("?");
+  });
+
+  it("shows initials and saves my name with setMyName", async () => {
+    (listMembers as jest.Mock).mockResolvedValue([anna, petr]);
+    await renderWithProviders(<FamilyScreen />);
+    expect(await screen.findByTestId("avatar-u1")).toHaveTextContent("A");
+    expect(screen.getByTestId("avatar-u2")).toHaveTextContent("PN");
+    await fireEvent.changeText(screen.getByTestId("family-name"), "  Anička ");
+    await fireEvent.press(screen.getByTestId("family-name-save"));
+    await waitFor(() => expect(setMyName).toHaveBeenCalledWith("Anička"));
+  });
+});
+
+describe("settings", () => {
+  it("lists the profile sections and opens one as a ProfileForm that saves a patch", async () => {
+    await renderWithProviders(<SettingsScreen />);
+    for (const s of ["household", "meals", "allergies", "tastes", "budget"]) {
+      expect(screen.getByTestId(`settings-${s}`)).toBeTruthy();
+    }
+    await fireEvent.press(screen.getByTestId("settings-budget"));
+    expect(mockRouter.push).toHaveBeenCalledWith("/family/settings?section=budget");
+  });
+
+  it("a section screen edits the profile with ProfileForm and saves only the change", async () => {
+    mockParams = { section: "budget" };
+    await renderWithProviders(<SettingsScreen />);
+    await fireEvent.press(await screen.findByTestId("budget-plus"));
+    await fireEvent.press(screen.getByTestId("settings-save"));
+    await waitFor(() => expect(updateProfile).toHaveBeenCalledWith({ weekly_budget_czk: 1600 }));
+  });
+
+  it("mounts ProfileForm only after the saved profile loaded, so the household mode matches it", async () => {
+    mockParams = { section: "household" };
+    let resolve!: (row: unknown) => void;
+    (getProfile as jest.Mock).mockReturnValue(new Promise((r) => (resolve = r)));
+    await renderWithProviders(<SettingsScreen />);
+    expect(screen.getByTestId("settings-loading")).toBeTruthy();
+    expect(screen.queryByTestId("household-solo")).toBeNull();
+    await act(async () => {
+      resolve({ household_id: "h1", favorite_recipe_ids: [], ...PROFILE_DEFAULTS, adults: 2 });
+    });
+    expect(await screen.findByTestId("household-family")).toBeChecked();
+    expect(screen.getByTestId("adults")).toHaveTextContent(/2/);
+  });
+
+  it("the language switch applies immediately", async () => {
+    await renderWithProviders(<SettingsScreen />);
+    expect(screen.getByText(i18n.t("family.settings.title", { lng: "en" }))).toBeTruthy();
+    await fireEvent.press(screen.getByTestId("language-cs"));
+    expect(await screen.findByText(i18n.t("family.settings.title", { lng: "cs" }))).toBeTruthy();
+    expect(i18n.language).toBe("cs");
+  });
+});
+
+describe("about", () => {
+  it("credits Open Food Facts (ODbL) with both links", async () => {
+    const open = jest.spyOn(Linking, "openURL").mockResolvedValue(undefined as never);
+    await renderWithProviders(<AboutScreen />);
+    expect(screen.getByText("Data from Open Food Facts (ODbL)")).toBeTruthy();
+    await fireEvent.press(screen.getByTestId("about-off"));
+    expect(open).toHaveBeenCalledWith("https://world.openfoodfacts.org");
+    await fireEvent.press(screen.getByTestId("about-odbl"));
+    expect(open).toHaveBeenCalledWith("https://opendatacommons.org/licenses/odbl/1-0/");
+  });
+});

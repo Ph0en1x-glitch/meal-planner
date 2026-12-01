@@ -1,5 +1,3 @@
-import { PlaceholderScreen } from "../../src/components/PlaceholderScreen";
+import { FamilyScreen } from "../../src/features/family/FamilyScreen";
 
-export default function FamilyScreen() {
-  return <PlaceholderScreen titleKey="tabs.family" />;
-}
+export default FamilyScreen;

@@ -171,5 +171,123 @@
     "have": "Už máte: {{quantity}}",
     "close": "Zavřít",
     "error": "Produkty se nepodařilo načíst"
+  },
+  "family": {
+    "title": "Rodina",
+    "subtitle": "Jedno menu a jeden nákupní seznam pro celou domácnost.",
+    "avatarsLabel": "Rodina: {{names}}",
+    "members": "Členové",
+    "you": "vy",
+    "noName": "Zatím bez jména",
+    "membersError": "Rodinu se nepodařilo načíst.",
+    "name": {
+      "label": "Vaše jméno",
+      "placeholder": "Jak vás uvidí ostatní",
+      "save": "Uložit",
+      "saved": "Uloženo",
+      "error": "Jméno se nepodařilo uložit."
+    },
+    "rows": {
+      "join": "Připojit se kódem rodiny",
+      "settings": "Nastavení",
+      "settingsHint": "Kdo jí, jídla, alergie, chutě, rozpočet, jazyk",
+      "about": "O aplikaci"
+    },
+    "account": {
+      "cardTitle": "Uložte si účet",
+      "cardBody": "S účtem můžete pozvat rodinu a otevřít své menu i na novém telefonu.",
+      "save": "Uložit účet",
+      "haveAccount": "Už mám účet",
+      "signedInAs": "Přihlášeni jako {{email}}",
+      "emailTitle": "Váš e-mail",
+      "emailSubtitleUpgrade": "Pošleme vám 6místný kód. Menu i nastavení zůstanou, jak jsou.",
+      "emailSubtitleSignIn": "Pošleme vám 6místný kód pro přihlášení k účtu.",
+      "emailPlaceholder": "jmeno@example.com",
+      "sendCode": "Získat kód",
+      "codeTitle": "Zadejte kód",
+      "codeSubtitle": "Poslali jsme 6místný kód na {{email}}.",
+      "codeLabel": "Kód z e-mailu",
+      "verify": "Potvrdit",
+      "resendIn": "Poslat kód znovu za {{seconds}} s",
+      "resend": "Poslat kód znovu",
+      "changeEmail": "Změnit e-mail",
+      "emailExistsTitle": "Tento e-mail už má účet",
+      "emailExistsBody": "Přihlaste se k němu. Nastavení a menu v tomto telefonu nahradí data z účtu.",
+      "signInInstead": "Přihlásit se k tomuto účtu",
+      "replaceTitle": "Přihlásit se k účtu?",
+      "replaceBody": "Nastavení a menu v tomto telefonu nahradí data z vašeho účtu.",
+      "replaceConfirm": "Přihlásit se",
+      "doneTitle": "Účet uložen",
+      "doneBody": "Přihlášeni jako {{email}}. Teď můžete pozvat rodinu.",
+      "errors": {
+        "invalidEmail": "Zkontrolujte e-mailovou adresu.",
+        "wrongCode": "Kód je špatný nebo vypršel. Zkontrolujte ho nebo si vyžádejte nový.",
+        "rateLimit": "Příliš mnoho e-mailů. Počkejte minutu a zkuste to znovu.",
+        "offline": "Jste offline. Připojte se k internetu a zkuste to znovu.",
+        "generic": "Něco se pokazilo. Zkuste to znovu."
+      }
+    },
+    "invite": {
+      "title": "Pozvěte rodinu",
+      "body": "Pošlete kód někomu z domácnosti. Zadá ho v Rodina → Připojit se kódem rodiny.",
+      "create": "Pozvat",
+      "codeLabel": "Kód rodiny",
+      "validity": "Platí 7 dní",
+      "share": "Sdílet",
+      "copy": "Kopírovat",
+      "copied": "Zkopírováno",
+      "shareMessage": "Připoj se k naší rodině v aplikaci Týdenní menu kódem {{code}}",
+      "error": "Kód se nepodařilo vytvořit. Zkuste to znovu."
+    },
+    "join": {
+      "title": "Připojit se kódem rodiny",
+      "subtitle": "Požádejte člena rodiny o 8místný kód z Rodina → Pozvat.",
+      "accountFirst": "Rodina potřebuje účet. Nejdřív si ho uložte, pak zadejte kód.",
+      "codeLabel": "Kód rodiny",
+      "submit": "Připojit se",
+      "skip": "Moje rodina už je nastavená",
+      "soleTitle": "Přejít do jiné rodiny?",
+      "soleBody": "Jste jediný člen své rodiny. Její nastavení a menu budou smazány.",
+      "soleConfirm": "Přejít",
+      "errors": {
+        "notFound": "Rodina s tímto kódem neexistuje. Zkontrolujte ho a zkuste to znovu.",
+        "expired": "Platnost kódu vypršela. Požádejte o nový.",
+        "tooManyAttempts": "Příliš mnoho pokusů. Zkuste to za hodinu.",
+        "offline": "Jste offline. Připojte se k internetu a zkuste to znovu.",
+        "generic": "Připojení se nepodařilo. Zkuste to znovu."
+      }
+    },
+    "leave": {
+      "button": "Opustit rodinu",
+      "title": "Opustit rodinu?",
+      "body": "Budete mít vlastní rodinu s novým nastavením a menu. Ostatním vše zůstane.",
+      "soleBody": "Jste jediný člen. Nastavení a menu rodiny budou smazány.",
+      "confirm": "Opustit",
+      "error": "Rodinu se nepodařilo opustit. Zkuste to znovu."
+    },
+    "settings": {
+      "title": "Nastavení",
+      "subtitle": "Změny se projeví v příštím menu.",
+      "sections": {
+        "household": "Kdo jí",
+        "meals": "Jídla",
+        "allergies": "Alergie",
+        "tastes": "Chutě",
+        "budget": "Rozpočet a obchody"
+      },
+      "save": "Uložit",
+      "saved": "Uloženo",
+      "error": "Uložení se nepodařilo. Zkuste to znovu.",
+      "loadError": "Nastavení se nepodařilo načíst."
+    },
+    "about": {
+      "title": "O aplikaci",
+      "body": "Týdenní menu naplánuje jídla na týden pro vaši domácnost a sestaví jeden nákupní seznam.",
+      "dataTitle": "Data",
+      "off": "Data z Open Food Facts (ODbL)",
+      "offBody": "Názvy produktů a údaje o alergenech pocházejí z Open Food Facts, otevřené databáze potravin, kterou tvoří dobrovolníci.",
+      "offLink": "world.openfoodfacts.org",
+      "odblLink": "Open Database License (ODbL) 1.0"
+    }
   }
 }
