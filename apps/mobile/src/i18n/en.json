@@ -1,0 +1,491 @@
+{
+  "common": {
+    "appName": "Weekly Menu",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "save": "Save",
+    "done": "Done",
+    "error": "Something went wrong",
+    "offline": "You're offline",
+    "comingSoon": "Coming soon",
+    "language": "Language",
+    "back": "Back",
+    "decrease": "Fewer: {{label}}",
+    "increase": "More: {{label}}",
+    "remove": "Remove {{label}}",
+    "units": {
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "l": "l",
+      "pcs": "pcs"
+    }
+  },
+  "tabs": {
+    "menu": "Menu",
+    "list": "Shopping",
+    "pantry": "Pantry",
+    "family": "Family"
+  },
+  "onboarding": {
+    "start": {
+      "title": "A week of meals, sorted",
+      "subtitle": "A few questions and we'll plan the dishes, the leftovers and the shopping list.",
+      "start": "Start",
+      "familyCode": "I have a family code",
+      "badgeWeek": "7 days",
+      "badgeList": "Shopping list"
+    },
+    "step": "Step {{current}} of {{total}}",
+    "skip": "Skip",
+    "next": "Next",
+    "finish": "Build my menu",
+    "error": "That didn't work. Please try again.",
+    "errorOffline": "You're offline. Connect to build your menu.",
+    "household": {
+      "title": "Who are we cooking for?",
+      "subtitle": "We'll size the portions to fit."
+    },
+    "meals": {
+      "title": "Which meals?",
+      "subtitle": "Cook once, eat twice: leftovers count too."
+    },
+    "allergies": {
+      "title": "Anything to avoid?",
+      "subtitle": "Allergies and intolerances. You can change this later."
+    },
+    "tastes": {
+      "title": "What do you like?",
+      "subtitle": "All optional, it just helps us pick dishes you'll enjoy."
+    },
+    "budget": {
+      "title": "Weekly budget",
+      "subtitle": "We'll try to keep the shopping within it."
+    },
+    "familyJoin": {
+      "title": "Join with a family code",
+      "body": "Entering a code is coming soon. For now, start on your own: you can join later in Family."
+    },
+    "profile": {
+      "search": "Search products",
+      "noResults": "Nothing found",
+      "household": {
+        "solo": "Just me",
+        "family": "Family",
+        "adults": "Adults",
+        "children": "Children",
+        "childAge": {
+          "under3": "Under 3",
+          "3-7": "3–7 years",
+          "8-12": "8–12 years",
+          "13+": "13 and older"
+        }
+      },
+      "meals": {
+        "breakfast": "Breakfast",
+        "lunch": "Lunch",
+        "snack": "Snack",
+        "dinner": "Dinner",
+        "cooks": "Cooking days a week",
+        "cooksHint": "One cook covers today and tomorrow.",
+        "minCooks_one": "You need at least {{count}} cook",
+        "minCooks_few": "You need at least {{count}} cooks",
+        "minCooks_many": "You need at least {{count}} cooks",
+        "minCooks_other": "You need at least {{count}} cooks"
+      },
+      "allergies": {
+        "groups": "Allergen groups",
+        "groupsHint": "Blocks the whole group and everything made from it.",
+        "products": "Single products",
+        "mayContain": "Groups also block products labelled “may contain traces”. Better safe than sorry.",
+        "coeliacTitle": "Coeliac disease?",
+        "coeliac": "Check labels when you shop: buckwheat, millet and rice aren't in the gluten group, but Czech packs often warn of gluten traces."
+      },
+      "tastes": {
+        "macro": "Nutrition balance",
+        "macroOption": {
+          "balanced": "Balanced",
+          "high_protein": "More protein",
+          "low_fat": "Less fat",
+          "low_carb": "Fewer carbs"
+        },
+        "kidMode": "Kid mode",
+        "kidModeHint": "Only dishes kids usually like.",
+        "favorites": "Favourite products",
+        "dislikes": "Rather not"
+      },
+      "budget": {
+        "weekly": "Per week",
+        "stores": "Where do you shop?",
+        "storesHint": "We'll use prices from these stores."
+      }
+    }
+  },
+  "list": {
+    "members": "Shared list: {{names}}",
+    "left_one": "{{count}} item left",
+    "left_few": "{{count}} items left",
+    "left_many": "{{count}} items left",
+    "left_other": "{{count}} items left",
+    "allDone": "All bought",
+    "total": "≈ {{amount}}",
+    "inCart": "{{checked}} of {{total}} already in the cart",
+    "progress": "Bought {{checked}} of {{total}}",
+    "checkedBy": "{{name}} got it",
+    "pantryEdit": "Edit",
+    "noPlan": {
+      "title": "No list yet",
+      "body": "Make a menu for the week and the shopping list appears by itself.",
+      "action": "Go to menu"
+    },
+    "empty": "Nothing to buy — you have everything at home.",
+    "error": "Couldn't load the list",
+    "offline": "You're offline. Ticks will be sent once you're back online.",
+    "departments": {
+      "produce": "Fruit and vegetables",
+      "bakery": "Bakery",
+      "dairy": "Dairy",
+      "meat": "Meat",
+      "fish": "Fish",
+      "frozen": "Frozen",
+      "dry": "Dry goods",
+      "canned": "Canned",
+      "sauces": "Sauces",
+      "spices": "Spices",
+      "sweets": "Sweets",
+      "drinks": "Drinks",
+      "other": "Other"
+    },
+    "writeError": "Couldn't save the tick. Showing what the server has now.",
+    "dismiss": "Dismiss"
+  },
+  "pantry": {
+    "subtitle": "These stay off the next menu's shopping list.",
+    "add": "Add a product",
+    "empty": "Nothing here yet. Add what you already have so you don't buy it again.",
+    "remove": "Remove: {{name}}",
+    "search": "Find a product",
+    "searchHint": "Type at least two letters",
+    "noResults": "Nothing found",
+    "have": "You have: {{quantity}}",
+    "close": "Close",
+    "error": "Couldn't load the products",
+    "writeError": "Couldn't save the change. Showing what the server has now.",
+    "dismiss": "Dismiss"
+  },
+  "family": {
+    "title": "Family",
+    "subtitle": "One menu and one shopping list for everyone at home.",
+    "avatarsLabel": "Family: {{names}}",
+    "members": "Members",
+    "you": "you",
+    "noName": "No name yet",
+    "membersError": "Couldn't load the family.",
+    "name": {
+      "label": "Your name",
+      "placeholder": "How others see you",
+      "save": "Save",
+      "saved": "Saved",
+      "error": "Couldn't save the name."
+    },
+    "rows": {
+      "join": "Join with a family code",
+      "settings": "Settings",
+      "settingsHint": "Who eats, meals, allergies, tastes, budget, language",
+      "about": "About the app"
+    },
+    "account": {
+      "cardTitle": "Save your account",
+      "cardBody": "An account lets you invite your family and keep your menu on a new phone.",
+      "save": "Save account",
+      "haveAccount": "I already have an account",
+      "signedInAs": "Signed in as {{email}}",
+      "emailTitle": "Your email",
+      "emailSubtitleUpgrade": "We'll send a 6-digit code. Your menu and settings stay as they are.",
+      "emailSubtitleSignIn": "We'll send a 6-digit code to sign in. If this email has no account yet, a new account is created.",
+      "emailPlaceholder": "name@example.com",
+      "sendCode": "Get the code",
+      "codeTitle": "Enter the code",
+      "codeSubtitle": "We sent a 6-digit code to {{email}}.",
+      "codeLabel": "Code from the email",
+      "verify": "Confirm",
+      "resendIn": "Resend the code in {{seconds}} s",
+      "resend": "Resend the code",
+      "changeEmail": "Change email",
+      "emailExistsTitle": "This email already has an account",
+      "emailExistsBody": "Sign in to it instead. The settings and menu on this phone will be replaced by the account's.",
+      "signInInstead": "Sign in to that account",
+      "replaceTitle": "Sign in to your account?",
+      "replaceBody": "The settings and menu on this phone will be replaced by the ones from your account.",
+      "replaceConfirm": "Sign in",
+      "doneTitle": "Account saved",
+      "doneBody": "Signed in as {{email}}. You can now invite your family.",
+      "errors": {
+        "invalidEmail": "Check the email address.",
+        "wrongCode": "The code is wrong or has expired. Check it or ask for a new one.",
+        "rateLimit": "Too many emails. Wait a minute and try again.",
+        "offline": "You're offline. Connect to the internet and try again.",
+        "generic": "Something went wrong. Try again."
+      }
+    },
+    "invite": {
+      "title": "Invite your family",
+      "body": "Send the code to someone at home. They enter it in Family → Join with a family code.",
+      "create": "Invite",
+      "codeLabel": "Family code",
+      "validity": "Valid for 7 days",
+      "share": "Share",
+      "copy": "Copy",
+      "copied": "Copied",
+      "shareMessage": "Join our family in Weekly Menu with the code {{code}}",
+      "error": "Couldn't create a code. Try again.",
+      "accountPending": "Your account is still being saved. Try again in a moment."
+    },
+    "join": {
+      "title": "Join with a family code",
+      "subtitle": "Ask a family member for the 8-character code from Family → Invite.",
+      "accountFirst": "A family needs an account. Save yours first, then enter the code.",
+      "codeLabel": "Family code",
+      "submit": "Join",
+      "skip": "My family is already set up",
+      "soleTitle": "Join another family?",
+      "soleBody": "You're the only member of your current family. Its settings and menu will be deleted.",
+      "soleConfirm": "Join",
+      "errors": {
+        "notFound": "There's no family with this code. Check it and try again.",
+        "expired": "This code has expired. Ask for a new one.",
+        "tooManyAttempts": "Too many attempts. Try again in an hour.",
+        "offline": "You're offline. Connect to the internet and try again.",
+        "generic": "Couldn't join. Try again."
+      }
+    },
+    "leave": {
+      "button": "Leave the family",
+      "title": "Leave the family?",
+      "body": "You'll start your own family with fresh settings and menu. The others keep theirs.",
+      "confirm": "Leave",
+      "error": "Couldn't leave the family. Try again."
+    },
+    "settings": {
+      "title": "Settings",
+      "subtitle": "Changes apply to the next menu you make.",
+      "sections": {
+        "household": "Who eats",
+        "meals": "Meals",
+        "allergies": "Allergies",
+        "tastes": "Tastes",
+        "budget": "Budget and stores"
+      },
+      "save": "Save",
+      "saved": "Saved",
+      "error": "Couldn't save. Try again.",
+      "loadError": "Couldn't load the settings."
+    },
+    "about": {
+      "title": "About the app",
+      "body": "Weekly Menu plans a week of meals for your household and builds one shopping list.",
+      "dataTitle": "Data",
+      "off": "Data from Open Food Facts (ODbL)",
+      "offBody": "Product names and allergen data come from Open Food Facts, an open database of food products made by volunteers.",
+      "offLink": "world.openfoodfacts.org",
+      "odblLink": "Open Database License (ODbL) 1.0"
+    }
+  },
+  "menu": {
+    "today": "today",
+    "headline": {
+      "today": {
+        "breakfast": "Today's breakfast\nis ready",
+        "lunch": "Today's lunch\nis ready",
+        "snack": "Today's snack\nis ready",
+        "dinner": "Today's dinner\nis ready"
+      },
+      "other": "{{weekday}},\n{{meal}}"
+    },
+    "meal": {
+      "breakfast": "breakfast",
+      "lunch": "lunch",
+      "snack": "snack",
+      "dinner": "dinner"
+    },
+    "mealTitle": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "snack": "Snack",
+      "dinner": "Dinner"
+    },
+    "mealGen": {
+      "breakfast": "breakfast",
+      "lunch": "lunch",
+      "snack": "snack",
+      "dinner": "dinner"
+    },
+    "weekday": {
+      "0": "Monday",
+      "1": "Tuesday",
+      "2": "Wednesday",
+      "3": "Thursday",
+      "4": "Friday",
+      "5": "Saturday",
+      "6": "Sunday"
+    },
+    "weekdayShort": {
+      "0": "Mon",
+      "1": "Tue",
+      "2": "Wed",
+      "3": "Thu",
+      "4": "Fri",
+      "5": "Sat",
+      "6": "Sun"
+    },
+    "label": {
+      "cook": "Cook",
+      "quick": "Quick",
+      "leftover": "Leftovers from {{weekday}} {{meal}}",
+      "leftoverPlain": "Leftovers"
+    },
+    "info": {
+      "minutes": "{{count}} min",
+      "servings_one": "{{count}} serving",
+      "servings_few": "{{count}} servings",
+      "servings_many": "{{count}} servings",
+      "servings_other": "{{count}} servings"
+    },
+    "macros": {
+      "protein": "P {{value}} g",
+      "kcal": "{{value}} kcal"
+    },
+    "hero": {
+      "open": "Open recipe: {{name}}",
+      "hint": "Swipe left or right for the neighbouring meal",
+      "swipe": "swipe for the next meal"
+    },
+    "emptySlot": {
+      "title": "Empty plate",
+      "hint": "Nothing planned for this meal. Add cooks in settings or make a new menu."
+    },
+    "recipeLoading": "Loading the recipe…",
+    "chips": {
+      "cooks_one": "{{count}} cook",
+      "cooks_few": "{{count}} cooks",
+      "cooks_many": "{{count}} cooks",
+      "cooks_other": "{{count}} cooks",
+      "macro": {
+        "high_protein": "More protein",
+        "low_fat": "Less fat",
+        "low_carb": "Fewer carbs"
+      },
+      "kid": "Kids' menu",
+      "excluded": "Excluded: {{count}}"
+    },
+    "empty": {
+      "title": "No menu for\nthe week yet",
+      "text": "We'll plan the week for your family, budget and allergies in a few seconds.",
+      "cta": "Make the week's menu"
+    },
+    "loadError": "Couldn't load the menu.",
+    "loadOffline": "You're offline and no menu is saved on this phone.",
+    "offlineGenerate": "You need the internet to make a new menu.",
+    "generateError": "Couldn't make the menu. Please try again.",
+    "budget": {
+      "title": "Weekly budget",
+      "saved": "Saved {{amount}} Kč",
+      "over": "Over budget by {{amount}} Kč",
+      "ofBudget": "Week for {{total}} of {{budget}} Kč",
+      "total": "Week for {{total}} Kč"
+    },
+    "pantry": {
+      "title": "At home",
+      "none": "Mark what you already have and buy less"
+    },
+    "warnings": {
+      "not_enough_cooks": "Not enough cooks for the whole week: you need at least {{minCooks}}. Some meals are empty.",
+      "not_enough_recipes": "Not enough suitable recipes: some dishes repeat or some meals are empty.",
+      "repeats_allowed": "Some dishes repeat more often than usual.",
+      "missing_price": "Some products have no price, so the total is approximate."
+    },
+    "newMenu": {
+      "button": "New menu for the week",
+      "title": "New menu",
+      "text": "Any special days? Add an occasion and we'll pick a dish for it. Or go without.",
+      "day": "Day",
+      "meal": "Meal",
+      "occasion": "Occasion",
+      "add": "Add occasion",
+      "chosen": "Occasions",
+      "item": "{{weekday}}, {{meal}}: {{occasion}}",
+      "confirm": "Make the menu",
+      "replaceNote": "The new menu replaces the current one, starting tomorrow."
+    },
+    "occasion": {
+      "birthday": "Birthday",
+      "guests": "Guests",
+      "holiday": "Holiday",
+      "kids_party": "Kids' party",
+      "romantic_dinner": "Romantic dinner",
+      "movie_night": "Movie night",
+      "picnic": "Picnic",
+      "breakfast_in_bed": "Breakfast in bed"
+    },
+    "avatar": {
+      "me": "Me",
+      "family": "Family: {{names}}"
+    },
+    "recipeError": "Couldn't load the recipe",
+    "recipeMissing": "Recipe unavailable",
+    "stale": {
+      "title": "This week has ended",
+      "text": "This menu was for a past week. Make a new one, it takes a few seconds.",
+      "cta": "Make a new menu"
+    }
+  },
+  "recipe": {
+    "macros": {
+      "protein": "P {{value}} g",
+      "fat": "F {{value}} g",
+      "carbs": "C {{value}} g",
+      "kcal": "{{value}} kcal"
+    },
+    "info": {
+      "minutes": "{{count}} min",
+      "servings_one": "{{count}} serving",
+      "servings_few": "{{count}} servings",
+      "servings_many": "{{count}} servings",
+      "servings_other": "{{count}} servings",
+      "kid": "Kid-friendly",
+      "price": "{{value}} Kč/serving"
+    },
+    "tabs": {
+      "ingredients": "Ingredients",
+      "steps": "Steps · {{count}}"
+    },
+    "atHome": "at home",
+    "noIngredients": "No ingredients listed yet",
+    "noSteps": "No steps yet",
+    "replace": "Another option",
+    "cook": "Cook",
+    "leftoverHint": "Leftovers change together with the cook",
+    "offlineReplace": "You're offline: dishes can be swapped once you're back online",
+    "replaceError": "Couldn't swap the dish. Try again.",
+    "notReplaceable": "This dish can't be swapped",
+    "outdated": {
+      "title": "This menu is out of date",
+      "text": "The menu changed in the meantime, so the dish couldn't be swapped. Make a new menu for the week?",
+      "confirm": "Make a new menu",
+      "error": "Couldn't make the menu. Try again."
+    },
+    "favorite": {
+      "add": "Add to favourites",
+      "remove": "Remove from favourites",
+      "error": "Couldn't save your favourite"
+    },
+    "empty": {
+      "title": "Nothing to cook here",
+      "text": "There's no dish in this meal."
+    },
+    "notFound": "Dish not found",
+    "loadError": "Couldn't load the recipe",
+    "plate": "Dish: {{name}}"
+  }
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Meal Planner plate, variant-D style: a top-down white plate with a soft olive rim and a small
+       food hint (a tomato slice, a dollop, a basil sprig). Centered on 512,512, radius 330.
+       Used by the icon, splash and adaptive foreground (see render.mjs). -->
+  <defs>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+  </defs>
+  <g id="plate">
+    <ellipse cx="512" cy="548" rx="330" ry="322" fill="#283C14" opacity="0.32" filter="url(#shadow)"/>
+    <circle cx="512" cy="512" r="330" fill="#FFFFFF"/>
+    <circle cx="512" cy="512" r="292" fill="none" stroke="#DCE7CF" stroke-width="16"/>
+    <circle cx="512" cy="512" r="244" fill="#F4F7EF"/>
+    <!-- food hint: a tomato slice, a dollop of cream and a basil sprig, spread around the well -->
+    <circle cx="452" cy="452" r="66" fill="#D9480F"/>
+    <circle cx="452" cy="452" r="51" fill="#F06A35"/>
+    <path d="M452 452 L452 404 M452 452 L494 476 M452 452 L410 476" stroke="#D9480F" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="452" cy="424" r="7" fill="#FDE8DF"/>
+    <circle cx="476" cy="466" r="7" fill="#FDE8DF"/>
+    <circle cx="428" cy="466" r="7" fill="#FDE8DF"/>
+    <circle cx="592" cy="580" r="72" fill="#F3DFC8"/>
+    <circle cx="574" cy="560" r="26" fill="#FFF6EA"/>
+    <g transform="translate(470 610) rotate(-20)">
+      <ellipse cx="-30" cy="0" rx="44" ry="20" transform="rotate(-24 -30 0)" fill="#4E7A26"/>
+      <ellipse cx="30" cy="-4" rx="44" ry="20" transform="rotate(20 30 -4)" fill="#6E9A3E"/>
+      <path d="M -70 16 Q -16 -4 64 -20" fill="none" stroke="#3B5E1C" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

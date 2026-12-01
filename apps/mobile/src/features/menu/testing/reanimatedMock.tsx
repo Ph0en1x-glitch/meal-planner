@@ -1,0 +1,50 @@
+import type React from "react";
+
+/**
+ * Minimal stand-ins for react-native-reanimated / react-native-worklets in jest (the real mocks need
+ * a custom jest resolver). Animated views render as plain views; animations jump to their end.
+ *   jest.mock("react-native-reanimated", () => require("./testing/reanimatedMock").reanimatedModule);
+ *   jest.mock("react-native-worklets", () => require("./testing/reanimatedMock").workletsModule);
+ */
+import { ScrollView, type ScrollViewProps, View } from "react-native";
+
+const interpolate = (x: number, input: number[], output: number[]) => {
+  if (x <= input[0]!) return output[0]!;
+  for (let i = 1; i < input.length; i++) {
+    if (x <= input[i]!) {
+      const t = (x - input[i - 1]!) / (input[i]! - input[i - 1]!);
+      return output[i - 1]! + t * (output[i]! - output[i - 1]!);
+    }
+  }
+  return output[output.length - 1]!;
+};
+
+const Animated = { View, createAnimatedComponent: <T,>(c: T) => c };
+
+export const reanimatedModule = {
+  __esModule: true,
+  default: Animated,
+  ...Animated,
+  useSharedValue: <T,>(v: T) => ({ value: v }),
+  useAnimatedStyle: (fn: () => object) => fn(),
+  withSpring: <T,>(v: T) => v,
+  withTiming: <T,>(v: T) => v,
+  cancelAnimation: () => {},
+  interpolate,
+  Extrapolation: { CLAMP: "clamp", EXTEND: "extend", IDENTITY: "identity" },
+};
+
+export const workletsModule = {
+  scheduleOnRN: (fn: (...a: unknown[]) => unknown, ...args: unknown[]) => fn(...args),
+  runOnJS: (fn: unknown) => fn,
+};
+
+/** Gesture handler: the root view is a plain view, detectors render their child, gestures are inert. */
+export const gestureHandlerModule = {
+  GestureHandlerRootView: View,
+  ScrollView: ({ onGestureUpdate_CAN_CAUSE_INFINITE_RERENDER: _ignored, ...props }: ScrollViewProps & { onGestureUpdate_CAN_CAUSE_INFINITE_RERENDER?: unknown }) => (
+    <ScrollView {...props} />
+  ),
+  GestureDetector: ({ children }: { children: React.ReactNode }) => children,
+  usePanGesture: (config: object) => ({ config }),
+};
