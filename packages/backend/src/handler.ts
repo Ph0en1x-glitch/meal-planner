@@ -6,7 +6,7 @@ import type { Sql } from "postgres";
 import { loadCatalog, type Tx } from "./catalog";
 import { plusDays, pragueToday } from "./dates";
 import { loadPlanningContext } from "./household";
-import { loadPlan, readPlanDto, saveReplacement, savePlan, type PlanDto } from "./plans";
+import { findPlanId, loadPlan, readPlanDto, saveReplacement, savePlan, type PlanDto } from "./plans";
 
 export interface HandlerDeps { sql: Sql; now: () => Date; rng: () => number }
 
@@ -61,7 +61,15 @@ const isMeal = (v: unknown): v is MealType => typeof v === "string" && (MEALS as
 
 type Body =
   | { action: "generate"; occasions: WeekOccasion[] }
-  | { action: "replace"; planId: string; day: number; meal: MealType };
+  | { action: "replace"; planId: string; day: number; meal: MealType }
+  | { action: "get"; planId?: string; date?: string };
+
+/** A real calendar date as YYYY-MM-DD. */
+function isIsoDate(v: unknown): v is string {
+  if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const d = new Date(`${v}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
+}
 
 /** Shape checks that need no data; profile/plan-dependent checks happen in the transaction. Messages never echo input. */
 function parseBody(text: string): Body {
@@ -98,7 +106,19 @@ function parseBody(text: string): Body {
     if (!isMeal(b.meal)) throw badRequest(`meal ${MEAL_MESSAGE}`);
     return { action: "replace", planId: b.planId, day: b.day, meal: b.meal };
   }
-  throw badRequest('action must be "generate" or "replace"');
+  if (b.action === "get") {
+    if (b.planId !== undefined && b.date !== undefined) throw badRequest("give planId or date, not both");
+    if (b.planId !== undefined) {
+      if (typeof b.planId !== "string" || !UUID.test(b.planId)) throw badRequest("planId must be a UUID");
+      return { action: "get", planId: b.planId };
+    }
+    if (b.date !== undefined) {
+      if (!isIsoDate(b.date)) throw badRequest("date must be YYYY-MM-DD");
+      return { action: "get", date: b.date };
+    }
+    return { action: "get" };
+  }
+  throw badRequest('action must be "generate", "replace" or "get"');
 }
 
 /** The Global Constraints occasion rules that depend on the household's meals (core would only throw). */
@@ -169,6 +189,19 @@ async function replace(tx: Tx, deps: HandlerDeps, planId: string, at: { day: num
   return readPlanDto(tx, planId);
 }
 
+/**
+ * Reads one of the caller's household's plans: by `planId`, the plan covering `date`, or (neither) the plan
+ * covering today in Prague, else the latest. 404 not_found when there is none.
+ */
+async function get(tx: Tx, deps: HandlerDeps, q: { planId?: string; date?: string }): Promise<PlanDto> {
+  const [h] = await tx<{ id: string | null }[]>`select public.my_household_id() as id`;
+  if (!h?.id) throw new HttpError(409, "no_household");
+  const id = await findPlanId(tx, h.id,
+    q.planId !== undefined ? { planId: q.planId } : q.date !== undefined ? { date: q.date } : { today: pragueToday(deps.now()) });
+  if (!id) throw new HttpError(404, "not_found");
+  return readPlanDto(tx, id);
+}
+
 export async function handleRequest(req: Request, deps: HandlerDeps): Promise<Response> {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "POST") return json(405, { error: "method_not_allowed" });
@@ -181,9 +214,11 @@ export async function handleRequest(req: Request, deps: HandlerDeps): Promise<Re
     const plan = await deps.sql.begin(async (tx) => {
       await tx`select set_config('request.jwt.claims', ${jwtClaims}, true)`;
       await tx`set local role authenticated`;
-      return body.action === "generate"
-        ? generate(tx, deps, body.occasions)
-        : replace(tx, deps, body.planId, { day: body.day, meal: body.meal });
+      switch (body.action) {
+        case "generate": return generate(tx, deps, body.occasions);
+        case "replace": return replace(tx, deps, body.planId, { day: body.day, meal: body.meal });
+        case "get": return get(tx, deps, body);
+      }
     });
     return json(200, { plan });
   } catch (e) {

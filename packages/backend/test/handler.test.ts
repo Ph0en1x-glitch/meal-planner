@@ -440,6 +440,7 @@ describe("handleRequest", () => {
     ["bad json", "valid", "{", 400],
     ["a non-object body", "valid", [1], 400],
     ["unknown action", "valid", { action: "x" }, 400],
+    ["get with a non-uuid planId", "valid", { action: "get", planId: "1" }, 400],
     ["non-array occasions", "valid", { action: "generate", occasions: {} }, 400],
     ["occasion day out of range", "valid", { action: "generate", occasions: [{ day: 7, meal: "dinner", occasion: "picnic" }] }, 400],
     ["non-integer occasion day", "valid", { action: "generate", occasions: [{ day: 0.5, meal: "dinner", occasion: "picnic" }] }, 400],
@@ -530,6 +531,123 @@ describe("handleRequest", () => {
     expect(items.map((i) => ({ productId: i.product_id, needed: Number(i.needed), costCzk: Number(i.cost_czk) })))
       .toEqual(expected.items.map((i) => ({ productId: i.productId, needed: i.needed, costCzk: i.costCzk })));
     expect(Number(total)).toBe(expected.totalCzk);
+  });
+
+  describe("get", () => {
+    const callAt = (body: unknown, uid: string, iso: string) => handleRequest(new Request("http://localhost/plan", {
+      method: "POST", headers: { authorization: `Bearer ${tokenFor(uid)}`, "content-type": "application/json" },
+      body: JSON.stringify(body),
+    }), { ...deps, now: () => new Date(iso) });
+    const generateAt = async (uid: string, iso: string) => (await read(await callAt({ action: "generate" }, uid, iso))).plan;
+
+    it("returns the same PlanDto as generate and replace", async () => {
+      const uid = await createUser(sql);
+      await setProfile(uid, "{breakfast,lunch,dinner}", 5);
+      const generated = await generateAt(uid, "2026-11-30T10:00:00Z");
+      const got = await callAt({ action: "get" }, uid, "2026-12-02T10:00:00Z");
+      expect(got.status).toBe(200);
+      expect(got.headers.get("access-control-allow-origin")).toBe("*");
+      expect((await read(got)).plan).toEqual(generated);
+      const cook = slotsOf(generated).find((s) => s.kind === "cook");
+      const replaced = (await read(await call({ action: "replace", planId: generated.id, day: cook.day, meal: cook.meal }, uid))).plan;
+      expect((await read(await callAt({ action: "get", planId: generated.id }, uid, "2026-12-02T10:00:00Z"))).plan).toEqual(replaced);
+    });
+
+    it("with no args returns the latest created plan covering today in Prague", async () => {
+      const uid = await createUser(sql);
+      const a = await generateAt(uid, "2026-11-29T10:00:00Z"); // 2026-11-30 .. 2026-12-06
+      const b = await generateAt(uid, "2026-11-23T10:00:00Z"); // 2026-11-24 .. 2026-11-30, created later
+      // 23:30 UTC on Nov 30 is already Dec 1 in Prague: only a covers it.
+      expect((await read(await callAt({ action: "get" }, uid, "2026-11-30T23:30:00Z"))).plan.id).toBe(a.id);
+      // Nov 30 is covered by both: the latest created wins.
+      expect((await read(await callAt({ action: "get" }, uid, "2026-11-30T10:00:00Z"))).plan.id).toBe(b.id);
+      const c = await generateAt(uid, "2026-11-29T12:00:00Z"); // same week as a, regenerated
+      expect((await read(await callAt({ action: "get" }, uid, "2026-12-03T10:00:00Z"))).plan.id).toBe(c.id);
+    });
+
+    it("with no args and no plan covering today returns the latest plan", async () => {
+      const uid = await createUser(sql);
+      await generateAt(uid, "2026-11-29T10:00:00Z");
+      const latest = await generateAt(uid, "2026-11-10T10:00:00Z");
+      expect((await read(await callAt({ action: "get" }, uid, "2027-01-15T10:00:00Z"))).plan.id).toBe(latest.id);
+    });
+
+    it("with a date returns the plan covering it, or 404 not_found", async () => {
+      const uid = await createUser(sql);
+      const a = await generateAt(uid, "2026-11-29T10:00:00Z"); // 2026-11-30 .. 2026-12-06
+      const b = await generateAt(uid, "2026-12-06T10:00:00Z"); // 2026-12-07 .. 2026-12-13
+      const now = "2026-12-01T10:00:00Z";
+      for (const [date, id] of [["2026-11-30", a.id], ["2026-12-06", a.id], ["2026-12-07", b.id], ["2026-12-13", b.id]]) {
+        expect((await read(await callAt({ action: "get", date }, uid, now))).plan.id, date).toBe(id);
+      }
+      for (const date of ["2026-11-29", "2026-12-14"]) {
+        const res = await callAt({ action: "get", date }, uid, now);
+        expect(res.status, date).toBe(404);
+        expect(await read(res)).toEqual({ error: "not_found" });
+      }
+    });
+
+    it("with a planId returns that plan; another household's or an unknown id is 404 not_found", async () => {
+      const uid = await createUser(sql), stranger = await createUser(sql);
+      const a = await generateAt(uid, "2026-11-29T10:00:00Z");
+      await generateAt(uid, "2026-11-29T11:00:00Z");
+      await generateAt(stranger, "2026-11-29T10:00:00Z");
+      expect((await read(await call({ action: "get", planId: a.id }, uid))).plan.id).toBe(a.id);
+      for (const planId of [a.id, crypto.randomUUID()]) {
+        const res = await call({ action: "get", planId }, stranger);
+        expect(res.status).toBe(404);
+        expect(await read(res)).toEqual({ error: "not_found" });
+      }
+      // Without args the stranger sees only their own plan, never the other household's.
+      expect((await read(await call({ action: "get" }, stranger))).plan.id).not.toBe(a.id);
+    });
+
+    it("answers 404 not_found when the household has no plan", async () => {
+      const uid = await createUser(sql);
+      for (const body of [{ action: "get" }, { action: "get", date: "2026-12-01" }]) {
+        const res = await call(body, uid);
+        expect(res.status).toBe(404);
+        expect(await read(res)).toEqual({ error: "not_found" });
+      }
+    });
+
+    it("answers 409 no_household for a caller without a household", async () => {
+      const uid = await createUser(sql);
+      await sql`delete from household_members where user_id = ${uid}`;
+      for (const body of [{ action: "get" }, { action: "get", planId: crypto.randomUUID() }, { action: "get", date: "2026-12-01" }]) {
+        const res = await call(body, uid);
+        expect(res.status).toBe(409);
+        expect(await read(res)).toEqual({ error: "no_household" });
+      }
+    });
+
+    it("returns a legacy plan (before 0007) with startsOn = createdOn and legacy cooks without servings", async () => {
+      const uid = await createUser(sql);
+      const h = (await asUser(sql, uid, (tx) => tx<{ h: string }[]>`select my_household_id() as h`))[0]!.h;
+      const [p] = await sql<{ id: string }[]>`
+        insert into plans (household_id, created_on, starts_on, weekly_budget_czk, total_czk, over_budget_czk)
+        values (${h}, '2026-11-20', '2026-11-20', 1500, 0, 0) returning id`;
+      await sql`insert into plan_slots (plan_id, position, day, meal, kind, recipe_id, ingredients) values
+        (${p!.id}, 0, 0, 'dinner', 'cook', 't_recipe_b', '[]'), (${p!.id}, 7, 0, 'lunch', 'cook', 't_recipe_d', '[]')`;
+      const res = await call({ action: "get", date: "2026-11-23" }, uid);
+      expect(res.status).toBe(200);
+      const { plan } = await read(res);
+      expect(plan).toMatchObject({ id: p!.id, createdOn: "2026-11-20", startsOn: "2026-11-20", minCooks: 0, mealTypes: ["lunch", "dinner"] });
+      expect(plan.days[0].slots.map((s: any) => [s.meal, s.kind, s.servings])).toEqual([["lunch", "cook", null], ["dinner", "cook", null]]);
+    });
+
+    it.each([
+      ["a non-uuid planId", { action: "get", planId: "<script>" }, "planId must be a UUID"],
+      ["a non-string planId", { action: "get", planId: 5 }, "planId must be a UUID"],
+      ["a malformed date", { action: "get", date: "<script>" }, "date must be YYYY-MM-DD"],
+      ["an impossible date", { action: "get", date: "2026-02-30" }, "date must be YYYY-MM-DD"],
+      ["a non-string date", { action: "get", date: 20261201 }, "date must be YYYY-MM-DD"],
+      ["both planId and date", { action: "get", planId: crypto.randomUUID(), date: "2026-12-01" }, "give planId or date, not both"],
+    ])("rejects %s with 400 without echoing input", async (_n, body, message) => {
+      const res = await raw("valid", body);
+      expect(res.status).toBe(400);
+      expect(await read(res)).toEqual({ error: "bad_request", message });
+    });
   });
 
   it("answers 409 no_household for a caller without a household", async () => {

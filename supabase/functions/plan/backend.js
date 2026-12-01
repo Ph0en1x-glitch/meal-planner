@@ -1106,6 +1106,21 @@ async function readPlanDto(tx, planId) {
     warnings: plan.warnings
   };
 }
+async function findPlanId(tx, householdId, lookup) {
+  const first = (rows) => rows[0]?.id ?? null;
+  if ("planId" in lookup) {
+    return first(await tx`
+      select id from plans where id = ${lookup.planId} and household_id = ${householdId}`);
+  }
+  const date = "date" in lookup ? lookup.date : lookup.today;
+  const covering = first(await tx`
+    select id from plans
+    where household_id = ${householdId} and starts_on <= ${date}::date and ${date}::date <= starts_on + 6
+    order by created_at desc, id desc limit 1`);
+  if (covering || "date" in lookup) return covering;
+  return first(await tx`
+    select id from plans where household_id = ${householdId} order by created_at desc, id desc limit 1`);
+}
 
 // packages/backend/src/handler.ts
 var CORS = {
@@ -1146,6 +1161,11 @@ var MEALS = MEAL_ORDER;
 var MEAL_MESSAGE = "must be breakfast, lunch, snack or dinner";
 var isDay = (v) => Number.isInteger(v) && v >= 0 && v <= 6;
 var isMeal = (v) => typeof v === "string" && MEALS.includes(v);
+function isIsoDate(v) {
+  if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const d = /* @__PURE__ */ new Date(`${v}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
+}
 function parseBody(text) {
   let body;
   try {
@@ -1180,7 +1200,19 @@ function parseBody(text) {
     if (!isMeal(b.meal)) throw badRequest(`meal ${MEAL_MESSAGE}`);
     return { action: "replace", planId: b.planId, day: b.day, meal: b.meal };
   }
-  throw badRequest('action must be "generate" or "replace"');
+  if (b.action === "get") {
+    if (b.planId !== void 0 && b.date !== void 0) throw badRequest("give planId or date, not both");
+    if (b.planId !== void 0) {
+      if (typeof b.planId !== "string" || !UUID.test(b.planId)) throw badRequest("planId must be a UUID");
+      return { action: "get", planId: b.planId };
+    }
+    if (b.date !== void 0) {
+      if (!isIsoDate(b.date)) throw badRequest("date must be YYYY-MM-DD");
+      return { action: "get", date: b.date };
+    }
+    return { action: "get" };
+  }
+  throw badRequest('action must be "generate", "replace" or "get"');
 }
 function checkOccasions(occasions, mealTypes) {
   occasions.forEach(({ meal, occasion }, i) => {
@@ -1243,6 +1275,17 @@ async function replace(tx, deps, planId, at) {
   await saveReplacement(tx, { ...stored, plan }, at, next);
   return readPlanDto(tx, planId);
 }
+async function get(tx, deps, q) {
+  const [h] = await tx`select public.my_household_id() as id`;
+  if (!h?.id) throw new HttpError(409, "no_household");
+  const id = await findPlanId(
+    tx,
+    h.id,
+    q.planId !== void 0 ? { planId: q.planId } : q.date !== void 0 ? { date: q.date } : { today: pragueToday(deps.now()) }
+  );
+  if (!id) throw new HttpError(404, "not_found");
+  return readPlanDto(tx, id);
+}
 async function handleRequest(req, deps) {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "POST") return json(405, { error: "method_not_allowed" });
@@ -1254,7 +1297,14 @@ async function handleRequest(req, deps) {
     const plan = await deps.sql.begin(async (tx) => {
       await tx`select set_config('request.jwt.claims', ${jwtClaims}, true)`;
       await tx`set local role authenticated`;
-      return body.action === "generate" ? generate(tx, deps, body.occasions) : replace(tx, deps, body.planId, { day: body.day, meal: body.meal });
+      switch (body.action) {
+        case "generate":
+          return generate(tx, deps, body.occasions);
+        case "replace":
+          return replace(tx, deps, body.planId, { day: body.day, meal: body.meal });
+        case "get":
+          return get(tx, deps, body);
+      }
     });
     return json(200, { plan });
   } catch (e) {

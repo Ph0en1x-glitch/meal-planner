@@ -275,3 +275,27 @@ export async function readPlanDto(tx: Tx, planId: string): Promise<PlanDto> {
     warnings: plan.warnings,
   };
 }
+
+/** Which plan `get` reads: a given id, the plan covering a date, or (neither) the plan covering today else the latest. */
+export type PlanLookup = { planId: string } | { date: string } | { today: string };
+
+/**
+ * The id of the household's plan for `lookup`, or null. A plan covers date D when starts_on <= D <= starts_on + 6;
+ * among several (regenerations) the latest created wins. With `today` and no covering plan, the latest plan.
+ * Filters by `householdId` on top of RLS, so only the caller's current household is ever read.
+ */
+export async function findPlanId(tx: Tx, householdId: string, lookup: PlanLookup): Promise<string | null> {
+  const first = (rows: { id: string }[]) => rows[0]?.id ?? null;
+  if ("planId" in lookup) {
+    return first(await tx<{ id: string }[]>`
+      select id from plans where id = ${lookup.planId} and household_id = ${householdId}`);
+  }
+  const date = "date" in lookup ? lookup.date : lookup.today;
+  const covering = first(await tx<{ id: string }[]>`
+    select id from plans
+    where household_id = ${householdId} and starts_on <= ${date}::date and ${date}::date <= starts_on + 6
+    order by created_at desc, id desc limit 1`);
+  if (covering || "date" in lookup) return covering;
+  return first(await tx<{ id: string }[]>`
+    select id from plans where household_id = ${householdId} order by created_at desc, id desc limit 1`);
+}
