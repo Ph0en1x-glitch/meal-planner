@@ -1,7 +1,11 @@
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { macrosPerServing, type MacroPreference } from "@meal-planner/core";
-import { OCCASIONS, coverageReport, glutenFreeWithOccasion, simulatePlan as plan } from "../src/coverage";
+import {
+  layoutWeek, macrosPerServing, resolveBlocked, type HouseholdProfile, type MacroPreference, type MealType, type WeekPlan,
+} from "@meal-planner/core";
+import {
+  OCCASIONS, coverageReport, glutenFreeWithOccasion, simulatePlan as plan, simulateWeek, simulationProfile,
+} from "../src/coverage";
 import { loadContent } from "../src/load";
 import type { Cuisine } from "../src/types";
 
@@ -88,5 +92,103 @@ describe("planner simulations on the real catalog", () => {
     const result = plan(c, { macroPreference: pref, cooksPerWeek: 7 });
     expect(result.slots).toHaveLength(7);
     expectMains(result);
+  });
+});
+
+describe("week simulations on the real catalog", () => {
+  const c = loadContent(CONTENT_DIR);
+  const recipes = new Map(c.recipes.map((r) => [r.id, r]));
+  const MAIN: readonly MealType[] = ["lunch", "dinner"];
+
+  /** Runs the week planner and checks the rules every simulation shares. */
+  const week = (partial: Partial<HouseholdProfile>): WeekPlan => {
+    const w = simulateWeek(c, partial);
+    const profile = simulationProfile(partial);
+    const meals = profile.mealTypes ?? ["dinner"];
+    expect(w.slots).toHaveLength(7 * meals.length);
+
+    // Allergen safety: no blocked product (transitively) in any cook or quick slot.
+    const blocked = resolveBlocked(profile, c.catalog);
+    for (const s of w.slots.filter((x) => x.kind === "cook" || x.kind === "quick")) {
+      for (const i of s.ingredients ?? []) expect(blocked.has(i.productId), `${s.recipeId}: ${i.productId}`).toBe(false);
+      for (const i of recipes.get(s.recipeId!)!.ingredients) expect(blocked.has(i.productId), `${s.recipeId}`).toBe(false);
+    }
+
+    // Cook coverage: every main slot is covered, or the week reports not_enough_cooks with the layout's minimum.
+    const minCooks = layoutWeek(meals, profile.cooksPerWeek, []).minCooks;
+    expect(w.minCooks).toBe(minCooks);
+    const uncovered = w.slots.filter((s) => MAIN.includes(s.meal) && s.kind === "empty");
+    if (uncovered.length > 0) {
+      expect(w.warnings, `uncovered main slots ${uncovered.map((s) => s.position).join(",")}`).toContain("not_enough_cooks");
+      expect(profile.cooksPerWeek).toBeLessThan(minCooks);
+    }
+    for (const s of w.slots.filter((x) => MAIN.includes(x.meal) && x.kind !== "empty")) {
+      expect(["cook", "leftover"]).toContain(s.kind);
+      expect(s.recipeId, `main slot ${s.position}`).toBeDefined();
+    }
+
+    // Quick slots: never empty, quick recipes of the meal, never a cook's recipe.
+    const cookIds = new Set(w.slots.filter((s) => s.kind === "cook").map((s) => s.recipeId));
+    for (const s of w.slots.filter((x) => !MAIN.includes(x.meal))) {
+      expect(s.kind, `${s.meal} day ${s.day}`).toBe("quick");
+      const r = recipes.get(s.recipeId!)!;
+      expect(r, `${s.meal} day ${s.day}`).toBeDefined();
+      expect(r.minutes).toBeLessThanOrEqual(20);
+      expect(r.mealTypes).toContain(s.meal);
+      expect(cookIds.has(r.id)).toBe(false);
+      if (profile.kidMode) expect(r.kidFriendly, r.id).toBe(true);
+    }
+    return w;
+  };
+
+  /** Strict quick repeat rules: ≤ 2 uses a week, never the same meal on adjacent days. */
+  const quickViolations = (w: WeekPlan): string[] => {
+    const out: string[] = [];
+    const quick = w.slots.filter((s) => s.kind === "quick");
+    const uses = new Map<string, number>();
+    for (const s of quick) {
+      uses.set(s.recipeId!, (uses.get(s.recipeId!) ?? 0) + 1);
+      const next = quick.find((x) => x.meal === s.meal && x.day === s.day + 1);
+      if (next?.recipeId === s.recipeId) out.push(`${s.recipeId} on ${s.meal} days ${s.day}/${s.day + 1}`);
+    }
+    for (const [id, n] of uses) if (n > 2) out.push(`${id} used ${n} times`);
+    return out;
+  };
+  const expectStrictQuick = (w: WeekPlan) => {
+    expect(w.warnings).not.toContain("repeats_allowed");
+    expect(quickViolations(w)).toEqual([]);
+  };
+
+  it("(a) family 2+2, all four meals, 4 cooks, gluten+milk blocked, kid mode", () => {
+    const w = week({
+      adults: 2, children: ["3-7", "8-12"], kidMode: true, blockedGroupIds: ["gluten", "milk"],
+      mealTypes: ["breakfast", "lunch", "snack", "dinner"], cooksPerWeek: 4,
+    });
+    expect(w.warnings).not.toContain("not_enough_recipes");
+    expect(w.warnings).toContain("not_enough_cooks"); // 14 main slots need at least 5 cooks
+    expectStrictQuick(w);
+  });
+
+  it("(b) one adult, breakfast+lunch+dinner, 3 cooks, high protein", () => {
+    const w = week({ mealTypes: ["breakfast", "lunch", "dinner"], cooksPerWeek: 3, macroPreference: "high_protein" });
+    expect(w.warnings).not.toContain("not_enough_recipes");
+    expectStrictQuick(w);
+  });
+
+  it("(c) family 2+2, lunch+dinner, 7 cooks, 2500 CZK stays on budget", () => {
+    const w = week({
+      adults: 2, children: ["3-7", "8-12"], mealTypes: ["lunch", "dinner"], cooksPerWeek: 7, weeklyBudgetCzk: 2500,
+    });
+    expect(w.warnings).not.toContain("not_enough_recipes");
+    expect(w.overBudgetCzk).toBe(0);
+  });
+
+  it("(d) all allergen groups blocked, breakfast+dinner, 4 cooks: no empty quick slot", () => {
+    expect(c.allergyGroups).toHaveLength(14);
+    const w = week({
+      mealTypes: ["breakfast", "dinner"], cooksPerWeek: 4, blockedGroupIds: c.allergyGroups.map((g) => g.id),
+    });
+    // The pool is small: repeats may be relaxed, but only with the warning.
+    if (quickViolations(w).length > 0) expect(w.warnings).toContain("repeats_allowed");
   });
 });
