@@ -294,5 +294,150 @@
       "offLink": "world.openfoodfacts.org",
       "odblLink": "Open Database License (ODbL) 1.0"
     }
+  },
+  "menu": {
+    "today": "today",
+    "headline": {
+      "today": {
+        "breakfast": "Today's breakfast\nis ready",
+        "lunch": "Today's lunch\nis ready",
+        "snack": "Today's snack\nis ready",
+        "dinner": "Today's dinner\nis ready"
+      },
+      "other": "{{weekday}},\n{{meal}}"
+    },
+    "meal": {
+      "breakfast": "breakfast",
+      "lunch": "lunch",
+      "snack": "snack",
+      "dinner": "dinner"
+    },
+    "mealTitle": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "snack": "Snack",
+      "dinner": "Dinner"
+    },
+    "mealGen": {
+      "breakfast": "breakfast",
+      "lunch": "lunch",
+      "snack": "snack",
+      "dinner": "dinner"
+    },
+    "weekday": {
+      "0": "Monday",
+      "1": "Tuesday",
+      "2": "Wednesday",
+      "3": "Thursday",
+      "4": "Friday",
+      "5": "Saturday",
+      "6": "Sunday"
+    },
+    "weekdayShort": {
+      "0": "Mon",
+      "1": "Tue",
+      "2": "Wed",
+      "3": "Thu",
+      "4": "Fri",
+      "5": "Sat",
+      "6": "Sun"
+    },
+    "label": {
+      "cook": "Cook",
+      "quick": "Quick",
+      "leftover": "Leftovers from {{weekday}} {{meal}}",
+      "leftoverPlain": "Leftovers"
+    },
+    "info": {
+      "minutes": "{{count}} min",
+      "servings_one": "{{count}} serving",
+      "servings_few": "{{count}} servings",
+      "servings_many": "{{count}} servings",
+      "servings_other": "{{count}} servings"
+    },
+    "macros": {
+      "protein": "P {{value}} g",
+      "kcal": "{{value}} kcal"
+    },
+    "hero": {
+      "open": "Open recipe: {{name}}",
+      "hint": "Swipe left or right for the neighbouring meal",
+      "swipe": "swipe for the next meal"
+    },
+    "emptySlot": {
+      "title": "Empty plate",
+      "hint": "Nothing planned for this meal. Add cooks in settings or make a new menu."
+    },
+    "recipeLoading": "Loading the recipe…",
+    "chips": {
+      "cooks_one": "{{count}} cook",
+      "cooks_few": "{{count}} cooks",
+      "cooks_many": "{{count}} cooks",
+      "cooks_other": "{{count}} cooks",
+      "macro": {
+        "high_protein": "More protein",
+        "low_fat": "Less fat",
+        "low_carb": "Fewer carbs"
+      },
+      "kid": "Kids' menu",
+      "excluded": "Excluded: {{count}}"
+    },
+    "empty": {
+      "title": "No menu for\nthe week yet",
+      "text": "We'll plan the week for your family, budget and allergies in a few seconds.",
+      "cta": "Make the week's menu"
+    },
+    "loadError": "Couldn't load the menu.",
+    "loadOffline": "You're offline and no menu is saved on this phone.",
+    "offlineGenerate": "You need the internet to make a new menu.",
+    "generateError": "Couldn't make the menu. Please try again.",
+    "budget": {
+      "title": "Weekly budget",
+      "saved": "Saved {{amount}} Kč",
+      "over": "Over budget by {{amount}} Kč",
+      "ofBudget": "Week for {{total}} of {{budget}} Kč",
+      "total": "Week for {{total}} Kč"
+    },
+    "pantry": {
+      "title": "At home",
+      "some_one": "{{count}} product already at home",
+      "some_few": "{{count}} products already at home",
+      "some_many": "{{count}} products already at home",
+      "some_other": "{{count}} products already at home",
+      "none": "Mark what you already have and buy less"
+    },
+    "warnings": {
+      "not_enough_cooks": "Not enough cooks for the whole week: you need at least {{minCooks}}. Some meals are empty.",
+      "not_enough_recipes": "Not enough suitable recipes: some dishes repeat or some meals are empty.",
+      "repeats_allowed": "Some dishes repeat more often than usual.",
+      "missing_price": "Some products have no price, so the total is approximate."
+    },
+    "newMenu": {
+      "button": "New menu for the week",
+      "title": "New menu",
+      "text": "Any special days? Add an occasion and we'll pick a dish for it. Or go without.",
+      "day": "Day",
+      "meal": "Meal",
+      "occasion": "Occasion",
+      "add": "Add occasion",
+      "chosen": "Occasions",
+      "item": "{{weekday}}, {{meal}}: {{occasion}}",
+      "confirm": "Make the menu",
+      "replaceNote": "The new menu replaces the current one, starting tomorrow."
+    },
+    "occasion": {
+      "birthday": "Birthday",
+      "guests": "Guests",
+      "holiday": "Holiday",
+      "kids_party": "Kids' party",
+      "romantic_dinner": "Romantic dinner",
+      "movie_night": "Movie night",
+      "picnic": "Picnic",
+      "breakfast_in_bed": "Breakfast in bed"
+    },
+    "avatar": {
+      "me": "Me",
+      "family": "Family: {{names}}"
+    }
   }
 }

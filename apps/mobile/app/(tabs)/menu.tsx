@@ -1,5 +1,3 @@
-import { PlaceholderScreen } from "../../src/components/PlaceholderScreen";
+import { MenuScreen } from "../../src/features/menu/MenuScreen";
 
-export default function MenuScreen() {
-  return <PlaceholderScreen titleKey="tabs.menu" />;
-}
+export default MenuScreen;

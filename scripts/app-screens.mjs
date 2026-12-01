@@ -79,15 +79,47 @@ FIXTURES.pantry_items = [
   { product_id: "onion", quantity: 500, products: { name: L("Лук", "Cibule", "Onion"), unit: "g", department: "produce" } },
   { product_id: "eggs", quantity: 4, products: { name: L("Яйца", "Vejce", "Eggs"), unit: "pcs", department: "dairy" } },
 ];
+// The home week (Task 5): [meal, kind, recipeId, extra] per day, and the recipes it uses.
+const WEEK = [
+  [["breakfast", "quick", "syrniki"], ["dinner", "cook", "goulash"]],
+  [["breakfast", "quick", "oatmeal"], ["dinner", "leftover", "goulash"]],
+  [["breakfast", "quick", "syrniki"], ["dinner", "cook", "chicken_rice"]],
+  [["breakfast", "quick", "oatmeal"], ["dinner", "cook", "lentil_soup", { occasion: "romantic_dinner" }]],
+  [["breakfast", "quick", "omelette"], ["dinner", "leftover", "lentil_soup"]],
+  [["breakfast", "quick", "oatmeal"], ["dinner", "empty", null]],
+  [["breakfast", "quick", "omelette"], ["dinner", "cook", "paprikash"]],
+];
+const recipeRow = (id, name, minutes) => ({
+  id, name, steps: [], minutes, servings: 4, kid_friendly: true, photo_path: `${id}.webp`, retired: false, recipe_ingredients: [],
+});
+FIXTURES.recipes = [
+  recipeRow("goulash", L("Гуляш с картофелем", "Guláš s bramborami", "Goulash with potatoes"), 50),
+  recipeRow("chicken_rice", L("Курица с рисом и паприкой", "Kuře s rýží a paprikou", "Chicken with rice and pepper"), 35),
+  recipeRow("lentil_soup", L("Чечевичный суп", "Čočková polévka", "Lentil soup"), 40),
+  recipeRow("paprikash", L("Куриный паприкаш", "Kuřecí paprikáš", "Chicken paprikash"), 45),
+  recipeRow("syrniki", L("Сырники со сметаной", "Tvarohové lívance", "Quark pancakes"), 20),
+  recipeRow("oatmeal", L("Овсянка с яблоком", "Ovesná kaše s jablkem", "Oatmeal with apple"), 10),
+  recipeRow("omelette", L("Омлет с зеленью", "Omeleta s bylinkami", "Herb omelette"), 10),
+];
+FIXTURES.household_profile = {
+  household_id: "22222222-2222-4222-8222-222222222222", adults: 2, children: [], blocked_product_ids: [],
+  blocked_group_ids: ["nuts"], favorite_product_ids: [], disliked_product_ids: [], favorite_recipe_ids: [], store_ids: [],
+  macro_preference: "high_protein", kid_mode: false, weekly_budget_czk: 1500, cooks_per_week: 4, meal_types: ["breakfast", "dinner"],
+};
 // Edge function responses served instead of the live project.
 const today = new Date().toISOString().slice(0, 10);
 const FUNCTION_FIXTURES = {
   plan: {
     plan: {
-      id: PLAN_ID, createdOn: today, startsOn: today, mealTypes: ["dinner"], minCooks: 4,
+      id: PLAN_ID, createdOn: today, startsOn: today, minCooks: 4,
+      // The home week (Task 5): breakfasts and dinners, with leftovers, an occasion and one empty dinner.
+      mealTypes: ["breakfast", "dinner"],
       days: Array.from({ length: 7 }, (_, day) => {
         const date = new Date(Date.now() + day * 86_400_000).toISOString().slice(0, 10);
-        return { day, date, slots: [{ day, date, meal: "dinner", kind: "empty", recipeId: null, servings: null, cookOf: null, occasion: null }] };
+        return { day, date, slots: WEEK[day].map(([meal, kind, recipeId, extra]) => ({
+          day, date, meal, kind, recipeId, servings: kind === "cook" ? 4 : kind === "quick" ? 2 : null,
+          cookOf: kind === "leftover" ? { day: day - 1, meal: "dinner" } : null, occasion: null, ...extra,
+        })) };
       }),
       shopping: {
         items: SHOPPING.map((i) => ({ productId: i.product_id, department: i.department, needed: i.needed, packs: i.packs, costCzk: i.cost_czk, checked: i.checked })),

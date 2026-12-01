@@ -294,5 +294,150 @@
       "offLink": "world.openfoodfacts.org",
       "odblLink": "Open Database License (ODbL) 1.0"
     }
+  },
+  "menu": {
+    "today": "dnes",
+    "headline": {
+      "today": {
+        "breakfast": "Dnešní snídaně\nje připravená",
+        "lunch": "Dnešní oběd\nje připravený",
+        "snack": "Dnešní svačina\nje připravená",
+        "dinner": "Dnešní večeře\nje připravená"
+      },
+      "other": "{{weekday}},\n{{meal}}"
+    },
+    "meal": {
+      "breakfast": "snídaně",
+      "lunch": "oběd",
+      "snack": "svačina",
+      "dinner": "večeře"
+    },
+    "mealTitle": {
+      "breakfast": "Snídaně",
+      "lunch": "Oběd",
+      "snack": "Svačina",
+      "dinner": "Večeře"
+    },
+    "mealGen": {
+      "breakfast": "snídaně",
+      "lunch": "oběda",
+      "snack": "svačiny",
+      "dinner": "večeře"
+    },
+    "weekday": {
+      "0": "pondělí",
+      "1": "úterý",
+      "2": "středa",
+      "3": "čtvrtek",
+      "4": "pátek",
+      "5": "sobota",
+      "6": "neděle"
+    },
+    "weekdayShort": {
+      "0": "Po",
+      "1": "Út",
+      "2": "St",
+      "3": "Čt",
+      "4": "Pá",
+      "5": "So",
+      "6": "Ne"
+    },
+    "label": {
+      "cook": "Vaření",
+      "quick": "Rychlovka",
+      "leftover": "Zbytky z {{meal}} · {{weekday}}",
+      "leftoverPlain": "Zbytky"
+    },
+    "info": {
+      "minutes": "{{count}} min",
+      "servings_one": "{{count}} porce",
+      "servings_few": "{{count}} porce",
+      "servings_many": "{{count}} porce",
+      "servings_other": "{{count}} porcí"
+    },
+    "macros": {
+      "protein": "B {{value}} g",
+      "kcal": "{{value}} kcal"
+    },
+    "hero": {
+      "open": "Otevřít recept: {{name}}",
+      "hint": "Přejeďte doleva nebo doprava na sousední jídlo",
+      "swipe": "přejeďte na další jídlo"
+    },
+    "emptySlot": {
+      "title": "Prázdný talíř",
+      "hint": "Na toto jídlo není nic naplánováno. Přidejte vaření v nastavení nebo sestavte nové menu."
+    },
+    "recipeLoading": "Načítáme recept…",
+    "chips": {
+      "cooks_one": "{{count}} vaření",
+      "cooks_few": "{{count}} vaření",
+      "cooks_many": "{{count}} vaření",
+      "cooks_other": "{{count}} vaření",
+      "macro": {
+        "high_protein": "Více bílkovin",
+        "low_fat": "Méně tuků",
+        "low_carb": "Méně sacharidů"
+      },
+      "kid": "Dětské menu",
+      "excluded": "Vyloučeno: {{count}}"
+    },
+    "empty": {
+      "title": "Menu na týden\nzatím není",
+      "text": "Sestavíme menu pro vaši rodinu, rozpočet a alergie za pár vteřin.",
+      "cta": "Sestavit menu na týden"
+    },
+    "loadError": "Menu se nepodařilo načíst.",
+    "loadOffline": "Jste offline a v telefonu není uložené žádné menu.",
+    "offlineGenerate": "Bez internetu nové menu nesestavíte.",
+    "generateError": "Menu se nepodařilo sestavit. Zkuste to znovu.",
+    "budget": {
+      "title": "Rozpočet týdne",
+      "saved": "Ušetřeno {{amount}} Kč",
+      "over": "Přes rozpočet o {{amount}} Kč",
+      "ofBudget": "Týden za {{total}} z {{budget}} Kč",
+      "total": "Týden za {{total}} Kč"
+    },
+    "pantry": {
+      "title": "Doma",
+      "some_one": "{{count}} produkt už doma máte",
+      "some_few": "{{count}} produkty už doma máte",
+      "some_many": "{{count}} produktu už doma máte",
+      "some_other": "{{count}} produktů už doma máte",
+      "none": "Označte, co už doma máte, a nakoupíte méně"
+    },
+    "warnings": {
+      "not_enough_cooks": "Vaření nestačí na celý týden: potřebujete aspoň {{minCooks}}. Některá jídla zůstala prázdná.",
+      "not_enough_recipes": "Nebylo dost vhodných receptů: některá jídla se opakují nebo zůstala prázdná.",
+      "repeats_allowed": "Některá jídla se opakují častěji než obvykle.",
+      "missing_price": "Některé produkty nemají cenu, součet je proto přibližný."
+    },
+    "newMenu": {
+      "button": "Nové menu na týden",
+      "title": "Nové menu",
+      "text": "Máte zvláštní dny? Přidejte příležitost a vybereme k ní jídlo. Jde to i bez nich.",
+      "day": "Den",
+      "meal": "Jídlo",
+      "occasion": "Příležitost",
+      "add": "Přidat příležitost",
+      "chosen": "Příležitosti",
+      "item": "{{weekday}}, {{meal}}: {{occasion}}",
+      "confirm": "Sestavit menu",
+      "replaceNote": "Současné menu nahradí nové, od zítřka."
+    },
+    "occasion": {
+      "birthday": "Narozeniny",
+      "guests": "Hosté",
+      "holiday": "Svátek",
+      "kids_party": "Dětská oslava",
+      "romantic_dinner": "Romantická večeře",
+      "movie_night": "Filmový večer",
+      "picnic": "Piknik",
+      "breakfast_in_bed": "Snídaně do postele"
+    },
+    "avatar": {
+      "me": "Já",
+      "family": "Rodina: {{names}}"
+    }
   }
 }

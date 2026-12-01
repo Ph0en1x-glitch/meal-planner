@@ -1,0 +1,113 @@
+import { useQuery } from "@tanstack/react-query";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
+
+import { catalogQueries, type Recipe } from "../../data/api/catalog";
+import { getPlan } from "../../data/api/plan";
+import { queryKeys } from "../../data/queryClient";
+import type { PlanDto } from "../../data/types";
+import { useLanguage } from "../../i18n";
+import { defaultSelection, type FlatSlot, flattenSlots, type SlotRef, slotIndex, stepIndex, todayDay } from "./week";
+
+export type { FlatSlot, SlotRef } from "./week";
+
+/**
+ * The chosen slot, shared by every screen that uses the week (home, recipe) and kept across tab
+ * switches. Keyed by plan id: a new plan starts again from today's default.
+ */
+let selection: { planId: string; ref: SlotRef } | null = null;
+const listeners = new Set<() => void>();
+const subscribe = (l: () => void) => {
+  listeners.add(l);
+  return () => void listeners.delete(l);
+};
+const getSelection = () => selection;
+function setSelection(next: typeof selection) {
+  selection = next;
+  for (const l of listeners) l();
+}
+/** Forget the chosen slot (tests; sign-out). */
+export function resetWeekSelection() {
+  setSelection(null);
+}
+
+export const planQuery = () => ({ queryKey: queryKeys.plan(), queryFn: () => getPlan() });
+
+export type Week = {
+  plan: PlanDto | null;
+  /** The plan request has no answer yet (nothing cached). */
+  isLoading: boolean;
+  error: unknown;
+  refetch: () => void;
+  slots: FlatSlot[];
+  selected: SlotRef;
+  /** Position of `selected` in `slots` (-1 without slots). */
+  index: number;
+  current: FlatSlot | null;
+  /** The plan day that is today, or null. */
+  today: number | null;
+  select: (ref: SlotRef) => void;
+  next: () => void;
+  prev: () => void;
+};
+
+const NONE: SlotRef = { day: 0, meal: "dinner" };
+
+/** The week to show: the plan, its slots in grid order with recipes, and the selected slot. */
+export function useWeek(): Week {
+  const lang = useLanguage();
+  const planQ = useQuery(planQuery());
+  const plan = planQ.data ?? null;
+
+  const recipeIds = useMemo(() => {
+    const ids = new Set<string>();
+    for (const d of plan?.days ?? []) for (const s of d.slots) if (s.recipeId) ids.add(s.recipeId);
+    return [...ids].sort();
+  }, [plan]);
+  const recipesQ = useQuery({ ...catalogQueries.recipes(recipeIds, lang), enabled: recipeIds.length > 0 });
+
+  const slots = useMemo(() => {
+    const byId = new Map<string, Recipe>((recipesQ.data ?? []).map((r) => [r.id, r]));
+    return flattenSlots(plan, byId);
+  }, [plan, recipesQ.data]);
+
+  const stored = useSyncExternalStore(subscribe, getSelection, getSelection);
+  const storedRef = stored && plan && stored.planId === plan.id ? stored.ref : null;
+  const selected = useMemo(() => {
+    if (storedRef && slotIndex(slots, storedRef) >= 0) return storedRef;
+    return defaultSelection(plan, slots) ?? NONE;
+  }, [storedRef, plan, slots]);
+  const index = slotIndex(slots, selected);
+
+  const planId = plan?.id;
+  const select = useCallback(
+    (ref: SlotRef) => {
+      if (planId) setSelection({ planId, ref: { day: ref.day, meal: ref.meal } });
+    },
+    [planId],
+  );
+  const move = useCallback(
+    (dir: 1 | -1) => {
+      const to = slots[stepIndex(slots, index, dir)];
+      if (to) select(to);
+    },
+    [slots, index, select],
+  );
+  const next = useCallback(() => move(1), [move]);
+  const prev = useCallback(() => move(-1), [move]);
+  const refetch = useCallback(() => void planQ.refetch(), [planQ]);
+
+  return {
+    plan,
+    isLoading: planQ.isPending,
+    error: planQ.error,
+    refetch,
+    slots,
+    selected,
+    index,
+    current: index >= 0 ? (slots[index] ?? null) : null,
+    today: todayDay(plan),
+    select,
+    next,
+    prev,
+  };
+}
