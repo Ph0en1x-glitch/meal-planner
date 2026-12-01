@@ -7,7 +7,7 @@ import { Plate } from "./Plate";
 const recipe = { id: "r1", photoPath: "r1.webp" };
 /** expo-image's host view (it carries the cache policy). */
 const images = () => screen.root!.queryAll((n) => String(n.type).includes("ExpoImage"));
-const uriOf = (img: { props: { source: unknown } }) => {
+const uriOf = (img: { props: Record<string, unknown> }) => {
   const src = img.props.source as { uri: string } | { uri: string }[];
   return Array.isArray(src) ? src[0]!.uri : src.uri;
 };
