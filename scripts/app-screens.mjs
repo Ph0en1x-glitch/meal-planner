@@ -30,7 +30,7 @@ const ONBOARDING_ROUTES = [
   "family/join",
 ];
 // Stack screens of an onboarded user (no tab bar).
-const STACK_ROUTES = ["family/account", "family/settings", "family/about"];
+const STACK_ROUTES = ["family/account", "family/settings", "family/about", "recipe/2/dinner"];
 // Routes reachable before onboarding; every other route is shot as an onboarded, signed-in user.
 const isPreOnboarding = (route) => route === "onboarding" || route.startsWith("onboarding/") || route === "family/join";
 const SUPABASE_REF = "ssmrmhapfpoflqtwccgr";
@@ -101,6 +101,23 @@ FIXTURES.recipes = [
   recipeRow("oatmeal", L("Овсянка с яблоком", "Ovesná kaše s jablkem", "Oatmeal with apple"), 10),
   recipeRow("omelette", L("Омлет с зеленью", "Omeleta s bylinkami", "Herb omelette"), 10),
 ];
+// The recipe screen (Task 6): day 2's dinner with its ingredients (nutrition per 100 base units) and steps.
+const product = (name, unit, protein, fat, carbs, kcal) => ({ name, unit, protein, fat, carbs, kcal });
+Object.assign(FIXTURES.recipes.find((r) => r.id === "chicken_rice"), {
+  steps: [
+    L("Нарежьте курицу кубиками, посолите и поперчите.", "Kuře nakrájejte na kostky, osolte a opepřete.", "Dice the chicken and season it."),
+    L("Обжарьте курицу с луком 6–7 минут.", "Kuře osmahněte s cibulí 6–7 minut.", "Fry the chicken with the onion for 6–7 minutes."),
+    L("Добавьте паприку и рис, залейте 600 мл воды.", "Přidejte papriku a rýži, zalijte 600 ml vody.", "Add the pepper and rice, pour in 600 ml of water."),
+    L("Тушите под крышкой 18 минут.", "Duste pod pokličkou 18 minut.", "Simmer covered for 18 minutes."),
+    L("Дайте постоять 5 минут и подавайте.", "Nechte 5 minut odpočinout a podávejte.", "Rest for 5 minutes and serve."),
+  ],
+  recipe_ingredients: [
+    { product_id: "chicken", quantity: 600, products: product(L("Куриное филе", "Kuřecí prsa", "Chicken breast"), "g", 23, 1.5, 0, 110) },
+    { product_id: "rice", quantity: 300, products: product(L("Рис", "Rýže", "Rice"), "g", 7, 0.6, 78, 350) },
+    { product_id: "paprika", quantity: 300, products: product(L("Паприка красная", "Paprika červená", "Red pepper"), "g", 1, 0.3, 6, 31) },
+    { product_id: "onion", quantity: 150, products: product(L("Лук репчатый", "Cibule", "Onions"), "g", 1.1, 0.1, 9, 40) },
+  ],
+});
 FIXTURES.household_profile = {
   household_id: "22222222-2222-4222-8222-222222222222", adults: 2, children: [], blocked_product_ids: [],
   blocked_group_ids: ["nuts"], favorite_product_ids: [], disliked_product_ids: [], favorite_recipe_ids: [], store_ids: [],

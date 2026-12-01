@@ -87,6 +87,17 @@ describe("hero", () => {
     expect(routerMock.push).toHaveBeenCalledWith("/recipe/2/dinner");
   });
 
+  it("shows the recipe's per-serving protein and kcal on the hero chips", async () => {
+    catalogModule.getRecipes.mockResolvedValue(
+      RECIPES.map((r) => (r.id === "r-soup" ? { ...r, macros: { protein: 24.4, fat: 14, carbs: 46, kcal: 409.6 } } : r)),
+    );
+    await show(dinnerWeek());
+    await screen.findByText("Lentil soup");
+    const chips = screen.getByTestId("macro-chips");
+    expect(within(chips).getByText("P 24 g")).toBeTruthy();
+    expect(within(chips).getByText("410 kcal")).toBeTruthy();
+  });
+
   it("shows the empty plate and a hint for an empty slot", async () => {
     await show(dinnerWeek());
     await screen.findByText("Lentil soup");

@@ -1,5 +1,5 @@
 import * as Haptics from "expo-haptics";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { type ComponentRef, useCallback, useEffect, useRef, useState } from "react";
 import { type LayoutChangeEvent, Platform, Pressable, StyleSheet, View } from "react-native";
 import { GestureDetector, type NativeGesture, usePanGesture } from "react-native-gesture-handler";
 import Animated, {
@@ -14,6 +14,7 @@ import Animated, {
 import { scheduleOnRN } from "react-native-worklets";
 
 import { useTranslation } from "../../i18n";
+import { launchFlight } from "../recipe/flight";
 import { MacroChips, type MacroValues } from "./MacroChips";
 import { Plate } from "./Plate";
 import { releaseTarget } from "./swipe";
@@ -61,6 +62,7 @@ export function PlateHero({ slots, index, onIndexChange, onOpen, macros = null, 
   const target = useSharedValue(Math.max(0, index));
   const start = useSharedValue(0);
   const lastPan = useRef(0);
+  const hitRef = useRef<ComponentRef<typeof View>>(null);
 
   // Follow selection changes made elsewhere (week strip, a new plan). Long jumps enter from the
   // neighbouring position so the motion stays one step long.
@@ -123,6 +125,11 @@ export function PlateHero({ slots, index, onIndexChange, onOpen, macros = null, 
   const current = index >= 0 ? slots[index] : undefined;
   const open = () => {
     if (!current || Date.now() - lastPan.current < 300) return;
+    // Where the plate is, for the recipe screen's plate flight (native only; never delays navigation).
+    const recipeId = current.recipeId;
+    if (recipeId && Platform.OS !== "web") {
+      hitRef.current?.measureInWindow((x, y, w, h) => launchFlight(recipeId, { x, y, width: w, height: h }));
+    }
     onOpen(current);
   };
   const go = (dir: 1 | -1) => {
@@ -144,10 +151,11 @@ export function PlateHero({ slots, index, onIndexChange, onOpen, macros = null, 
           ))}
           <Animated.View style={[StyleSheet.absoluteFill, chipsStyle]} pointerEvents="none">
             {current?.recipe ? (
-              <MacroChips macros={macros} minutes={current.recipe.minutes} servings={current.servings ?? current.recipe.servings} />
+              <MacroChips macros={macros ?? current.recipe.macros ?? null} minutes={current.recipe.minutes} servings={current.servings ?? current.recipe.servings} />
             ) : null}
           </Animated.View>
           <Pressable
+            ref={hitRef}
             testID="plate-hero"
             onPress={open}
             accessibilityRole="adjustable"

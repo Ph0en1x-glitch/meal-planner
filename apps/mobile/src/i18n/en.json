@@ -446,5 +446,60 @@
       "text": "This menu was for a past week. Make a new one, it takes a few seconds.",
       "cta": "Make a new menu"
     }
+  },
+  "recipe": {
+    "macros": {
+      "protein": "P {{value}} g",
+      "fat": "F {{value}} g",
+      "carbs": "C {{value}} g",
+      "kcal": "{{value}} kcal"
+    },
+    "info": {
+      "minutes": "{{count}} min",
+      "servings_one": "{{count}} serving",
+      "servings_few": "{{count}} servings",
+      "servings_many": "{{count}} servings",
+      "servings_other": "{{count}} servings",
+      "kid": "Kid-friendly",
+      "price": "{{value}} Kč/serving"
+    },
+    "tabs": {
+      "ingredients": "Ingredients",
+      "steps": "Steps · {{count}}"
+    },
+    "atHome": "at home",
+    "noIngredients": "No ingredients listed yet",
+    "noSteps": "No steps yet",
+    "units": {
+      "g": "g",
+      "ml": "ml",
+      "pcs": "pcs",
+      "kg": "kg",
+      "l": "l"
+    },
+    "replace": "Another option",
+    "cook": "Cook",
+    "leftoverHint": "Leftovers change together with the cook",
+    "offlineReplace": "You're offline: dishes can be swapped once you're back online",
+    "replaceError": "Couldn't swap the dish. Try again.",
+    "notReplaceable": "This dish can't be swapped",
+    "outdated": {
+      "title": "This menu is out of date",
+      "text": "The menu changed in the meantime, so the dish couldn't be swapped. Make a new menu for the week?",
+      "confirm": "Make a new menu",
+      "error": "Couldn't make the menu. Try again."
+    },
+    "favorite": {
+      "add": "Add to favourites",
+      "remove": "Remove from favourites",
+      "error": "Couldn't save your favourite"
+    },
+    "empty": {
+      "title": "Nothing to cook here",
+      "text": "There's no dish in this meal."
+    },
+    "notFound": "Dish not found",
+    "loadError": "Couldn't load the recipe",
+    "plate": "Dish: {{name}}"
   }
 }

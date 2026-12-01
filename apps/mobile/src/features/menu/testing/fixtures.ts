@@ -9,7 +9,7 @@ export function localDate(offset = 0): string {
 
 export function recipe(id: string, name: string, extra: Partial<Recipe> = {}): Recipe {
   return {
-    id, name, steps: [], minutes: 30, servings: 4, kidFriendly: false, photoPath: null, retired: false, ingredients: [],
+    id, name, steps: [], minutes: 30, servings: 4, kidFriendly: false, photoPath: null, retired: false, ingredients: [], macros: null,
     ...extra,
   };
 }

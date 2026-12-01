@@ -7,7 +7,7 @@ export type MacroValues = { protein: number; fat: number; carbs: number; kcal: n
 
 /**
  * The two chips floating around the hero plate (`D-Home`): protein top-left on white, kcal
- * bottom-right on olive. Without macros (the catalog API does not return them yet) the same spots
+ * bottom-right on olive. Without macros (a product lacks nutrition) the same spots
  * show the cooking time and the servings. Positioned absolutely inside the hero.
  */
 export function MacroChips({ macros, minutes, servings }: {
