@@ -114,5 +114,62 @@
         "storesHint": "We'll use prices from these stores."
       }
     }
+  },
+  "list": {
+    "members": "Shared list: {{names}}",
+    "left_one": "{{count}} item left",
+    "left_few": "{{count}} items left",
+    "left_many": "{{count}} items left",
+    "left_other": "{{count}} items left",
+    "allDone": "All bought",
+    "total": "≈ {{amount}}",
+    "inCart": "{{checked}} of {{total}} already in the cart",
+    "progress": "Bought {{checked}} of {{total}}",
+    "checkedBy": "{{name}} got it",
+    "pantry": "At home: {{names}}",
+    "pantryEmpty": "Mark what you already have at home",
+    "pantryEdit": "Edit",
+    "noPlan": {
+      "title": "No list yet",
+      "body": "Make a menu for the week and the shopping list appears by itself.",
+      "action": "Go to menu"
+    },
+    "empty": "Nothing to buy — you have everything at home.",
+    "error": "Couldn't load the list",
+    "offline": "You're offline. Ticks will be sent once you're back online.",
+    "departments": {
+      "produce": "Fruit and vegetables",
+      "bakery": "Bakery",
+      "dairy": "Dairy",
+      "meat": "Meat",
+      "fish": "Fish",
+      "frozen": "Frozen",
+      "dry": "Dry goods",
+      "canned": "Canned",
+      "sauces": "Sauces",
+      "spices": "Spices",
+      "sweets": "Sweets",
+      "drinks": "Drinks",
+      "other": "Other"
+    },
+    "units": {
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "l": "l",
+      "pcs": "pcs"
+    }
+  },
+  "pantry": {
+    "subtitle": "These stay off the next menu's shopping list.",
+    "add": "Add a product",
+    "empty": "Nothing here yet. Add what you already have so you don't buy it again.",
+    "remove": "Remove: {{name}}",
+    "search": "Find a product",
+    "searchHint": "Type at least two letters",
+    "noResults": "Nothing found",
+    "have": "You have: {{quantity}}",
+    "close": "Close",
+    "error": "Couldn't load the products"
   }
 }

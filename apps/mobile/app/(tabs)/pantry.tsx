@@ -1,5 +1,3 @@
-import { PlaceholderScreen } from "../../src/components/PlaceholderScreen";
+import { PantryScreen } from "../../src/features/pantry/PantryScreen";
 
-export default function PantryScreen() {
-  return <PlaceholderScreen titleKey="tabs.pantry" />;
-}
+export default PantryScreen;

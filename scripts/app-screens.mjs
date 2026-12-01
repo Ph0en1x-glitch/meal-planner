@@ -51,6 +51,51 @@ const FIXTURES = {
   ],
 };
 
+// Shopping list and pantry (Task 7): today's plan, its list as in D-List, and what is at home.
+const PLAN_ID = "11111111-1111-4111-8111-111111111111";
+const ME = "00000000-0000-4000-8000-000000000001";
+const PETR = "00000000-0000-4000-8000-000000000002";
+const L = (ru, cs, en) => ({ ru, cs, en });
+const SHOPPING = [
+  ["tvaroh", "dairy", L("Творог", "Tvaroh", "Quark"), "g", [{ size: 250, count: 2, priceCzk: 29 }], 58, PETR],
+  ["eggs", "dairy", L("Яйца M", "Vejce M", "Eggs M"), "pcs", [{ size: 10, count: 1, priceCzk: 49 }], 49, null],
+  ["milk", "dairy", L("Молоко", "Mléko", "Milk"), "ml", [{ size: 1000, count: 2, priceCzk: 24 }], 48, ME],
+  ["potatoes", "produce", L("Картофель", "Brambory", "Potatoes"), "g", [{ size: 2000, count: 1, priceCzk: 39 }], 39, null],
+  ["paprika", "produce", L("Паприка красная", "Paprika červená", "Red pepper"), "g", [{ size: 500, count: 1, priceCzk: 45 }], 45, null],
+  ["onion", "produce", L("Лук репчатый", "Cibule", "Onions"), "g", [{ size: 1000, count: 1, priceCzk: 22 }], 22, null],
+  ["chicken", "meat", L("Куриное филе", "Kuřecí prsa", "Chicken breast"), "g", [{ size: 500, count: 2, priceCzk: 119 }], 238, null],
+  ["bread", "bakery", L("Хлеб ржаной", "Žitný chléb", "Rye bread"), "g", [{ size: 500, count: 1, priceCzk: 35 }], 35, null],
+  ["rice", "dry", L("Рис", "Rýže", "Rice"), "g", [{ size: 1000, count: 1, priceCzk: 42 }], 42, null],
+].map(([product_id, department, name, unit, packs, cost_czk, checked_by], i) => ({
+  id: i + 1, plan_id: PLAN_ID, product_id, department, needed: packs[0].size * packs[0].count, packs, cost_czk,
+  checked: checked_by !== null, checked_by, products: { name, unit },
+}));
+FIXTURES.shopping_list_items = SHOPPING;
+FIXTURES.pantry_items = [
+  { product_id: "sour_cream", quantity: 200, products: { name: L("Сметана", "Zakysaná smetana", "Sour cream"), unit: "g", department: "dairy" } },
+  { product_id: "flour", quantity: 1000, products: { name: L("Мука", "Mouka", "Flour"), unit: "g", department: "dry" } },
+  { product_id: "onion", quantity: 500, products: { name: L("Лук", "Cibule", "Onion"), unit: "g", department: "produce" } },
+  { product_id: "eggs", quantity: 4, products: { name: L("Яйца", "Vejce", "Eggs"), unit: "pcs", department: "dairy" } },
+];
+// Edge function responses served instead of the live project.
+const today = new Date().toISOString().slice(0, 10);
+const FUNCTION_FIXTURES = {
+  plan: {
+    plan: {
+      id: PLAN_ID, createdOn: today, startsOn: today, mealTypes: ["dinner"], minCooks: 4,
+      days: Array.from({ length: 7 }, (_, day) => {
+        const date = new Date(Date.now() + day * 86_400_000).toISOString().slice(0, 10);
+        return { day, date, slots: [{ day, date, meal: "dinner", kind: "empty", recipeId: null, servings: null, cookOf: null, occasion: null }] };
+      }),
+      shopping: {
+        items: SHOPPING.map((i) => ({ productId: i.product_id, department: i.department, needed: i.needed, packs: i.packs, costCzk: i.cost_czk, checked: i.checked })),
+        totalCzk: SHOPPING.reduce((s, i) => s + i.cost_czk, 0), leftovers: [], warnings: [],
+      },
+      overBudgetCzk: 0, warnings: [],
+    },
+  },
+};
+
 const { values } = parseArgs({
   options: {
     out: { type: "string", default: join(APP, ".screens") },
@@ -129,8 +174,12 @@ try {
   await context.route(`https://${SUPABASE_REF}.supabase.co/**`, (r) => {
     const table = new URL(r.request().url()).pathname.match(/^\/rest\/v1\/(\w+)/)?.[1];
     if (table && FIXTURES[table]) return r.fulfill({ json: FIXTURES[table] });
+    const fn = new URL(r.request().url()).pathname.match(/^\/functions\/v1\/(\w+)/)?.[1];
+    if (fn && FUNCTION_FIXTURES[fn]) return r.fulfill({ json: FUNCTION_FIXTURES[fn] });
     return r.abort();
   });
+  // Realtime is never connected: the socket is mocked and left silent.
+  await context.routeWebSocket(new RegExp(`${SUPABASE_REF}\\.supabase\\.co`), () => {});
   for (const route of routes) {
     const page = await context.newPage();
     page.on("pageerror", (err) => errors.push(`${page.url()}: ${err.message}`));

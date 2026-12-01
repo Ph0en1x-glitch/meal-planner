@@ -1,5 +1,3 @@
-import { PlaceholderScreen } from "../../src/components/PlaceholderScreen";
+import { ShoppingListScreen } from "../../src/features/list/ShoppingListScreen";
 
-export default function ListScreen() {
-  return <PlaceholderScreen titleKey="tabs.list" />;
-}
+export default ShoppingListScreen;

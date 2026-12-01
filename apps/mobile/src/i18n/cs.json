@@ -114,5 +114,62 @@
         "storesHint": "Ceny vezmeme z těchto obchodů."
       }
     }
+  },
+  "list": {
+    "members": "Společný seznam: {{names}}",
+    "left_one": "Zbývá {{count}} položka",
+    "left_few": "Zbývají {{count}} položky",
+    "left_many": "Zbývá {{count}} položek",
+    "left_other": "Zbývá {{count}} položek",
+    "allDone": "Vše nakoupeno",
+    "total": "≈ {{amount}}",
+    "inCart": "{{checked}} z {{total}} už v košíku",
+    "progress": "Nakoupeno {{checked}} z {{total}}",
+    "checkedBy": "Vzal(a) {{name}}",
+    "pantry": "Doma je: {{names}}",
+    "pantryEmpty": "Označte, co už máte doma",
+    "pantryEdit": "Upravit",
+    "noPlan": {
+      "title": "Zatím žádný seznam",
+      "body": "Sestavte jídelníček na týden — nákupní seznam se vytvoří sám.",
+      "action": "Na menu"
+    },
+    "empty": "Není co kupovat — všechno už máte doma.",
+    "error": "Seznam se nepodařilo načíst",
+    "offline": "Jste offline. Odškrtnutí odešleme, až bude připojení.",
+    "departments": {
+      "produce": "Ovoce a zelenina",
+      "bakery": "Pečivo",
+      "dairy": "Mléčné",
+      "meat": "Maso",
+      "fish": "Ryby",
+      "frozen": "Mražené",
+      "dry": "Trvanlivé",
+      "canned": "Konzervy",
+      "sauces": "Omáčky",
+      "spices": "Koření",
+      "sweets": "Sladké",
+      "drinks": "Nápoje",
+      "other": "Ostatní"
+    },
+    "units": {
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "l": "l",
+      "pcs": "ks"
+    }
+  },
+  "pantry": {
+    "subtitle": "Tohle se v dalším nákupním seznamu neobjeví.",
+    "add": "Přidat produkt",
+    "empty": "Zatím prázdné. Přidejte, co už doma máte — nebudete to kupovat.",
+    "remove": "Odebrat: {{name}}",
+    "search": "Najít produkt",
+    "searchHint": "Napište aspoň dvě písmena",
+    "noResults": "Nic jsme nenašli",
+    "have": "Už máte: {{quantity}}",
+    "close": "Zavřít",
+    "error": "Produkty se nepodařilo načíst"
   }
 }
