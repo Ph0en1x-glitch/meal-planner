@@ -29,10 +29,13 @@ function svg({ scale = 1, background = null, circle = null, mono = false }) {
   );
 }
 
-const png = (buf, size, file) => sharp(buf).resize(size, size).png().toFile(out(file));
+const png = (buf, size, file, { opaque = false } = {}) => {
+  const img = sharp(buf).resize(size, size);
+  return (opaque ? img.flatten({ background: OLIVE }).removeAlpha() : img).png().toFile(out(file));
+};
 
 // iOS / store icon: full bleed olive, no transparency.
-await png(svg({ scale: 1.15, background: OLIVE }), 1024, "icon.png");
+await png(svg({ scale: 1.15, background: OLIVE }), 1024, "icon.png", { opaque: true });
 // Android adaptive foreground: transparent; the safe zone is the central 66% (676 px), plate ⌀ ≈ 607.
 await png(svg({ scale: 0.92 }), 1024, "android-icon-foreground.png");
 await png(svg({ scale: 0.92, mono: true }), 1024, "android-icon-monochrome.png");
