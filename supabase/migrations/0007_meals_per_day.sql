@@ -1,5 +1,7 @@
 -- Meals per day: the household's meal set, and week slots (day, meal, kind) on plans.
--- Existing plans become one-dinner-per-day cook plans: day = position, meal = 'dinner', kind = 'cook'.
+-- Existing plans become cook-only week plans: every slot becomes kind = 'cook' with day = position % 7 and
+-- meal = dinner (positions 0..6), lunch (7..13) or breakfast (14..20); starts_on = created_on, meal_types stays
+-- the '{dinner}' default (readers add the meals a plan's rows have), min_cooks 0, servings and cook_position null.
 -- plan_slots.recipe_id stays NOT NULL: a leftover stores its cook's recipe.
 -- Clients get no update grant on the new plan / plan_slots columns; only household_profile.meal_types is client-writable.
 
@@ -29,8 +31,8 @@ alter table public.plan_slots
   add column kind text,
   add column cook_position integer,
   add column servings numeric;
--- Old plans had one cook per position (up to 21, cooks_per_week <= 21) and no day grid. Mirror the legacy
--- savePlan mapping: positions 0..6 are dinners on days 0..6, 7..13 lunches, 14..20 breakfasts.
+-- Old plans had one cook per position (up to 21, cooks_per_week <= 21) and no day grid: positions 0..6 become
+-- dinners on days 0..6, 7..13 lunches, 14..20 breakfasts.
 do $$ begin
   if exists (select 1 from public.plan_slots where position >= 21) then
     raise exception 'plan_slots has position >= 21; cannot map legacy slots onto the week grid';
