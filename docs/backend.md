@@ -128,7 +128,7 @@ Occasions: `birthday`, `guests`, `holiday`, `kids_party`, `romantic_dinner`, `mo
 ```jsonc
 {
   "id": "<uuid>", "createdOn": "YYYY-MM-DD",              // Prague date
-  "slots": [{ "position": 0, "recipeId": "dev_pancakes", "occasion": null }],
+  "slots": [{ "position": 0, "recipeId": "r_cz_bramboracka", "occasion": null }],
   "shopping": { "items": [/* productId, department, needed, packs, costCzk, checked */],
                 "totalCzk": 526.7, "leftovers": [], "warnings": [] },
   "overBudgetCzk": 0,
@@ -168,6 +168,37 @@ role `authenticated`; every row is scoped to the caller's household (`my_househo
 | `plans` | all columns; the shopping-list leftovers are `plans.leftovers` | normally written by the `plan` function |
 | `plan_slots` | `plan_id, position, recipe_id, occasion, ingredients` (with `recipes` for recipe views) | normally written by the `plan` function |
 | `recipes`, `recipe_ingredients`, `products`, `product_packs`, `allergy_groups`, `allergy_group_products`, `stores` | all columns (catalog; also readable by `anon`); recipe steps come from `recipes.steps` | none |
+
+### Catalog columns
+
+- `recipes.meal_types`: `text[]`, a subset of `breakfast`, `lunch`, `dinner`, `snack`, `dessert`. Every
+  imported recipe has at least one; `'{}'` only on rows written outside the importer. Regular plan slots
+  use `lunch`/`dinner` recipes, `breakfast_in_bed` uses `breakfast`, other occasions are unfiltered.
+- `recipes.cuisine`: `international`, `slavic`, `czech` or `ukrainian` (null only outside the importer).
+- `recipes.retired` (`0006_recipe_retired.sql`): `true` for a recipe that was dropped from the content but
+  is kept because old plans still reference it. The planner never picks it. The app must hide retired
+  recipes from browsing, search and favourites (`.eq("retired", false)`), but still show one when an old
+  plan's slot points to it.
+- `products.protein, fat, carbs, kcal` are **per 100 base units** of `products.unit`: per 100 g for `g`,
+  per 100 ml for `ml`, and **per 100 pieces** for `pcs` (divide by 100 for one piece). The piece weight
+  (`pieceGrams` in the content) is not stored. Quantities in `recipe_ingredients`, `plan_slots.ingredients`,
+  `pantry_items` and `shopping_list_items` use the same base unit.
+
+### App obligations (Plan 4)
+
+- **Open Food Facts attribution:** show «Data from Open Food Facts (ODbL)» with links to
+  [openfoodfacts.org](https://world.openfoodfacts.org) and the licence,
+  [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), e.g. on the about or nutrition screen.
+- **Coeliac notice:** next to gluten filtering, tell users with coeliac disease to check the labels of what
+  they buy: naturally gluten-free grains (buckwheat, millet, rice) are not in the `gluten` group although
+  Czech packs often carry a gluten trace warning.
+- **May-contain policy:** allergen groups also list processed products whose labels warn of traces, so
+  blocking a group over-blocks on purpose. Say so where users pick allergens.
+- **Groups before single products:** offer allergen groups first and single products second. Blocking a
+  group covers its trace products and everything made from them; blocking one product only reaches the
+  products that list it as a component (`product_components`), not traces.
+
+### Notes
 
 - **Pantry upsert does not work**: `product_id` has no UPDATE grant, and PostgREST's upsert
   (`insert ... on conflict do update`) updates every inserted column. Insert, and on a unique violation

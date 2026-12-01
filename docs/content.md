@@ -22,7 +22,9 @@ types are in `src/types.ts`.
   (integer size in the base unit), optional `components` (product ids, so blocking propagates). The
   loader converts `pcs` macros to core's "per 100 base units" (= per 100 pieces).
 - **Recipe:** `id` (`r_…`), `name` and every step in ru/cs/en, `minutes`, `servings`, `kidFriendly`,
-  `occasions`, `mealTypes` (non-empty subset of breakfast, lunch, dinner, snack, dessert), `cuisine`
+  `occasions`, `mealTypes` (non-empty subset of breakfast, lunch, dinner, snack, dessert; side salads,
+  aspics and cold starters are `snack`, since regular plan slots take `lunch`/`dinner` recipes and the
+  simulations require at least 250 kcal per serving there), `cuisine`
   (international, slavic, czech, ukrainian), `ingredients` `[{productId, quantity}]` in base units.
 - **Allergy group:** `id` (one of the 14 EU ids), `name`, `productIds`.
 
@@ -45,18 +47,20 @@ backend's throwaway PostgreSQL 16 with all migrations.
 ### `npm run catalog:import [-- --purge-dev-plans]`
 
 `scripts/import-catalog.mjs` loads `content/`, **refuses to run if `validateContent` reports any
-error**, then applies the chunks from `buildImportSql` (`packages/content/src/sql.ts`) in order through
+error** (`importRefusal` in `packages/content/src/load.ts`; warnings do not block), then applies the chunks from `buildImportSql` (`packages/content/src/sql.ts`) in order through
 the Management API. Each chunk is one transaction (`begin; … commit;`) of at most 300 KB:
 
 1. products: upsert, replace their `estimate` packs;
 2. product components (after all products exist);
-3. allergy groups: upsert, replace members;
+3. allergy groups: upsert, replace the members that are content products (kept stale products keep their
+   memberships until they are deleted);
 4. recipes (at most 100 per chunk, fewer when the chunk would exceed the size budget): upsert all
-   columns including `meal_types` and `cuisine`, replace ingredients;
+   columns including `meal_types` and `cuisine`, set `retired = false`, replace ingredients;
 5. cleanup: delete `dev_` rows and catalog rows absent from the content, **except rows still
    referenced by user data** (`plan_slots`, `shopping_list_items`, `pantry_items`), by a kept recipe,
    or as a component of a kept product (packs, components and group members cascade with their
-   product); drop allergy groups absent from the content.
+   product); mark the kept stale recipes `retired = true` (the planner skips them); drop allergy groups
+   absent from the content.
 
 Values never enter SQL text directly: each batch travels as JSON inside a dollar-quoted literal whose
 tag is checked not to occur in the data, and is read back with `jsonb_to_recordset`. Updates only touch
@@ -69,7 +73,8 @@ failed chunk rolls back on its own; earlier chunks stay applied and a re-run fin
 `--purge-dev-plans` first deletes plans that use a `dev_` recipe or list a `dev_` product, and pantry
 rows on `dev_` products, so the `dev_` rows can go too. It is the only escape hatch and touches `dev_`
 rows only. It deletes user data: use it only while the project has no real users. Catalog rows that real
-plans reference are never deleted; rename or retire them in content instead and let old plans keep them.
+plans reference are never deleted: a recipe dropped from the content stays, marked `retired`, until no plan
+uses it, and its stale products stay with their allergen-group memberships.
 
 The first live import ran on 2026-11-30 (373 products, 14 allergen groups, 480 recipes). It removed all
 20 `dev_` products and 10 `dev_` recipes; no purge was needed.
@@ -83,6 +88,11 @@ The first live import ran on 2026-11-30 (373 products, 14 allergen groups, 480 r
 - Allergens are listed in the group's `productIds` directly; composite products also list their
   `components` (e.g. a pizza made with salami), so blocking an allergen blocks every product that
   contains a member.
+- **Derived products list their base product** in `components`, so blocking a single product (not only a
+  group) reaches what is made from it: dairy products ← `milk`, `tahini`/`sesame_oil` ← `sesame_seeds`,
+  `crab_sticks` ← `pollock_fillet`, `eggs`, `wheat_flour`, `smoked_salmon` ← `salmon_fillet`, stock cubes and
+  `veg_seasoning` ← `celeriac`, `semolina`/`bulgur` ← `wheat_flour` (the stand-in for wheat; pasta and
+  couscous reach it through `semolina`). Do not create cycles (`butter` ← `whipping_cream` ← `milk`).
 - `gluten_free_flour` is in `lupin` (it may contain lupin flour).
 - **Naturally gluten-free grains are not in `gluten`** (buckwheat/pohanka, millet, rice, rice cakes),
   even though Czech packs often carry a "may contain gluten" trace warning. Listing them would leave too
@@ -103,9 +113,13 @@ packs.
 Product nutrition is cross-checked against Open Food Facts (OFF) with `npm run off:check`
 (`scripts/off-check.mjs`).
 
-**Attribution:** «Data from Open Food Facts (ODbL)», see [openfoodfacts.org](https://world.openfoodfacts.org).
+**Attribution:** «Data from Open Food Facts (ODbL)», see [openfoodfacts.org](https://world.openfoodfacts.org),
+licence [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 The ODbL licence applies to the Open Food Facts database, so any numbers derived from it carry the
-attribution. The app must show it (noted for Plan 4).
+attribution. The app must show it (see "App obligations" in [backend.md](backend.md)).
+`content/off-cache.json` is an extract of the Open Food Facts database and is itself under the ODbL: if it is
+ever published (for example in a public repository), it must be published under the ODbL with this
+attribution (share-alike).
 
 - **How to run:** `npm run off:check`. It is resumable: results are cached in `content/off-cache.json`
   after every lookup, so an interrupted run continues where it stopped (products cached as `error` are
