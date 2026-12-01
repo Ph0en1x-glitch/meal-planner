@@ -123,15 +123,20 @@ function componentChunk(c: Content): string {
   ]);
 }
 
+/**
+ * Group memberships follow the content for products in the content. Memberships of products outside it (stale
+ * products kept for user data) are left alone, so blocking still covers them; they go when the product is deleted.
+ */
 function allergyGroupChunk(c: Content): string {
   return chunk("allergy_groups", [
+    tempIds("_gp", c.products.map((p) => p.id)),
     tempFrom("_g", c.allergyGroups.map((g) => ({ id: g.id, name: g.name })), "id text, name jsonb"),
     tempFrom("_gm", c.allergyGroups.flatMap((g) => g.productIds.map((product_id) => ({ group_id: g.id, product_id }))),
       "group_id text, product_id text"),
     tracked("allergy groups upserted", `insert into public.allergy_groups as g (id, name) select id, name from _g
   on conflict (id) do update set name = excluded.name where g.name is distinct from excluded.name`),
     tracked("allergy group members deleted", `delete from public.allergy_group_products m
-  where m.group_id in (select id from _g)
+  where m.group_id in (select id from _g) and m.product_id in (select id from _gp)
     and not exists (select 1 from _gm where _gm.group_id = m.group_id and _gm.product_id = m.product_id)`),
     tracked("allergy group members inserted", `insert into public.allergy_group_products (group_id, product_id)
   select group_id, product_id from _gm on conflict do nothing`),
@@ -151,15 +156,16 @@ function recipeChunks(c: Content): string[] {
     tempFrom("_r", g.map((i) => i.row), "id text, name jsonb, steps jsonb, minutes integer, servings integer, " +
       "kid_friendly boolean, occasions text[], meal_types text[], cuisine text"),
     tempFrom("_ri", g.flatMap((i) => i.ingredients), "recipe_id text, product_id text, quantity numeric"),
+    // Every recipe in the content is live: retired = false (a recipe that comes back is un-retired).
     tracked("recipes upserted", `insert into public.recipes as r
-    (id, name, steps, minutes, servings, kid_friendly, occasions, meal_types, cuisine)
-  select id, name, steps, minutes, servings, kid_friendly, occasions, meal_types, cuisine from _r
+    (id, name, steps, minutes, servings, kid_friendly, occasions, meal_types, cuisine, retired)
+  select id, name, steps, minutes, servings, kid_friendly, occasions, meal_types, cuisine, false from _r
   on conflict (id) do update set name = excluded.name, steps = excluded.steps, minutes = excluded.minutes,
     servings = excluded.servings, kid_friendly = excluded.kid_friendly, occasions = excluded.occasions,
-    meal_types = excluded.meal_types, cuisine = excluded.cuisine
-  where (r.name, r.steps, r.minutes, r.servings, r.kid_friendly, r.occasions, r.meal_types, r.cuisine)
+    meal_types = excluded.meal_types, cuisine = excluded.cuisine, retired = false
+  where (r.name, r.steps, r.minutes, r.servings, r.kid_friendly, r.occasions, r.meal_types, r.cuisine, r.retired)
     is distinct from (excluded.name, excluded.steps, excluded.minutes, excluded.servings, excluded.kid_friendly,
-      excluded.occasions, excluded.meal_types, excluded.cuisine)`),
+      excluded.occasions, excluded.meal_types, excluded.cuisine, false)`),
     tracked("ingredients deleted", `delete from public.recipe_ingredients ri using _r
   where ri.recipe_id = _r.id
     and not exists (select 1 from _ri where _ri.recipe_id = ri.recipe_id and _ri.product_id = ri.product_id)`),
@@ -173,7 +179,8 @@ function recipeChunks(c: Content): string[] {
 /**
  * Removes dev_ rows and catalog rows that are not in the content, except rows still referenced by user data
  * (plan_slots, shopping_list_items, pantry_items), the recipes that are kept, or the components of kept products.
- * The skipped ids are listed in the summary select.
+ * Kept (stale) recipes are marked retired, so the planner no longer picks them. The skipped ids are listed in the
+ * summary select.
  */
 function cleanupChunk(c: Content, opts: ImportOptions): string {
   const purge = opts.purgeDevPlans
@@ -192,6 +199,8 @@ function cleanupChunk(c: Content, opts: ImportOptions): string {
     tracked("stale recipes deleted", `delete from public.recipes r
   where r.id not in (select id from _cr)
     and not exists (select 1 from public.plan_slots s where s.recipe_id = r.id)`),
+    tracked("stale recipes retired", `update public.recipes r set retired = true
+  where r.id not in (select id from _cr) and not r.retired`),
     `create temp table _keep on commit drop as
 with recursive k(id) as (
   select p.id from public.products p

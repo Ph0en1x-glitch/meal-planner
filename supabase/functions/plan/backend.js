@@ -501,9 +501,10 @@ async function loadCatalog(tx) {
     tx`
       select group_id, product_id from allergy_group_products order by product_id`,
     tx`
-      select id, name, minutes, servings, kid_friendly, occasions, meal_types from recipes order by id`,
+      select id, name, minutes, servings, kid_friendly, occasions, meal_types from recipes where not retired order by id`,
     tx`
-      select recipe_id, product_id, quantity from recipe_ingredients order by product_id`
+      select ri.recipe_id, ri.product_id, ri.quantity from recipe_ingredients ri
+      join recipes r on r.id = ri.recipe_id where not r.retired order by ri.product_id`
   ]);
   const packs = groupBy(packRows, (r) => r.product_id, (r) => ({ size: r.size, priceCzk: Number(r.price_czk) }));
   const components = groupBy(componentRows, (r) => r.product_id, (r) => r.component_id);

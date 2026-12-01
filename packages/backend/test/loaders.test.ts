@@ -25,6 +25,19 @@ describe("loadCatalog", () => {
     expect(a.mealTypes).toEqual(["breakfast", "snack"]);
     expect(c.recipes.find((r) => r.id === "t_recipe_b")!.mealTypes).toEqual(["lunch", "dinner"]);
   });
+
+  it("skips retired recipes; new recipes default to not retired", async () => {
+    const name = sql.json({ ru: "x", cs: "x", en: "x" });
+    await sql`insert into recipes (id, name, steps, minutes, servings, meal_types, retired)
+      values ('t_recipe_retired', ${name}, ${sql.json([{ ru: "a", cs: "a", en: "a" }])}, 10, 2, '{lunch}', true)
+      on conflict do nothing`;
+    await sql`insert into recipe_ingredients values ('t_recipe_retired', 't_rice', 100) on conflict do nothing`;
+    expect((await sql`select retired from recipes where id = 't_recipe_a'`)[0]).toEqual({ retired: false });
+    const uid = await createUser(sql);
+    const c = await asUser(sql, uid, (tx) => loadCatalog(tx));
+    expect(c.recipes.map((r) => r.id)).not.toContain("t_recipe_retired");
+    expect(c.recipes.map((r) => r.id)).toContain("t_recipe_a");
+  });
 });
 
 describe("loadPlanningContext", () => {

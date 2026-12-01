@@ -159,11 +159,13 @@ describe("catalog import (local Postgres)", () => {
     expect((await sql`select count(*)::int n from recipe_ingredients where recipe_id = ${removed.id}`)[0]!.n)
       .toBe(removed.ingredients.length);
     expect(cleanup.find((r) => r.step === "skipped recipes")!.ids).toEqual([referencedDevRecipe, removed.id].sort());
+    expect((await sql`select retired from recipes where id = ${removed.id}`)[0]).toEqual({ retired: true });
 
     // restore (the plan goes first so later tests see only the dev_ plan)
     await sql`delete from plans where id = ${plan}`;
     await importAll(c);
     expect((await sql`select count(*)::int n from recipes where starts_with(id, 'r_')`)[0]!.n).toBe(c.recipes.length);
+    expect((await sql`select retired from recipes where id = ${removed.id}`)[0]).toEqual({ retired: false });
     expect((await sql`select name from products where id = ${c.products[0]!.id}`)[0]!.name).toEqual(c.products[0]!.name);
   });
 
@@ -202,6 +204,48 @@ describe("catalog import (local Postgres)", () => {
     await importAll(c);
     expect(await sql`select id from products where starts_with(id, 't_')`).toEqual([]);
     expect(await sql`select id from recipes where id = 'r_t_stale'`).toEqual([]);
+  });
+
+  it("retires a stale recipe a plan still uses; its stale products keep their allergy groups", async () => {
+    const name = (en: string) => sql.json({ ru: en, cs: en, en });
+    await sql`insert into products (id, name, unit, department, protein, fat, carbs, kcal)
+      values ('t_ret_cheese', ${name("cheese")}, 'g', 'dairy', 25, 30, 1, 370)`;
+    await sql`insert into product_packs (product_id, size, price_czk) values ('t_ret_cheese', 100, 30)`;
+    await sql`insert into allergy_group_products (group_id, product_id) values ('milk', 't_ret_cheese')`;
+    await sql`insert into recipes (id, name, steps, minutes, servings, meal_types)
+      values ('r_t_retired', ${name("retired")}, ${sql.json([{ ru: "a", cs: "a", en: "a" }, { ru: "b", cs: "b", en: "b" }])},
+        10, 2, '{lunch}')`;
+    await sql`insert into recipe_ingredients (recipe_id, product_id, quantity) values ('r_t_retired', 't_ret_cheese', 100)`;
+    const plan = await planIn(await newHousehold());
+    await sql`insert into plan_slots (plan_id, position, recipe_id, ingredients) values (${plan}, 0, 'r_t_retired', '[]')`;
+    // a content recipe wrongly marked retired comes back
+    const live = c.recipes[0]!.id;
+    await sql`update recipes set retired = true where id = ${live}`;
+
+    const results = await importAll(c);
+    expect((await sql`select retired from recipes where id = 'r_t_retired'`)[0]).toEqual({ retired: true });
+    expect((await sql`select retired from recipes where id = ${live}`)[0]).toEqual({ retired: false });
+    expect(await sql`select group_id from allergy_group_products where product_id = 't_ret_cheese'`)
+      .toEqual([{ group_id: "milk" }]);
+    expect(results.flat()).toContainEqual(expect.objectContaining({ step: "stale recipes retired", n: 1 }));
+    expect(await sql`select count(*)::int n from recipes where retired and id in
+      (select jsonb_array_elements_text(${sql.json(c.recipes.map((r) => r.id))}))`).toEqual([{ n: 0 }]);
+    const catalog = await sql.begin((tx) => loadCatalog(tx));
+    expect(catalog.recipes.map((r) => r.id)).not.toContain("r_t_retired");
+    expect(catalog.recipes.map((r) => r.id)).toContain(live);
+    // the stale product is still loaded with its group, so plans that show it stay consistent
+    expect(catalog.allergyGroups.find((g) => g.id === "milk")!.productIds).toContain("t_ret_cheese");
+
+    // a second import changes nothing
+    for (const rows of await importAll(c)) {
+      for (const r of rows.filter((x) => !x.step.startsWith("skipped"))) expect([r.step, r.n]).toEqual([r.step, 0]);
+    }
+
+    // once the plan is gone, the next import removes the recipe and the product
+    await sql`delete from plans where id = ${plan}`;
+    await importAll(c);
+    expect(await sql`select id from recipes where id = 'r_t_retired'`).toEqual([]);
+    expect(await sql`select id from products where id = 't_ret_cheese'`).toEqual([]);
   });
 
   it("--purge-dev-plans deletes plans and pantry rows on dev_ rows, then the dev_ rows", async () => {

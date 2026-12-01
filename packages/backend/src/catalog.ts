@@ -17,7 +17,8 @@ function groupBy<T, V>(rows: readonly T[], key: (r: T) => string, value: (r: T) 
 
 /**
  * The catalog as the planner needs it. Recipe `steps` are not loaded (`steps: []`): planning never uses
- * them, and the app reads steps directly from `recipes`.
+ * them, and the app reads steps directly from `recipes`. Retired recipes (dropped from the content but still
+ * referenced by old plans) are skipped, with their ingredients.
  */
 export async function loadCatalog(tx: Tx): Promise<Catalog> {
   const [productRows, packRows, componentRows, groupRows, groupProductRows, recipeRows, ingredientRows] = await Promise.all([
@@ -32,9 +33,10 @@ export async function loadCatalog(tx: Tx): Promise<Catalog> {
       select group_id, product_id from allergy_group_products order by product_id`,
     tx<{ id: string; name: LocalizedText; minutes: number; servings: number; kid_friendly: boolean; occasions: Occasion[];
       meal_types: MealType[] }[]>`
-      select id, name, minutes, servings, kid_friendly, occasions, meal_types from recipes order by id`,
+      select id, name, minutes, servings, kid_friendly, occasions, meal_types from recipes where not retired order by id`,
     tx<{ recipe_id: string; product_id: string; quantity: string }[]>`
-      select recipe_id, product_id, quantity from recipe_ingredients order by product_id`,
+      select ri.recipe_id, ri.product_id, ri.quantity from recipe_ingredients ri
+      join recipes r on r.id = ri.recipe_id where not r.retired order by ri.product_id`,
   ]);
 
   const packs = groupBy(packRows, (r) => r.product_id, (r) => ({ size: r.size, priceCzk: Number(r.price_czk) }));
