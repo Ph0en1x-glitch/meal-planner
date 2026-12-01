@@ -41,6 +41,15 @@ replacement.
 | `npm run auth:configure` | Enables email and anonymous sign-ins. |
 | `npm run fn:deploy` | Runs the bundle, then deploys `plan` with `verify_jwt: true`. Exits 1 unless the response has status `ACTIVE` **and** `verify_jwt === true`. |
 | `npm run smoke` | Fresh anonymous user (default profile: dinner only, 4 cooks) → `generate` → `get` (no args) → `replace` of the first cook slot → `get` by `planId`; prints status codes, slot counts per kind, warnings and total; then deletes the throwaway user (`-- --keep-user` keeps it). Exits non-zero unless every call returns 200, the generated week has no `not_enough_cooks` and no empty slot, the first `get` returns the generated plan's id, the replace changed the cook's recipe with its leftovers following it (or left it unchanged with a `not_enough_recipes` the generated plan did not already have), and the second `get` equals the replace response. |
+| `npm run photos:generate -- --pass 1\|2\|3 [--limit N] [--ids a,b] [--prompt-overrides f.json]` | Paid. Generates recipe photos on fal.ai (pass 1 `fal-ai/flux-2-pro`, passes 2–3 `fal-ai/nano-banana-2` for QA rejects) from `content/photos/prompts.json`. Every call is reserved first in `content/photos/spend.json` and refused past the $37 cap. Each image is saved to `.photos-cache/originals` before it is uploaded to the private `photo-originals` bucket, so a crash never re-bills it. Stops on a balance error or 3 consecutive failures. |
+| `npm run photos:process` | Free. Cuts the plate out of the solid blue backdrop locally, normalizes it, uploads `recipe-photos/full\|thumb/{id}.webp` and writes `ok` to `content/photos/manifest.json` (or rejects a bad cutout). |
+| `npm run photos:sheets -- --pass N --out DIR` | Contact sheets plus sidecar JSON (name, ingredients, description) for visual QA. |
+| `npm run photos:verdicts -- FILE --pass N [--finalize]` | Applies QA rejects (`{id: reason}`) so the next pass redoes them; `--finalize` marks every unfinished id `missing`. |
+| `npm run photos:reset -- --ids a,b` | Forgets the run state, manifest entry and local cache of those ids (the ledger is never touched; their next generate is billed again). |
+
+All `photos:*` scripts take an exclusive lock (`content/photos/.lock`). If a script was killed, delete the lock
+only after checking that no photos script is running. After a photo run, `npm run catalog:import` writes
+`recipes.photo_path` from the manifest.
 
 Set `SUPABASE_PROJECT_REF` to target another project. The scripts use Node 22's `fetch`; the npm
 scripts set `NODE_USE_ENV_PROXY=1` so `fetch` honours `HTTPS_PROXY` where one is configured.
@@ -277,6 +286,14 @@ role `authenticated`; every row is scoped to the caller's household (`my_househo
   is kept because old plans still reference it. The planner never picks it. The app must hide retired
   recipes from browsing, search and favourites (`.eq("retired", false)`), but still show one when an old
   plan's slot points to it.
+- `recipes.photo_path` (`0008_recipe_photos.sql`): the recipe's photo file name, `{recipeId}.webp`, or null
+  (show a placeholder). Public URLs, no auth needed:
+  `https://<ref>.supabase.co/storage/v1/object/public/recipe-photos/full/{photo_path}` (768×768) and
+  `.../recipe-photos/thumb/{photo_path}` (320×320). Both are WebP with a **transparent background**: a
+  top-down white plate cut out, centred with equal padding, so every plate has the same size in the frame.
+  The app draws its own background and shadow. A photo is replaced in place under the same path when it is
+  regenerated, so cache by URL with revalidation, not forever. Clients cannot write `photo_path` or the
+  buckets; the private `photo-originals` bucket holds the raw generations and is not readable by clients.
 - `products.protein, fat, carbs, kcal` are **per 100 base units** of `products.unit`: per 100 g for `g`,
   per 100 ml for `ml`, and **per 100 pieces** for `pcs` (divide by 100 for one piece). The piece weight
   (`pieceGrams` in the content) is not stored. Quantities in `recipe_ingredients`, `plan_slots.ingredients`,
