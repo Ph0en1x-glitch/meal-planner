@@ -198,7 +198,7 @@ Planning history (to avoid repeats) is built, for each `created_on` date in the 
 created that day (by `created_at`); earlier plans of the same day, already replaced by a regeneration, do not count.
 The plan that is current when you regenerate is the latest of its day, so it **does** count: a regeneration avoids
 the recipes of the plan it replaces (with `repeats_allowed` if the pool is too small). Each cook and quick slot of
-those plans counts on its own date (`starts_on + day`) when that date is 21 days or less before the new plan's
+those plans counts on its own date (`starts_on + day`) when that date is fewer than 21 days before the new plan's
 first day, or later (dates on or after the new start count too). Leftovers do not count. The planning catalog
 omits recipe steps (`steps: []`); the app reads steps from `recipes` directly.
 
