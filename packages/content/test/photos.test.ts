@@ -17,7 +17,9 @@ describe("loadContent photos", () => {
     expect(base.photos).toEqual({});
     expect(base.photoPrompts).toEqual({});
     const real = loadContent(fileURLToPath(new URL("../../../content", import.meta.url)));
-    expect(real.photos).toEqual({});
+    // Part 4b filled the manifest: every catalog recipe has a finished photo.
+    expect(Object.keys(real.photos).sort()).toEqual(real.recipes.map((r) => r.id).sort());
+    for (const r of real.recipes) expect(real.photos[r.id]).toMatchObject({ status: "ok", photoPath: `${r.id}.webp` });
   });
 });
 
