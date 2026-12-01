@@ -14,6 +14,23 @@ describe("Prague calendar", () => {
     expect(pragueHour(new Date("2026-07-01T16:30:00Z"))).toBe(18);
   });
 
+  it("builds the date from formatToParts, whatever the formatted string looks like", () => {
+    // An engine whose en-CA format is "12/7/2026": the parts still give the ISO date.
+    const usLike = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Prague", year: "numeric", month: "2-digit", day: "2-digit" });
+    expect(usLike.format(nearMidnight)).toBe("12/07/2026");
+    expect(pragueToday(nearMidnight, usLike)).toBe("2026-12-07");
+  });
+
+  it("falls back to the CET/CEST offset when the parts are unusable", () => {
+    const broken = { formatToParts: () => [{ type: "literal", value: "?" }] } as unknown as Intl.DateTimeFormat;
+    expect(pragueToday(nearMidnight, broken)).toBe("2026-12-07"); // 23:30 UTC + 1 h (winter)
+    expect(pragueToday(new Date("2026-07-01T22:30:00Z"), broken)).toBe("2026-07-02"); // + 2 h (summer)
+    expect(pragueToday(new Date("2026-07-01T21:30:00Z"), broken)).toBe("2026-07-01");
+    const throwing = { formatToParts: () => { throw new RangeError("no tz data"); } } as unknown as Intl.DateTimeFormat;
+    expect(pragueToday(new Date("2026-03-29T00:30:00Z"), throwing)).toBe("2026-03-29"); // before the switch
+    expect(pragueToday(new Date("2026-10-24T22:30:00Z"), throwing)).toBe("2026-10-25"); // still summer
+  });
+
   it("adds calendar days across month ends", () => {
     expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
     expect(addDays("2026-03-01", -1)).toBe("2026-02-28");

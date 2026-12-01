@@ -8,7 +8,7 @@ import { fireEvent, screen } from "@testing-library/react-native";
 import { useState } from "react";
 import { Pressable } from "react-native";
 
-import { NewMenuSheet } from "./NewMenuSheet";
+import { NewMenuSheet, weekdayOfNewDay } from "./NewMenuSheet";
 import { renderMenu } from "./testing/render";
 
 const setup = async (mealTypes: ("breakfast" | "lunch" | "snack" | "dinner")[] = ["breakfast", "dinner"]) => {
@@ -81,4 +81,12 @@ it("keeps one occasion per slot (a second pick on the same slot replaces the fir
   await fireEvent.press(screen.getByTestId("occasion-add"));
   await fireEvent.press(screen.getByTestId("new-menu-confirm"));
   expect(onConfirm).toHaveBeenCalledWith([{ day: 0, meal: "dinner", occasion: "birthday" }]);
+});
+
+it("weekdayOfNewDay counts from tomorrow in Prague near midnight", () => {
+  // 23:30 UTC Sun Dec 6 is 00:30 Mon Dec 7 in Prague: the new plan's day 0 is Tue Dec 8 (index 1, Mon = 0).
+  expect(weekdayOfNewDay(0, new Date("2026-12-06T23:30:00Z"))).toBe(1);
+  expect(weekdayOfNewDay(6, new Date("2026-12-06T23:30:00Z"))).toBe(0);
+  // 22:30 UTC is 23:30 Sun in Prague: day 0 is Mon Dec 7.
+  expect(weekdayOfNewDay(0, new Date("2026-12-06T22:30:00Z"))).toBe(0);
 });
