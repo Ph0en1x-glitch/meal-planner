@@ -122,6 +122,8 @@ function fillQuick(ctx: PlanContext, layout: LayoutSlot[], fills: Fill[], warnin
 
 /**
  * Plans a week: lays out cooks, leftovers and quick slots (`layoutWeek`), then picks recipes.
+ * - Cooks are capped to the number of distinct lunch/dinner recipes the household can eat (never below
+ *   minCooks), with `not_enough_recipes`, so a small pool gets fewer cooks with leftovers instead of empties.
  * - Cooks: a recipe of the slot's meal (and occasion; else a plain one with `not_enough_recipes`),
  *   never repeated in the week, scaled to
  *   household × (1 + leftovers). Leftovers copy the cook's recipe and add no ingredients.
@@ -135,9 +137,19 @@ function fillQuick(ctx: PlanContext, layout: LayoutSlot[], fills: Fill[], warnin
  */
 export function generateWeek(input: WeekInput): WeekPlan {
   validateProfile(input.profile);
-  const layout = layoutWeek(input.profile.mealTypes ?? DEFAULT_MEALS, input.profile.cooksPerWeek, input.occasions);
+  const mealTypes = input.profile.mealTypes ?? DEFAULT_MEALS;
   const ctx = createContext(input);
+  let layout = layoutWeek(mealTypes, input.profile.cooksPerWeek, input.occasions);
   const warnings: WeekWarning[] = layout.notEnoughCooks ? ["not_enough_cooks"] : [];
+  // More cooks than distinct cook recipes would leave cooks unfilled (empty slots) although fewer cooks with
+  // leftovers cover the week: cap the cooks to the pool, never below minCooks.
+  const pool = new Set(mealTypes.filter((m) => m === "lunch" || m === "dinner")
+    .flatMap((meal) => ctx.eligible({ meal }).map((r) => r.id)));
+  const cap = Math.max(pool.size, layout.minCooks);
+  if (input.profile.cooksPerWeek > cap && layout.slots.filter((s) => s.kind === "cook").length > cap) {
+    warnings.push("not_enough_recipes");
+    layout = layoutWeek(mealTypes, cap, input.occasions);
+  }
 
   const fills: Fill[] = [];
   fillCooks(ctx, layout.slots, fills, warnings);

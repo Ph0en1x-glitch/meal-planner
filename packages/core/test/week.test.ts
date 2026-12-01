@@ -371,7 +371,8 @@ describe("generateWeek (rulings)", () => {
     ] };
     const w = gen({ ...weekInput({ mealTypes: ["dinner"], cooksPerWeek: 7 }), catalog: typed });
     expect(cooks(w).map((s) => s.recipeId)).toEqual(["untyped_rice"]);
-    expect(w.slots.filter((s) => s.kind === "empty")).toHaveLength(6);
+    // Cooks are capped to minCooks (4): the one recipe covers its cook and a leftover.
+    expect(w.slots.filter((s) => s.kind === "empty")).toHaveLength(5);
     expect(w.warnings).toContain("not_enough_recipes");
   });
 
@@ -399,6 +400,32 @@ describe("generateWeek (rulings)", () => {
     expect(w.warnings).toContain("not_enough_recipes");
     expect(w.warnings).not.toContain("not_enough_cooks");
     expect(w.minCooks).toBe(4);
+  });
+
+  it("caps cooks to the eligible cook recipes: fewer cooks with leftovers fill the week", () => {
+    const keep = (ids: string[]): Catalog => ({ ...weekCatalog, recipes: weekCatalog.recipes.filter((r) =>
+      !(r.mealTypes ?? []).some((m) => m === "lunch" || m === "dinner") || ids.includes(r.id)) });
+    const four = keep(["rice_veg", "potato_cheese", "pasta_tomato", "chicken_rice"]);
+    const d = gen({ ...weekInput({ mealTypes: ["dinner"], cooksPerWeek: 7 }), catalog: four });
+    expect(d.slots.map((s) => s.kind)).toEqual(["cook", "leftover", "cook", "leftover", "cook", "leftover", "cook"]);
+    expect(d.warnings).toContain("not_enough_recipes");
+    expect(d.warnings).not.toContain("not_enough_cooks");
+
+    const six = keep(["rice_veg", "potato_cheese", "pasta_tomato", "chicken_rice", "tomato_egg", "walnut_salad"]);
+    const ld = gen({ ...weekInput({ mealTypes: ["lunch", "dinner"], cooksPerWeek: 14 }), catalog: six });
+    expect(ld.slots.some((s) => s.kind === "empty")).toBe(false);
+    expect(cooks(ld)).toHaveLength(6);
+    expect(new Set(cooks(ld).map((s) => s.recipeId)).size).toBe(6);
+    expect(ld.warnings).toContain("not_enough_recipes");
+  });
+
+  it("never caps below minCooks: unfillable cooks then stay empty", () => {
+    const one: Catalog = { ...weekCatalog, recipes: weekCatalog.recipes.filter((r) =>
+      !(r.mealTypes ?? []).includes("dinner") || r.id === "rice_veg") };
+    const w = gen({ ...weekInput({ mealTypes: ["dinner"], cooksPerWeek: 7 }), catalog: one });
+    expect(w.slots.map((s) => s.kind)).toEqual(["cook", "leftover", "empty", "empty", "empty", "empty", "empty"]);
+    expect(w.warnings).toContain("not_enough_recipes");
+    expect(w.warnings).not.toContain("not_enough_cooks");
   });
 
   it("defaults to dinner when the profile has no mealTypes", () => {
