@@ -1,9 +1,11 @@
-import { eligibleRecipes, isRecent } from "./eligibility";
+import { eligibleRecipes, isRecent, type EligibilityOptions } from "./eligibility";
 import { householdServings, scaleIngredients } from "./portions";
 import { scoreRecipe } from "./scoring";
 import { buildShoppingList, costForProduct, type ShoppingResult } from "./shopping";
 import type { PlanInput } from "./planner";
-import type { AgeGroup, Occasion, Product, ProductId, Recipe, RecipeId, RecipeIngredient } from "./types";
+import type {
+  AgeGroup, HouseholdProfile, Occasion, Product, ProductId, Recipe, RecipeId, RecipeIngredient,
+} from "./types";
 
 /** Shared planner internals: memoized context, candidate ranking and picking, shopping and budget swaps. */
 
@@ -12,28 +14,33 @@ export const round2 = (n: number) => Math.round(n * 100) / 100;
 export const toCents = (czk: number) => Math.round(czk * 100);
 export const byId = (a: Recipe, b: Recipe) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
+/** Everything the context reads; occasions are interpreted by each planner. */
+export type ContextInput = Omit<PlanInput, "occasions">;
+
 /** A chosen slot plus what the swap phase needs to respect the same pool rules. */
 export interface ChosenSlot { recipe: Recipe; occasion?: Occasion; allowRecent: boolean }
 
 /**
  * Per-plan memoized lookups. Everything here is a pure function of the input, so caching
  * changes no result; it only avoids recomputing scaling, eligibility, recency, scores and pack costs.
+ * `servings` arguments default to household servings.
  */
 export interface PlanContext {
-  input: PlanInput;
+  input: ContextInput;
   products: Map<ProductId, Product>;
+  /** Household servings. */
   servings: number;
   pantryQty: Map<ProductId, number>;
-  scaled(recipe: Recipe): RecipeIngredient[];
+  scaled(recipe: Recipe, servings?: number): RecipeIngredient[];
   /** Scaled quantities per product, kept line by line so sums match `buildShoppingList` exactly. */
-  lines(recipe: Recipe): Map<ProductId, number[]>;
-  eligible(occasion: Occasion | undefined): Recipe[];
+  lines(recipe: Recipe, servings?: number): Map<ProductId, number[]>;
+  eligible(opts: EligibilityOptions): Recipe[];
   recent(id: RecipeId): boolean;
   score(recipe: Recipe): number;
   /** Cents `buildShoppingList` would charge for `total` of a product (pantry applied). */
   productCents(id: ProductId, total: number): number;
   /** Cents of `buildShoppingList` for this recipe alone. */
-  standaloneCents(recipe: Recipe): number;
+  standaloneCents(recipe: Recipe, servings?: number): number;
 }
 
 export function memo<K, V>(fn: (key: K) => V): (key: K) => V {
@@ -44,17 +51,20 @@ export function memo<K, V>(fn: (key: K) => V): (key: K) => V {
   };
 }
 
-export function createContext(input: PlanInput): PlanContext {
+const optsKey = (o: EligibilityOptions) => `${o.occasion ?? ""}|${o.meal ?? ""}|${o.quick ? 1 : 0}`;
+
+export function createContext(input: ContextInput): PlanContext {
   const products = input.catalog.products;
   const servings = householdServings(input.profile);
   const pantryQty = new Map<ProductId, number>();
   for (const { productId, quantity } of input.pantry) {
     pantryQty.set(productId, (pantryQty.get(productId) ?? 0) + quantity);
   }
-  const scaled = memo((r: Recipe) => scaleIngredients(r, servings, products));
-  const lines = memo((r: Recipe) => {
+  const scaledAt = memo((s: number) => memo((r: Recipe) => scaleIngredients(r, s, products)));
+  const scaled = (r: Recipe, s = servings) => scaledAt(s)(r);
+  const linesAt = memo((s: number) => memo((r: Recipe) => {
     const byProduct = new Map<ProductId, number[]>();
-    for (const { productId, quantity } of scaled(r)) {
+    for (const { productId, quantity } of scaled(r, s)) {
       if (!Number.isFinite(quantity) || quantity < 0) {
         throw new Error(`Invalid quantity for ${productId}: ${quantity}`);
       }
@@ -62,7 +72,8 @@ export function createContext(input: PlanInput): PlanContext {
       if (list) list.push(quantity); else byProduct.set(productId, [quantity]);
     }
     return byProduct;
-  });
+  }));
+  const lines = (r: Recipe, s = servings) => linesAt(s)(r);
   const productCost = new Map<string, number>();
   const productCents = (id: ProductId, total: number) => {
     const key = `${id}|${total}`;
@@ -73,24 +84,35 @@ export function createContext(input: PlanInput): PlanContext {
     }
     return cents;
   };
+  const standaloneAt = memo((s: number) => memo((r: Recipe) => {
+    let cents = 0;
+    for (const [id, qs] of lines(r, s)) cents += productCents(id, qs.reduce((sum, q) => sum + q, 0));
+    return cents;
+  }));
+  const eligibleCache = new Map<string, Recipe[]>();
   const scoreCtx = { profile: input.profile, pantry: input.pantry, products };
   return {
     input, products, servings, pantryQty, scaled, lines, productCents,
-    eligible: memo((occasion: Occasion | undefined) => eligibleRecipes(input.catalog, input.profile, { occasion })),
+    eligible: (opts) => {
+      const key = optsKey(opts);
+      let pool = eligibleCache.get(key);
+      if (!pool) {
+        pool = eligibleRecipes(input.catalog, input.profile, opts);
+        eligibleCache.set(key, pool);
+      }
+      return pool;
+    },
     recent: memo((id: RecipeId) => isRecent(id, input.history, input.today)),
     score: memo((r: Recipe) => scoreRecipe(r, scoreCtx)),
-    standaloneCents: memo((r: Recipe) => {
-      let cents = 0;
-      for (const [id, qs] of lines(r)) cents += productCents(id, qs.reduce((s, q) => s + q, 0));
-      return cents;
-    }),
+    standaloneCents: (r, s = servings) => standaloneAt(s)(r),
   };
 }
 
 const AGE_GROUPS = new Set<string>(["under3", "3-7", "8-12", "13+"] satisfies AgeGroup[]);
 
-export function validate(input: PlanInput): void {
-  const { adults, children, weeklyBudgetCzk, cooksPerWeek: n } = input.profile;
+/** Validates the profile fields every planner relies on. */
+export function validateProfile(profile: HouseholdProfile): void {
+  const { adults, children, weeklyBudgetCzk, cooksPerWeek: n } = profile;
   if (!Number.isInteger(adults) || adults < 0) throw new Error(`Invalid adults: ${adults}`);
   for (const age of children) {
     if (!AGE_GROUPS.has(age)) throw new Error(`Unknown child age group: ${JSON.stringify(age)}`);
@@ -99,6 +121,12 @@ export function validate(input: PlanInput): void {
     throw new Error(`Invalid weeklyBudgetCzk: ${weeklyBudgetCzk}`);
   }
   if (!Number.isInteger(n) || n < 0) throw new Error(`Invalid cooksPerWeek: ${n}`);
+}
+
+/** Profile fields plus `generatePlan`'s slot-indexed occasions. */
+export function validate(input: PlanInput): void {
+  validateProfile(input.profile);
+  const n = input.profile.cooksPerWeek;
   const seen = new Set<number>();
   for (const { slot } of input.occasions) {
     if (!Number.isInteger(slot) || slot < 0 || slot >= n) {
@@ -122,7 +150,7 @@ export function rankCandidates(
 export function slotPool(
   ctx: PlanContext, occasion: Occasion | undefined, used: Set<RecipeId>, allowRecent: boolean,
 ): Recipe[] {
-  return ctx.eligible(occasion).filter((r) => !used.has(r.id) && (allowRecent || !ctx.recent(r.id)));
+  return ctx.eligible({ occasion }).filter((r) => !used.has(r.id) && (allowRecent || !ctx.recent(r.id)));
 }
 
 /** rng index into n items, clamped to [0, n-1]; NaN counts as 0. */
@@ -148,6 +176,17 @@ export function pickBest(ctx: PlanContext, pool: Recipe[]): Recipe {
   return near[rngIndex(ctx.input.rng, near.length)] as Recipe;
 }
 
+/**
+ * Picks from `candidates` (already filtered by the caller's slot rules): non-recent first, then
+ * allowing recent recipes; null when nothing fits.
+ */
+export function pickFrom(ctx: PlanContext, candidates: Recipe[]): { recipe: Recipe; allowRecent: boolean } | null {
+  const fresh = candidates.filter((r) => !ctx.recent(r.id));
+  if (fresh.length > 0) return { recipe: pickBest(ctx, fresh), allowRecent: false };
+  if (candidates.length > 0) return { recipe: pickBest(ctx, candidates), allowRecent: true };
+  return null;
+}
+
 /** Picks a recipe for one slot; falls back to allowing recent recipes; null when nothing fits. */
 export function pickForSlot(ctx: PlanContext, occasion: Occasion | undefined, used: Set<RecipeId>): ChosenSlot | null {
   for (const allowRecent of [false, true]) {
@@ -157,27 +196,43 @@ export function pickForSlot(ctx: PlanContext, occasion: Occasion | undefined, us
   return null;
 }
 
-export function shoppingFor(ctx: PlanContext, recipes: Recipe[]): ShoppingResult {
-  return buildShoppingList(recipes.flatMap((r) => ctx.scaled(r)), ctx.input.pantry, ctx.products);
+/** A recipe at a number of servings; one shopping-list contribution. */
+export interface Portion { recipe: Recipe; servings: number }
+
+export function shoppingFor(ctx: PlanContext, portions: Portion[]): ShoppingResult {
+  return buildShoppingList(portions.flatMap((p) => ctx.scaled(p.recipe, p.servings)), ctx.input.pantry, ctx.products);
 }
 
 /**
  * Incremental cost model of a week. Per-product pack costs are independent, so a swap only
  * re-prices the products of the outgoing and incoming recipes. Needs are re-summed in slot
  * and line order, matching `buildShoppingList`, and totals are kept in integer cents.
+ * Each slot keeps its own servings; a replacement is priced at that slot's servings.
  */
 export class WeekCost {
   private cents = new Map<ProductId, number>();
+  private recipes: Recipe[];
+  private servings: number[];
   total = 0;
 
-  constructor(private ctx: PlanContext, private recipes: Recipe[]) {
-    for (const r of recipes) for (const id of ctx.lines(r).keys()) this.cents.set(id, 0);
+  constructor(private ctx: PlanContext, portions: Portion[]) {
+    this.recipes = portions.map((p) => p.recipe);
+    this.servings = portions.map((p) => p.servings);
+    this.recipes.forEach((r, i) => {
+      for (const id of ctx.lines(r, this.servings[i]).keys()) this.cents.set(id, 0);
+    });
     for (const id of this.cents.keys()) this.reprice(id);
+  }
+
+  private linesAt(i: number, r: Recipe): Map<ProductId, number[]> {
+    return this.ctx.lines(r, this.servings[i]);
   }
 
   private need(id: ProductId, recipes: (Recipe | null)[]): number {
     let sum = 0;
-    for (const r of recipes) for (const q of (r && this.ctx.lines(r).get(id)) ?? []) sum += q;
+    recipes.forEach((r, i) => {
+      for (const q of (r && this.linesAt(i, r).get(id)) ?? []) sum += q;
+    });
     return sum;
   }
 
@@ -191,8 +246,8 @@ export class WeekCost {
   delta(i: number, incoming: Recipe | null): number {
     const outgoing = this.recipes[i] as Recipe;
     const next = this.recipes.map((r, j) => (j === i ? incoming : r));
-    const affected = new Set(this.ctx.lines(outgoing).keys());
-    if (incoming) for (const id of this.ctx.lines(incoming).keys()) affected.add(id);
+    const affected = new Set(this.linesAt(i, outgoing).keys());
+    if (incoming) for (const id of this.linesAt(i, incoming).keys()) affected.add(id);
     let d = 0;
     for (const id of affected) d += this.ctx.productCents(id, this.need(id, next)) - (this.cents.get(id) ?? 0);
     return d;
@@ -201,42 +256,69 @@ export class WeekCost {
   replace(i: number, incoming: Recipe): void {
     const outgoing = this.recipes[i] as Recipe;
     this.recipes[i] = incoming;
-    for (const id of new Set([...this.ctx.lines(outgoing).keys(), ...this.ctx.lines(incoming).keys()])) {
+    for (const id of new Set([...this.linesAt(i, outgoing).keys(), ...this.linesAt(i, incoming).keys()])) {
       this.reprice(id);
     }
   }
 }
 
+/** A filled slot as the budget swap sees it. */
+export interface SwapSlot {
+  recipe: Recipe;
+  servings: number;
+  /** The slot was filled from the recent pool, so swaps may use recent recipes too. */
+  allowRecent: boolean;
+  /** Occasion slots are never swapped. */
+  locked: boolean;
+  /** Identifies `pool` for caching its ranking; slots with the same key must have the same pool. */
+  poolKey: string;
+  /** Eligible recipes for this slot, before the caller's week rules and recency. */
+  pool(): Recipe[];
+}
+
 /**
- * While over budget: for non-occasion slots in descending order of cost contribution, try
- * pool recipes (non-recent first; within each, recipes without disliked products first; then by
- * ascending standalone cost); accept the first strict improvement and re-rank. Stops when no
- * slot improves.
+ * While over budget: for unlocked slots in descending order of cost contribution, try pool
+ * recipes (non-recent first; within each, recipes without disliked products first; then by
+ * ascending standalone cost at the slot's servings); accept the first strict improvement that
+ * `allowed` accepts and re-rank. Stops when no slot improves.
+ *
+ * @param allowed the caller's week rules (uniqueness, repeat limits) for putting `candidate`
+ *   into slot `i` of the current `slots`.
  */
-export function swapTowardBudget(ctx: PlanContext, chosen: ChosenSlot[]): ChosenSlot[] {
+export function swapTowardBudget<S extends SwapSlot>(
+  ctx: PlanContext, chosen: S[], allowed: (candidate: Recipe, i: number, slots: readonly S[]) => boolean,
+): S[] {
   const slots = [...chosen];
-  const week = new WeekCost(ctx, slots.map((s) => s.recipe));
+  const week = new WeekCost(ctx, slots);
   const budgetCents = toCents(ctx.input.profile.weeklyBudgetCzk);
   const disliked = new Set(ctx.input.profile.dislikedProductIds);
   const hasDisliked = memo((r: Recipe) => (r.ingredients.some((i) => disliked.has(i.productId)) ? 1 : 0));
-  const byPreference = (a: Recipe, b: Recipe) =>
-    hasDisliked(a) - hasDisliked(b) || ctx.standaloneCents(a) - ctx.standaloneCents(b) || byId(a, b);
-  let ranked: Recipe[] | undefined; // built only once the week is over budget
+  // Rankings are built only once the week is over budget, one per pool and servings.
+  const rankings = new Map<string, Recipe[]>();
+  const rankingFor = (s: S) => {
+    const key = `${s.poolKey}#${s.servings}`;
+    let ranked = rankings.get(key);
+    if (!ranked) {
+      const byPreference = (a: Recipe, b: Recipe) => hasDisliked(a) - hasDisliked(b)
+        || ctx.standaloneCents(a, s.servings) - ctx.standaloneCents(b, s.servings) || byId(a, b);
+      ranked = rankCandidates(s.pool(), ctx.recent, byPreference);
+      rankings.set(key, ranked);
+    }
+    return ranked;
+  };
 
   while (week.total > budgetCents) {
-    ranked ??= rankCandidates(ctx.eligible(undefined), ctx.recent, byPreference);
     const order = slots
       .map((s, i) => ({ s, i }))
-      .filter(({ s }) => s.occasion === undefined)
+      .filter(({ s }) => !s.locked)
       .map(({ i }) => ({ i, contribution: -week.delta(i, null) }))
       .sort((a, b) => b.contribution - a.contribution || a.i - b.i);
 
     let improved = false;
     for (const { i } of order) {
-      const current = slots[i] as ChosenSlot;
-      const used = new Set(slots.map((s) => s.recipe.id));
-      const candidate = (ranked as Recipe[]).find((r) =>
-        !used.has(r.id) && (current.allowRecent || !ctx.recent(r.id)) && week.delta(i, r) < 0);
+      const current = slots[i] as S;
+      const candidate = rankingFor(current).find((r) =>
+        allowed(r, i, slots) && (current.allowRecent || !ctx.recent(r.id)) && week.delta(i, r) < 0);
       if (candidate) {
         week.replace(i, candidate);
         slots[i] = { ...current, recipe: candidate };

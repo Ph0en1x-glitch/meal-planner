@@ -19,7 +19,6 @@ export interface PlanResult {
   slots: PlanSlot[]; shopping: ShoppingResult; overBudgetCzk: number; warnings: PlanWarning[];
 }
 
-
 export function generatePlan(input: PlanInput): PlanResult {
   validate(input);
   const ctx = createContext(input);
@@ -45,9 +44,14 @@ export function generatePlan(input: PlanInput): PlanResult {
   const chosen = allSlots.flatMap((i) => bySlot.get(i) ?? []);
 
   // The authoritative list also validates the pantry and products before swapping.
-  shoppingFor(ctx, chosen.map((c) => c.recipe));
-  const final = swapTowardBudget(ctx, chosen);
-  const shopping = shoppingFor(ctx, final.map((c) => c.recipe));
+  const portions = (slots: ChosenSlot[]) => slots.map((c) => ({ recipe: c.recipe, servings: ctx.servings }));
+  shoppingFor(ctx, portions(chosen));
+  const final = swapTowardBudget(
+    ctx,
+    chosen.map((c) => ({ ...c, servings: ctx.servings, locked: c.occasion !== undefined, poolKey: "", pool: () => ctx.eligible({}) })),
+    (r, _i, slots) => !slots.some((s) => s.recipe.id === r.id),
+  );
+  const shopping = shoppingFor(ctx, portions(final));
   warnings.push(...shopping.warnings);
 
   return {
