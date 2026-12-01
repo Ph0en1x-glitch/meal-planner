@@ -63,8 +63,8 @@ async function newHousehold(): Promise<string> {
 
 async function planIn(household: string): Promise<string> {
   return (await sql<{ id: string }[]>`
-    insert into plans (household_id, created_on, weekly_budget_czk, total_czk, over_budget_czk)
-    values (${household}, '2026-11-30', 1500, 100, 0) returning id`)[0]!.id;
+    insert into plans (household_id, created_on, starts_on, weekly_budget_czk, total_czk, over_budget_czk)
+    values (${household}, '2026-11-30', '2026-11-30', 1500, 100, 0) returning id`)[0]!.id;
 }
 
 describe("catalog import (local Postgres)", () => {
@@ -81,8 +81,8 @@ describe("catalog import (local Postgres)", () => {
       .map((r) => r.product_id);
     household = await newHousehold();
     const plan = await planIn(household);
-    await sql`insert into plan_slots (plan_id, position, recipe_id, ingredients)
-      values (${plan}, 0, ${referencedDevRecipe}, '[]')`;
+    await sql`insert into plan_slots (plan_id, position, day, meal, kind, recipe_id, ingredients)
+      values (${plan}, 0, 0, 'dinner', 'cook', ${referencedDevRecipe}, '[]')`;
     await sql`insert into shopping_list_items (plan_id, household_id, product_id, department, needed, packs, cost_czk)
       values (${plan}, ${household}, 'dev_salmon', 'fish', 200, '[]', 120)`;
     await sql`insert into pantry_items (household_id, product_id, quantity) values (${household}, 'dev_lentils', 500)`;
@@ -148,7 +148,7 @@ describe("catalog import (local Postgres)", () => {
     // A real (non-dev_) recipe dropped from content while a plan still uses it, and one nobody uses.
     const removedUnused = edited.recipes.pop()!;
     const plan = await planIn(await newHousehold());
-    await sql`insert into plan_slots (plan_id, position, recipe_id, ingredients) values (${plan}, 0, ${removed.id}, '[]')`;
+    await sql`insert into plan_slots (plan_id, position, day, meal, kind, recipe_id, ingredients) values (${plan}, 0, 0, 'dinner', 'cook', ${removed.id}, '[]')`;
 
     const cleanup = (await importAll(edited)).at(-1)!;
     expect((await sql`select name->>'en' en from products where id = ${edited.products[0]!.id}`)[0]!.en).toBe(tricky);
@@ -184,7 +184,7 @@ describe("catalog import (local Postgres)", () => {
       values ('r_t_stale', ${name("stale")}, ${sql.json([{ ru: "a", cs: "a", en: "a" }, { ru: "b", cs: "b", en: "b" }])}, 10, 2)`;
     await sql`insert into recipe_ingredients (recipe_id, product_id, quantity) values ('r_t_stale', 't_stale_base', 100)`;
     const plan = await planIn(await newHousehold());
-    await sql`insert into plan_slots (plan_id, position, recipe_id, ingredients) values (${plan}, 0, 'r_t_stale', '[]')`;
+    await sql`insert into plan_slots (plan_id, position, day, meal, kind, recipe_id, ingredients) values (${plan}, 0, 0, 'dinner', 'cook', 'r_t_stale', '[]')`;
 
     const cleanup = (await importAll(c)).at(-1)!;
     const stale = await sql`select id from products where starts_with(id, 't_') order by id`;
@@ -217,7 +217,7 @@ describe("catalog import (local Postgres)", () => {
         10, 2, '{lunch}')`;
     await sql`insert into recipe_ingredients (recipe_id, product_id, quantity) values ('r_t_retired', 't_ret_cheese', 100)`;
     const plan = await planIn(await newHousehold());
-    await sql`insert into plan_slots (plan_id, position, recipe_id, ingredients) values (${plan}, 0, 'r_t_retired', '[]')`;
+    await sql`insert into plan_slots (plan_id, position, day, meal, kind, recipe_id, ingredients) values (${plan}, 0, 0, 'dinner', 'cook', 'r_t_retired', '[]')`;
     // a content recipe wrongly marked retired comes back
     const live = c.recipes[0]!.id;
     await sql`update recipes set retired = true where id = ${live}`;

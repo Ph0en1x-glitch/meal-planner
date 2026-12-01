@@ -1,4 +1,8 @@
-import { afterAll, describe, expect, it } from "vitest";
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import postgres from "postgres";
+import { afterAll, describe, expect, inject, it } from "vitest";
 import { familyWithPlan } from "./fixtures";
 import { asUser, createUser, db } from "./pg";
 
@@ -63,24 +67,24 @@ describe("plans, shopping list, pantry", () => {
     const f = await familyWithPlan(sql);
     const stranger = await createUser(sql);
     const insPlan = (hid: string | null) => (tx: any) =>
-      tx`insert into plans (household_id, created_on, weekly_budget_czk, total_czk, over_budget_czk)
-         values (coalesce(${hid}, my_household_id()), current_date, 1000, 10, 0) returning id`;
+      tx`insert into plans (household_id, created_on, starts_on, weekly_budget_czk, total_czk, over_budget_czk)
+         values (coalesce(${hid}, my_household_id()), current_date, current_date, 1000, 10, 0) returning id`;
     // default household + explicit foreign household
     const [mine] = await asUser(sql, f.owner, (tx) =>
-      tx`insert into plans (created_on, weekly_budget_czk, total_czk, over_budget_czk) values (current_date, 1000, 10, 0) returning household_id`);
+      tx`insert into plans (created_on, starts_on, weekly_budget_czk, total_czk, over_budget_czk) values (current_date, current_date, 1000, 10, 0) returning household_id`);
     expect(mine).toEqual({ household_id: f.householdId });
     await expect(asUser(sql, stranger, insPlan(f.householdId))).rejects.toThrow(/row-level security/);
 
     // slots under a foreign plan
     await expect(
-      asUser(sql, stranger, (tx) => tx`insert into plan_slots (plan_id, position, recipe_id, ingredients)
-        values (${f.planId}, 1, ${f.recipeId}, '[]')`),
+      asUser(sql, stranger, (tx) => tx`insert into plan_slots (plan_id, position, day, meal, kind, recipe_id, ingredients)
+        values (${f.planId}, 1, 1, 'dinner', 'cook', ${f.recipeId}, '[]')`),
     ).rejects.toThrow(/row-level security/);
-    await asUser(sql, f.joiner, (tx) => tx`insert into plan_slots (plan_id, position, recipe_id, ingredients)
-      values (${f.planId}, 1, ${f.recipeId}, '[]')`);
+    await asUser(sql, f.joiner, (tx) => tx`insert into plan_slots (plan_id, position, day, meal, kind, recipe_id, ingredients)
+      values (${f.planId}, 1, 1, 'dinner', 'cook', ${f.recipeId}, '[]')`);
     await expect(
-      asUser(sql, f.joiner, (tx) => tx`insert into plan_slots (plan_id, position, recipe_id, ingredients)
-        values (${f.planId}, -1, ${f.recipeId}, '[]')`),
+      asUser(sql, f.joiner, (tx) => tx`insert into plan_slots (plan_id, position, day, meal, kind, recipe_id, ingredients)
+        values (${f.planId}, -1, 0, 'dinner', 'cook', ${f.recipeId}, '[]')`),
     ).rejects.toThrow(/plan_slots_position_check/);
 
     // items: foreign household id, and own household under a foreign plan
@@ -150,6 +154,90 @@ describe("plans, shopping list, pantry", () => {
     for (const want of ["plan_slots(recipe_id)", "shopping_list_items(product_id)", "shopping_list_items(household_id)",
       "pantry_items(product_id)", "invite_attempts(user_id)"]) {
       expect(leading).toContain(want);
+    }
+  });
+});
+
+describe("meals per day schema (0007)", () => {
+  const ins = (f: { planId: string; recipeId: string }, v: { pos: number; day: number; meal: string; kind: string; cook?: number | null }) =>
+    sql`insert into plan_slots (plan_id, position, day, meal, kind, cook_position, recipe_id, ingredients)
+      values (${f.planId}, ${v.pos}, ${v.day}, ${v.meal}, ${v.kind}, ${v.cook ?? null}, ${f.recipeId}, '[]')`;
+
+  it("backfills starts_on, day, meal and kind when 0007 is applied over existing rows", async () => {
+    const url = new URL(inject("pgUrl"));
+    url.pathname = "/backfill_test";
+    const admin = postgres(inject("pgUrl"), { max: 1, onnotice: () => {} });
+    await admin.unsafe("drop database if exists backfill_test");
+    await admin.unsafe("create database backfill_test");
+    await admin.end();
+    const scratch = postgres(url.toString(), { max: 1, onnotice: () => {} });
+    try {
+      const dir = resolve(dirname(fileURLToPath(import.meta.url)), "../../../supabase/migrations");
+      const files = readdirSync(dir).filter((n) => n.endsWith(".sql")).sort();
+      // Roles are cluster-wide and already exist; the rest of the shim is per database.
+      const shim = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "supabase-shim.sql"), "utf8");
+      await scratch.unsafe(shim.replace(/^create role .*$/gm, ""));
+      for (const f of files.filter((n) => n < "0007")) await scratch.unsafe(readFileSync(resolve(dir, f), "utf8"));
+      const [h] = await scratch`insert into households (name) values ('h') returning id`;
+      await scratch`insert into recipes (id, name, steps, minutes, servings)
+        values ('r1', ${scratch.json({ ru: "x", cs: "x", en: "x" })}, '[]', 10, 2)`;
+      const [p] = await scratch`insert into plans (household_id, created_on, weekly_budget_czk, total_czk, over_budget_czk)
+        values (${h!.id}, '2026-11-02', 1000, 0, 0) returning id`;
+      await scratch`insert into plan_slots (plan_id, position, recipe_id, ingredients)
+        values (${p!.id}, 3, 'r1', '[]'), (${p!.id}, 5, 'r1', '[]')`;
+      for (const f of files.filter((n) => n >= "0007")) await scratch.unsafe(readFileSync(resolve(dir, f), "utf8"));
+      expect(await scratch`select starts_on::text, meal_types, min_cooks from plans`).toEqual([
+        { starts_on: "2026-11-02", meal_types: ["dinner"], min_cooks: 0 },
+      ]);
+      expect(await scratch`select position, day, meal, kind, cook_position, servings from plan_slots order by position`).toEqual([
+        { position: 3, day: 3, meal: "dinner", kind: "cook", cook_position: null, servings: null },
+        { position: 5, day: 5, meal: "dinner", kind: "cook", cook_position: null, servings: null },
+      ]);
+    } finally {
+      await scratch.end();
+      const a2 = postgres(inject("pgUrl"), { max: 1, onnotice: () => {} });
+      await a2.unsafe("drop database if exists backfill_test");
+      await a2.end();
+    }
+  });
+
+  it("checks day, meal, kind and the leftover link", async () => {
+    const f = await familyWithPlan(sql);
+    await expect(ins(f, { pos: 1, day: 7, meal: "dinner", kind: "cook" })).rejects.toThrow(/plan_slots_day_check/);
+    await expect(ins(f, { pos: 1, day: -1, meal: "dinner", kind: "cook" })).rejects.toThrow(/plan_slots_day_check/);
+    await expect(ins(f, { pos: 1, day: 1, meal: "brunch", kind: "cook" })).rejects.toThrow(/plan_slots_meal_check/);
+    await expect(ins(f, { pos: 1, day: 1, meal: "dinner", kind: "side" })).rejects.toThrow(/plan_slots_kind_check/);
+    await expect(ins(f, { pos: 1, day: 1, meal: "dinner", kind: "leftover" })).rejects.toThrow(/plan_slots_leftover_check/);
+    await expect(ins(f, { pos: 1, day: 1, meal: "dinner", kind: "cook", cook: 0 })).rejects.toThrow(/plan_slots_leftover_check/);
+    await ins(f, { pos: 5, day: 1, meal: "dinner", kind: "leftover", cook: 0 });
+    await expect(ins(f, { pos: 6, day: 1, meal: "dinner", kind: "quick" })).rejects.toThrow(/plan_slots_day_meal_idx/);
+  });
+
+  it("validates meal_types on household_profile and plans", async () => {
+    const f = await familyWithPlan(sql);
+    const set = (v: string) => asUser(sql, f.owner, (tx) => tx`update household_profile set meal_types = ${v}::text[]`);
+    await set("{breakfast,lunch,snack,dinner}");
+    for (const bad of ["{}", "{brunch}", "{dinner,dinner}"]) {
+      await expect(set(bad)).rejects.toThrow(/household_profile_meal_types_check/);
+    }
+    await expect(sql`update plans set meal_types = '{}' where id = ${f.planId}`).rejects.toThrow(/plans_meal_types_check/);
+  });
+
+  it("lets a client update meal_types but not the new plan_slots / plans columns", async () => {
+    const f = await familyWithPlan(sql);
+    await asUser(sql, f.owner, (tx) => tx`update household_profile set meal_types = '{lunch,dinner}'`);
+    await expect(
+      asUser(sql, f.owner, (tx) => tx`update plan_slots set kind = 'quick' where plan_id = ${f.planId}`),
+    ).rejects.toThrow(/permission denied/);
+    for (const col of ["day = 1", "meal = 'lunch'", "cook_position = 0", "servings = 2"]) {
+      await expect(
+        asUser(sql, f.owner, (tx) => tx.unsafe(`update plan_slots set ${col} where plan_id = '${f.planId}'`)),
+      ).rejects.toThrow(/permission denied/);
+    }
+    for (const col of ["starts_on = current_date", "meal_types = '{lunch}'", "min_cooks = 1"]) {
+      await expect(
+        asUser(sql, f.owner, (tx) => tx.unsafe(`update plans set ${col} where id = '${f.planId}'`)),
+      ).rejects.toThrow(/permission denied/);
     }
   });
 });

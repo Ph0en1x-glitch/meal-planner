@@ -49,6 +49,8 @@ async function insertItems(
       cost_czk numeric, checked boolean)`;
 }
 
+const LEGACY_MEALS = ["dinner", "lunch", "breakfast"];
+
 /**
  * Stores a freshly generated plan for `householdId` (the household its profile was loaded from); returns its id.
  * The id is written explicitly rather than defaulted: if the caller switched household after the profile was
@@ -58,18 +60,22 @@ export async function savePlan(
   tx: Tx, householdId: string, today: string, weeklyBudgetCzk: number, result: PlanResult,
 ): Promise<string> {
   const [plan] = await tx<{ id: string }[]>`
-    insert into plans (household_id, created_on, weekly_budget_czk, total_czk, over_budget_czk, warnings, leftovers)
-    values (${householdId}, ${today}, ${weeklyBudgetCzk}, ${result.shopping.totalCzk}, ${result.overBudgetCzk},
+    insert into plans (household_id, created_on, starts_on, weekly_budget_czk, total_czk, over_budget_czk, warnings, leftovers)
+    values (${householdId}, ${today}, ${today}, ${weeklyBudgetCzk}, ${result.shopping.totalCzk}, ${result.overBudgetCzk},
       ${result.warnings}, ${jsonb(tx, result.shopping.leftovers)})
     returning id`;
   const { id } = plan!;
   if (result.slots.length > 0) {
+    // Transitional (until the week protocol): one dinner cook per day, day = position. The day check allows
+    // 7 days only, so cooks beyond the 7th (cooksPerWeek goes to 21) take the other meals of days 0..6.
     const slots = result.slots.map((s, position) => ({
-      position, recipe_id: s.recipeId, occasion: s.occasion ?? null, ingredients: s.ingredients,
+      position, day: position % 7, meal: LEGACY_MEALS[Math.floor(position / 7)] ?? "dinner",
+      recipe_id: s.recipeId, occasion: s.occasion ?? null, ingredients: s.ingredients,
     }));
-    await tx`insert into plan_slots (plan_id, position, recipe_id, occasion, ingredients)
-      select ${id}, x.position, x.recipe_id, x.occasion, x.ingredients
-      from jsonb_to_recordset(${jsonb(tx, slots)}) as x(position integer, recipe_id text, occasion text, ingredients jsonb)`;
+    await tx`insert into plan_slots (plan_id, position, day, meal, kind, recipe_id, occasion, ingredients)
+      select ${id}, x.position, x.day, x.meal, 'cook', x.recipe_id, x.occasion, x.ingredients
+      from jsonb_to_recordset(${jsonb(tx, slots)}) as x(position integer, day integer, meal text, recipe_id text,
+        occasion text, ingredients jsonb)`;
   }
   await insertItems(tx, id, householdId, result.shopping, new Set());
   return id;

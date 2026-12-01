@@ -21,11 +21,11 @@ export async function familyWithPlan(sql: Sql) {
   const householdId = acc!.h;
 
   const [plan] = await sql<{ id: string }[]>`
-    insert into plans (household_id, created_on, weekly_budget_czk, total_czk, over_budget_czk)
-    values (${householdId}, current_date, 1500, 100, 0) returning id`;
+    insert into plans (household_id, created_on, starts_on, weekly_budget_czk, total_czk, over_budget_czk)
+    values (${householdId}, current_date, current_date, 1500, 100, 0) returning id`;
   const planId = plan!.id;
-  await sql`insert into plan_slots (plan_id, position, recipe_id, ingredients)
-    values (${planId}, 0, ${recipeId}, ${sql.json([{ productId: riceId, quantity: 300 }])})`;
+  await sql`insert into plan_slots (plan_id, position, day, meal, kind, recipe_id, ingredients)
+    values (${planId}, 0, 0, 'dinner', 'cook', ${recipeId}, ${sql.json([{ productId: riceId, quantity: 300 }])})`;
   const [item] = await sql<{ id: string }[]>`
     insert into shopping_list_items (plan_id, household_id, product_id, department, needed, packs, cost_czk)
     values (${planId}, ${householdId}, ${riceId}, 'dry', 300, ${sql.json([{ size: 500, count: 1 }])}, 40) returning id`;
