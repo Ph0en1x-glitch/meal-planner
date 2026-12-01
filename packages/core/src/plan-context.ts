@@ -211,54 +211,81 @@ export function shoppingFor(ctx: PlanContext, portions: Portion[]): ShoppingResu
  */
 export class WeekCost {
   private cents = new Map<ProductId, number>();
-  private recipes: Recipe[];
   private servings: number[];
+  /** Per slot: its recipe's scaled lines at that slot's servings. */
+  private slotLines: Map<ProductId, number[]>[];
+  /** Per product: ascending indices of the slots whose lines contain it. */
+  private holders = new Map<ProductId, number[]>();
   total = 0;
 
   constructor(private ctx: PlanContext, portions: Portion[]) {
-    this.recipes = portions.map((p) => p.recipe);
     this.servings = portions.map((p) => p.servings);
-    this.recipes.forEach((r, i) => {
-      for (const id of ctx.lines(r, this.servings[i]).keys()) this.cents.set(id, 0);
-    });
+    this.slotLines = portions.map((p) => ctx.lines(p.recipe, p.servings));
+    this.slotLines.forEach((lines, i) => { for (const id of lines.keys()) this.hold(id, i); });
+    for (const id of this.holders.keys()) this.cents.set(id, 0);
     for (const id of this.cents.keys()) this.reprice(id);
   }
 
-  private linesAt(i: number, r: Recipe): Map<ProductId, number[]> {
-    return this.ctx.lines(r, this.servings[i]);
+  private hold(id: ProductId, i: number): void {
+    const list = this.holders.get(id);
+    if (!list) { this.holders.set(id, [i]); return; }
+    let k = list.length;
+    while (k > 0 && (list[k - 1] as number) > i) k--;
+    list.splice(k, 0, i);
   }
 
-  private need(id: ProductId, recipes: (Recipe | null)[]): number {
+  private release(id: ProductId, i: number): void {
+    const list = this.holders.get(id) as number[];
+    list.splice(list.indexOf(i), 1);
+  }
+
+  /**
+   * Need of a product summed in slot and line order, with slot `at` holding `override`
+   * (null = removed). Only slots containing the product are visited; the order is unchanged.
+   */
+  private need(id: ProductId, at = -1, override: Map<ProductId, number[]> | null = null): number {
+    const extra = at >= 0 ? override?.get(id) : undefined;
     let sum = 0;
-    recipes.forEach((r, i) => {
-      for (const q of (r && this.linesAt(i, r).get(id)) ?? []) sum += q;
-    });
+    let placed = extra === undefined;
+    for (const i of this.holders.get(id) ?? []) {
+      if (!placed && at <= i) {
+        for (const q of extra as number[]) sum += q;
+        placed = true;
+      }
+      if (i === at) continue;
+      for (const q of (this.slotLines[i] as Map<ProductId, number[]>).get(id) as number[]) sum += q;
+    }
+    if (!placed) for (const q of extra as number[]) sum += q;
     return sum;
   }
 
   private reprice(id: ProductId): void {
-    const next = this.ctx.productCents(id, this.need(id, this.recipes));
+    const next = this.ctx.productCents(id, this.need(id));
     this.total += next - (this.cents.get(id) ?? 0);
     this.cents.set(id, next);
   }
 
   /** Change in total (cents) if slot `i` held `incoming` (null = removed). */
   delta(i: number, incoming: Recipe | null): number {
-    const outgoing = this.recipes[i] as Recipe;
-    const next = this.recipes.map((r, j) => (j === i ? incoming : r));
-    const affected = new Set(this.linesAt(i, outgoing).keys());
-    if (incoming) for (const id of this.linesAt(i, incoming).keys()) affected.add(id);
+    const outgoing = this.slotLines[i] as Map<ProductId, number[]>;
+    const lines = incoming ? this.ctx.lines(incoming, this.servings[i]) : null;
     let d = 0;
-    for (const id of affected) d += this.ctx.productCents(id, this.need(id, next)) - (this.cents.get(id) ?? 0);
+    for (const id of outgoing.keys()) d += this.ctx.productCents(id, this.need(id, i, lines)) - (this.cents.get(id) ?? 0);
+    if (lines) {
+      for (const id of lines.keys()) {
+        if (!outgoing.has(id)) d += this.ctx.productCents(id, this.need(id, i, lines)) - (this.cents.get(id) ?? 0);
+      }
+    }
     return d;
   }
 
   replace(i: number, incoming: Recipe): void {
-    const outgoing = this.recipes[i] as Recipe;
-    this.recipes[i] = incoming;
-    for (const id of new Set([...this.linesAt(i, outgoing).keys(), ...this.linesAt(i, incoming).keys()])) {
-      this.reprice(id);
-    }
+    const outgoing = this.slotLines[i] as Map<ProductId, number[]>;
+    const lines = this.ctx.lines(incoming, this.servings[i]);
+    this.slotLines[i] = lines;
+    for (const id of outgoing.keys()) this.release(id, i);
+    for (const id of lines.keys()) this.hold(id, i);
+    for (const id of new Set([...outgoing.keys(), ...lines.keys()])) this.reprice(id);
   }
 }
 
