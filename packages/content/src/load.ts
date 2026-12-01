@@ -109,3 +109,16 @@ export function validateContent(c: Content): CatalogIssue[] {
   const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
   return issues.sort((a, b) => level(a) - level(b) || cmp(a.code, b.code) || cmp(a.id, b.id));
 }
+
+/**
+ * The importer's gate: null when the content may be imported (warnings are allowed), otherwise the lines to print:
+ * up to `maxListed` errors as `code id: message`, then a REFUSED summary with the total error count.
+ */
+export function importRefusal(c: Content, maxListed = 50): string[] | null {
+  const errors = validateContent(c).filter((i) => i.level === "error");
+  if (errors.length === 0) return null;
+  return [
+    ...errors.slice(0, maxListed).map((e) => `${e.code} ${e.id}: ${e.message}`),
+    `REFUSED: content has ${errors.length} validation error(s); nothing was imported.`,
+  ];
+}

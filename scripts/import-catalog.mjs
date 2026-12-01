@@ -2,16 +2,15 @@
 // Run: npm run catalog:import [-- --purge-dev-plans]   (vite-node resolves the TypeScript workspace sources)
 // --purge-dev-plans first deletes plans and pantry rows that reference dev_ rows. Dev only: it deletes user data.
 import { buildImportSql } from "../packages/content/src/sql.ts";
-import { loadContent, validateContent } from "../packages/content/src/load.ts";
+import { importRefusal, loadContent } from "../packages/content/src/load.ts";
 import { join } from "node:path";
 import { REF, ROOT, runSql } from "./lib/supabase.mjs";
 
 const purgeDevPlans = process.argv.includes("--purge-dev-plans");
 const c = loadContent(join(ROOT, "content"));
-const errors = validateContent(c).filter((i) => i.level === "error");
-if (errors.length) {
-  for (const e of errors.slice(0, 50)) console.error(`${e.code} ${e.id}: ${e.message}`);
-  console.error(`REFUSED: content has ${errors.length} validation error(s); nothing was imported.`);
+const refusal = importRefusal(c);
+if (refusal) {
+  for (const line of refusal) console.error(line);
   process.exit(1);
 }
 
