@@ -1,0 +1,105 @@
+{
+  "r_cz_bramboracka": {
+    "pass": 1,
+    "verdict": "ok"
+  },
+  "r_cz_bramboraky": {
+    "pass": 1,
+    "verdict": "reject",
+    "reason": "bad_cutout:not_round"
+  },
+  "r_cz_bryndzove_halusky": {
+    "pass": 1,
+    "verdict": "ok"
+  },
+  "r_cz_bramborovy_gulas": {
+    "pass": 1,
+    "verdict": "reject",
+    "reason": "bad_cutout:not_round"
+  },
+  "r_cz_buchty": {
+    "pass": 1,
+    "verdict": "reject",
+    "reason": "bad_cutout:not_round"
+  },
+  "r_cz_bublanina": {
+    "pass": 1,
+    "verdict": "reject",
+    "reason": "bad_cutout:not_round"
+  },
+  "r_cz_cesnecka": {
+    "pass": 1,
+    "verdict": "ok"
+  },
+  "r_cz_chlebicky": {
+    "pass": 1,
+    "verdict": "reject",
+    "reason": "bad_cutout:not_round"
+  },
+  "r_cz_cockova_polevka": {
+    "pass": 1,
+    "verdict": "ok"
+  },
+  "r_cz_cocka_na_kyselo": {
+    "pass": 1,
+    "verdict": "ok"
+  },
+  "r_cz_gulasova_polevka": {
+    "pass": 1,
+    "verdict": "reject",
+    "reason": "bad_cutout:not_round"
+  },
+  "r_cz_francouzske_brambory": {
+    "pass": 1,
+    "verdict": "ok"
+  },
+  "r_cz_houbova_polevka": {
+    "pass": 1,
+    "verdict": "ok"
+  },
+  "r_cz_houbova_omacka": {
+    "pass": 1,
+    "verdict": "ok"
+  },
+  "r_cz_hovezi_vyvar": {
+    "pass": 1,
+    "verdict": "ok"
+  },
+  "r_cz_hovezi_gulas": {
+    "pass": 1,
+    "verdict": "ok"
+  },
+  "r_cz_hrachova_polevka": {
+    "pass": 1,
+    "verdict": "ok"
+  },
+  "r_cz_hrnkovy_pernik": {
+    "pass": 1,
+    "verdict": "ok"
+  },
+  "r_cz_jahodove_knedliky": {
+    "pass": 1,
+    "verdict": "reject",
+    "reason": "bad_cutout:not_round"
+  },
+  "r_cz_jablecny_zavin": {
+    "pass": 1,
+    "verdict": "ok"
+  },
+  "r_cz_kapustove_karbanatky": {
+    "pass": 1,
+    "verdict": "ok"
+  },
+  "r_cz_karbanatky": {
+    "pass": 1,
+    "verdict": "ok"
+  },
+  "r_cz_koprovka": {
+    "pass": 1,
+    "verdict": "ok"
+  },
+  "r_cz_krupicova_kase": {
+    "pass": 1,
+    "verdict": "ok"
+  }
+}

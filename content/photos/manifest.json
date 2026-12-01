@@ -1,1 +1,142 @@
-{}
+{
+  "r_cz_bramboracka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_bramboracka.webp",
+    "sha256": "48ec3d2f374f4d2bc5c329a7380fdb8a3d2a796037268bbae82d3ff49faf7363"
+  },
+  "r_cz_bramboraky": {
+    "status": "missing"
+  },
+  "r_cz_bramborovy_gulas": {
+    "status": "missing"
+  },
+  "r_cz_bryndzove_halusky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_bryndzove_halusky.webp",
+    "sha256": "3639593376aba346a20c6ec9daef232f546f26393f1b545a8eb0d1e767d90df9"
+  },
+  "r_cz_bublanina": {
+    "status": "missing"
+  },
+  "r_cz_buchty": {
+    "status": "missing"
+  },
+  "r_cz_cesnecka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_cesnecka.webp",
+    "sha256": "ba70d298abb41244ebe627a311e540dbb2eb1659896fdd62e6dbc657b05c2c3f"
+  },
+  "r_cz_chlebicky": {
+    "status": "missing"
+  },
+  "r_cz_cocka_na_kyselo": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_cocka_na_kyselo.webp",
+    "sha256": "f972506ba2afee0157e6cee83e19734b91b8e79aff583d929d7983f51b8568e1"
+  },
+  "r_cz_cockova_polevka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_cockova_polevka.webp",
+    "sha256": "c87e14d0e416a64453b715ec27bfe6417a08a9308988658bd74710989da9f9a0"
+  },
+  "r_cz_francouzske_brambory": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_francouzske_brambory.webp",
+    "sha256": "e4e32805e7aa2fc1e797b90b1ebe1c5f78b46feb2a57c65a3817bf18df5620b0"
+  },
+  "r_cz_gulasova_polevka": {
+    "status": "missing"
+  },
+  "r_cz_houbova_omacka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_houbova_omacka.webp",
+    "sha256": "b07c734acb0baea2df7502af415c8344c9a09e95809a30cd855d74115d46f13c"
+  },
+  "r_cz_houbova_polevka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_houbova_polevka.webp",
+    "sha256": "3c6989758f1b0f723a38e088098c1a2f93a51e5cb7bf426a2b8ddb9683ee3d1c"
+  },
+  "r_cz_hovezi_gulas": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_hovezi_gulas.webp",
+    "sha256": "4868b98f4dc3919269b0ae52cc58799d290d066c9eb51005bd5e04a56b49a1c4"
+  },
+  "r_cz_hovezi_vyvar": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_hovezi_vyvar.webp",
+    "sha256": "194f57c3c9e388799a40fe63b9e2a7258d93d80c067a50db7eb98daa6fbcd63c"
+  },
+  "r_cz_hrachova_polevka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_hrachova_polevka.webp",
+    "sha256": "fe79adb7e1da7d8e577856feab363dae0658120dbf95bf7d93182f5a2c2d10c3"
+  },
+  "r_cz_hrnkovy_pernik": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_hrnkovy_pernik.webp",
+    "sha256": "858713bc84748e3e50e1726c74646056f692fc1a7458fd58daf9a4526e920b01"
+  },
+  "r_cz_jablecny_zavin": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_jablecny_zavin.webp",
+    "sha256": "7ba60153af50c3e62bf1c7fd6b1ac871a14ff51b9b02655798385a570a5afd1a"
+  },
+  "r_cz_jahodove_knedliky": {
+    "status": "missing"
+  },
+  "r_cz_kapustove_karbanatky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_kapustove_karbanatky.webp",
+    "sha256": "5cc28d0b4dfc890c67c3efeb5145c5175959deb3528b325cc595f7bc49133429"
+  },
+  "r_cz_karbanatky": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_karbanatky.webp",
+    "sha256": "1a2dd220f9d3f0425de98f49fa65fddc725a945acc99a70bbaa63bf0e592e006"
+  },
+  "r_cz_koprovka": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_koprovka.webp",
+    "sha256": "24b8ca8bea9616371f900c187759336af0357272cce8606a781af0689baa32ac"
+  },
+  "r_cz_krupicova_kase": {
+    "status": "ok",
+    "model": "fal-ai/flux-2-pro",
+    "pass": 1,
+    "photoPath": "r_cz_krupicova_kase.webp",
+    "sha256": "4b01247a8173d86785bb39773d3d1cd299168b643f127e139bfe2acd53bec203"
+  }
+}
