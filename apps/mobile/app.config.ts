@@ -19,6 +19,7 @@ const projectId: string | null = process.env.EAS_PROJECT_ID || (easProject as { 
 const config: ExpoConfig = {
   name: "Meal Planner",
   slug: "meal-planner",
+  owner: "phoenixinc",
   scheme: "mealplanner",
   version: "1.0.0",
   orientation: "portrait",
