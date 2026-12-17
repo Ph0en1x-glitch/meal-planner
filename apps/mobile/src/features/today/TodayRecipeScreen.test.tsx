@@ -78,6 +78,17 @@ it("a reroll error is shown and the dish stays", async () => {
   expect(screen.getByText("Chicken with rice")).toBeTruthy();
 });
 
+it("has the favourite heart; a failed save shows its error in the message", async () => {
+  profileModule.getProfile.mockResolvedValue({ favorite_recipe_ids: [] });
+  profileModule.updateProfile.mockRejectedValueOnce(new ApiError("internal", 500));
+  await renderMenu(<TodayRecipeScreen />);
+  await screen.findByText("Chicken with rice");
+  await waitFor(() => expect(screen.getByTestId("recipe-favorite")).toBeEnabled());
+  await fireEvent.press(screen.getByTestId("recipe-favorite"));
+  expect(profileModule.updateProfile).toHaveBeenCalledWith({ favorite_recipe_ids: ["r-rice"] });
+  await waitFor(() => expect(screen.getByTestId("today-message")).toHaveTextContent("Couldn't save your favourite"));
+});
+
 it("without a dish of the day says so and goes back", async () => {
   todayModule.todayGet.mockResolvedValue(null);
   await renderMenu(<TodayRecipeScreen />);

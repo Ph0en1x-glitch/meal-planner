@@ -25,6 +25,8 @@ import { EmptyPlate } from "./EmptyPlate";
 import { capitalize, longToday } from "./format";
 import { NewMenuSheet } from "./NewMenuSheet";
 import { PlateHero } from "./PlateHero";
+import { Snackbar, snackbarDock } from "../../components/Snackbar";
+import { type SwipeReplace, useSwipeReplace } from "./useSwipeReplace";
 import { SlotCaption } from "./SlotCaption";
 import { resetWeekSelection, useWeek, type Week } from "./useWeek";
 import { Warnings } from "./Warnings";
@@ -33,6 +35,7 @@ import { WeekStrip } from "./WeekStrip";
 import { ModeSwitch } from "../today/ModeSwitch";
 import { useMenuMode } from "../today/menuMode";
 import { TodayScreen } from "../today/TodayScreen";
+import { TodaySnackbar } from "../today/TodaySnackbar";
 
 /** Home: the week's menu (`D-Home`), or the dish of the day in the "Today" mode. */
 export function MenuScreen() {
@@ -48,6 +51,7 @@ export function MenuScreen() {
   const profile = useQuery({ queryKey: queryKeys.profile(), queryFn: getProfile });
   const [sheetOpen, setSheetOpen] = useState(false);
   const [mode, setMode] = useMenuMode();
+  const swipe = useSwipeReplace();
   // The page's scroll gesture, handed to the plate pan so a horizontal swipe blocks scrolling.
   const [scrollGesture, setScrollGesture] = useState<NativeGesture | null>(null);
 
@@ -119,6 +123,7 @@ export function MenuScreen() {
         online={online}
         scrollGesture={scrollGesture}
         onOpen={(day, meal) => router.push(`/recipe/${day}/${meal}`)}
+        swipe={swipe}
         onPantry={() => router.navigate("/pantry")}
         onNewMenu={() => {
           generate.reset();
@@ -132,6 +137,7 @@ export function MenuScreen() {
     <GestureHandlerRootView style={styles.screen}>
       <ScrollView
         contentContainerStyle={[styles.content, { paddingTop: Math.max(52, insets.top + 12) }]}
+        testID="menu-scroll"
         showsVerticalScrollIndicator={false}
         directionalLockEnabled
         onGestureUpdate_CAN_CAUSE_INFINITE_RERENDER={setScrollGesture}
@@ -153,14 +159,25 @@ export function MenuScreen() {
           error={generateError}
         />
       ) : null}
+      {mode === "week" && swipe.toast ? (
+        <Snackbar
+          style={snackbarDock}
+          testID={swipe.toast.kind === "undo" ? "swipe-undo" : "swipe-toast"}
+          text={swipe.toast.text}
+          actionLabel={swipe.toast.kind === "undo" ? t("menu.swipe.undo") : undefined}
+          onAction={() => void swipe.undo()}
+          actionDisabled={swipe.busy}
+        />
+      ) : null}
+      {mode === "today" ? <TodaySnackbar style={snackbarDock} /> : null}
     </GestureHandlerRootView>
   );
 }
 
-function WeekBody({ week, plan, profile, pantry, online, scrollGesture, onOpen, onPantry, onNewMenu }: {
+function WeekBody({ week, plan, profile, pantry, online, scrollGesture, onOpen, swipe, onPantry, onNewMenu }: {
   week: Week; plan: PlanDto; profile: HouseholdProfileRow | null; pantry: string[] | null; online: boolean;
   scrollGesture: NativeGesture | null;
-  onOpen: (day: number, meal: string) => void; onPantry: () => void; onNewMenu: () => void;
+  onOpen: (day: number, meal: string) => void; swipe: SwipeReplace; onPantry: () => void; onNewMenu: () => void;
 }) {
   const { t } = useTranslation();
   const current = week.current;
@@ -206,6 +223,7 @@ function WeekBody({ week, plan, profile, pantry, online, scrollGesture, onOpen, 
             if (s) week.select(s);
           }}
           onOpen={(s) => onOpen(s.day, s.meal)}
+          swipe={swipe}
           blockGesture={scrollGesture}
         />
       </View>

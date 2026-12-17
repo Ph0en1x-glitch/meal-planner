@@ -24,12 +24,13 @@ jest.mock("../../data/offlineQueue", () => ({
 }));
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { fireEvent, screen, waitFor } from "@testing-library/react-native";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react-native";
 
 import { MenuScreen } from "../menu/MenuScreen";
 import { planModule, profileModule } from "../menu/testing/mocks";
 import { renderMenu } from "../menu/testing/render";
 import { MENU_MODE_KEY, resetMenuModeForTests } from "./menuMode";
+import { makePick } from "./testing/fixtures";
 import { todayModule } from "./testing/mocks";
 
 beforeEach(async () => {
@@ -51,6 +52,16 @@ it("starts on the week, switches to today and remembers it on the phone", async 
   await waitFor(async () => expect(await AsyncStorage.getItem(MENU_MODE_KEY)).toBe("today"));
   // Today mode never generates or replaces the week.
   expect(planModule.generatePlan).not.toHaveBeenCalled();
+});
+
+it("today mode pins its «Undo» snackbar outside the scrolling page", async () => {
+  await AsyncStorage.setItem(MENU_MODE_KEY, "today");
+  todayModule.todayGet.mockResolvedValue(makePick());
+  todayModule.todayReroll.mockResolvedValueOnce(makePick({ recipeId: "r-soup" }));
+  await renderMenu(<MenuScreen />);
+  await fireEvent.press(await screen.findByTestId("today-reroll"));
+  expect(await screen.findByTestId("today-undo-bar")).toBeTruthy();
+  expect(within(screen.getByTestId("menu-scroll")).queryByTestId("today-undo-bar")).toBeNull();
 });
 
 it("opens in the remembered mode", async () => {

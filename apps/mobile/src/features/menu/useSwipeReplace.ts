@@ -99,7 +99,7 @@ export function useSwipeReplace(): SwipeReplace {
   const errorText = useCallback((err: unknown) => {
     if (isOffline(err)) return t("menu.swipe.offline");
     if (err instanceof ApiError && err.code === "plan_outdated") return t("menu.swipe.outdated");
-    if (err instanceof ApiError && err.code === "not_replaceable") return t("menu.swipe.notCook");
+    if (err instanceof ApiError && err.code === "not_replaceable") return t("recipe.notReplaceable");
     return t("menu.swipe.error");
   }, [t]);
 
@@ -107,7 +107,7 @@ export function useSwipeReplace(): SwipeReplace {
 
   const replace = useCallback(async (slot: FlatSlot): Promise<string | null> => {
     const what = swipeDownAction(slot, online);
-    if (what === "notCook" || what === "offline") {
+    if (what === "leftover" || what === "empty" || what === "offline") {
       show({ kind: "message", text: t(`menu.swipe.${what}`) });
       return null;
     }

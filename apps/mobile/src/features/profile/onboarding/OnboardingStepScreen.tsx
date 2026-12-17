@@ -41,10 +41,8 @@ export function OnboardingStepScreen({ section }: { section: ProfileSection }) {
     setError(null);
     try {
       await finishOnboarding({ mode });
-      if (mode === "today") {
-        await setMenuMode("today");
-        requestTodayQuestions();
-      }
+      await setMenuMode(mode);
+      if (mode === "today") requestTodayQuestions();
       router.replace("/menu");
     } catch (err) {
       const offline = err instanceof ApiError ? err.code === "offline" || err.code === "network" : (err as { code?: string })?.code === "offline";

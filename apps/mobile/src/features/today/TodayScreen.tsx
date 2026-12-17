@@ -20,7 +20,7 @@ import { TodayList } from "./TodayList";
 import { TodayNotes } from "./TodayNotes";
 import { TodayPlate } from "./TodayPlate";
 import { TodayQuestions } from "./TodayQuestions";
-import { UndoBar } from "./UndoBar";
+import { useTodayRealtime } from "./useTodayList";
 import { useTodayPick } from "./useTodayPick";
 
 /**
@@ -34,8 +34,14 @@ export function TodayScreen({ scrollGesture = null }: { scrollGesture?: NativeGe
   const router = useRouter();
   const today = usePragueToday();
   const pick = useTodayPick();
+  useTodayRealtime();
   const [asking, setAsking] = useState(false);
   const [hint, setHint] = useState<string | null>(null);
+
+  // The offline hint of a blocked swipe goes once the connection is back.
+  useEffect(() => {
+    if (pick.online) setHint(null);
+  }, [pick.online]);
 
   // Onboarding's «Что приготовить сегодня» lands here with the questions open.
   useEffect(() => {
@@ -149,7 +155,6 @@ export function TodayScreen({ scrollGesture = null }: { scrollGesture?: NativeGe
       </View>
 
       <View style={[styles.pad, styles.lower]}>
-        {pick.undo ? <UndoBar onUndo={pick.undoReroll} busy={pick.busy} /> : null}
         {message ? <Text style={styles.message} testID="today-message" accessibilityLiveRegion="polite">{message}</Text> : null}
         <View style={styles.buttons}>
           <PrimaryButton

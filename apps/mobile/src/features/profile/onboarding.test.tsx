@@ -126,11 +126,12 @@ describe("finish", () => {
     expect(await AsyncStorage.getItem(onboardingDoneKey("u1"))).toBe("1");
   });
 
-  it("the week finish leaves the menu mode alone", async () => {
+  it("the week finish sets the menu to the week", async () => {
+    await AsyncStorage.setItem(MENU_MODE_KEY, "today");
     await renderWithProviders(<OnboardingStepScreen section="budget" />);
     await fireEvent.press(screen.getByTestId("onboarding-next"));
     await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith("/menu"));
-    expect(await AsyncStorage.getItem(MENU_MODE_KEY)).toBeNull();
+    expect(await AsyncStorage.getItem(MENU_MODE_KEY)).toBe("week");
     expect(takeTodayQuestionsRequest()).toBe(false);
   });
 

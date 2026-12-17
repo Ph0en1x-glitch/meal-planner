@@ -25,6 +25,7 @@ jest.mock("../../data/offlineQueue", () => ({
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react-native";
 
 import { ApiError } from "../../data/errors";
+import { bumpHouseholdEpoch } from "../../data/householdEpoch";
 import { catalogModule, familyModule, routerMock } from "../menu/testing/mocks";
 import { addDays, pragueToday } from "../menu/prague";
 import { renderMenu } from "../menu/testing/render";
@@ -33,6 +34,15 @@ import { requestTodayQuestions } from "./menuMode";
 import { makePick, item, TODAY_RECIPES } from "./testing/fixtures";
 import { gestures, panDown, realtime, tapPlate, todayModule } from "./testing/mocks";
 import { TodayScreen } from "./TodayScreen";
+import { TodaySnackbar } from "./TodaySnackbar";
+
+/** The today body and its snackbar, as MenuScreen renders them (the snackbar outside the scroll). */
+const Today = () => (
+  <>
+    <TodayScreen />
+    <TodaySnackbar />
+  </>
+);
 import { resetTodayUndo } from "./useTodayPick";
 
 beforeEach(() => {
@@ -58,13 +68,13 @@ const showPick = async (pick = makePick()) => {
     item("rice", "Rice"),
     item("chicken", "Chicken breast", { department: "meat", cost_czk: 238, packs: [{ size: 500, count: 2, priceCzk: 119 }] }),
   ]);
-  await renderMenu(<TodayScreen />);
+  await renderMenu(<Today />);
   await screen.findByText("Chicken with rice");
 };
 
 describe("empty state", () => {
   it("asks what to cook and opens the questions with the meal of this Prague hour", async () => {
-    await renderMenu(<TodayScreen />);
+    await renderMenu(<Today />);
     expect(await screen.findByText("What to cook today?")).toBeTruthy();
     await fireEvent.press(screen.getByTestId("today-start"));
     const sheet = await screen.findByTestId("today-questions");
@@ -72,9 +82,19 @@ describe("empty state", () => {
     expect(within(sheet).getByTestId("today-time-any")).toBeChecked();
   });
 
+  it("shows a partner's new pick live while the empty state is open", async () => {
+    await renderMenu(<Today />);
+    await screen.findByText("What to cook today?");
+    await waitFor(() => expect(realtime.onChange).not.toBeNull());
+    expect(realtime.householdId).toBe("h1");
+    todayModule.todayGet.mockResolvedValue(makePick());
+    await act(async () => realtime.onChange?.({ type: "RESYNC" }));
+    expect(await screen.findByText("Chicken with rice")).toBeTruthy();
+  });
+
   it("opens the questions at once when onboarding asked for them", async () => {
     requestTodayQuestions();
-    await renderMenu(<TodayScreen />);
+    await renderMenu(<Today />);
     expect(await screen.findByTestId("today-questions")).toBeTruthy();
   });
 });
@@ -82,7 +102,7 @@ describe("empty state", () => {
 describe("questions", () => {
   it("picks with the answers and shows the dish with its list", async () => {
     todayModule.todayPick.mockResolvedValue(makePick({ maxMinutes: 40 }));
-    await renderMenu(<TodayScreen />);
+    await renderMenu(<Today />);
     await fireEvent.press(await screen.findByTestId("today-start"));
     await fireEvent.press(screen.getByTestId("today-meal-dinner"));
     await fireEvent.press(screen.getByTestId("today-time-40"));
@@ -97,7 +117,7 @@ describe("questions", () => {
 
   it("offers breakfast in bed only for breakfast and drops it when the meal changes", async () => {
     todayModule.todayPick.mockResolvedValue(makePick({ meal: "lunch" }));
-    await renderMenu(<TodayScreen />);
+    await renderMenu(<Today />);
     await fireEvent.press(await screen.findByTestId("today-start"));
     await fireEvent.press(screen.getByTestId("today-meal-breakfast"));
     await fireEvent.press(screen.getByTestId("today-occasion-breakfast_in_bed"));
@@ -110,7 +130,7 @@ describe("questions", () => {
 
   it("says when there is no connection and keeps the sheet open on an error", async () => {
     todayModule.todayPick.mockRejectedValue(new ApiError("internal", 500));
-    await renderMenu(<TodayScreen />);
+    await renderMenu(<Today />);
     await fireEvent.press(await screen.findByTestId("today-start"));
     await fireEvent.press(screen.getByTestId("today-confirm"));
     expect(await screen.findByText("Couldn't pick a dish. Please try again.")).toBeTruthy();
@@ -119,7 +139,7 @@ describe("questions", () => {
 
   it("explains no_recipes: try another meal or check the allergies", async () => {
     todayModule.todayPick.mockRejectedValue(new ApiError("no_recipes", 409));
-    await renderMenu(<TodayScreen />);
+    await renderMenu(<Today />);
     await fireEvent.press(await screen.findByTestId("today-start"));
     await fireEvent.press(screen.getByTestId("today-confirm"));
     expect(await screen.findByText(/Try another meal or check the allergies/)).toBeTruthy();
@@ -151,6 +171,15 @@ describe("the dish of the day", () => {
     await waitFor(() => expect(screen.queryByTestId("today-undo")).toBeNull());
   });
 
+  it("switching household drops the pending undo", async () => {
+    await showPick();
+    todayModule.todayReroll.mockResolvedValueOnce(makePick({ recipeId: "r-soup" }));
+    await fireEvent.press(screen.getByTestId("today-reroll"));
+    expect(await screen.findByTestId("today-undo")).toBeTruthy();
+    await act(async () => bumpHouseholdEpoch());
+    expect(screen.queryByTestId("today-undo")).toBeNull();
+  });
+
   it("an undo whose dish no longer fits says so and keeps the new dish", async () => {
     await showPick();
     todayModule.todayReroll.mockResolvedValueOnce(makePick({ recipeId: "r-soup" }));
@@ -158,7 +187,7 @@ describe("the dish of the day", () => {
     await screen.findByText("Lentil soup");
     todayModule.todayReroll.mockRejectedValueOnce(new ApiError("not_eligible", 400));
     await fireEvent.press(await screen.findByTestId("today-undo"));
-    expect(await screen.findByText("The previous dish no longer fits — it can't be brought back.")).toBeTruthy();
+    expect(await screen.findByTestId("today-undo-error")).toHaveTextContent("The previous dish no longer fits — it can't be brought back.");
     expect(screen.getByText("Lentil soup")).toBeTruthy();
   });
 

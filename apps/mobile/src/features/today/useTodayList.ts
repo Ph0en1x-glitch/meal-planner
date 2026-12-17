@@ -36,34 +36,20 @@ function mergeRow(client: QueryClient, row: DayPickItemRow): boolean {
 }
 
 /**
- * The dish of the day's shopping list, kept live like the week list (useShoppingList). Items are keyed
- * by (household, product): `plan_id` holds pick_household_id (see getTodayItems).
- * - Realtime is filtered by the household id (my_household_id, fetched once and cached);
- * - a Realtime tick is merged into the cache; a RESYNC (a partner's new pick or reroll) or a
- *   re-subscription after a channel error refetches the list and the pick;
- * - `toggle` ticks optimistically and is queued offline; a refused tick refetches and sets `writeError`;
+ * Keeps the household's dish of the day live, whether or not there is one yet (a partner's first
+ * pick shows up on the empty screen):
+ * - Realtime filtered by the household id (my_household_id, fetched once and cached): a tick is
+ *   merged into the list; a RESYNC (a new pick or reroll) or a re-subscription after a channel
+ *   error refetches the pick and the list;
  * - after a reconnect the queued ticks are flushed and the list refetched.
  */
-export function useTodayList(enabled: boolean) {
+export function useTodayRealtime() {
   const client = useQueryClient();
-  const [writeError, setWriteError] = useState(false);
-
-  const query = useQuery({
-    queryKey: todayKeys.items(),
-    queryFn: async () => withPendingTicks(await getTodayItems()),
-    enabled,
-  });
-
-  const household = useQuery({
-    queryKey: todayKeys.household(),
-    queryFn: getMyHouseholdId,
-    enabled,
-    staleTime: Infinity,
-  });
+  const household = useQuery({ queryKey: todayKeys.household(), queryFn: getMyHouseholdId, staleTime: Infinity });
   const householdId = household.data;
 
   useEffect(() => {
-    if (!enabled || !householdId) return;
+    if (!householdId) return;
     let lostChannel = false;
     const resync = () => {
       void client.invalidateQueries({ queryKey: todayKeys.pick() });
@@ -84,14 +70,31 @@ export function useTodayList(enabled: boolean) {
         }
       },
     );
-  }, [client, enabled, householdId]);
+  }, [client, householdId]);
 
-  useEffect(() => {
-    if (!enabled) return;
-    return subscribeOnline(() => {
-      if (isOnline()) void flush().then(() => client.invalidateQueries({ queryKey: todayKeys.items() }));
-    });
-  }, [client, enabled]);
+  useEffect(
+    () =>
+      subscribeOnline(() => {
+        if (isOnline()) void flush().then(() => client.invalidateQueries({ queryKey: todayKeys.items() }));
+      }),
+    [client],
+  );
+}
+
+/**
+ * The dish of the day's shopping list (useTodayRealtime keeps it live). Items are keyed by
+ * (household, product): `plan_id` holds pick_household_id (see getTodayItems). `toggle` ticks
+ * optimistically and is queued offline; a refused tick refetches and sets `writeError`.
+ */
+export function useTodayList(enabled: boolean) {
+  const client = useQueryClient();
+  const [writeError, setWriteError] = useState(false);
+
+  const query = useQuery({
+    queryKey: todayKeys.items(),
+    queryFn: async () => withPendingTicks(await getTodayItems()),
+    enabled,
+  });
 
   const toggle = useCallback(
     async (item: ShoppingItem) => {

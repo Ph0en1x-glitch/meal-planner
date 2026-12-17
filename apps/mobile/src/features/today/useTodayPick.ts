@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { catalogQueries, type Recipe } from "../../data/api/catalog";
 import { type DayPickDto, type TodayAnswers, todayGet, todayPick, todayReroll } from "../../data/api/today";
 import { ApiError } from "../../data/errors";
+import { getHouseholdEpoch, useHouseholdEpoch } from "../../data/householdEpoch";
 import { useOnline } from "../../data/offlineQueue";
 import { useLanguage, useTranslation } from "../../i18n";
 
@@ -20,14 +21,15 @@ export const UNDO_MS = 6000;
 // --- the undo of the last reroll (shared by the today screen and the today recipe) ---------------
 
 type Undo = { recipeId: string } | null;
-let undo: Undo = null;
+/** The pending undo and the household epoch it belongs to (a switch of household drops it). */
+let undo: (NonNullable<Undo> & { epoch: number }) | null = null;
 let undoTimer: ReturnType<typeof setTimeout> | undefined;
 const undoListeners = new Set<() => void>();
 
 function setUndo(next: Undo) {
   if (undoTimer) clearTimeout(undoTimer);
   undoTimer = next ? setTimeout(() => setUndo(null), UNDO_MS) : undefined;
-  undo = next;
+  undo = next ? { ...next, epoch: getHouseholdEpoch() } : null;
   undoListeners.forEach((l) => l());
 }
 const subscribeUndo = (l: () => void) => {
@@ -36,9 +38,11 @@ const subscribeUndo = (l: () => void) => {
 };
 const getUndo = () => undo;
 
-/** The dish the last reroll replaced, offered back for UNDO_MS; null otherwise. */
+/** The dish the last reroll replaced, offered back for UNDO_MS; null otherwise (or after a household switch). */
 export function useTodayUndo(): Undo {
-  return useSyncExternalStore(subscribeUndo, getUndo, getUndo);
+  const current = useSyncExternalStore(subscribeUndo, getUndo, getUndo);
+  const epoch = useHouseholdEpoch();
+  return current && current.epoch === epoch ? current : null;
 }
 
 /** Tests: drop a pending undo. */
@@ -112,6 +116,7 @@ export function useTodayPick() {
   const canReroll = !!pick && online && !busy;
 
   const failure = rerollM.error ?? undoM.error;
+  const undoError = undoM.error ? t(errorKey(undoM.error)) : null;
   let message: string | null = null;
   if (pick && !online) message = t("today.errors.offline");
   else if (failure) message = t(errorKey(failure));
@@ -137,6 +142,9 @@ export function useTodayPick() {
     },
     rerolling: rerollM.isPending,
     undo: pendingUndo,
+    /** Why the last «Вернуть» failed (shown by TodaySnackbar). */
+    undoError,
+    dismissUndoError: () => undoM.reset(),
     undoReroll: () => {
       if (!pendingUndo || busy) return;
       rerollM.reset();

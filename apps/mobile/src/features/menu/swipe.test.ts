@@ -61,9 +61,10 @@ describe("swipeDownAction", () => {
     expect(swipeDownAction({ kind: "quick", recipeId: "r1" }, false)).toBe("offline");
   });
   it("hints for leftovers and empty slots", () => {
-    expect(swipeDownAction({ kind: "leftover", recipeId: "r1" }, true)).toBe("notCook");
-    expect(swipeDownAction({ kind: "empty", recipeId: null }, true)).toBe("notCook");
-    expect(swipeDownAction({ kind: "leftover", recipeId: "r1" }, false)).toBe("notCook");
+    expect(swipeDownAction({ kind: "leftover", recipeId: "r1" }, true)).toBe("leftover");
+    expect(swipeDownAction({ kind: "empty", recipeId: null }, true)).toBe("empty");
+    expect(swipeDownAction({ kind: "leftover", recipeId: "r1" }, false)).toBe("leftover");
+    expect(swipeDownAction({ kind: "cook", recipeId: null }, true)).toBe("empty");
   });
   it("does nothing without a slot", () => {
     expect(swipeDownAction(null, true)).toBe("none");

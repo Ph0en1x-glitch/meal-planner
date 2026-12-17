@@ -1,6 +1,6 @@
 import * as Haptics from "expo-haptics";
 import { type ComponentRef, useCallback, useEffect, useRef, useState } from "react";
-import { type LayoutChangeEvent, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { type LayoutChangeEvent, Platform, StyleSheet, View } from "react-native";
 import { GestureDetector, type NativeGesture, useCompetingGestures, usePanGesture, useTapGesture } from "react-native-gesture-handler";
 import Animated, {
   cancelAnimation,
@@ -20,7 +20,7 @@ import { font, tokens } from "../../theme";
 import { MacroChips, type MacroValues } from "./MacroChips";
 import { Plate } from "./Plate";
 import { hitsPlate, releaseDown, releaseTarget, tapAllowed } from "./swipe";
-import { useSwipeReplace } from "./useSwipeReplace";
+import type { SwipeReplace } from "./useSwipeReplace";
 import type { FlatSlot } from "./week";
 
 /** Hero geometry from `D-Home`: a 300-high stage, a ~240 plate, neighbours at 0.6 peeking off the edges. */
@@ -40,6 +40,8 @@ export type PlateHeroProps = {
   index: number;
   /** A swipe settled on another slot. */
   onIndexChange: (index: number) => void;
+  /** The swipe-down replace (its «Вернуть» toast is shown by the screen, above the tab bar). */
+  swipe: SwipeReplace;
   /** The centre plate was tapped. */
   onOpen: (slot: FlatSlot) => void;
   macros?: MacroValues | null;
@@ -63,7 +65,7 @@ export type PlateHeroProps = {
  * A tap on the centre plate opens the recipe. All three are gesture-handler gestures racing in one
  * detector, so a tap never fights a pan (the RN Pressable lost every tap to the pan on Android).
  */
-export function PlateHero({ slots, index, onIndexChange, onOpen, macros = null, blockGesture = null }: PlateHeroProps) {
+export function PlateHero({ slots, index, onIndexChange, onOpen, swipe, macros = null, blockGesture = null }: PlateHeroProps) {
   const { t } = useTranslation();
   const [width, setWidth] = useState(390);
   const step = width / 2 - 5; // the mockup's side plates sit 5 pt in from the edges
@@ -79,7 +81,6 @@ export function PlateHero({ slots, index, onIndexChange, onOpen, macros = null, 
   const dropY = useSharedValue(0);
   const fade = useSharedValue(1);
   const resist = useSharedValue(1);
-  const swipe = useSwipeReplace();
 
   // Follow selection changes made elsewhere (week strip, a new plan). Long jumps enter from the
   // neighbouring position so the motion stays one step long.
@@ -300,21 +301,6 @@ export function PlateHero({ slots, index, onIndexChange, onOpen, macros = null, 
           />
         </View>
       </GestureDetector>
-      {swipe.toast ? (
-        <View
-          style={styles.toast}
-          testID={swipe.toast.kind === "undo" ? "swipe-undo" : "swipe-toast"}
-          accessibilityLiveRegion="polite"
-          accessibilityRole="alert"
-        >
-          <Text style={styles.toastText}>{swipe.toast.text}</Text>
-          {swipe.toast.kind === "undo" ? (
-            <Pressable onPress={() => void swipe.undo()} accessibilityRole="button" hitSlop={10} disabled={swipe.busy}>
-              <Text style={styles.toastAction}>{t("menu.swipe.undo")}</Text>
-            </Pressable>
-          ) : null}
-        </View>
-      ) : null}
     </View>
   );
 }
@@ -357,24 +343,6 @@ const styles = StyleSheet.create({
   root: { height: HERO_HEIGHT, alignSelf: "stretch" },
   // Above every plate (their zIndex is at most 100): the full macro names reach over the plate rim.
   chips: { zIndex: 150 },
-  toast: {
-    position: "absolute",
-    left: 20,
-    right: 20,
-    bottom: 6,
-    zIndex: 200,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 12,
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    borderRadius: 16,
-    backgroundColor: tokens.ink,
-    boxShadow: "0px 8px 20px rgba(0, 0, 0, 0.18)",
-  },
-  toastText: { flexShrink: 1, fontFamily: font.bodySemiBold, fontSize: 14, lineHeight: 19, color: tokens.bg },
-  toastAction: { fontFamily: font.bodyExtraBold, fontSize: 14, lineHeight: 19, color: tokens.plateFood },
   stage: { height: HERO_HEIGHT, overflow: "hidden" },
   plate: { position: "absolute", top: (HERO_HEIGHT - PLATE_SIZE) / 2, width: PLATE_SIZE, height: PLATE_SIZE },
   hit: { position: "absolute", top: (HERO_HEIGHT - PLATE_SIZE) / 2, width: PLATE_SIZE, height: PLATE_SIZE, borderRadius: PLATE_SIZE / 2 },

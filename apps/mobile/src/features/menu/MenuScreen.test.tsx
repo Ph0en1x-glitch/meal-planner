@@ -323,6 +323,8 @@ describe("swipe down to replace", () => {
     expect(await screen.findByText("Pasta primavera")).toBeTruthy();
     const snack = screen.getByTestId("swipe-undo");
     expect(within(snack).getByText("Dish replaced")).toBeTruthy();
+    // pinned above the tab bar, outside the scrolling page
+    expect(within(screen.getByTestId("menu-scroll")).queryByTestId("swipe-undo")).toBeNull();
 
     planModule.replaceSlot.mockResolvedValueOnce(weekWith("r-soup", "plan-1"));
     await fireEvent.press(within(snack).getByText("Undo"));
@@ -376,10 +378,11 @@ describe("swipe down to replace", () => {
     await fireEvent.press(screen.getByTestId("week-day-3"));
     await swipeDown();
     expect(planModule.replaceSlot).not.toHaveBeenCalled();
-    expect(screen.getByText(/Nothing to swap here/)).toBeTruthy();
+    expect(screen.getByText("Leftovers change together with their cooked dish")).toBeTruthy();
     await fireEvent.press(screen.getByTestId("week-day-5"));
     await swipeDown();
     expect(planModule.replaceSlot).not.toHaveBeenCalled();
+    expect(screen.getByText("It's empty here — make the menu again")).toBeTruthy();
   });
 
   it("is unavailable offline", async () => {

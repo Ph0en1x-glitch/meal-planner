@@ -3,7 +3,7 @@ jest.mock("@react-native-async-storage/async-storage", () =>
 );
 jest.mock("expo-localization", () => ({ getLocales: () => [{ languageTag: "en-US", languageCode: "en" }] }));
 
-import { defaultTodayMeal, occasionsForToday, pickDateLabel, SWIPE_DISTANCE, swipeDownOutcome } from "./logic";
+import { defaultTodayMeal, occasionsForToday, pickDateLabel } from "./logic";
 
 // Prague is UTC+1 in December.
 const at = (utcHour: number, minute = 0) => new Date(Date.UTC(2026, 11, 17, utcHour, minute));
@@ -24,17 +24,6 @@ describe("occasionsForToday", () => {
     expect(occasionsForToday("breakfast")).toEqual(["breakfast_in_bed"]);
     expect(occasionsForToday("dinner")).not.toContain("breakfast_in_bed");
     expect(occasionsForToday("lunch").length).toBeGreaterThan(3);
-  });
-});
-
-describe("swipeDownOutcome", () => {
-  it("rerolls past the distance or on a fast downward flick, otherwise springs back", () => {
-    expect(swipeDownOutcome(SWIPE_DISTANCE + 1, 0)).toBe("reroll");
-    expect(swipeDownOutcome(SWIPE_DISTANCE - 10, 0)).toBe("cancel");
-    expect(swipeDownOutcome(40, 1200)).toBe("reroll");
-    expect(swipeDownOutcome(10, 1200)).toBe("cancel"); // a flick needs some travel
-    expect(swipeDownOutcome(SWIPE_DISTANCE + 20, -900)).toBe("cancel"); // pulled back up
-    expect(swipeDownOutcome(-50, 0)).toBe("cancel");
   });
 });
 

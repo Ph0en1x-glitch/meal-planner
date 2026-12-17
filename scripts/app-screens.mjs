@@ -302,17 +302,17 @@ try {
           ? r.fulfill({ status: 404, json: { error: "not_found" } })
           : r.fallback());
     }
-    // The remembered Меню mode (AsyncStorage on web is localStorage). Without a dish of the day, the
-    // persisted query cache (shared by the pages) must not bring back an earlier page's pick.
-    await page.addInitScript(({ mode, noPick }) => {
+    // The remembered Меню mode (AsyncStorage on web is localStorage). Today shots start without the
+    // persisted query cache (shared by the pages), so no earlier page's pick or empty answer leaks in.
+    await page.addInitScript(({ mode, freshCache }) => {
       try {
         if (mode) window.localStorage.setItem("mp.menuMode", mode);
         else window.localStorage.removeItem("mp.menuMode");
-        if (noPick) {
+        if (freshCache) {
           for (const k of Object.keys(window.localStorage)) if (k.startsWith("mp.queryCache.")) window.localStorage.removeItem(k);
         }
       } catch {}
-    }, { mode: isTodayRoute(route) ? "today" : null, noPick: !!todayShot?.noPick });
+    }, { mode: isTodayRoute(route) ? "today" : null, freshCache: isTodayRoute(route) });
     // Tab routes need a signed-in, onboarded user (the root gate sends anyone else to onboarding):
     // a fake, unexpired session that supabase-js restores without a request, plus the onboarding flag.
     await page.addInitScript(

@@ -16,7 +16,8 @@ import { useTranslation } from "../../i18n";
 import { launchFlight } from "../../lib/flight";
 import { MacroChips } from "../menu/MacroChips";
 import { Plate } from "../menu/Plate";
-import { swipeDownOutcome, TAP_MAX_DISTANCE } from "./logic";
+import { releaseDown } from "../menu/swipe";
+import { TAP_MAX_DISTANCE } from "./logic";
 
 /** The week hero's geometry (`D-Home`): a 300-high stage around a 236 plate. */
 const STAGE = 300;
@@ -92,14 +93,15 @@ export function TodayPlate({
     },
     onDeactivate: (e) => {
       "worklet";
-      if (canReroll && swipeDownOutcome(e.translationY, e.velocityY) === "reroll") {
+      const down = releaseDown(e.translationY, e.velocityY); // the week plate's release rule
+      if (canReroll && down) {
         ty.value = withTiming(AWAY, { duration: 220 });
         opacity.value = withTiming(0, { duration: 200 });
         scheduleOnRN(reroll);
         return;
       }
       ty.value = withSpring(0, SPRING);
-      if (!canReroll && swipeDownOutcome(e.translationY, e.velocityY) === "reroll") scheduleOnRN(onRerollBlocked);
+      if (!canReroll && down) scheduleOnRN(onRerollBlocked);
     },
   });
   const tap = useTapGesture({
