@@ -3,21 +3,21 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { replaceSlot } from "../../data/api/plan";
 import { ApiError } from "../../data/errors";
+import { getHouseholdEpoch, useHouseholdEpoch } from "../../data/householdEpoch";
 import { useOnline } from "../../data/offlineQueue";
 import { queryKeys } from "../../data/queryClient";
 import type { MealType, PlanDto } from "../../data/types";
 import { useTranslation } from "../../i18n";
-import { type SwipeDownAction, swipeDownAction } from "./swipe";
+import { MESSAGE_MS, type SwipeDownAction, swipeDownAction, UNDO_MS } from "./swipe";
 import { usePlanCacheWriter } from "./usePlanCacheWriter";
 import type { FlatSlot } from "./week";
 
-/** How long «Вернуть» stays up after a swipe replace, and a hint or error stays up. */
-export const UNDO_MS = 6000;
-export const MESSAGE_MS = 3500;
+export { MESSAGE_MS, UNDO_MS } from "./swipe";
 
 export type SwipeToast = { kind: "undo" | "message"; text: string };
 
-type UndoTarget = { planId: string; day: number; meal: MealType; recipeId: string };
+/** What «Вернуть» puts back, and the household epoch it belongs to (a household switch drops it). */
+type UndoTarget = { planId: string; day: number; meal: MealType; recipeId: string; epoch: number };
 
 export type SwipeReplace = {
   /** What a swipe down on `slot` would do right now. */
@@ -119,7 +119,7 @@ export function useSwipeReplace(): SwipeReplace {
       try {
         const next = await replaceSlot(plan.id, slot.day, slot.meal);
         await writePlan(next);
-        undoTarget.current = { planId: next.id, day: slot.day, meal: slot.meal, recipeId: previous };
+        undoTarget.current = { planId: next.id, day: slot.day, meal: slot.meal, recipeId: previous, epoch: getHouseholdEpoch() };
         show({ kind: "undo", text: t("menu.swipe.replaced") }, UNDO_MS);
         result = slotRecipe(next, slot.day, slot.meal);
       } catch (err) {
@@ -133,6 +133,11 @@ export function useSwipeReplace(): SwipeReplace {
   const undo = useCallback(async () => {
     const target = undoTarget.current;
     if (!target || busyRef.current) return;
+    if (target.epoch !== getHouseholdEpoch()) {
+      undoTarget.current = null;
+      show(null);
+      return;
+    }
     undoTarget.current = null;
     clearTimer();
     await run(async () => {
@@ -141,6 +146,12 @@ export function useSwipeReplace(): SwipeReplace {
         await writePlan(next);
         show(null);
       } catch (err) {
+        if (isOffline(err)) {
+          // Nothing reached the server: keep «Вернуть» so it can be tried again.
+          undoTarget.current = target;
+          show({ kind: "undo", text: t("menu.swipe.replaced") }, UNDO_MS);
+          return;
+        }
         show({
           kind: "message",
           text: err instanceof ApiError && err.code === "not_eligible" ? t("menu.swipe.undoFailed") : errorText(err),
@@ -153,6 +164,15 @@ export function useSwipeReplace(): SwipeReplace {
     undoTarget.current = null;
     show(null);
   }, [show]);
+
+  // Another household: its week is not the one the undo belongs to.
+  const epoch = useHouseholdEpoch();
+  const shownEpoch = useRef(epoch);
+  useEffect(() => {
+    if (shownEpoch.current === epoch) return;
+    shownEpoch.current = epoch;
+    dismiss();
+  }, [epoch, dismiss]);
 
   return useMemo(() => ({ action, replace, undo, dismiss, toast, busy }), [action, replace, undo, dismiss, toast, busy]);
 }

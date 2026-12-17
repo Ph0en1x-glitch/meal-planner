@@ -32,6 +32,10 @@ import { renderMenu } from "../menu/testing/render";
 import { MENU_MODE_KEY, resetMenuModeForTests } from "./menuMode";
 import { makePick } from "./testing/fixtures";
 import { todayModule } from "./testing/mocks";
+import { resetTodayUndo } from "./useTodayPick";
+
+// The undo store's 6 s timer must not outlive the test file.
+afterEach(() => resetTodayUndo());
 
 beforeEach(async () => {
   jest.clearAllMocks();

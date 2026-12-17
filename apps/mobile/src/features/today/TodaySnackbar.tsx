@@ -3,10 +3,9 @@ import type { StyleProp, ViewStyle } from "react-native";
 
 import { Snackbar } from "../../components/Snackbar";
 import { useTranslation } from "../../i18n";
+import { MESSAGE_MS } from "../menu/swipe";
 import { useTodayPick } from "./useTodayPick";
 
-/** How long an undo's error stays up. */
-const MESSAGE_MS = 3500;
 
 /**
  * «Блюдо заменено · Вернуть» after a reroll, and the undo's error if it fails (the previous dish no
@@ -33,7 +32,7 @@ export function TodaySnackbar({ style }: { style?: StyleProp<ViewStyle> }) {
         actionLabel={t("today.undo.action")}
         actionTestID="today-undo"
         onAction={pick.undoReroll}
-        actionDisabled={pick.busy}
+        actionDisabled={pick.busy || !pick.online}
       />
     );
   }

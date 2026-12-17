@@ -363,7 +363,7 @@
     "hero": {
       "open": "Open recipe: {{name}}",
       "hint": "Swipe left or right for the neighbouring meal, down for another dish",
-      "swipe": "swipe for the next meal"
+      "swipe": "swipe sideways for the next meal, down for another dish"
     },
     "emptySlot": {
       "title": "Empty plate",

@@ -45,6 +45,9 @@ const Today = () => (
 );
 import { resetTodayUndo } from "./useTodayPick";
 
+// The undo store's 6 s timer must not outlive the test file.
+afterEach(() => resetTodayUndo());
+
 beforeEach(() => {
   jest.clearAllMocks();
   mockOnline = true;
@@ -171,6 +174,33 @@ describe("the dish of the day", () => {
     await waitFor(() => expect(screen.queryByTestId("today-undo")).toBeNull());
   });
 
+  it("an undo that fails for the network keeps «Undo» to try again", async () => {
+    await showPick();
+    todayModule.todayReroll.mockResolvedValueOnce(makePick({ recipeId: "r-soup" }));
+    await fireEvent.press(screen.getByTestId("today-reroll"));
+    await screen.findByText("Lentil soup");
+    todayModule.todayReroll.mockRejectedValueOnce(new ApiError("network", 0));
+    await fireEvent.press(await screen.findByTestId("today-undo"));
+    expect(await screen.findByTestId("today-undo")).toBeTruthy();
+    todayModule.todayReroll.mockResolvedValueOnce(makePick());
+    await fireEvent.press(screen.getByTestId("today-undo"));
+    expect(todayModule.todayReroll).toHaveBeenLastCalledWith("r-rice");
+    expect(await screen.findByText("Chicken with rice")).toBeTruthy();
+  });
+
+  it("a new reroll withdraws the pending «Undo» at once, so the two never race", async () => {
+    await showPick();
+    todayModule.todayReroll.mockResolvedValueOnce(makePick({ recipeId: "r-soup" }));
+    await fireEvent.press(screen.getByTestId("today-reroll"));
+    await screen.findByTestId("today-undo");
+    let answer: (p: unknown) => void = () => {};
+    todayModule.todayReroll.mockReturnValueOnce(new Promise((r) => { answer = r; }));
+    await fireEvent.press(screen.getByTestId("today-reroll"));
+    expect(screen.queryByTestId("today-undo")).toBeNull();
+    await act(async () => answer(makePick({ recipeId: "r-oats" })));
+    expect(await screen.findByText("Oatmeal with apple")).toBeTruthy();
+  });
+
   it("switching household drops the pending undo", async () => {
     await showPick();
     todayModule.todayReroll.mockResolvedValueOnce(makePick({ recipeId: "r-soup" }));
@@ -217,6 +247,23 @@ describe("the dish of the day", () => {
     expect(routerMock.push).not.toHaveBeenCalled();
     expect(gestures.tap?.maxDistance).toBeLessThanOrEqual(10);
     await act(async () => tapPlate());
+    expect(routerMock.push).toHaveBeenCalledWith("/recipe/today");
+  });
+
+  it("only lets the pull down start on the plate, so the stage's sides and corners still scroll the page", async () => {
+    await showPick();
+    // The default stage is 390 wide: the 236 plate leaves 77 pt either side, and 32 pt above and below.
+    expect(gestures.pan?.hitSlop).toEqual({ left: -77, right: -77, top: -32, bottom: -32 });
+    // An upward drag fails the pull at once and scrolls the page.
+    expect(gestures.pan?.failOffsetY).toBe(-12);
+    expect("block" in (gestures.pan ?? {})).toBe(true);
+  });
+
+  it("a tap opens the recipe only on the plate, not on the stage around it", async () => {
+    await showPick();
+    await act(async () => gestures.tap?.onActivate?.({ x: 12, y: 12 }));
+    expect(routerMock.push).not.toHaveBeenCalled();
+    await act(async () => gestures.tap?.onActivate?.({ x: 195, y: 150 }));
     expect(routerMock.push).toHaveBeenCalledWith("/recipe/today");
   });
 

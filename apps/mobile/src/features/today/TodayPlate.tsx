@@ -16,13 +16,11 @@ import { useTranslation } from "../../i18n";
 import { launchFlight } from "../../lib/flight";
 import { MacroChips } from "../menu/MacroChips";
 import { Plate } from "../menu/Plate";
-import { releaseDown } from "../menu/swipe";
-import { TAP_MAX_DISTANCE } from "./logic";
+import { HERO_HEIGHT, hitsPlate, PLATE_SIZE, plateHitSlop, releaseDown, SPRING, TAP_MAX_DISTANCE } from "../menu/swipe";
 
-/** The week hero's geometry (`D-Home`): a 300-high stage around a 236 plate. */
-const STAGE = 300;
-const PLATE = 236;
-const SPRING = { damping: 18, stiffness: 170, mass: 0.9 } as const;
+/** The week hero's geometry (`D-Home`). */
+const STAGE = HERO_HEIGHT;
+const PLATE = PLATE_SIZE;
 /** How far the plate travels down when it is swiped away. */
 const AWAY = 260;
 
@@ -84,6 +82,9 @@ export function TodayPlate({
 
   const pan = usePanGesture({
     activeOffsetY: 20, // downwards only
+    // Only a pull that starts on the plate; an upward drag fails at once. Both leave the page scrolling.
+    hitSlop: plateHitSlop(width),
+    failOffsetY: -12,
     failOffsetX: [-16, 16],
     block: blockGesture ?? undefined,
     onUpdate: (e) => {
@@ -105,10 +106,11 @@ export function TodayPlate({
     },
   });
   const tap = useTapGesture({
+    runOnJS: true,
     maxDistance: TAP_MAX_DISTANCE,
-    onActivate: () => {
-      "worklet";
-      scheduleOnRN(open);
+    onActivate: (e) => {
+      // The stage around the plate is not the plate.
+      if (hitsPlate(e.x, e.y, width, PLATE, STAGE)) open();
     },
   });
   const gesture = useCompetingGestures(pan, tap);

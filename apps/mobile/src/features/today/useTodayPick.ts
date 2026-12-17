@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { catalogQueries, type Recipe } from "../../data/api/catalog";
 import { type DayPickDto, type TodayAnswers, todayGet, todayPick, todayReroll } from "../../data/api/today";
 import { ApiError } from "../../data/errors";
+import { UNDO_MS } from "../menu/swipe";
 import { getHouseholdEpoch, useHouseholdEpoch } from "../../data/householdEpoch";
 import { useOnline } from "../../data/offlineQueue";
 import { useLanguage, useTranslation } from "../../i18n";
@@ -15,8 +16,6 @@ export const todayKeys = {
   household: () => ["today", "household"] as const,
 };
 
-/** How long «Undo» stays after a reroll. */
-export const UNDO_MS = 6000;
 
 // --- the undo of the last reroll (shared by the today screen and the today recipe) ---------------
 
@@ -91,6 +90,7 @@ export function useTodayPick() {
 
   const pickM = useMutation({
     mutationFn: (answers: TodayAnswers) => todayPick(answers),
+    onMutate: () => setUndo(null),
     onSuccess: async (next) => {
       setUndo(null);
       await show(next);
@@ -99,6 +99,9 @@ export function useTodayPick() {
   });
   const rerollM = useMutation({
     mutationFn: (_previous: string) => todayReroll(),
+    // A pending «Вернуть» (maybe shown by another hook instance, the snackbar) goes at once, so an
+    // undo can never race this reroll.
+    onMutate: () => setUndo(null),
     onSuccess: async (next, previous) => {
       await show(next);
       setUndo(next.recipeId !== previous ? { recipeId: previous } : null);
@@ -109,7 +112,11 @@ export function useTodayPick() {
     mutationFn: (recipeId: string) => todayReroll(recipeId),
     onMutate: () => setUndo(null),
     onSuccess: show,
-    onError,
+    onError: (err, recipeId) => {
+      // Nothing reached the server: keep «Вернуть» so it can be tried again.
+      if (err instanceof ApiError && (err.code === "offline" || err.code === "network")) setUndo({ recipeId });
+      onError(err);
+    },
   });
 
   const busy = pickM.isPending || rerollM.isPending || undoM.isPending;
@@ -146,7 +153,7 @@ export function useTodayPick() {
     undoError,
     dismissUndoError: () => undoM.reset(),
     undoReroll: () => {
-      if (!pendingUndo || busy) return;
+      if (!pendingUndo || busy || !online) return;
       rerollM.reset();
       undoM.mutate(pendingUndo.recipeId);
     },

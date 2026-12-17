@@ -15,9 +15,6 @@ export function defaultTodayMeal(now = new Date()): TodayMeal {
 /** Occasions the meal can take (as in the week): breakfast only breakfast_in_bed, lunch and dinner the rest. */
 export const occasionsForToday = (meal: TodayMeal): Occasion[] => occasionsFor(meal);
 
-/** A tap may move this far (pt); more is a drag, never a tap (Android: a swipe must not open the recipe). */
-export const TAP_MAX_DISTANCE = 10;
-
 /** "16 декабря" / "16. prosince" / "December 16" for a `YYYY-MM-DD` date. */
 export function pickDateLabel(date: string, lang: Language): string {
   const [y, m, d] = date.split("-").map(Number);

@@ -1,3 +1,26 @@
+/**
+ * The hero plate's geometry and feel, shared by the week carousel (PlateHero) and the dish of the
+ * day (TodayPlate): a 300-high stage around a 236 plate (`D-Home`).
+ */
+export const HERO_HEIGHT = 300;
+export const PLATE_SIZE = 236;
+export const SPRING = { damping: 18, stiffness: 170, mass: 0.9 } as const;
+/** A tap may move this far (pt); more is a pan or a scroll, never a tap (Android: a swipe must not open the recipe). */
+export const TAP_MAX_DISTANCE = 10;
+/** How long «Вернуть» stays up after a replace or reroll, and a hint or error stays up. */
+export const UNDO_MS = 6000;
+export const MESSAGE_MS = 3500;
+
+/**
+ * The pull-down's hitSlop: only a pull that starts on the centre plate counts, so one on the side
+ * plates or the stage's corners scrolls the page.
+ */
+export function plateHitSlop(width: number) {
+  const side = -(width / 2 - PLATE_SIZE / 2);
+  const band = -(HERO_HEIGHT - PLATE_SIZE) / 2;
+  return { left: side, right: side, top: band, bottom: band };
+}
+
 /** How far (share of a step) or how fast (pt/s) a release must go to move to the neighbour. */
 export const STEP_THRESHOLD = 0.25;
 export const VELOCITY_THRESHOLD = 600;

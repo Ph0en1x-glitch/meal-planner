@@ -363,7 +363,7 @@
     "hero": {
       "open": "Otevřít recept: {{name}}",
       "hint": "Přejeďte doleva nebo doprava na sousední jídlo, dolů pro jiné jídlo",
-      "swipe": "přejeďte na další jídlo"
+      "swipe": "přejetí do stran — vedlejší jídlo, dolů — jiné jídlo"
     },
     "emptySlot": {
       "title": "Prázdný talíř",

@@ -19,17 +19,17 @@ import { launchFlight } from "../../lib/flight";
 import { font, tokens } from "../../theme";
 import { MacroChips, type MacroValues } from "./MacroChips";
 import { Plate } from "./Plate";
-import { hitsPlate, releaseDown, releaseTarget, tapAllowed } from "./swipe";
+import {
+  HERO_HEIGHT, hitsPlate, PLATE_SIZE, plateHitSlop, releaseDown, releaseTarget, SPRING, TAP_MAX_DISTANCE, tapAllowed,
+} from "./swipe";
 import type { SwipeReplace } from "./useSwipeReplace";
 import type { FlatSlot } from "./week";
 
 /** Hero geometry from `D-Home`: a 300-high stage, a ~240 plate, neighbours at 0.6 peeking off the edges. */
-export const HERO_HEIGHT = 300;
-export const PLATE_SIZE = 236;
+export { HERO_HEIGHT, PLATE_SIZE };
 const SIDE_SCALE = 0.6;
 const SIDE_OPACITY = 0.6;
 const MAX_ROTATION = 25;
-const SPRING = { damping: 18, stiffness: 170, mass: 0.9 } as const;
 /** Plates rendered either side of the current one (they fade out by two steps away). */
 const WINDOW = 2;
 /** A pull on a plate that cannot be swiped away only follows the finger this much. */
@@ -173,12 +173,7 @@ export function PlateHero({ slots, index, onIndexChange, onOpen, swipe, macros =
   const down = usePanGesture({
     activeOffsetY: 20,
     // Only a pull that starts on the centre plate: one on the side plates or the corners scrolls.
-    hitSlop: {
-      left: -(width / 2 - PLATE_SIZE / 2),
-      right: -(width / 2 - PLATE_SIZE / 2),
-      top: -(HERO_HEIGHT - PLATE_SIZE) / 2,
-      bottom: -(HERO_HEIGHT - PLATE_SIZE) / 2,
-    },
+    hitSlop: plateHitSlop(width),
     failOffsetY: -12,
     failOffsetX: [-16, 16],
     enabled: current != null && !swipe.busy,
@@ -203,7 +198,7 @@ export function PlateHero({ slots, index, onIndexChange, onOpen, swipe, macros =
   const tap = useTapGesture({
     runOnJS: true,
     // A finger that travels further is a pan (or a scroll), never a tap.
-    maxDistance: 10,
+    maxDistance: TAP_MAX_DISTANCE,
     enabled: current != null,
     onActivate: (e) => {
       if (hitsPlate(e.x, e.y, width, PLATE_SIZE, HERO_HEIGHT)) open();

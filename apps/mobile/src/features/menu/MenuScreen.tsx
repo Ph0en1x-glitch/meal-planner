@@ -10,6 +10,7 @@ import { MemberAvatars } from "../../components/MemberAvatars";
 import { Notice } from "../../components/Notice";
 import { PantryBanner, pantryNames } from "../../components/PantryBanner";
 import { PrimaryButton } from "../../components/PrimaryButton";
+import { Snackbar, snackbarDock } from "../../components/Snackbar";
 import { listMembers } from "../../data/api/family";
 import { getPantry } from "../../data/api/pantry";
 import { generatePlan } from "../../data/api/plan";
@@ -20,22 +21,21 @@ import { queryKeys } from "../../data/queryClient";
 import type { HouseholdProfileRow, PlanDto, PlanOccasion } from "../../data/types";
 import { useLanguage, useTranslation } from "../../i18n";
 import { font, tokens } from "../../theme";
+import { useMenuMode } from "../today/menuMode";
+import { ModeSwitch } from "../today/ModeSwitch";
+import { TodayScreen } from "../today/TodayScreen";
+import { TodaySnackbar } from "../today/TodaySnackbar";
 import { BudgetCard } from "./BudgetCard";
 import { EmptyPlate } from "./EmptyPlate";
 import { capitalize, longToday } from "./format";
 import { NewMenuSheet } from "./NewMenuSheet";
 import { PlateHero } from "./PlateHero";
-import { Snackbar, snackbarDock } from "../../components/Snackbar";
-import { type SwipeReplace, useSwipeReplace } from "./useSwipeReplace";
 import { SlotCaption } from "./SlotCaption";
+import { type SwipeReplace, useSwipeReplace } from "./useSwipeReplace";
 import { resetWeekSelection, useWeek, type Week } from "./useWeek";
 import { Warnings } from "./Warnings";
 import { weekdayIndex } from "./week";
 import { WeekStrip } from "./WeekStrip";
-import { ModeSwitch } from "../today/ModeSwitch";
-import { useMenuMode } from "../today/menuMode";
-import { TodayScreen } from "../today/TodayScreen";
-import { TodaySnackbar } from "../today/TodaySnackbar";
 
 /** Home: the week's menu (`D-Home`), or the dish of the day in the "Today" mode. */
 export function MenuScreen() {
@@ -166,7 +166,7 @@ export function MenuScreen() {
           text={swipe.toast.text}
           actionLabel={swipe.toast.kind === "undo" ? t("menu.swipe.undo") : undefined}
           onAction={() => void swipe.undo()}
-          actionDisabled={swipe.busy}
+          actionDisabled={swipe.busy || !online}
         />
       ) : null}
       {mode === "today" ? <TodaySnackbar style={snackbarDock} /> : null}

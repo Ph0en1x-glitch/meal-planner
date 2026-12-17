@@ -26,6 +26,9 @@ import { todayModule } from "./testing/mocks";
 import { TodayRecipeScreen } from "./TodayRecipeScreen";
 import { resetTodayUndo } from "./useTodayPick";
 
+// The undo store's 6 s timer must not outlive the test file.
+afterEach(() => resetTodayUndo());
+
 beforeEach(() => {
   jest.clearAllMocks();
   mockOnline = true;

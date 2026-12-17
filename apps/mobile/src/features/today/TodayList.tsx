@@ -23,7 +23,7 @@ export function TodayList() {
   const lang = useLanguage();
   const auth = useAuth();
   const myEmail = auth.status === "signedIn" ? auth.email : null;
-  const list = useTodayList(true);
+  const list = useTodayList();
   const members = useQuery({ queryKey: queryKeys.members(), queryFn: listMembers });
   const byId = useMemo(() => new Map<string, Member>((members.data ?? []).map((m) => [m.userId, m])), [members.data]);
   const groups = useMemo(() => groupByDepartment(list.data ?? []), [list.data]);

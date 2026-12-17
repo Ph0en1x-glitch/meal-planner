@@ -86,14 +86,13 @@ export function useTodayRealtime() {
  * (household, product): `plan_id` holds pick_household_id (see getTodayItems). `toggle` ticks
  * optimistically and is queued offline; a refused tick refetches and sets `writeError`.
  */
-export function useTodayList(enabled: boolean) {
+export function useTodayList() {
   const client = useQueryClient();
   const [writeError, setWriteError] = useState(false);
 
   const query = useQuery({
     queryKey: todayKeys.items(),
     queryFn: async () => withPendingTicks(await getTodayItems()),
-    enabled,
   });
 
   const toggle = useCallback(
