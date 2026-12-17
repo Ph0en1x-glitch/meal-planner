@@ -38,7 +38,21 @@ const TODAY_ROUTES = {
   "menu-today-list": { path: "menu", scroll: 640 },
   "menu-today-empty": { path: "menu", noPick: true },
 };
-const isTodayRoute = (route) => route in TODAY_ROUTES || route === "recipe/today";
+// «Как пользоваться» and «Вопросы и предложения» (part 4e): the tutorial overlay (its flags not set,
+// `next` presses of «Далее», reduced motion so the demo shows its still pose), and the Семья rows.
+// `failMail`: opening mailto fails, so the copy-the-address dialog shows.
+const HELP_ROUTES = {
+  "menu-howto": { path: "menu", howto: true, next: 0 },
+  "menu-howto-tap": { path: "menu", howto: true, next: 1 },
+  "menu-howto-down": { path: "menu", howto: true, next: 2 },
+  "menu-howto-list": { path: "menu", howto: true, next: 3 },
+  "menu-today-howto": { path: "menu", howto: true, today: true, next: 0 },
+  "menu-today-howto-plate": { path: "menu", howto: true, today: true, next: 1 },
+  "family-rows": { path: "family", scroll: 700 },
+  "family-howto": { path: "family", scroll: 700, click: "family-howto" },
+  "family-feedback": { path: "family", scroll: 700, click: "family-feedback", failMail: true },
+};
+const isTodayRoute = (route) => route in TODAY_ROUTES || route === "recipe/today" || HELP_ROUTES[route]?.today === true;
 // Routes reachable before onboarding; every other route is shot as an onboarded, signed-in user.
 const isPreOnboarding = (route) => route === "onboarding" || route.startsWith("onboarding/") || route === "family/join";
 const SUPABASE_REF = "ssmrmhapfpoflqtwccgr";
@@ -214,7 +228,7 @@ const lang = values.lang;
 if (!["ru", "cs", "en"].includes(lang)) throw new Error(`app-screens: --lang must be ru, cs or en, got ${lang}`);
 const routes = values.routes
   ? values.routes.split(",").map((r) => r.trim()).filter(Boolean)
-  : [...TAB_ROUTES, ...Object.keys(TODAY_ROUTES), ...ONBOARDING_ROUTES, ...STACK_ROUTES];
+  : [...TAB_ROUTES, ...Object.keys(TODAY_ROUTES), ...Object.keys(HELP_ROUTES), ...ONBOARDING_ROUTES, ...STACK_ROUTES];
 
 if (values.build || !existsSync(join(DIST, "index.html"))) {
   console.log("app-screens: exporting web build…");
@@ -294,7 +308,16 @@ try {
     const page = await context.newPage();
     page.on("pageerror", (err) => errors.push(`${page.url()}: ${err.message}`));
     const preOnboarding = isPreOnboarding(route);
-    const todayShot = TODAY_ROUTES[route];
+    const helpShot = HELP_ROUTES[route];
+    const todayShot = TODAY_ROUTES[route] ?? helpShot;
+    if (helpShot?.howto) await page.emulateMedia({ reducedMotion: "reduce" });
+    if (helpShot?.failMail) {
+      await page.addInitScript(() => {
+        window.open = () => {
+          throw new Error("no mail app");
+        };
+      });
+    }
     // No dish of the day yet: today_* answers 404 not_found (page routes win over the context's).
     if (todayShot?.noPick) {
       await page.route(`https://${SUPABASE_REF}.supabase.co/functions/v1/plan`, (r) =>
@@ -316,7 +339,7 @@ try {
     // Tab routes need a signed-in, onboarded user (the root gate sends anyone else to onboarding):
     // a fake, unexpired session that supabase-js restores without a request, plus the onboarding flag.
     await page.addInitScript(
-      ({ preOnboarding, ref }) => {
+      ({ preOnboarding, ref, howto }) => {
         try {
           // Pages share localStorage: start pre-onboarding routes signed out.
           if (preOnboarding) {
@@ -333,9 +356,14 @@ try {
             JSON.stringify({ access_token, refresh_token: "screens", token_type: "bearer", expires_in: 86400, expires_at: now + 86400, user }),
           );
           window.localStorage.setItem(`mp.onboardingDone.${user.id}`, "1"); // per-user flag
+          // The tutorial opens by itself only on the howto shots.
+          for (const mode of ["week", "today"]) {
+            if (howto) window.localStorage.removeItem(`mp.howtoSeen.${mode}.${user.id}`);
+            else window.localStorage.setItem(`mp.howtoSeen.${mode}.${user.id}`, "1");
+          }
         } catch {}
       },
-      { preOnboarding, ref: SUPABASE_REF },
+      { preOnboarding, ref: SUPABASE_REF, howto: helpShot?.howto === true },
     );
     await page.goto(`${base}/${todayShot?.path ?? route}`, { waitUntil: "networkidle" });
     if (preOnboarding) {
@@ -350,6 +378,17 @@ try {
     if (todayShot?.scroll) {
       await page.mouse.move(195, 400);
       await page.mouse.wheel(0, todayShot.scroll);
+    }
+    if (helpShot?.howto) {
+      await page.waitForSelector('[data-testid="howto-overlay"]', { timeout: 30_000 });
+      for (let i = 0; i < helpShot.next; i++) {
+        await page.click('[data-testid="howto-next"]');
+        await page.waitForTimeout(300);
+      }
+    }
+    if (helpShot?.click) {
+      await page.waitForTimeout(300);
+      await page.click(`[data-testid="${helpShot.click}"]`);
     }
     await page.waitForTimeout(500);
     const file = join(outDir, `${route.replaceAll("/", "_")}.png`);

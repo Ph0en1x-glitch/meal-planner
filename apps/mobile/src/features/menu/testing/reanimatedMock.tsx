@@ -7,7 +7,7 @@ import { cloneElement, useState } from "react";
  *   jest.mock("react-native-reanimated", () => require("./testing/reanimatedMock").reanimatedModule);
  *   jest.mock("react-native-worklets", () => require("./testing/reanimatedMock").workletsModule);
  */
-import { ScrollView, type ScrollViewProps, View } from "react-native";
+import { ScrollView, type ScrollViewProps, Text, View } from "react-native";
 
 const interpolate = (x: number, input: number[], output: number[]) => {
   if (x <= input[0]!) return output[0]!;
@@ -20,7 +20,10 @@ const interpolate = (x: number, input: number[], output: number[]) => {
   return output[output.length - 1]!;
 };
 
-const Animated = { View, createAnimatedComponent: <T,>(c: T) => c };
+/** Layout animations (`entering={FadeIn.duration(200)}`) are ignored by the plain views. */
+const fade = { duration: () => fade, delay: () => fade };
+
+const Animated = { View, Text, createAnimatedComponent: <T,>(c: T) => c };
 
 export const reanimatedModule = {
   __esModule: true,
@@ -31,7 +34,14 @@ export const reanimatedModule = {
   useAnimatedStyle: (fn: () => object) => fn(),
   withSpring: <T,>(v: T) => v,
   withTiming: <T,>(v: T) => v,
+  withRepeat: <T,>(v: T) => v,
+  withSequence: <T,>(...v: T[]) => v[v.length - 1],
+  withDelay: <T,>(_ms: number, v: T) => v,
   cancelAnimation: () => {},
+  useReducedMotion: () => false,
+  Easing: { linear: (x: number) => x, inOut: (f: unknown) => f, ease: (x: number) => x, out: (f: unknown) => f, cubic: (x: number) => x },
+  FadeIn: fade,
+  FadeOut: fade,
   interpolate,
   Extrapolation: { CLAMP: "clamp", EXTEND: "extend", IDENTITY: "identity" },
 };

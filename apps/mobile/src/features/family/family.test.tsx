@@ -1,3 +1,5 @@
+jest.mock("react-native-worklets", () => require("../menu/testing/reanimatedMock").workletsModule);
+jest.mock("react-native-reanimated", () => require("../menu/testing/reanimatedMock").reanimatedModule);
 jest.mock("@react-native-async-storage/async-storage", () =>
   require("@react-native-async-storage/async-storage/jest/async-storage-mock"),
 );
@@ -59,7 +61,7 @@ jest.mock("expo-router", () => ({
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Clipboard from "expo-clipboard";
-import { act, fireEvent, screen, waitFor } from "@testing-library/react-native";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react-native";
 import { Linking, Share } from "react-native";
 
 import { sendEmailCode, verifyEmailCode } from "../../auth/auth";
@@ -74,6 +76,9 @@ import { useGateOnboardingDone } from "../profile/existingHousehold";
 import { finishOnboarding } from "../profile/finishOnboarding";
 import { StartScreen } from "../profile/onboarding/StartScreen";
 import { onboardingDoneKey, resetOnboardingFlagForTests } from "../profile/onboardingFlag";
+import { FEEDBACK_EMAIL } from "../../config/feedback";
+import { howtoSeenKey, resetHowtoFlagForTests } from "../howto/howtoFlag";
+import { MENU_MODE_KEY, resetMenuModeForTests } from "../today/menuMode";
 import { renderWithProviders } from "../profile/testing/render";
 import { AboutScreen } from "./AboutScreen";
 import { AccountScreen } from "./AccountScreen";
@@ -91,6 +96,8 @@ beforeEach(async () => {
   mockAuth = { status: "signedIn", userId: "u1", isAnonymous: true, email: null };
   await AsyncStorage.clear();
   resetOnboardingFlagForTests();
+  resetHowtoFlagForTests();
+  resetMenuModeForTests();
   (getPlan as jest.Mock).mockResolvedValue(null);
   (listMembers as jest.Mock).mockResolvedValue([anna]);
   (isSoleMember as jest.Mock).mockResolvedValue(false);
@@ -458,5 +465,83 @@ describe("an email user whose household is already set up (flag not set)", () =>
 
     await finishOnboarding({ newPlan: true });
     expect(generatePlan).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("how to use", () => {
+  it("reopens the week tutorial from the family tab, even after it was seen", async () => {
+    await AsyncStorage.setItem(howtoSeenKey("week", "u1"), "1");
+    await renderWithProviders(<FamilyScreen />);
+    expect(screen.queryByTestId("howto-overlay")).toBeNull();
+    await fireEvent.press(await screen.findByTestId("family-howto"));
+    expect(screen.getByTestId("howto-step-swipe")).toBeTruthy();
+    await fireEvent.press(screen.getByTestId("howto-next"));
+    expect(screen.getByTestId("howto-step-tap")).toBeTruthy();
+    await fireEvent.press(screen.getByTestId("howto-skip"));
+    expect(screen.queryByTestId("howto-overlay")).toBeNull();
+    // Opened again, it starts from the first screen.
+    await fireEvent.press(screen.getByTestId("family-howto"));
+    expect(screen.getByTestId("howto-step-swipe")).toBeTruthy();
+  });
+
+  it("shows the today tutorial when the Меню tab is in the today mode", async () => {
+    await AsyncStorage.setItem(MENU_MODE_KEY, "today");
+    await renderWithProviders(<FamilyScreen />);
+    await act(async () => {});
+    await fireEvent.press(await screen.findByTestId("family-howto"));
+    expect(screen.getByTestId("howto-step-ask")).toBeTruthy();
+    await fireEvent.press(screen.getByTestId("howto-next"));
+    await fireEvent.press(screen.getByTestId("howto-start"));
+    expect(screen.queryByTestId("howto-overlay")).toBeNull();
+    expect(await AsyncStorage.getItem(howtoSeenKey("today", "u1"))).toBe("1");
+  });
+});
+
+describe("questions and suggestions", () => {
+  const decoded = (url: string) => {
+    const [, query = ""] = url.split("?");
+    return Object.fromEntries(query.split("&").map((kv) => kv.split("=")).map(([k, v]) => [k, decodeURIComponent(v ?? "")]));
+  };
+
+  it("opens a mail to the feedback address with the subject and the version / platform block", async () => {
+    const openURL = jest.spyOn(Linking, "openURL").mockResolvedValue(undefined);
+    await renderWithProviders(<FamilyScreen />);
+    await fireEvent.press(await screen.findByTestId("family-feedback"));
+    expect(openURL).toHaveBeenCalledTimes(1);
+    const url = openURL.mock.calls[0]![0];
+    expect(url.startsWith(`mailto:${FEEDBACK_EMAIL}?`)).toBe(true);
+    const { subject, body } = decoded(url);
+    expect(subject).toBe("Planeat — question or suggestion");
+    expect(body).toMatch(/^\n\n\n— Service information —\nApp: .+\nPlatform: (iOS .+|Android .*API \d+\)?)\nLanguage: en$/);
+  });
+
+  it("in Russian, the subject is in Russian", async () => {
+    const openURL = jest.spyOn(Linking, "openURL").mockResolvedValue(undefined);
+    await renderWithProviders(<FamilyScreen />, { lang: "ru" });
+    await fireEvent.press(await screen.findByTestId("family-feedback"));
+    const { subject, body } = decoded(openURL.mock.calls[0]![0]);
+    expect(subject).toBe("Planeat — вопрос или предложение");
+    expect(body).toContain("Language: ru");
+  });
+
+  it("when no mail app opens, a dialog shows the address and copies it", async () => {
+    jest.spyOn(Linking, "openURL").mockRejectedValue(new Error("No activity found"));
+    await renderWithProviders(<FamilyScreen />);
+    await fireEvent.press(await screen.findByTestId("family-feedback"));
+    const dialog = await screen.findByTestId("confirm-dialog");
+    expect(within(dialog).getByText("Couldn't open your mail app")).toBeTruthy();
+    expect(within(dialog).getByText(new RegExp(FEEDBACK_EMAIL.replace(/\./g, "\\.")))).toBeTruthy();
+    await fireEvent.press(within(dialog).getByText("Copy"));
+    expect(Clipboard.setStringAsync).toHaveBeenCalledWith(FEEDBACK_EMAIL);
+    expect(screen.queryByTestId("confirm-dialog")).toBeNull();
+  });
+
+  it("does not show the dialog when the mail app opened", async () => {
+    jest.spyOn(Linking, "openURL").mockResolvedValue(undefined);
+    await renderWithProviders(<FamilyScreen />);
+    await fireEvent.press(await screen.findByTestId("family-feedback"));
+    await act(async () => {});
+    expect(screen.queryByTestId("confirm-dialog")).toBeNull();
+    expect(Clipboard.setStringAsync).not.toHaveBeenCalled();
   });
 });

@@ -9,7 +9,7 @@ import ru from "./ru.json";
 
 /**
  * UI strings. Keys are namespaced by feature at the top level of each JSON file:
- * common.*, tabs.*, onboarding.*, menu.*, recipe.*, list.*, pantry.*, family.*.
+ * common.*, tabs.*, onboarding.*, menu.*, recipe.*, list.*, pantry.*, family.*, today.*, howto.*, feedback.*.
  * The three files must have identical key sets (enforced by i18n.test.ts).
  */
 export type Language = "ru" | "cs" | "en";
