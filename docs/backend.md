@@ -141,7 +141,11 @@ secret with the transaction pooler URL (port 6543) and read that instead, so man
 exhaust direct connections. The gateway verifies the JWT
 (`verify_jwt: true`, see the SECURITY-CRITICAL note at the top); the handler reads its claims without
 re-verifying them and runs each request in one transaction as role `authenticated` with
-`request.jwt.claims` set, so row-level security applies.
+`request.jwt.claims` set, so row-level security applies. The one exception is the dish of the day: clients have no
+write grant on `day_picks` / `day_pick_items`, so the `today_*` actions lock and write those two tables as the
+session user (`set local role none`, i.e. `postgres`, their owner), filtering every statement by the caller's
+household id read under RLS, and switch back to `authenticated` for everything else. The planned move to a
+low-privilege connection role must grant that role select/insert/update/delete on these two tables.
 
 **Request**: `POST /functions/v1/plan`, headers `Authorization: Bearer <user access token>`,
 `Content-Type: application/json`. `OPTIONS` returns 204 with CORS headers.
@@ -149,9 +153,14 @@ re-verifying them and runs each request in one transaction as role `authenticate
 ```jsonc
 { "action": "generate", "occasions": [{ "day": 1, "meal": "dinner", "occasion": "romantic_dinner" }] } // occasions optional
 { "action": "replace", "planId": "<uuid>", "day": 0, "meal": "dinner" }
+{ "action": "replace", "planId": "<uuid>", "day": 0, "meal": "dinner", "recipeId": "<id>" } // undo of a swipe
 { "action": "get" }                       // the plan to show today (see below)
 { "action": "get", "date": "2026-12-03" } // the plan covering that date
 { "action": "get", "planId": "<uuid>" }   // that plan
+{ "action": "today_pick", "meal": "dinner", "maxMinutes": 40, "occasion": "guests" } // see "Dish of the day"
+{ "action": "today_reroll" }                    // another dish
+{ "action": "today_reroll", "recipeId": "<id>" } // undo: back to a dish already shown
+{ "action": "today_get" }
 ```
 
 A plan is a week: day 0 is the day after the request (Prague calendar), days run 0..6. Each day has one slot per
@@ -161,6 +170,7 @@ meal of the plan's `mealTypes` (the household's `household_profile.meal_types` a
 Validation (400 `bad_request`, with a `message` that names the field and never echoes input):
 - `day`: an integer 0..6; `meal`: `breakfast`, `lunch`, `snack` or `dinner`; for `replace` also one of the plan's meals.
 - `planId`: a UUID. `get`'s `date`: a real calendar date `YYYY-MM-DD`; `get` takes `planId` or `date`, not both.
+- `recipeId` (`replace`, `today_reroll`): a non-empty string of at most 200 characters.
 - Occasions: `birthday`, `guests`, `holiday`, `kids_party`, `romantic_dinner`, `movie_night`, `picnic`,
   `breakfast_in_bed`. At most one per (day, meal); the meal must be one of the household's `meal_types`; never on a
   `snack`; `breakfast_in_bed` only on `breakfast`, and `breakfast` takes no other occasion. On `lunch`/`dinner` the
@@ -223,7 +233,12 @@ household its profile was read from; if the caller switched household meanwhile,
 call returns 500). `replace` swaps the recipe of one **cook** or **quick** slot for the next best recipe not
 already in the week or previously rejected for that slot (or returns the plan unchanged with
 `not_enough_recipes`); a cook's leftovers follow the new recipe and its servings stay. Replacing a leftover or an
-empty slot returns 400 `not_replaceable`. On replace the shopping items are rebuilt (new ids); a product stays
+empty slot returns 400 `not_replaceable`. With `recipeId` (the app's undo of a swipe-down), `replace` puts exactly
+that recipe in the slot instead: it must fit the slot's meal (a quick slot also takes at most 20 minutes) and the
+household's current allergens and kid mode, else 400 `not_eligible` and nothing changes; it need not be new to the
+week or unrejected. Leftovers follow, servings stay, and the recipe being replaced joins the slot's rejects as on
+any replace (so after an undo, the next swipe offers neither). The slot's current recipe returns the plan
+unchanged. On replace the shopping items are rebuilt (new ids); a product stays
 ticked only if it was ticked before and its new `needed` is not larger than before.
 
 Planning history (to avoid repeats) is built, for each `created_on` date in the last 28 days, from the latest plan
@@ -231,7 +246,10 @@ created that day (by `created_at`); earlier plans of the same day, already repla
 The plan that is current when you regenerate is the latest of its day, so it **does** count: a regeneration avoids
 the recipes of the plan it replaces (with `repeats_allowed` if the pool is too small). Each cook and quick slot of
 those plans counts on its own date (`starts_on + day`) when that date is fewer than 21 days before the new plan's
-first day, or later (dates on or after the new start count too). Leftovers do not count. The planning catalog
+first day, or later (dates on or after the new start count too). Leftovers do not count. The household's dish of
+the day (`day_picks`) also counts, on its `picked_on` date, once that date is before the planning day: a week
+planned today avoids today's dish, and a new dish of the day avoids yesterday's, but a re-pick on the same day does
+not treat the dish it replaces as eaten. The planning catalog
 omits recipe steps (`steps: []`); the app reads steps from `recipes` directly.
 
 Warnings are plan-level and accumulate: `replace` keeps the plan's earlier warnings (dropping only a stale
@@ -257,11 +275,54 @@ the breakfast and lunch rows such plans stored (they show as cooks on those meal
 a row has).
 
 **Errors** (JSON `{ "error": code }`, plus `message` for `bad_request`): 400 `bad_request`, 400
-`not_replaceable` (replace of a leftover or empty slot), 409 `plan_outdated` (replace on a plan that uses a
+`not_replaceable` (replace of a leftover or empty slot), 400 `not_eligible` (replace or today_reroll with a
+`recipeId` that does not fit), 404 `not_found` (today_get / today_reroll without a dish of the day), 409
+`no_recipes` (today_pick / today_reroll: no recipe of that meal passes the allergens and kid mode), 409 `plan_outdated` (replace on a plan that uses a
 recipe since retired from the catalog: nothing is changed; the app should offer to regenerate the plan), 401
 `unauthorized`
 (missing or malformed token claims; the gateway also returns 401 without a valid JWT), 404
 `plan_not_found` (replace), 404 `not_found` (get), 405 `method_not_allowed`, 409 `no_household`, 500 `internal`.
+
+### Dish of the day (`today_*`)
+
+"What to cook today" is separate from the week: one dish per household, kept until the next `today_pick`
+(whatever its date), with its own shopping list. All three actions return `{ "pick": DayPickDto }`.
+
+```ts
+interface DayPickDto {
+  pickedOn: string;                       // Prague date of the last today_pick / today_reroll
+  createdAt: string;                      // ISO timestamp of the same
+  meal: "breakfast" | "lunch" | "dinner";
+  maxMinutes: 20 | 40 | null; occasion: Occasion | null; // the questions of the last today_pick
+  recipeId: string;
+  servings: number;                       // the household's servings
+  seen: string[];                         // dishes shown in this pick, oldest first, the current one included
+  shopping: { items: { productId, department, needed, packs, costCzk, checked, checkedBy }[]; totalCzk: number };
+  warnings: string[];                     // repeats_allowed | missing_price
+  relaxed: ("recent" | "time" | "occasion")[]; // questions given up to find the dish
+}
+```
+
+- **`today_pick`** `{ meal, maxMinutes?, occasion? }`: `meal` is `breakfast`, `lunch` or `dinner`; `maxMinutes` is
+  20, 40, or absent/null (any time); `occasion` absent/null or a known occasion, where `breakfast_in_bed` is only for
+  breakfast and breakfast takes no other occasion (400 `bad_request` otherwise). Picks with core's `suggestDish`
+  (the week's filters and score; the household's allergens, kid mode, favourites, pantry and 21-day history) and
+  replaces the household's dish of the day; `seen` restarts as `[recipeId]`. When nothing fits all the questions,
+  they are given up in core's order and listed in `relaxed`. 409 `no_recipes` if no recipe of the meal passes the
+  allergens and kid mode.
+- **`today_reroll`** `{}`: another dish for the same questions, not in `seen` while such a dish exists, appended
+  to `seen`. Once every dish was shown the cycle restarts with warning `repeats_allowed`: `seen` becomes
+  `[the dish replaced, the new one]`, and the new one is never the dish on screen unless it is the only one.
+  404 `not_found` without a dish of the day.
+- **`today_reroll`** `{ recipeId }` (undo): makes that dish current again if it is in `seen` and still fits the meal,
+  allergens and kid mode (else 400 `not_eligible`). `seen` is unchanged; `relaxed` lists the questions the dish
+  does not meet; the list is rebuilt.
+- **`today_get`**: the dish of the day, or 404 `not_found`. The app shows a dish with `pickedOn` before today
+  (Prague) and offers a new pick.
+- Each pick and reroll locks the household's `day_picks` row, so concurrent calls run one after another.
+- **The list** is this dish alone at household servings, minus the pantry. On every pick, reroll or undo, a product
+  the new dish still needs keeps its row (same `id`), `checked` and `checkedBy` (even if its quantity grew);
+  products no longer needed are deleted; new ones start unchecked.
 
 ## Client contract (for the mobile app)
 
@@ -280,6 +341,8 @@ role `authenticated`; every row is scoped to the caller's household (`my_househo
 | `shopping_list_items` | all columns; `checked_by` is the user who last checked the item (null when unchecked) | `update` of `checked` only; a trigger sets `checked_by` to the caller on check and clears it on uncheck, clients cannot write it |
 | `plans` | all columns; the shopping-list leftovers are `plans.leftovers`; `starts_on` (day 0), `meal_types` (the meals at creation), `min_cooks` | normally written by the `plan` function |
 | `plan_slots` | `plan_id, position, day, meal, kind, recipe_id, occasion, cook_position, servings, ingredients` (with `recipes` for recipe views); one row per non-empty slot | normally written by the `plan` function |
+| `day_picks` | the household's dish of the day (one row, `household_id` primary key): `picked_on, meal, max_minutes, occasion, recipe_id, servings, seen_recipe_ids, total_czk, warnings, relaxed, created_at` | none (written by the `plan` function) |
+| `day_pick_items` | its shopping list: `pick_household_id, product_id, department, needed, packs, cost_czk, checked, checked_by` | `update` of `checked` only; `checked_by` is set by the same trigger as `shopping_list_items` |
 | `recipes`, `recipe_ingredients`, `products`, `product_packs`, `allergy_groups`, `allergy_group_products`, `stores` | all columns (catalog; also readable by `anon`); recipe steps come from `recipes.steps` | none |
 
 ### Meals and week slots
@@ -381,15 +444,24 @@ Family features need a full account (spec §7): anonymous users get `account_req
 
 See [The `plan` function](#the-plan-function) above: `POST /functions/v1/plan` with the user's access
 token, `{ "action": "generate", "occasions"?: [{ day, meal, occasion }] }` or
-`{ "action": "replace", "planId", "day", "meal" }` or `{ "action": "get", "planId"?, "date"? }`, returning
-`{ "plan": PlanDto }`. Errors: 400 `bad_request` (with `message`), 400 `not_replaceable`, 409 `plan_outdated` (offer
+`{ "action": "replace", "planId", "day", "meal", "recipeId"? }` or `{ "action": "get", "planId"?, "date"? }`,
+returning `{ "plan": PlanDto }`; and `today_pick`, `today_reroll`, `today_get`, returning `{ "pick": DayPickDto }`
+(see [Dish of the day](#dish-of-the-day-today_)). Errors: 400 `bad_request` (with `message`), 400 `not_replaceable`,
+400 `not_eligible`, 409 `no_recipes`, 409 `plan_outdated` (offer
 to regenerate), 401 `unauthorized`, 404 `plan_not_found` (replace), 404 `not_found` (get), 405
-`method_not_allowed`, 409 `no_household`, 500 `internal`. After any call, use the returned `PlanDto` (or `get` the
+`method_not_allowed`, 409 `no_household`, 500 `internal`; `today_*` answer 404 `not_found` without a dish of the
+day. After any call, use the returned `PlanDto` (or `get` the
 plan again) rather than patching local state.
 
 ### Realtime caveats
 
-- Only `shopping_list_items` is in the `supabase_realtime` publication; `plans` and `plan_slots` are not.
+- `shopping_list_items`, `day_picks` and `day_pick_items` are in the `supabase_realtime` publication; `plans` and
+  `plan_slots` are not.
+- Dish of the day: subscribe to `day_pick_items` with the filter `pick_household_id=eq.<household id>` (and to
+  `day_picks` with `household_id=eq.<household id>` to see a partner's new pick or reroll). Key items by
+  `(pick_household_id, product_id)`; a product that stays across a reroll keeps its row and `id` (an `UPDATE`
+  event), others come and go as `DELETE` / `INSERT`. On a `day_picks` change, call `today_get` rather than
+  patching the list.
 - Key items by `(plan_id, product_id)`, not by `id`: `replace` deletes and re-inserts the plan's items,
   so ids change.
 - `DELETE` events carry only the primary key (`id`), so map ids to `(plan_id, product_id)` locally to

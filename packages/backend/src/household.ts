@@ -39,6 +39,15 @@ export async function loadPlanningContext(tx: Tx, today: string): Promise<Planni
     ) p on p.id = s.plan_id
     where s.kind in ('cook', 'quick') and p.starts_on + s.day >= ${minusDays(today, 21)}::date
     order by p.starts_on + s.day, s.position`;
+  // The dish of the day counts on its Prague date, once that day is over: a pick dated `today` may still be
+  // replaced by a re-pick, like a same-day regeneration, so it is not history yet.
+  const [pick] = await tx<{ recipe_id: string; picked_on: string }[]>`
+    select recipe_id, picked_on::text as picked_on from day_picks
+    where household_id = ${h.id} and picked_on < ${today}::date and picked_on >= ${minusDays(today, 21)}::date`;
+  if (pick) {
+    const at = history.findIndex((r) => r.cooked_on > pick.picked_on);
+    history.splice(at < 0 ? history.length : at, 0, { recipe_id: pick.recipe_id, cooked_on: pick.picked_on });
+  }
 
   return {
     householdId: h.id,

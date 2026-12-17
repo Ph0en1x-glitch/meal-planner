@@ -801,6 +801,45 @@ function replaceWeekSlot(input, plan, at, exclude = []) {
   return { ...plan, slots, shopping, overBudgetCzk, warnings: [...new Set(warnings)] };
 }
 
+// packages/core/src/today.ts
+var MEALS = /* @__PURE__ */ new Set(["breakfast", "lunch", "dinner"]);
+function suggestDish(input) {
+  const { meal, maxMinutes, occasion, exclude = [] } = input;
+  if (!MEALS.has(meal)) throw new Error(`Invalid meal: ${JSON.stringify(meal)}`);
+  if (maxMinutes !== void 0 && !(Number.isFinite(maxMinutes) && maxMinutes >= 0)) {
+    throw new Error(`Invalid maxMinutes: ${maxMinutes}`);
+  }
+  validateProfile(input.profile);
+  const ctx = createContext({ ...input, rng: input.rng ?? Math.random });
+  const withOccasion = occasion === void 0 ? [] : ctx.eligible({ meal, occasion });
+  const plain = ctx.eligible({ meal });
+  const inTime = (r) => maxMinutes === void 0 || r.minutes <= maxMinutes;
+  const fresh = (r) => !ctx.recent(r.id);
+  const base = occasion === void 0 ? plain : withOccasion;
+  const levels = [
+    () => base.filter((r) => inTime(r) && fresh(r)),
+    () => base.filter(inTime),
+    () => base,
+    () => plain
+  ];
+  for (const level of levels) {
+    const pool = level();
+    if (pool.length === 0) continue;
+    const skip = new Set(exclude);
+    const unseen = pool.filter((r) => !skip.has(r.id));
+    const warnings = unseen.length === 0 ? ["repeats_allowed"] : [];
+    const recipe = pickBest(ctx, unseen.length > 0 ? unseen : pool);
+    const relaxed = [];
+    if (!fresh(recipe)) relaxed.push("recent");
+    if (!inTime(recipe)) relaxed.push("time");
+    if (occasion !== void 0 && !recipe.occasions.includes(occasion)) relaxed.push("occasion");
+    const shopping = shoppingFor(ctx, [{ recipe, servings: ctx.servings }]);
+    warnings.push(...shopping.warnings);
+    return { recipeId: recipe.id, servings: ctx.servings, relaxed, shopping, warnings };
+  }
+  return null;
+}
+
 // packages/backend/src/catalog.ts
 function groupBy(rows, key, value) {
   const groups = /* @__PURE__ */ new Map();
@@ -901,6 +940,13 @@ async function loadPlanningContext(tx, today) {
     ) p on p.id = s.plan_id
     where s.kind in ('cook', 'quick') and p.starts_on + s.day >= ${minusDays(today, 21)}::date
     order by p.starts_on + s.day, s.position`;
+  const [pick] = await tx`
+    select recipe_id, picked_on::text as picked_on from day_picks
+    where household_id = ${h.id} and picked_on < ${today}::date and picked_on >= ${minusDays(today, 21)}::date`;
+  if (pick) {
+    const at = history.findIndex((r) => r.cooked_on > pick.picked_on);
+    history.splice(at < 0 ? history.length : at, 0, { recipe_id: pick.recipe_id, cooked_on: pick.picked_on });
+  }
   return {
     householdId: h.id,
     profile: {
@@ -927,7 +973,7 @@ var DAYS2 = 7;
 var jsonb = (tx, value) => tx.json(value);
 var gridPosition = (day, meal) => day * MEAL_ORDER.length + MEAL_ORDER.indexOf(meal);
 var EMPTY_POSITION_OFFSET = 1e3;
-async function insertItems(tx, planId, householdId, shopping, checked) {
+async function insertItems(tx, planId, householdId2, shopping, checked) {
   if (shopping.items.length === 0) return;
   const rows = shopping.items.map((i) => ({
     product_id: i.productId,
@@ -938,15 +984,15 @@ async function insertItems(tx, planId, householdId, shopping, checked) {
     checked: checked.has(i.productId)
   }));
   await tx`insert into shopping_list_items (plan_id, household_id, product_id, department, needed, packs, cost_czk, checked)
-    select ${planId}, ${householdId}, x.product_id, x.department, x.needed, x.packs, x.cost_czk, x.checked
+    select ${planId}, ${householdId2}, x.product_id, x.department, x.needed, x.packs, x.cost_czk, x.checked
     from jsonb_to_recordset(${jsonb(tx, rows)}) as x(product_id text, department text, needed numeric, packs jsonb,
       cost_czk numeric, checked boolean)`;
 }
-async function savePlan(tx, householdId, meta, week) {
+async function savePlan(tx, householdId2, meta, week) {
   const [plan] = await tx`
     insert into plans (household_id, created_on, starts_on, meal_types, min_cooks, weekly_budget_czk, total_czk,
       over_budget_czk, warnings, leftovers)
-    values (${householdId}, ${meta.createdOn}, ${meta.startsOn}, ${meta.mealTypes}, ${week.minCooks},
+    values (${householdId2}, ${meta.createdOn}, ${meta.startsOn}, ${meta.mealTypes}, ${week.minCooks},
       ${meta.weeklyBudgetCzk}, ${week.shopping.totalCzk}, ${week.overBudgetCzk}, ${week.warnings},
       ${jsonb(tx, week.shopping.leftovers)})
     returning id`;
@@ -973,7 +1019,7 @@ async function savePlan(tx, householdId, meta, week) {
       from jsonb_to_recordset(${jsonb(tx, slots)}) as x(position integer, day integer, meal text, kind text,
         recipe_id text, occasion text, cook_position integer, servings numeric, ingredients jsonb)`;
   }
-  await insertItems(tx, id, householdId, week.shopping, /* @__PURE__ */ new Set());
+  await insertItems(tx, id, householdId2, week.shopping, /* @__PURE__ */ new Set());
   return id;
 }
 async function loadRows(tx, planId, lock = false) {
@@ -1106,20 +1152,210 @@ async function readPlanDto(tx, planId) {
     warnings: plan.warnings
   };
 }
-async function findPlanId(tx, householdId, lookup) {
+async function findPlanId(tx, householdId2, lookup) {
   const first = (rows) => rows[0]?.id ?? null;
   if ("planId" in lookup) {
     return first(await tx`
-      select id from plans where id = ${lookup.planId} and household_id = ${householdId}`);
+      select id from plans where id = ${lookup.planId} and household_id = ${householdId2}`);
   }
   const date = "date" in lookup ? lookup.date : lookup.today;
   const covering = first(await tx`
     select id from plans
-    where household_id = ${householdId} and starts_on <= ${date}::date and ${date}::date <= starts_on + 6
+    where household_id = ${householdId2} and starts_on <= ${date}::date and ${date}::date <= starts_on + 6
     order by created_at desc, id desc limit 1`);
   if (covering || "date" in lookup) return covering;
   return first(await tx`
-    select id from plans where household_id = ${householdId} order by created_at desc, id desc limit 1`);
+    select id from plans where household_id = ${householdId2} order by created_at desc, id desc limit 1`);
+}
+
+// packages/backend/src/today.ts
+var TodayError = class extends Error {
+  constructor(code) {
+    super(code);
+    this.code = code;
+  }
+};
+var jsonb2 = (tx, value) => tx.json(value);
+async function asOwner(tx, fn) {
+  await tx`set local role none`;
+  const result = await fn();
+  await tx`set local role authenticated`;
+  return result;
+}
+async function householdId(tx) {
+  const [h] = await tx`select public.my_household_id() as id`;
+  if (!h?.id) throw new TodayError("no_household");
+  return h.id;
+}
+function lockPick(tx, household) {
+  return asOwner(tx, async () => (await tx`
+    select household_id, created_at, picked_on::text as picked_on, meal, max_minutes, occasion, recipe_id, servings,
+      seen_recipe_ids, total_czk, warnings, relaxed
+    from day_picks where household_id = ${household} for update`)[0]);
+}
+async function context(tx, household, today) {
+  const [catalog, ctx] = await Promise.all([
+    loadCatalog(tx),
+    loadPlanningContext(tx, today).catch((e) => {
+      throw e instanceof Error && e.message === "no_household" ? new TodayError("no_household") : e;
+    })
+  ]);
+  if (ctx.householdId !== household) throw new Error("household changed during the request");
+  return { catalog, ...ctx };
+}
+async function savePick(tx, household, now, today, c) {
+  await asOwner(tx, async () => {
+    const saved = await tx`
+      insert into day_picks (household_id, created_at, picked_on, meal, max_minutes, occasion, recipe_id, servings,
+        seen_recipe_ids, total_czk, warnings, relaxed)
+      select ${household}, ${now}, ${today}, ${c.questions.meal}, ${c.questions.maxMinutes ?? null},
+        ${c.questions.occasion ?? null}, ${c.recipeId}, ${c.servings}, ${c.seen}, ${c.shopping.totalCzk}, ${c.warnings},
+        ${c.relaxed}
+      where public.my_household_id() = ${household}
+      on conflict (household_id) do update set created_at = excluded.created_at, picked_on = excluded.picked_on,
+        meal = excluded.meal, max_minutes = excluded.max_minutes, occasion = excluded.occasion,
+        recipe_id = excluded.recipe_id, servings = excluded.servings, seen_recipe_ids = excluded.seen_recipe_ids,
+        total_czk = excluded.total_czk, warnings = excluded.warnings, relaxed = excluded.relaxed
+      returning 1`;
+    if (saved.length === 0) throw new Error("household changed during the request");
+    const rows = c.shopping.items.map((i) => ({
+      product_id: i.productId,
+      department: i.department,
+      needed: i.needed,
+      packs: i.packs,
+      cost_czk: i.costCzk
+    }));
+    if (rows.length > 0) {
+      await tx`insert into day_pick_items (pick_household_id, product_id, department, needed, packs, cost_czk)
+        select ${household}, x.product_id, x.department, x.needed, x.packs, x.cost_czk
+        from jsonb_to_recordset(${jsonb2(tx, rows)}) as x(product_id text, department text, needed numeric, packs jsonb,
+          cost_czk numeric)
+        on conflict (pick_household_id, product_id) do update set department = excluded.department,
+          needed = excluded.needed, packs = excluded.packs, cost_czk = excluded.cost_czk`;
+    }
+    await tx`delete from day_pick_items
+      where pick_household_id = ${household} and product_id <> all(${rows.map((r) => r.product_id)}::text[])`;
+  });
+}
+async function readPick(tx, household) {
+  const [p] = await tx`
+    select household_id, created_at, picked_on::text as picked_on, meal, max_minutes, occasion, recipe_id, servings,
+      seen_recipe_ids, total_czk, warnings, relaxed
+    from day_picks where household_id = ${household}`;
+  if (!p) return null;
+  const items = await tx`select product_id, department, needed, packs, cost_czk, checked, checked_by from day_pick_items
+    where pick_household_id = ${household} order by department collate "C", product_id collate "C"`;
+  return {
+    pickedOn: p.picked_on,
+    createdAt: p.created_at.toISOString(),
+    meal: p.meal,
+    maxMinutes: p.max_minutes,
+    occasion: p.occasion,
+    recipeId: p.recipe_id,
+    servings: Number(p.servings),
+    seen: p.seen_recipe_ids,
+    shopping: {
+      items: items.map((i) => ({
+        productId: i.product_id,
+        department: i.department,
+        needed: Number(i.needed),
+        packs: i.packs,
+        costCzk: Number(i.cost_czk),
+        checked: i.checked,
+        checkedBy: i.checked_by
+      })),
+      totalCzk: Number(p.total_czk)
+    },
+    warnings: p.warnings,
+    relaxed: p.relaxed
+  };
+}
+async function finish(tx, household) {
+  const pick = await readPick(tx, household);
+  if (!pick) throw new Error("day pick vanished");
+  return pick;
+}
+async function todayPick(tx, deps, q) {
+  const now = deps.now(), today = pragueToday(now);
+  const household = await householdId(tx);
+  await lockPick(tx, household);
+  const ctx = await context(tx, household, today);
+  const s = suggestDish({ ...ctx, ...q, today, rng: deps.rng });
+  if (!s) throw new TodayError("no_recipes");
+  await savePick(tx, household, now, today, {
+    questions: q,
+    recipeId: s.recipeId,
+    servings: s.servings,
+    seen: [s.recipeId],
+    shopping: s.shopping,
+    warnings: s.warnings,
+    relaxed: s.relaxed
+  });
+  return finish(tx, household);
+}
+var questionsOf = (p) => ({
+  meal: p.meal,
+  ...p.max_minutes !== null ? { maxMinutes: p.max_minutes } : {},
+  ...p.occasion !== null ? { occasion: p.occasion } : {}
+});
+var RELAX_ORDER = ["recent", "time", "occasion"];
+async function todayReroll(tx, deps, recipeId) {
+  const now = deps.now(), today = pragueToday(now);
+  const household = await householdId(tx);
+  const row = await lockPick(tx, household);
+  if (!row) throw new TodayError("not_found");
+  const q = questionsOf(row);
+  const ctx = await context(tx, household, today);
+  if (recipeId !== void 0) {
+    const recipe = row.seen_recipe_ids.includes(recipeId) ? eligibleRecipes(ctx.catalog, ctx.profile, { meal: q.meal }).find((r) => r.id === recipeId) : void 0;
+    if (!recipe) throw new TodayError("not_eligible");
+    const servings = householdServings(ctx.profile);
+    const shopping = buildShoppingList(
+      scaleIngredients(recipe, servings, ctx.catalog.products),
+      ctx.pantry,
+      ctx.catalog.products
+    );
+    const broken = /* @__PURE__ */ new Set();
+    if (isRecent(recipe.id, ctx.history, today)) broken.add("recent");
+    if (q.maxMinutes !== void 0 && recipe.minutes > q.maxMinutes) broken.add("time");
+    if (q.occasion !== void 0 && !recipe.occasions.includes(q.occasion)) broken.add("occasion");
+    await savePick(tx, household, now, today, {
+      questions: q,
+      recipeId,
+      servings,
+      seen: row.seen_recipe_ids,
+      shopping,
+      warnings: [...shopping.warnings],
+      relaxed: RELAX_ORDER.filter((r) => broken.has(r))
+    });
+    return finish(tx, household);
+  }
+  const input = { ...ctx, ...q, today, rng: deps.rng };
+  let s = suggestDish({ ...input, exclude: row.seen_recipe_ids });
+  if (!s) throw new TodayError("no_recipes");
+  let seen = [...row.seen_recipe_ids, s.recipeId];
+  if (s.warnings.includes("repeats_allowed")) {
+    const fresh = suggestDish({ ...input, exclude: [row.recipe_id] });
+    if (fresh && fresh.recipeId !== row.recipe_id) {
+      s = { ...fresh, warnings: ["repeats_allowed", ...fresh.warnings.filter((w) => w !== "repeats_allowed")] };
+    }
+    seen = row.recipe_id === s.recipeId ? [s.recipeId] : [row.recipe_id, s.recipeId];
+  }
+  await savePick(tx, household, now, today, {
+    questions: q,
+    recipeId: s.recipeId,
+    servings: s.servings,
+    seen,
+    shopping: s.shopping,
+    warnings: s.warnings,
+    relaxed: s.relaxed
+  });
+  return finish(tx, household);
+}
+async function todayGet(tx) {
+  const pick = await readPick(tx, await householdId(tx));
+  if (!pick) throw new TodayError("not_found");
+  return pick;
 }
 
 // packages/backend/src/handler.ts
@@ -1157,10 +1393,13 @@ function readClaims(req) {
     return null;
   }
 }
-var MEALS = MEAL_ORDER;
+var MEALS2 = MEAL_ORDER;
 var MEAL_MESSAGE = "must be breakfast, lunch, snack or dinner";
 var isDay = (v) => Number.isInteger(v) && v >= 0 && v <= 6;
-var isMeal = (v) => typeof v === "string" && MEALS.includes(v);
+var isMeal = (v) => typeof v === "string" && MEALS2.includes(v);
+var TODAY_MEALS = ["breakfast", "lunch", "dinner"];
+var TODAY_MINUTES = [20, 40];
+var isRecipeId = (v) => typeof v === "string" && v.length > 0 && v.length <= 200;
 function isIsoDate(v) {
   if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
   const d = /* @__PURE__ */ new Date(`${v}T00:00:00Z`);
@@ -1198,7 +1437,14 @@ function parseBody(text) {
     if (typeof b.planId !== "string" || !UUID.test(b.planId)) throw badRequest("planId must be a UUID");
     if (!isDay(b.day)) throw badRequest("day must be an integer 0..6");
     if (!isMeal(b.meal)) throw badRequest(`meal ${MEAL_MESSAGE}`);
-    return { action: "replace", planId: b.planId, day: b.day, meal: b.meal };
+    if (b.recipeId !== void 0 && !isRecipeId(b.recipeId)) throw badRequest("recipeId must be a recipe id");
+    return {
+      action: "replace",
+      planId: b.planId,
+      day: b.day,
+      meal: b.meal,
+      ...b.recipeId !== void 0 ? { recipeId: b.recipeId } : {}
+    };
   }
   if (b.action === "get") {
     if (b.planId !== void 0 && b.date !== void 0) throw badRequest("give planId or date, not both");
@@ -1212,7 +1458,32 @@ function parseBody(text) {
     }
     return { action: "get" };
   }
-  throw badRequest('action must be "generate", "replace" or "get"');
+  if (b.action === "today_pick") {
+    const { meal, maxMinutes, occasion } = b;
+    if (typeof meal !== "string" || !TODAY_MEALS.includes(meal)) {
+      throw badRequest("meal must be breakfast, lunch or dinner");
+    }
+    if (maxMinutes != null && !TODAY_MINUTES.includes(maxMinutes)) throw badRequest("maxMinutes must be 20 or 40");
+    if (occasion != null) {
+      if (typeof occasion !== "string" || !OCCASION_SET.has(occasion)) throw badRequest("occasion is not a known occasion");
+      if (occasion === "breakfast_in_bed" !== (meal === "breakfast")) throw badRequest("occasion is not allowed on this meal");
+    }
+    return {
+      action: "today_pick",
+      questions: {
+        meal,
+        ...maxMinutes != null ? { maxMinutes } : {},
+        ...occasion != null ? { occasion } : {}
+      }
+    };
+  }
+  if (b.action === "today_reroll") {
+    if (b.recipeId === void 0) return { action: "today_reroll" };
+    if (!isRecipeId(b.recipeId)) throw badRequest("recipeId must be a recipe id");
+    return { action: "today_reroll", recipeId: b.recipeId };
+  }
+  if (b.action === "today_get") return { action: "today_get" };
+  throw badRequest('action must be "generate", "replace", "get", "today_pick", "today_reroll" or "today_get"');
 }
 function checkOccasions(occasions, mealTypes) {
   occasions.forEach(({ meal, occasion }, i) => {
@@ -1244,14 +1515,35 @@ async function weekInput(tx, deps, startsOn, occasions) {
 async function generate(tx, deps, occasions) {
   const createdOn = pragueToday(deps.now());
   const startsOn = plusDays(createdOn, 1);
-  const { input, householdId } = await weekInput(tx, deps, startsOn, occasions);
+  const { input, householdId: householdId2 } = await weekInput(tx, deps, startsOn, occasions);
   const mealTypes = input.profile.mealTypes ?? ["dinner"];
   checkOccasions(occasions, mealTypes);
   const week = generateWeek(input);
   const meta = { createdOn, startsOn, mealTypes, weeklyBudgetCzk: input.profile.weeklyBudgetCzk };
-  return readPlanDto(tx, await savePlan(tx, householdId, meta, week));
+  return readPlanDto(tx, await savePlan(tx, householdId2, meta, week));
 }
-async function replace(tx, deps, planId, at) {
+function withRecipe(input, plan, target, recipe) {
+  const { products } = input.catalog;
+  const byId2 = new Map(input.catalog.recipes.map((r) => [r.id, r]));
+  const slots = plan.slots.map((s) => {
+    if (s.position === target.position) {
+      return { ...s, recipeId: recipe.id, ingredients: scaleIngredients(recipe, s.servings, products) };
+    }
+    if (s.kind === "leftover" && s.cookPosition === target.position) return { ...s, recipeId: recipe.id };
+    return s;
+  });
+  const ingredients = slots.flatMap((s) => {
+    if (s.kind !== "cook" && s.kind !== "quick") return [];
+    const r = s.recipeId === void 0 ? void 0 : byId2.get(s.recipeId);
+    if (!r) throw new HttpError(409, "plan_outdated");
+    return scaleIngredients(r, s.servings, products);
+  });
+  const shopping = buildShoppingList(ingredients, input.pantry, products);
+  const overBudgetCzk = Math.round(Math.max(0, shopping.totalCzk - input.profile.weeklyBudgetCzk) * 100) / 100;
+  const warnings = [.../* @__PURE__ */ new Set([...plan.warnings.filter((w) => w !== "missing_price"), ...shopping.warnings])];
+  return { ...plan, slots, shopping, overBudgetCzk, warnings };
+}
+async function replace(tx, deps, planId, at, recipeId) {
   const stored = await loadPlan(tx, planId);
   if (!stored) throw new HttpError(404, "plan_not_found");
   if (!stored.meals.includes(at.meal)) throw badRequest("meal is not in the plan");
@@ -1264,6 +1556,14 @@ async function replace(tx, deps, planId, at) {
     ...stored.plan,
     slots: stored.plan.slots.map((s) => (s.kind === "cook" || s.kind === "quick") && s.servings === void 0 ? { ...s, servings } : s)
   };
+  if (recipeId !== void 0) {
+    const recipe = eligibleRecipes(input.catalog, input.profile, { meal: at.meal, quick: target.kind === "quick" }).find((r) => r.id === recipeId);
+    if (!recipe) throw new HttpError(400, "not_eligible");
+    if (recipe.id === target.recipeId) return readPlanDto(tx, planId);
+    const current = plan.slots.find((s) => s.position === target.position);
+    await saveReplacement(tx, { ...stored, plan }, at, withRecipe(input, plan, current, recipe));
+    return readPlanDto(tx, planId);
+  }
   let next;
   try {
     next = replaceWeekSlot(input, plan, at, stored.rejected.get(target.position) ?? []);
@@ -1294,20 +1594,30 @@ async function handleRequest(req, deps) {
   try {
     const body = parseBody(await req.text());
     const jwtClaims = JSON.stringify({ sub: claims.sub, role: "authenticated", is_anonymous: claims.is_anonymous });
-    const plan = await deps.sql.begin(async (tx) => {
+    const result = await deps.sql.begin(async (tx) => {
       await tx`select set_config('request.jwt.claims', ${jwtClaims}, true)`;
       await tx`set local role authenticated`;
       switch (body.action) {
         case "generate":
-          return generate(tx, deps, body.occasions);
+          return { plan: await generate(tx, deps, body.occasions) };
         case "replace":
-          return replace(tx, deps, body.planId, { day: body.day, meal: body.meal });
+          return { plan: await replace(tx, deps, body.planId, { day: body.day, meal: body.meal }, body.recipeId) };
         case "get":
-          return get(tx, deps, body);
+          return { plan: await get(tx, deps, body) };
+        case "today_pick":
+          return { pick: await todayPick(tx, deps, body.questions) };
+        case "today_reroll":
+          return { pick: await todayReroll(tx, deps, body.recipeId) };
+        case "today_get":
+          return { pick: await todayGet(tx) };
       }
     });
-    return json(200, { plan });
+    return json(200, result);
   } catch (e) {
+    if (e instanceof TodayError) {
+      const status = { no_household: 409, not_found: 404, not_eligible: 400, no_recipes: 409 }[e.code];
+      return json(status, { error: e.code });
+    }
     if (e instanceof HttpError) return json(e.status, e.code === "bad_request" ? { error: e.code, message: e.message } : { error: e.code });
     console.error("plan request failed", e);
     return json(500, { error: "internal" });
