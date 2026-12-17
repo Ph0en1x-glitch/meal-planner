@@ -21,7 +21,7 @@ import { HowtoOverlay } from "../howto/HowtoOverlay";
 import { clearOnboardingDone } from "../profile/onboardingFlag";
 import { useMenuMode } from "../today/menuMode";
 import { useConfirm } from "./ConfirmDialog";
-import { FeedbackFallback, useFeedback } from "./Feedback";
+import { useFeedback } from "./Feedback";
 import { InviteCard } from "./InviteCard";
 import { ListRow } from "./ListRow";
 import { ACCOUNT_FOR_INVITE, useInvite } from "./useInvite";
@@ -45,9 +45,9 @@ function FamilyContent() {
   const list = members.data ?? [];
   const invite = useInvite();
   const { dialog, ask } = useConfirm();
+  const openFeedback = useFeedback(ask);
   const [leaving, setLeaving] = useState(false);
   const [leaveError, setLeaveError] = useState<string | null>(null);
-  const feedback = useFeedback();
   // «Как пользоваться» opens the tutorial of the Меню mode in use.
   const [menuMode] = useMenuMode();
   const howtoMode = menuMode ?? "week";
@@ -139,10 +139,9 @@ function FamilyContent() {
           onPress={() => router.push("/family/settings")}
         />
         <ListRow testID="family-howto" label={t("howto.row")} hint={t("howto.rowHint")} onPress={() => setHowtoOpen(true)} />
-        <ListRow testID="family-feedback" label={t("feedback.row")} hint={t("feedback.rowHint")} onPress={() => void feedback.open()} />
+        <ListRow testID="family-feedback" label={t("feedback.row")} hint={t("feedback.rowHint")} onPress={() => void openFeedback()} />
         <ListRow testID="family-about" label={t("family.rows.about")} onPress={() => router.push("/family/about")} />
       </Card>
-      {feedback.failed ? <FeedbackFallback /> : null}
 
       {!anonymous && list.length > 1 ? (
         <Pressable

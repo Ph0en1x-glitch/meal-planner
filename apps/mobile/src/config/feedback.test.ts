@@ -1,4 +1,4 @@
-import { FEEDBACK_EMAIL, feedbackBody, feedbackMailto } from "./feedback";
+import { FEEDBACK_EMAIL, feedbackBody, feedbackMailto, platformLabel } from "./feedback";
 
 const info = {
   subject: "Planeat — вопрос или предложение",
@@ -48,12 +48,21 @@ describe("feedback mailto", () => {
     expect(body).toBe(feedbackBody(info));
     expect(body.startsWith("\n\n\n")).toBe(true);
     const block = body.trimStart().split("\n");
-    expect(block).toEqual(["— Служебная информация —", "App: 1.0.0", "Platform: android 34", "Language: ru"]);
+    expect(block).toEqual(["— Служебная информация —", "App: 1.0.0", "Platform: Android 14 (API 34)", "Language: ru"]);
   });
 
   it("writes an unknown version and platform version as «?»", () => {
     const body = feedbackBody({ ...info, version: null, platformVersion: undefined, platform: "ios" });
     expect(body).toContain("App: ?");
-    expect(body).toContain("Platform: ios ?");
+    expect(body).toContain("Platform: iOS ?");
+  });
+
+  it("labels the platform: Android release with its API level, iOS version", () => {
+    expect(platformLabel("android", 34)).toBe("Android 14 (API 34)");
+    expect(platformLabel("android", 32)).toBe("Android 12L (API 32)");
+    expect(platformLabel("android", 40)).toBe("Android API 40");
+    expect(platformLabel("android", undefined)).toBe("Android API ?");
+    expect(platformLabel("ios", "17.4")).toBe("iOS 17.4");
+    expect(platformLabel("web", undefined)).toBe("web");
   });
 });

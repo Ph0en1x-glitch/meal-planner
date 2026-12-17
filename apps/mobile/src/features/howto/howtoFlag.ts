@@ -1,4 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useIsFocused } from "expo-router";
 import { useEffect, useSyncExternalStore } from "react";
 
 import { useAuth } from "../../auth/auth";
@@ -63,9 +64,12 @@ function subscribe(l: () => void) {
 
 /**
  * Whether the tutorial of `mode` should open by itself now: a signed-in user who has not seen it,
- * once `enabled` (the screen it explains is on show). Returns the state and `dismiss`, which marks it seen.
+ * once `enabled` (the screen it explains is on show) and while the screen is focused.
+ * `ready`: whether it is known yet (no user, or the flag has been read); another modal of the screen
+ * waits for it, so it never opens first and gets covered. `dismiss` marks it seen.
  */
-export function useHowtoAuto(mode: HowtoMode, enabled: boolean): { visible: boolean; dismiss: () => void } {
+export function useHowtoAuto(mode: HowtoMode, enabled: boolean): { visible: boolean; ready: boolean; dismiss: () => void } {
+  const focused = useIsFocused();
   const auth = useAuth();
   const userId = auth.status === "signedIn" ? auth.userId : null;
   useEffect(() => {
@@ -74,7 +78,8 @@ export function useHowtoAuto(mode: HowtoMode, enabled: boolean): { visible: bool
   const get = () => (userId ? getHowtoSeen(mode, userId) : null);
   const seen = useSyncExternalStore(subscribe, get, get);
   return {
-    visible: enabled && userId !== null && seen === false,
+    visible: enabled && focused && userId !== null && seen === false,
+    ready: userId === null || seen !== null,
     dismiss: () => {
       if (userId) void markHowtoSeen(mode, userId);
     },

@@ -61,7 +61,7 @@ jest.mock("expo-router", () => ({
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Clipboard from "expo-clipboard";
-import { act, fireEvent, screen, waitFor } from "@testing-library/react-native";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react-native";
 import { Linking, Share } from "react-native";
 
 import { sendEmailCode, verifyEmailCode } from "../../auth/auth";
@@ -512,8 +512,7 @@ describe("questions and suggestions", () => {
     expect(url.startsWith(`mailto:${FEEDBACK_EMAIL}?`)).toBe(true);
     const { subject, body } = decoded(url);
     expect(subject).toBe("Planeat — question or suggestion");
-    expect(body).toMatch(/^\n\n\n— Service information —\nApp: .+\nPlatform: (ios|android) .+\nLanguage: en$/);
-    expect(screen.queryByTestId("feedback-fallback")).toBeNull();
+    expect(body).toMatch(/^\n\n\n— Service information —\nApp: .+\nPlatform: (iOS .+|Android .*API \d+\)?)\nLanguage: en$/);
   });
 
   it("in Russian, the subject is in Russian", async () => {
@@ -525,14 +524,24 @@ describe("questions and suggestions", () => {
     expect(body).toContain("Language: ru");
   });
 
-  it("shows the address with a copy button when no mail app opens", async () => {
+  it("when no mail app opens, a dialog shows the address and copies it", async () => {
     jest.spyOn(Linking, "openURL").mockRejectedValue(new Error("No activity found"));
     await renderWithProviders(<FamilyScreen />);
     await fireEvent.press(await screen.findByTestId("family-feedback"));
-    expect(await screen.findByTestId("feedback-fallback")).toBeTruthy();
-    expect(screen.getByTestId("feedback-email")).toHaveTextContent(FEEDBACK_EMAIL);
-    await fireEvent.press(screen.getByText("Copy"));
+    const dialog = await screen.findByTestId("confirm-dialog");
+    expect(within(dialog).getByText("Couldn't open your mail app")).toBeTruthy();
+    expect(within(dialog).getByText(new RegExp(FEEDBACK_EMAIL.replace(/\./g, "\\.")))).toBeTruthy();
+    await fireEvent.press(within(dialog).getByText("Copy"));
     expect(Clipboard.setStringAsync).toHaveBeenCalledWith(FEEDBACK_EMAIL);
-    expect(await screen.findByText("Copied")).toBeTruthy();
+    expect(screen.queryByTestId("confirm-dialog")).toBeNull();
+  });
+
+  it("does not show the dialog when the mail app opened", async () => {
+    jest.spyOn(Linking, "openURL").mockResolvedValue(undefined);
+    await renderWithProviders(<FamilyScreen />);
+    await fireEvent.press(await screen.findByTestId("family-feedback"));
+    await act(async () => {});
+    expect(screen.queryByTestId("confirm-dialog")).toBeNull();
+    expect(Clipboard.setStringAsync).not.toHaveBeenCalled();
   });
 });

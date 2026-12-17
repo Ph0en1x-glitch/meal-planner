@@ -40,7 +40,7 @@ const TODAY_ROUTES = {
 };
 // «Как пользоваться» and «Вопросы и предложения» (part 4e): the tutorial overlay (its flags not set,
 // `next` presses of «Далее», reduced motion so the demo shows its still pose), and the Семья rows.
-// `failMail`: opening mailto fails, so the copy fallback shows.
+// `failMail`: opening mailto fails, so the copy-the-address dialog shows.
 const HELP_ROUTES = {
   "menu-howto": { path: "menu", howto: true, next: 0 },
   "menu-howto-tap": { path: "menu", howto: true, next: 1 },
@@ -50,7 +50,7 @@ const HELP_ROUTES = {
   "menu-today-howto-plate": { path: "menu", howto: true, today: true, next: 1 },
   "family-rows": { path: "family", scroll: 700 },
   "family-howto": { path: "family", scroll: 700, click: "family-howto" },
-  "family-feedback": { path: "family", scroll: 700, click: "family-feedback", failMail: true, scrollAfter: 600 },
+  "family-feedback": { path: "family", scroll: 700, click: "family-feedback", failMail: true },
 };
 const isTodayRoute = (route) => route in TODAY_ROUTES || route === "recipe/today" || HELP_ROUTES[route]?.today === true;
 // Routes reachable before onboarding; every other route is shot as an onboarded, signed-in user.
@@ -389,11 +389,6 @@ try {
     if (helpShot?.click) {
       await page.waitForTimeout(300);
       await page.click(`[data-testid="${helpShot.click}"]`);
-      if (helpShot.scrollAfter) {
-        await page.waitForTimeout(300);
-        await page.mouse.move(195, 400);
-        await page.mouse.wheel(0, helpShot.scrollAfter);
-      }
     }
     await page.waitForTimeout(500);
     const file = join(outDir, `${route.replaceAll("/", "_")}.png`);

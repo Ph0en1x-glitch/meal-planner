@@ -20,7 +20,9 @@ export const pantryModule = { getPantry: jest.fn(async (): Promise<unknown[]> =>
 export const profileModule = { getProfile: jest.fn() };
 
 export const routerMock = { push: jest.fn(), navigate: jest.fn(), replace: jest.fn(), back: jest.fn() };
-export const expoRouterModule = { useRouter: () => routerMock };
+/** Whether the screen is focused (`useIsFocused`); tests flip it. */
+export const focus = { value: true };
+export const expoRouterModule = { useRouter: () => routerMock, useIsFocused: () => focus.value };
 
 export const hapticsModule = {
   impactAsync: jest.fn(async () => {}),

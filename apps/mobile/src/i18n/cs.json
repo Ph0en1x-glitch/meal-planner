@@ -606,7 +606,7 @@
       "plate": {
         "title": "Stáhněte dolů — jiné jídlo; klepněte — recept",
         "text": "Nákupní seznam k jídlu najdete níže na obrazovce.",
-        "a11y": "Animace: talíř odjede dolů a přijede nový."
+        "a11y": "Animace: talíř odjede dolů, přijede nový a prst na něj klepne — otevře se recept."
       }
     },
     "chips": {
@@ -622,7 +622,6 @@
     "infoTitle": "Servisní informace",
     "fallbackTitle": "Poštu se nepodařilo otevřít",
     "fallbackBody": "Napište nám na tuto adresu:",
-    "copy": "Zkopírovat",
-    "copied": "Zkopírováno"
+    "copy": "Zkopírovat"
   }
 }

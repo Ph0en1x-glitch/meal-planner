@@ -60,3 +60,19 @@ Date: 2026-12-17 · Branch: `feat/help` · Spec: `docs/superpowers/specs/2026-12
 - **Android 11+:** on newer Android versions, `Linking.openURL("mailto:…")` normally opens the chooser. If there is no mail app, it rejects and the fallback shows. Only the web build and jest were tested, not a device.
 - **Animations on device:** they have been checked only on the web export and in jest. Frame pacing on a real Android device is unverified.
 - **Web focus ring:** on web, the Modal focuses «Пропустить» first and draws a focus ring around it. This happens only on web.
+
+## Review fixes (second pass)
+
+1. **Questions vs. the tutorial.** `useHowtoAuto` now also returns `ready`, which is true when there is no user or the flag has been read. On «Сегодня», the questions sheet that onboarding asks for opens only when the pick query has settled, `ready` is true and the tutorial is not showing. So the sheet never opens first and then gets covered.
+   - I did not use the suggested `enabled && …`, because the load-error state also disables the tutorial (fix 4), and that would block the sheet there.
+   - Tests: the questions stay closed while `todayGet` is pending; and they stay closed while the flag read is held, after which the tutorial opens first.
+2. **Week vs. the new-menu sheet.** The week tutorial waits while the new-menu sheet is open, and for `SHEET_CLOSE_MS` (350 ms) after it closes. Test: the flag read is held, the sheet opens, then the flag read is released. The tutorial stays hidden until 350 ms after «Отмена».
+3. **Focus.** `useHowtoAuto` is gated on expo-router's `useIsFocused`, so neither auto-tutorial opens on a screen that is not in focus. The menu test mock gained a `focus` switch. Test: nothing shows while unfocused; the tutorial opens once the screen is focused.
+4. **Load error.** The «Сегодня» tutorial is not enabled while the query is in error. Test included.
+5. **Copy fallback.** The card at the bottom of Семья is replaced by the screen's existing `useConfirm` dialog, so it is visible wherever the page is scrolled. The dialog has the title, the address, «Скопировать» (copies the address) and «Отмена». Tests cover both the dialog shown when opening mail fails and no dialog when it succeeds. The unused `feedback.copied` key is removed.
+6. **Platform line.** `platformLabel()` gives «Android 14 (API 34)» from a small built-in table of API levels 21–36, and «Android API N» for a level outside the table. On iOS it gives «iOS 17.4». Tested.
+7. **Screen-reader text.** `howto.today.plate.a11y` now mentions the tap that opens the recipe, in ru, cs and en.
+
+Mutation checks: removing the sheet gate, the questions gate or the error gate each makes a test fail.
+
+Results: 45 suites and 369 tests pass, and tsc is clean. Dependencies are unchanged. I retook `menu`, `menu-today`, `menu-howto`, `menu-today-howto`, `menu-today-howto-plate` and `family-feedback` (which now shows the dialog) and looked at them.

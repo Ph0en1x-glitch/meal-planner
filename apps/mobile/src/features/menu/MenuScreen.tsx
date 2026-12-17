@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { GestureHandlerRootView, type NativeGesture, ScrollView } from "react-native-gesture-handler";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -55,7 +55,9 @@ export function MenuScreen() {
   const [mode, setMode] = useMenuMode();
   const swipe = useSwipeReplace();
   // «Как пользоваться» opens by itself the first time a user sees their week.
-  const howto = useHowtoAuto("week", mode === "week" && !!week.plan);
+  // Not while the new-menu sheet is open or sliding away (two modals at once).
+  const sheetIdle = useSheetIdle(sheetOpen);
+  const howto = useHowtoAuto("week", mode === "week" && !!week.plan && sheetIdle);
   // The page's scroll gesture, handed to the plate pan so a horizontal swipe blocks scrolling.
   const [scrollGesture, setScrollGesture] = useState<NativeGesture | null>(null);
 
@@ -254,6 +256,23 @@ function WeekBody({ week, plan, profile, pantry, online, scrollGesture, onOpen, 
       </View>
     </>
   );
+}
+
+/** How long the sheet's slide-out takes before another modal may open. */
+export const SHEET_CLOSE_MS = 350;
+
+/** False while the sheet is open and for SHEET_CLOSE_MS after it closed. */
+function useSheetIdle(open: boolean): boolean {
+  const [idle, setIdle] = useState(!open);
+  useEffect(() => {
+    if (open) {
+      setIdle(false);
+      return;
+    }
+    const id = setTimeout(() => setIdle(true), SHEET_CLOSE_MS);
+    return () => clearTimeout(id);
+  }, [open]);
+  return idle && !open;
 }
 
 function weekdayOfDay(plan: PlanDto, day: number): number {

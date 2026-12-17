@@ -41,7 +41,10 @@ export function TodayScreen({ scrollGesture = null }: { scrollGesture?: NativeGe
   const [hint, setHint] = useState<string | null>(null);
   // «Как пользоваться» opens by itself the first time a user sees this mode; the questions sheet
   // (onboarding's "today" finish opens it) waits until it is closed: one modal at a time.
-  const howto = useHowtoAuto("today", !pick.query.isPending);
+  // Not over the load error. `settled`: the questions also wait for the first answer, so a
+  // requested sheet never opens under a tutorial that is about to appear.
+  const settled = !pick.query.isPending;
+  const howto = useHowtoAuto("today", settled && !pick.query.isError);
 
   // The offline hint of a blocked swipe goes once the connection is back.
   useEffect(() => {
@@ -62,7 +65,7 @@ export function TodayScreen({ scrollGesture = null }: { scrollGesture?: NativeGe
     <>
       <HowtoOverlay mode="today" visible={howto.visible} onClose={howto.dismiss} />
       <TodayQuestions
-        visible={asking && !howto.visible}
+        visible={asking && settled && howto.ready && !howto.visible}
         initial={dish ? { meal: dish.meal, maxMinutes: (dish.maxMinutes as TodayMinutes | null) ?? null, occasion: dish.occasion } : null}
         onConfirm={(answers) => {
           void pick.pickDish(answers).then(() => setAsking(false), () => {});

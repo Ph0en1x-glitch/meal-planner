@@ -606,7 +606,7 @@
       "plate": {
         "title": "Swipe down for another dish; tap for the recipe",
         "text": "The shopping list for the dish is further down the screen.",
-        "a11y": "Animation: the plate slides down and a new one drops in."
+        "a11y": "Animation: the plate slides down, a new one drops in, then a finger taps it to open the recipe."
       }
     },
     "chips": {
@@ -622,7 +622,6 @@
     "infoTitle": "Service information",
     "fallbackTitle": "Couldn't open your mail app",
     "fallbackBody": "Write to us at this address:",
-    "copy": "Copy",
-    "copied": "Copied"
+    "copy": "Copy"
   }
 }

@@ -32,9 +32,11 @@ jest.mock("../../auth/auth", () => {
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { act, fireEvent, screen } from "@testing-library/react-native";
+import { useState } from "react";
 
 import { MenuScreen } from "../menu/MenuScreen";
-import { catalogModule, familyModule, pantryModule, planModule, profileModule } from "../menu/testing/mocks";
+import { catalogModule, familyModule, focus, pantryModule, planModule, profileModule } from "../menu/testing/mocks";
+import { SHEET_CLOSE_MS } from "../menu/MenuScreen";
 import { dinnerWeek, RECIPES } from "../menu/testing/fixtures";
 import { renderMenu } from "../menu/testing/render";
 import { resetWeekSelection } from "../menu/useWeek";
@@ -51,6 +53,7 @@ beforeEach(async () => {
   resetMenuModeForTests();
   resetWeekSelection();
   mockUserId = "u1";
+  focus.value = true;
   catalogModule.getRecipes.mockResolvedValue([...RECIPES, ...TODAY_RECIPES]);
   familyModule.listMembers.mockResolvedValue([]);
   pantryModule.getPantry.mockResolvedValue([]);
@@ -177,5 +180,93 @@ describe("on the Меню tab", () => {
     expect(await screen.findByTestId("today-questions")).toBeTruthy();
     expect(await AsyncStorage.getItem(howtoSeenKey("today", "u1"))).toBe("1");
     expect(await AsyncStorage.getItem(howtoSeenKey("week", "u1"))).toBeNull();
+  });
+});
+
+describe("never over another modal, an unfocused screen or an error", () => {
+  // The storage mock's getItem is itself a jest.fn: keep its implementation to call and restore.
+  const getItem = AsyncStorage.getItem as jest.Mock;
+  const realGetItem = getItem.getMockImplementation()!;
+  afterEach(() => getItem.mockImplementation(realGetItem));
+
+  /** Hold the reads of the tutorial flags until `release()`. */
+  function holdHowtoReads() {
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    getItem.mockImplementation(async (key: string) => {
+      if (key.startsWith("mp.howtoSeen.")) await gate;
+      return realGetItem(key);
+    });
+    return () => act(async () => release());
+  }
+
+  it("today: the requested questions stay closed while the dish of the day is loading", async () => {
+    await AsyncStorage.setItem(MENU_MODE_KEY, "today");
+    await AsyncStorage.setItem(howtoSeenKey("today", "u1"), "1");
+    let answer!: (v: ReturnType<typeof makePick>) => void;
+    todayModule.todayGet.mockImplementation(() => new Promise((r) => (answer = r)));
+    requestTodayQuestions();
+    await renderMenu(<MenuScreen />);
+    expect(await screen.findByTestId("today-loading")).toBeTruthy();
+    expect(screen.queryByTestId("today-questions")).toBeNull();
+    await act(async () => answer(makePick()));
+    expect(await screen.findByTestId("today-questions")).toBeTruthy();
+    expect(screen.queryByTestId("howto-overlay")).toBeNull();
+  });
+
+  it("today: the questions wait for the tutorial flag, so they never open first", async () => {
+    await AsyncStorage.setItem(MENU_MODE_KEY, "today");
+    const release = holdHowtoReads();
+    requestTodayQuestions();
+    await renderMenu(<MenuScreen />);
+    expect(await screen.findByTestId("today-headline")).toBeTruthy();
+    expect(screen.queryByTestId("today-questions")).toBeNull();
+    await release();
+    expect(await screen.findByTestId("howto-step-ask")).toBeTruthy();
+    expect(screen.queryByTestId("today-questions")).toBeNull();
+  });
+
+  it("today: not over the load error", async () => {
+    await AsyncStorage.setItem(MENU_MODE_KEY, "today");
+    todayModule.todayGet.mockRejectedValue(new Error("boom"));
+    await renderMenu(<MenuScreen />);
+    expect(await screen.findByText("Try again")).toBeTruthy();
+    await act(async () => {});
+    expect(screen.queryByTestId("howto-overlay")).toBeNull();
+  });
+
+  it("week: not while the new-menu sheet is open or sliding away", async () => {
+    jest.useFakeTimers();
+    try {
+      const release = holdHowtoReads();
+      await renderMenu(<MenuScreen />);
+      await fireEvent.press(await screen.findByTestId("new-menu"));
+      expect(screen.getByTestId("new-menu-sheet")).toBeTruthy();
+      await release();
+      expect(screen.queryByTestId("howto-overlay")).toBeNull();
+      await fireEvent.press(screen.getAllByLabelText("Cancel")[0]!);
+      expect(screen.queryByTestId("howto-overlay")).toBeNull();
+      await act(async () => jest.advanceTimersByTime(SHEET_CLOSE_MS));
+      expect(screen.getByTestId("howto-overlay")).toBeTruthy();
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it("not on an unfocused screen, and opens once it is focused", async () => {
+    focus.value = false;
+    let refresh!: () => void;
+    function Host() {
+      const [, setN] = useState(0);
+      refresh = () => setN((n) => n + 1);
+      return <MenuScreen />;
+    }
+    await renderMenu(<Host />);
+    expect(await screen.findByTestId("menu-headline")).toBeTruthy();
+    await act(async () => {});
+    expect(screen.queryByTestId("howto-overlay")).toBeNull();
+    focus.value = true;
+    await act(async () => refresh());
+    expect(await screen.findByTestId("howto-overlay")).toBeTruthy();
   });
 });
