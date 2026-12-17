@@ -511,7 +511,7 @@ describe("questions and suggestions", () => {
     const url = openURL.mock.calls[0]![0];
     expect(url.startsWith(`mailto:${FEEDBACK_EMAIL}?`)).toBe(true);
     const { subject, body } = decoded(url);
-    expect(subject).toBe("Planeat — question or suggestion");
+    expect(subject).toBe("Raciona — question or suggestion");
     expect(body).toMatch(/^\n\n\n— Service information —\nApp: .+\nPlatform: (iOS .+|Android .*API \d+\)?)\nLanguage: en$/);
   });
 
@@ -520,7 +520,7 @@ describe("questions and suggestions", () => {
     await renderWithProviders(<FamilyScreen />, { lang: "ru" });
     await fireEvent.press(await screen.findByTestId("family-feedback"));
     const { subject, body } = decoded(openURL.mock.calls[0]![0]);
-    expect(subject).toBe("Planeat — вопрос или предложение");
+    expect(subject).toBe("Raciona — вопрос или предложение");
     expect(body).toContain("Language: ru");
   });
 

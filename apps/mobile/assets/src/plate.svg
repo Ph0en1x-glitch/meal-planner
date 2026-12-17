@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <!-- Meal Planner plate, variant-D style: a top-down white plate with a soft olive rim and a small
+  <!-- Raciona plate, variant-D style: a top-down white plate with a soft olive rim and a small
        food hint (a tomato slice, a dollop, a basil sprig). Centered on 512,512, radius 330.
        Used by the icon, splash and adaptive foreground (see render.mjs). -->
   <defs>

@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Týdenní menu",
+    "appName": "Raciona",
     "loading": "Načítáme…",
     "retry": "Zkusit znovu",
     "cancel": "Zrušit",
@@ -246,7 +246,7 @@
       "share": "Sdílet",
       "copy": "Kopírovat",
       "copied": "Zkopírováno",
-      "shareMessage": "Připoj se k naší rodině v aplikaci Týdenní menu kódem {{code}}",
+      "shareMessage": "Připoj se k naší rodině v aplikaci Raciona kódem {{code}}",
       "error": "Kód se nepodařilo vytvořit. Zkuste to znovu.",
       "accountPending": "Účet se ještě ukládá. Zkuste to za chvíli znovu."
     },
@@ -292,7 +292,7 @@
     },
     "about": {
       "title": "O aplikaci",
-      "body": "Týdenní menu naplánuje jídla na týden pro vaši domácnost a sestaví jeden nákupní seznam.",
+      "body": "Raciona naplánuje jídla na týden pro vaši domácnost a sestaví jeden nákupní seznam.",
       "dataTitle": "Data",
       "off": "Data z Open Food Facts (ODbL)",
       "offBody": "Názvy produktů a údaje o alergenech pocházejí z Open Food Facts, otevřené databáze potravin, kterou tvoří dobrovolníci.",
@@ -618,7 +618,7 @@
   "feedback": {
     "row": "Dotazy a návrhy",
     "rowHint": "Napište vývojáři",
-    "subject": "Planeat — dotaz nebo návrh",
+    "subject": "Raciona — dotaz nebo návrh",
     "infoTitle": "Servisní informace",
     "fallbackTitle": "Poštu se nepodařilo otevřít",
     "fallbackBody": "Napište nám na tuto adresu:",

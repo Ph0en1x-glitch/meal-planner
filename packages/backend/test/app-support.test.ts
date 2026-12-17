@@ -156,9 +156,9 @@ func main() {
     expect(r.error?.message ?? r.stderr + r.stdout).not.toMatch(/ERR|panic|ENOENT|error/i);
     const out = r.stdout.split("=====").map((x) => x.trim()).filter(Boolean);
     expect(out).toHaveLength(6);
-    expect(out[0]).toContain("код входа");
-    expect(out[1]).toContain("přihlašovací kód");
-    for (const o of out.slice(2)) expect(o).toContain("login code");
+    expect(out[0]).toContain("Raciona: код входа");
+    expect(out[1]).toContain("Raciona: přihlašovací kód");
+    for (const o of out.slice(2)) expect(o).toContain("Raciona: login code");
     for (const o of out) expect(o).toContain("123456");
   });
 });

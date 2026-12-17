@@ -2,7 +2,7 @@
 // SMTP credentials (smtp_user / smtp_pass) are deliberately never part of the config.
 
 // Single place to change when moving to a custom domain (verify it in the SMTP provider first).
-export const SENDER = { NAME: "Planeat" };
+export const SENDER = { NAME: "Raciona" };
 export const SUBJECT = "Код входа · Login code";
 
 /**

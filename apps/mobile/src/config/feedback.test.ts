@@ -1,7 +1,7 @@
 import { FEEDBACK_EMAIL, feedbackBody, feedbackMailto, platformLabel } from "./feedback";
 
 const info = {
-  subject: "Planeat — вопрос или предложение",
+  subject: "Raciona — вопрос или предложение",
   infoTitle: "Служебная информация",
   version: "1.0.0",
   platform: "android",
@@ -30,7 +30,7 @@ describe("feedback mailto", () => {
 
   it("carries the subject, encoded", () => {
     const url = feedbackMailto(info);
-    expect(parse(url).subject).toBe("Planeat — вопрос или предложение");
+    expect(parse(url).subject).toBe("Raciona — вопрос или предложение");
     // Nothing that a mail app could read as a separator is left raw.
     const query = url.slice(url.indexOf("?") + 1);
     expect(query).not.toMatch(/[ \n—а-я]/i);
