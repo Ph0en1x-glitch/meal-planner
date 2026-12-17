@@ -119,17 +119,33 @@ describe("suggestDish exclude", () => {
 });
 
 describe("suggestDish relaxation", () => {
-  it("relaxes time first", () => {
+  it("relaxes recent first: a recent dish that fits time and occasion beats a fresh one that does not", () => {
+    const cat = only([r("fast_guest", { minutes: 10, occasions: ["guests"] }), r("slow", { minutes: 60 })]);
+    const history = [{ recipeId: "fast_guest", cookedOn: "2026-12-10" }];
+    const res = suggestDish(input({ catalog: cat, maxMinutes: 20, occasion: "guests", history }))!;
+    expect(res.recipeId).toBe("fast_guest");
+    expect(res.relaxed).toEqual(["recent"]);
+  });
+
+  it("relaxes time after recent, keeping the occasion", () => {
     const cat = only([r("slow_guest", { minutes: 60, occasions: ["guests"] }), r("fast_plain", { minutes: 10 })]);
     const res = suggestDish(input({ catalog: cat, maxMinutes: 20, occasion: "guests" }))!;
     expect(res.recipeId).toBe("slow_guest");
     expect(res.relaxed).toEqual(["time"]);
   });
 
-  it("relaxes the occasion after time", () => {
-    const cat = only([r("slow_plain", { minutes: 60 }), r("fast_plain", { minutes: 10 })]);
+  it("prefers a fresh dish when time is relaxed", () => {
+    const cat = only([r("slow_a", { minutes: 60, occasions: ["guests"] }), r("slow_b", { minutes: 50, occasions: ["guests"] })]);
+    const history = [{ recipeId: "slow_a", cookedOn: "2026-12-10" }];
+    const res = suggestDish(input({ catalog: cat, maxMinutes: 20, occasion: "guests", history }))!;
+    expect(res.recipeId).toBe("slow_b");
+    expect(res.relaxed).toEqual(["time"]);
+  });
+
+  it("relaxes the occasion last", () => {
+    const cat = only([r("slow_plain", { minutes: 60 })]);
     const res = suggestDish(input({ catalog: cat, maxMinutes: 20, occasion: "guests" }))!;
-    expect(res.recipeId).toBe("fast_plain");
+    expect(res.recipeId).toBe("slow_plain");
     expect(res.relaxed).toEqual(["time", "occasion"]);
   });
 
@@ -140,23 +156,14 @@ describe("suggestDish relaxation", () => {
     expect(res.relaxed).toEqual(["occasion"]);
   });
 
-  it("relaxes recent last", () => {
-    const cat = only([r("fast_guest", { minutes: 10, occasions: ["guests"] }), r("slow", { minutes: 60 })]);
-    const history = [{ recipeId: "fast_guest", cookedOn: "2026-12-10" }];
-    // A fresh recipe outside time and occasion beats a recent one that fits both.
-    const res = suggestDish(input({ catalog: cat, maxMinutes: 20, occasion: "guests", history }))!;
-    expect(res.recipeId).toBe("slow");
-    expect(res.relaxed).toEqual(["time", "occasion"]);
-  });
-
-  it("reports recent when only recent recipes remain", () => {
+  it("reports only what the chosen dish does not meet", () => {
     const cat = only([r("only_one")]);
     const history = [{ recipeId: "only_one", cookedOn: "2026-12-16" }];
     const res = suggestDish(input({ catalog: cat, history }))!;
     expect(res.recipeId).toBe("only_one");
     expect(res.relaxed).toEqual(["recent"]);
     const all = suggestDish(input({ catalog: cat, history, maxMinutes: 5, occasion: "guests" }))!;
-    expect(all.relaxed).toEqual(["time", "occasion", "recent"]);
+    expect(all.relaxed).toEqual(["recent", "time", "occasion"]);
   });
 
   it("prefers fresh recipes when not relaxing", () => {

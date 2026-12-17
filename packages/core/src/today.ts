@@ -23,7 +23,7 @@ export interface DishSuggestion {
   recipeId: RecipeId;
   /** Household servings. */
   servings: number;
-  /** Constraints given up to find a recipe, in relaxation order. */
+  /** Soft constraints the chosen dish does not meet, in relaxation order (recent → time → occasion). */
   relaxed: TodayRelaxation[];
   /** This dish alone at household servings, pantry subtracted. */
   shopping: ShoppingResult;
@@ -35,9 +35,11 @@ const MEALS = new Set<string>(["breakfast", "lunch", "dinner"] satisfies TodayMe
 /**
  * One dish for today.
  * - Hard filters (never relaxed): allergens (transitive), kid mode and the meal.
- * - Soft filters: `maxMinutes`, `occasion`, and recipes outside the 21-day history. When none of the
- *   hard-filtered recipes passes them, they are given up in the order time → occasion → recent and
- *   listed in `relaxed`. The level is chosen ignoring `exclude`, so rerolling never relaxes anything.
+ * - Soft filters: recipes outside the 21-day history, `maxMinutes` and `occasion`. When no
+ *   hard-filtered recipe passes them, they are given up in the order recent → time → occasion (the
+ *   time limit matters more to the user than avoiding a recent dish). Within a level fresh recipes are
+ *   still preferred. `relaxed` lists the soft constraints the chosen dish actually misses. The level is
+ *   chosen ignoring `exclude`, so rerolling never relaxes anything.
  * - `exclude` (already shown recipes) is skipped within that level while anything else is left; once
  *   every recipe of the level was shown, the cycle restarts and `repeats_allowed` is warned.
  * - The pick uses the week planner's score, tie window and `rng`; servings are the household's and the
@@ -58,32 +60,29 @@ export function suggestDish(input: SuggestInput): DishSuggestion | null {
   const inTime = (r: Recipe) => maxMinutes === undefined || r.minutes <= maxMinutes;
   const fresh = (r: Recipe) => !ctx.recent(r.id);
 
-  // Each level: the pool and what it gives up. Levels for constraints the user did not set are skipped.
-  const levels: { pool: () => Recipe[]; relaxed: TodayRelaxation[] }[] = [];
+  // Levels, loosest last: recent → time → occasion. A level whose constraint was not set adds nothing.
   const base = occasion === undefined ? plain : withOccasion;
-  levels.push({ pool: () => base.filter((r) => inTime(r) && fresh(r)), relaxed: [] });
-  const relaxed: TodayRelaxation[] = [];
-  if (maxMinutes !== undefined) {
-    relaxed.push("time");
-    levels.push({ pool: () => base.filter(fresh), relaxed: [...relaxed] });
-  }
-  if (occasion !== undefined) {
-    relaxed.push("occasion");
-    levels.push({ pool: () => plain.filter(fresh), relaxed: [...relaxed] });
-  }
-  relaxed.push("recent");
-  levels.push({ pool: () => plain, relaxed: [...relaxed] });
+  const levels: (() => Recipe[])[] = [
+    () => base.filter((r) => inTime(r) && fresh(r)),
+    () => base.filter(inTime),
+    () => base,
+    () => plain,
+  ];
 
   for (const level of levels) {
-    const pool = level.pool();
+    const pool = level();
     if (pool.length === 0) continue;
     const skip = new Set(exclude);
     const unseen = pool.filter((r) => !skip.has(r.id));
     const warnings: TodayWarning[] = unseen.length === 0 ? ["repeats_allowed"] : [];
     const recipe = pickBest(ctx, unseen.length > 0 ? unseen : pool);
+    const relaxed: TodayRelaxation[] = [];
+    if (!fresh(recipe)) relaxed.push("recent");
+    if (!inTime(recipe)) relaxed.push("time");
+    if (occasion !== undefined && !recipe.occasions.includes(occasion)) relaxed.push("occasion");
     const shopping = shoppingFor(ctx, [{ recipe, servings: ctx.servings }]);
     warnings.push(...shopping.warnings);
-    return { recipeId: recipe.id, servings: ctx.servings, relaxed: level.relaxed, shopping, warnings };
+    return { recipeId: recipe.id, servings: ctx.servings, relaxed, shopping, warnings };
   }
   return null;
 }
