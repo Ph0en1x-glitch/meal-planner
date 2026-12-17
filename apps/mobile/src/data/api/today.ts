@@ -16,8 +16,8 @@ export const TODAY_MEALS: readonly TodayMeal[] = ["breakfast", "lunch", "dinner"
 /** "Up to 20 min", "up to 40 min"; null = no limit. */
 export type TodayMinutes = 20 | 40;
 export const TODAY_MINUTES: readonly TodayMinutes[] = [20, 40];
-/** What the server had to relax to find a dish, in this order. */
-export type TodayRelaxed = "time" | "occasion" | "recent";
+/** The questions the server gave up to find the dish (in core's order: recent, time, occasion). */
+export type TodayRelaxed = "recent" | "time" | "occasion";
 
 export interface DayPickItem {
   productId: string;
@@ -34,7 +34,7 @@ export interface DayPickDto {
   pickedOn: string;
   createdAt: string;
   meal: TodayMeal;
-  maxMinutes: number | null;
+  maxMinutes: TodayMinutes | null;
   occasion: Occasion | null;
   recipeId: string;
   servings: number;
@@ -61,7 +61,10 @@ async function callToday(body: TodayBody): Promise<DayPickDto> {
   return data.pick;
 }
 
-/** Pick the dish of the day (replaces the household's current one; ticks on kept products survive). */
+/**
+ * Pick the dish of the day (replaces the household's current one; ticks on kept products survive).
+ * 409 no_recipes: no recipe of the meal passes the allergens and kid mode.
+ */
 export function todayPick({ meal, maxMinutes, occasion }: TodayAnswers): Promise<DayPickDto> {
   return callToday({
     action: "today_pick",
@@ -73,7 +76,7 @@ export function todayPick({ meal, maxMinutes, occasion }: TodayAnswers): Promise
 
 /**
  * Another dish for the same answers, not one already shown while others fit (then they repeat with
- * the warning `repeats_allowed`). With `recipeId` (an undo) that dish comes back; it must be in `seen`
+ * the warning `repeats_allowed`; no_recipes as for a pick). With `recipeId` (an undo) that dish comes back; it must be in `seen`
  * and still fit, else ApiError("not_eligible"). No pick: ApiError("not_found").
  */
 export function todayReroll(recipeId?: string): Promise<DayPickDto> {
@@ -92,9 +95,17 @@ export async function todayGet(): Promise<DayPickDto | null> {
 
 // --- the list ----------------------------------------------------------------------------------
 
+/** The caller's household (rpc my_household_id), for the realtime filters. ApiError("no_household") without one. */
+export async function getMyHouseholdId(): Promise<string> {
+  const { data, error, status } = await supabase.rpc("my_household_id");
+  if (error) throw fromPostgrest(error, status);
+  if (typeof data !== "string" || !data) throw new ApiError("no_household", 409);
+  return data;
+}
+
 /** day_pick_items as the client sees it (keyed by pick_household_id + product_id). */
 export interface DayPickItemRow {
-  pick_household_id?: string;
+  pick_household_id: string;
   product_id: string;
   department: string;
   needed: number;
@@ -104,31 +115,33 @@ export interface DayPickItemRow {
   checked_by: string | null;
 }
 
-/** The today list is drawn with the week list's rows and helpers; its items carry this stand-in plan id. */
-export const TODAY_LIST_ID = "today";
-
-/** The dish of the day's shopping list (what is not at home), with product names, as list rows. */
+/**
+ * The dish of the day's shopping list (what is not at home), with product names. It is drawn with the
+ * week list's rows and helpers, so the items take the week list's shape: `plan_id` holds the list's
+ * key, the household id (pick_household_id), and `id` is unused (0).
+ */
 export async function getTodayItems(): Promise<ShoppingItem[]> {
   const { data, error, status } = await supabase
     .from("day_pick_items")
-    .select("product_id, department, needed, packs, cost_czk, checked, checked_by, products(name, unit)")
+    .select("pick_household_id, product_id, department, needed, packs, cost_czk, checked, checked_by, products(name, unit)")
     .order("department")
     .order("product_id");
   if (error) throw fromPostgrest(error, status);
   return ((data ?? []) as unknown as (DayPickItemRow & { products: ShoppingItem["product"] })[]).map(
-    ({ products, pick_household_id: _h, ...r }) => ({
-      id: 0, plan_id: TODAY_LIST_ID, ...r, needed: Number(r.needed), cost_czk: Number(r.cost_czk), product: products,
+    ({ products, pick_household_id, ...r }) => ({
+      id: 0, plan_id: pick_household_id, ...r, needed: Number(r.needed), cost_czk: Number(r.cost_czk), product: products,
     }),
   );
 }
 
 /**
- * Tick or untick a product of the today list. Queued offline like the week list (last write wins);
- * the server sets checked_by. Online it settles with the server's answer (not_found if the product
- * left the list meanwhile).
+ * Tick or untick a product of the today list, keyed by (pick_household_id, product_id): a product
+ * kept across a reroll keeps its row, so a queued tick still lands. Queued offline like the week list
+ * (last write wins); the server sets checked_by. Online it settles with the server's answer
+ * (not_found if the product left the list meanwhile).
  */
-export function setTodayChecked(productId: string, checked: boolean): Promise<WriteResult> {
-  return enqueue({ kind: "setTodayChecked", productId, checked });
+export function setTodayChecked(householdId: string, productId: string, checked: boolean): Promise<WriteResult> {
+  return enqueue({ kind: "setTodayChecked", householdId, productId, checked });
 }
 
 /**
@@ -142,15 +155,17 @@ const RESYNC_DEBOUNCE_MS = 300;
 let seq = 0;
 
 /**
- * Subscribe to the household's dish of the day. No row filter: RLS (my_household_id) already limits
- * what Realtime delivers to this household's pick and items, and the app does not know its household
- * id offline. Deletes are not listened to: every rewrite also inserts or changes the pick row.
+ * Subscribe to the household's dish of the day: its items (`pick_household_id=eq.<household>`) and
+ * its pick row (`household_id=eq.<household>`). Deletes of items are not listened to: products only
+ * leave the list on a pick or reroll, which also changes the pick row (→ RESYNC).
  * Every call gets its own channel; returns the unsubscribe.
  */
 export function subscribeToday(
+  householdId: string,
   onChange: (change: TodayChange) => void,
   onStatus?: (status: ChannelStatus, error?: Error) => void,
 ): () => void {
+  const items = `pick_household_id=eq.${householdId}`;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const resync = () => {
     if (timer) clearTimeout(timer);
@@ -160,16 +175,16 @@ export function subscribeToday(
     }, RESYNC_DEBOUNCE_MS);
   };
   const channel = supabase
-    .channel(`today:${++seq}`)
+    .channel(`today:${householdId}:${++seq}`)
     .on(
       "postgres_changes",
-      { event: "UPDATE", schema: "public", table: "day_pick_items" },
+      { event: "UPDATE", schema: "public", table: "day_pick_items", filter: items },
       (p: RealtimePostgresChangesPayload<DayPickItemRow>) => {
         if (p.eventType === "UPDATE") onChange({ type: "UPDATE", row: p.new });
       },
     )
-    .on("postgres_changes", { event: "INSERT", schema: "public", table: "day_pick_items" }, resync)
-    .on("postgres_changes", { event: "*", schema: "public", table: "day_picks" }, resync)
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "day_pick_items", filter: items }, resync)
+    .on("postgres_changes", { event: "*", schema: "public", table: "day_picks", filter: `household_id=eq.${householdId}` }, resync)
     .subscribe((status: string, err?: Error) => onStatus?.(status as ChannelStatus, err));
   return () => {
     if (timer) clearTimeout(timer);

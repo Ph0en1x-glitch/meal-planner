@@ -4,6 +4,7 @@ export type ApiErrorCode =
   | "network" // the request could not reach the server
   | "bad_request" | "not_replaceable" | "plan_outdated" | "plan_not_found" | "not_found" | "no_household"
   | "not_eligible" // replace/today_reroll with a recipeId that no longer fits
+  | "no_recipes" // today_pick/today_reroll: no recipe of the meal passes the allergens and kid mode
   | "unauthorized" | "method_not_allowed" | "internal"
   | "not_authenticated" | "account_required" | "too_many_attempts"
   | (string & {}); // auth error codes (email_exists, otp_expired, over_email_send_rate_limit, ...) and Postgres codes

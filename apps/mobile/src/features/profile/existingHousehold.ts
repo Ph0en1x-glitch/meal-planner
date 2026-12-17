@@ -2,18 +2,20 @@ import { useEffect, useState } from "react";
 
 import { getAuthState, useAuth } from "../../auth/auth";
 import { getPlan } from "../../data/api/plan";
+import { todayGet } from "../../data/api/today";
 import { markOnboardingDone, useOnboardingDone } from "./onboardingFlag";
 
 /**
  * A signed-in email user without the onboarding flag (a reinstall, or "I have a family code" → account
- * → Back) may already belong to a set-up household. If it has a plan, onboarding is done: mark the flag
- * and return true, so onboarding never runs over it. Anonymous users, no plan, or offline → false.
+ * → Back) may already belong to a set-up household. If it has a plan, or a dish of the day (a household
+ * that only uses "today"), onboarding is done: mark the flag and return true, so onboarding never runs
+ * over it. Anonymous users, neither, or offline → false.
  */
 export async function adoptExistingHousehold(): Promise<boolean> {
   const auth = getAuthState();
   if (auth.status !== "signedIn" || auth.isAnonymous) return false;
   const plan = await getPlan().catch(() => null);
-  if (!plan) return false;
+  if (!plan && !(await todayGet().catch(() => null))) return false;
   await markOnboardingDone(auth.userId);
   return true;
 }

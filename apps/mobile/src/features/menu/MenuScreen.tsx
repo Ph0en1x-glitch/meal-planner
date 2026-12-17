@@ -30,8 +30,11 @@ import { resetWeekSelection, useWeek, type Week } from "./useWeek";
 import { Warnings } from "./Warnings";
 import { weekdayIndex } from "./week";
 import { WeekStrip } from "./WeekStrip";
+import { ModeSwitch } from "../today/ModeSwitch";
+import { useMenuMode } from "../today/menuMode";
+import { TodayScreen } from "../today/TodayScreen";
 
-/** Home: the week's menu (`D-Home`). */
+/** Home: the week's menu (`D-Home`), or the dish of the day in the "Today" mode. */
 export function MenuScreen() {
   const { t } = useTranslation();
   const lang = useLanguage();
@@ -44,6 +47,7 @@ export function MenuScreen() {
   const pantry = useQuery({ queryKey: queryKeys.pantry(), queryFn: getPantry });
   const profile = useQuery({ queryKey: queryKeys.profile(), queryFn: getProfile });
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [mode, setMode] = useMenuMode();
   // The page's scroll gesture, handed to the plate pan so a horizontal swipe blocks scrolling.
   const [scrollGesture, setScrollGesture] = useState<NativeGesture | null>(null);
 
@@ -69,7 +73,11 @@ export function MenuScreen() {
   );
 
   let body;
-  if (week.isLoading) {
+  if (mode === null) {
+    body = null; // the remembered mode is being read
+  } else if (mode === "today") {
+    body = <TodayScreen scrollGesture={scrollGesture} />;
+  } else if (week.isLoading) {
     body = (
       <View style={styles.center} testID="menu-loading">
         <ActivityIndicator color={tokens.olive} />
@@ -128,10 +136,13 @@ export function MenuScreen() {
         directionalLockEnabled
         onGestureUpdate_CAN_CAUSE_INFINITE_RERENDER={setScrollGesture}
       >
-        <View style={styles.pad}>{header}</View>
+        <View style={styles.pad}>
+          {header}
+          <ModeSwitch mode={mode} onChange={setMode} />
+        </View>
         {body}
       </ScrollView>
-      {week.plan ? (
+      {week.plan && mode === "week" ? (
         <NewMenuSheet
           visible={sheetOpen}
           mealTypes={profile.data?.meal_types ?? null}

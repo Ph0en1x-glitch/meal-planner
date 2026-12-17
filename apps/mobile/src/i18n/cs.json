@@ -495,5 +495,74 @@
     "notFound": "Jídlo nenalezeno",
     "loadError": "Recept se nepodařilo načíst",
     "plate": "Jídlo: {{name}}"
+  },
+  "today": {
+    "switch": {
+      "label": "Režim menu",
+      "week": "Týden",
+      "today": "Dnes"
+    },
+    "empty": {
+      "title": "Co dnes uvařit?",
+      "text": "Pár otázek a vybereme jedno jídlo na dnešek s vlastním nákupním seznamem. Týdenní menu zůstane, jak je.",
+      "cta": "Vybrat jídlo"
+    },
+    "questions": {
+      "title": "Co dnes uvařit?",
+      "text": "Rodinu, alergie, chutě a rozpočet vezmeme z profilu.",
+      "meal": "Jídlo",
+      "time": "Čas",
+      "upTo": "Do {{minutes}} minut",
+      "anyTime": "Nezáleží",
+      "occasion": "Příležitost",
+      "noOccasion": "Bez příležitosti",
+      "confirm": "Vybrat"
+    },
+    "headline": {
+      "breakfast": "Dnes ke snídani",
+      "lunch": "Dnes k obědu",
+      "dinner": "Dnes k večeři"
+    },
+    "toBuy": "nákup za {{amount}}",
+    "allAtHome": "vše je doma",
+    "plate": {
+      "hint": "Klepnutím otevřete recept. Přejetím dolů jiné jídlo",
+      "swipe": "klepnutí — recept · přejetí dolů — jiné jídlo"
+    },
+    "reroll": "Jiné jídlo",
+    "again": "Vybrat znovu",
+    "undo": {
+      "text": "Jídlo vyměněno",
+      "action": "Vrátit"
+    },
+    "stale": {
+      "text": "Toto jídlo bylo vybráno {{date}} — vybrat na dnešek?",
+      "cta": "Vybrat na dnešek"
+    },
+    "relaxed": {
+      "time": "Na zvolený čas jsme nic nenašli — tohle trvá déle.",
+      "occasion": "Pro tuto příležitost jsme nic nenašli — vybrali jsme běžné jídlo.",
+      "recent": "Museli jsme vzít jídlo, které jste měli nedávno."
+    },
+    "warnings": {
+      "repeats_allowed": "Všechna vhodná jídla už jste viděli — jdeme znovu od začátku.",
+      "missing_price": "Ne všechny produkty mají cenu, takže částka je přibližná.",
+      "other": "K výběru máme poznámky."
+    },
+    "list": {
+      "title": "Nákup pro toto jídlo"
+    },
+    "onboarding": {
+      "finish": "Co dnes uvařit"
+    },
+    "errors": {
+      "generic": "Jídlo se nepodařilo vybrat. Zkuste to znovu.",
+      "offline": "Bez připojení. Jídlo vybereme, až bude internet.",
+      "noRecipes": "Pro toto jídlo dne nemáme nic, co by prošlo alergiemi a dětským režimem. Zkuste jiné jídlo nebo zkontrolujte alergie v profilu.",
+      "undoFailed": "Předchozí jídlo už nevyhovuje — vrátit ho nejde.",
+      "load": "Jídlo dne se nepodařilo načíst",
+      "loadOffline": "Bez připojení. Jídlo dne se načte, až bude internet."
+    },
+    "perServing": "Na porci: {{macros}}"
   }
 }

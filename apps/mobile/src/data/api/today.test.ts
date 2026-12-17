@@ -9,10 +9,10 @@ import { clearQueue, flush, pendingOps, startNetworkWatch } from "../offlineQueu
 import { emitChange, httpErrorContext, mockState, mockSupabase, resetMocks, setConnected } from "../testing/mocks";
 import {
   type DayPickDto,
+  getMyHouseholdId,
   getTodayItems,
   setTodayChecked,
   subscribeToday,
-  TODAY_LIST_ID,
   todayGet,
   todayPick,
   todayReroll,
@@ -71,6 +71,13 @@ describe("today actions", () => {
     await expect(todayGet()).rejects.toMatchObject({ code: "internal", status: 500 });
   });
 
+  it("maps 409 no_recipes (nothing passes the allergens and kid mode) to ApiError('no_recipes')", async () => {
+    mockSupabase.functions.invoke.mockResolvedValue({
+      data: null, error: new FunctionsHttpError(httpErrorContext(409, { error: "no_recipes" })),
+    });
+    await expect(todayPick({ meal: "breakfast" })).rejects.toMatchObject({ code: "no_recipes", status: 409 });
+  });
+
   it("maps an undo of an ineligible recipe to ApiError('not_eligible')", async () => {
     mockSupabase.functions.invoke.mockResolvedValue({
       data: null, error: new FunctionsHttpError(httpErrorContext(400, { error: "not_eligible" })),
@@ -94,15 +101,15 @@ describe("today actions", () => {
 });
 
 describe("today list", () => {
-  it("reads the household's items with product names, as list rows", async () => {
+  it("reads the household's items with product names, as list rows keyed by the household", async () => {
     mockState.results.push({
       data: [{
-        product_id: "rice", department: "dry", needed: "300", packs: [{ size: 1000, count: 1, priceCzk: 42 }], cost_czk: "42",
+        pick_household_id: "h1", product_id: "rice", department: "dry", needed: "300", packs: [{ size: 1000, count: 1, priceCzk: 42 }], cost_czk: "42",
         checked: true, checked_by: "u2", products: { name: { ru: "Рис", cs: "Rýže", en: "Rice" }, unit: "g" },
       }],
     });
     await expect(getTodayItems()).resolves.toEqual([{
-      id: 0, plan_id: TODAY_LIST_ID, product_id: "rice", department: "dry", needed: 300,
+      id: 0, plan_id: "h1", product_id: "rice", department: "dry", needed: 300,
       packs: [{ size: 1000, count: 1, priceCzk: 42 }], cost_czk: 42, checked: true, checked_by: "u2",
       product: { name: { ru: "Рис", cs: "Rýže", en: "Rice" }, unit: "g" },
     }]);
@@ -115,21 +122,32 @@ describe("today list", () => {
     await expect(getTodayItems()).rejects.toMatchObject({ code: "network" });
   });
 
-  it("setTodayChecked writes only `checked`, by product (RLS scopes it to the household)", async () => {
+  it("setTodayChecked writes only `checked`, keyed by (pick_household_id, product_id)", async () => {
     mockState.results.push({ data: [{ product_id: "rice" }] });
-    await expect(setTodayChecked("rice", true)).resolves.toEqual({ queued: false });
+    await expect(setTodayChecked("h1", "rice", true)).resolves.toEqual({ queued: false });
     expect(mockState.calls).toEqual([
       {
         table: "day_pick_items",
-        ops: [["update", [{ checked: true }]], ["eq", ["product_id", "rice"]], ["select", ["product_id"]]],
+        ops: [
+          ["update", [{ checked: true }]], ["eq", ["pick_household_id", "h1"]], ["eq", ["product_id", "rice"]],
+          ["select", ["product_id"]],
+        ],
       },
     ]);
   });
 
+  it("getMyHouseholdId asks my_household_id; none is no_household", async () => {
+    mockState.rpcResults.push({ data: "h1" });
+    await expect(getMyHouseholdId()).resolves.toBe("h1");
+    expect(mockSupabase.rpc).toHaveBeenCalledWith("my_household_id");
+    mockState.rpcResults.push({ data: null });
+    await expect(getMyHouseholdId()).rejects.toMatchObject({ code: "no_household" });
+  });
+
   it("setTodayChecked is queued offline and replayed on reconnect; a gone item is not_found", async () => {
     setConnected(false);
-    await expect(setTodayChecked("rice", true)).resolves.toEqual({ queued: true });
-    expect(pendingOps()).toEqual([{ kind: "setTodayChecked", productId: "rice", checked: true }]);
+    await expect(setTodayChecked("h1", "rice", true)).resolves.toEqual({ queued: true });
+    expect(pendingOps()).toEqual([{ kind: "setTodayChecked", householdId: "h1", productId: "rice", checked: true }]);
     mockState.results.push({ data: [{ product_id: "rice" }] });
     setConnected(true);
     await flush();
@@ -137,19 +155,23 @@ describe("today list", () => {
     expect(mockState.calls).toHaveLength(1);
 
     mockState.results.push({ data: [] });
-    await expect(setTodayChecked("gone", true)).rejects.toMatchObject({ code: "not_found" });
+    await expect(setTodayChecked("h1", "gone", true)).rejects.toMatchObject({ code: "not_found" });
   });
 });
 
 describe("subscribeToday", () => {
-  it("listens to the household's pick and items (RLS-scoped), each call on its own channel", () => {
-    const off1 = subscribeToday(jest.fn());
-    const off2 = subscribeToday(jest.fn());
+  it("listens to the household's pick and items, filtered by household, each call on its own channel", () => {
+    const off1 = subscribeToday("h1", jest.fn());
+    const off2 = subscribeToday("h1", jest.fn());
     const [ch1, ch2] = mockState.channels;
     expect(ch1!.topic).not.toBe(ch2!.topic);
-    expect(ch1!.topic.startsWith("today:")).toBe(true);
-    const tables = ch1!.handlers.map((h) => `${h.filter.table}:${h.filter.event}`).sort();
-    expect(tables).toEqual(["day_pick_items:INSERT", "day_pick_items:UPDATE", "day_picks:*"]);
+    expect(ch1!.topic.startsWith("today:h1:")).toBe(true);
+    const handlers = ch1!.handlers.map((h) => `${h.filter.table}:${h.filter.event}:${h.filter.filter}`).sort();
+    expect(handlers).toEqual([
+      "day_pick_items:INSERT:pick_household_id=eq.h1",
+      "day_pick_items:UPDATE:pick_household_id=eq.h1",
+      "day_picks:*:household_id=eq.h1",
+    ]);
     off1();
     expect(mockSupabase.removeChannel).toHaveBeenLastCalledWith(ch1);
     off2();
@@ -159,7 +181,7 @@ describe("subscribeToday", () => {
   it("passes item UPDATEs through and coalesces inserts and pick changes into one resync", () => {
     jest.useFakeTimers();
     const onChange = jest.fn();
-    const off = subscribeToday(onChange);
+    const off = subscribeToday("h1", onChange);
     const ch = mockState.channels[0]!;
     const row = { pick_household_id: "h1", product_id: "rice", checked: true, checked_by: "u2" };
     emitChange(ch, { eventType: "UPDATE", new: row });
@@ -174,7 +196,7 @@ describe("subscribeToday", () => {
 
   it("reports channel status", () => {
     const onStatus = jest.fn();
-    const off = subscribeToday(jest.fn(), onStatus);
+    const off = subscribeToday("h1", jest.fn(), onStatus);
     mockState.channels[0]!.statusCb?.("CHANNEL_ERROR");
     mockState.channels[0]!.statusCb?.("SUBSCRIBED");
     expect(onStatus.mock.calls.map(([s]) => s)).toEqual(["CHANNEL_ERROR", "SUBSCRIBED"]);

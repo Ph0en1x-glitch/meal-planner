@@ -12,7 +12,7 @@ function leaves(tree: Tree, prefix = ""): [string, unknown][] {
   );
 }
 
-const NAMESPACES = ["common", "tabs", "onboarding", "menu", "recipe", "list", "pantry", "family"];
+const NAMESPACES = ["common", "tabs", "onboarding", "menu", "recipe", "list", "pantry", "family", "today"];
 const files = { ru, cs, en } as Record<string, Tree>;
 
 describe("translations", () => {

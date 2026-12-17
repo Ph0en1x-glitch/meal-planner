@@ -31,7 +31,8 @@ import { fireEvent, screen, waitFor } from "@testing-library/react-native";
 import { signInAnonymously } from "../../auth/auth";
 import { ApiError } from "../../data/errors";
 import en from "../../i18n/en.json";
-import { generatePlan } from "../../data/api/plan";
+import { generatePlan, getPlan } from "../../data/api/plan";
+import { MENU_MODE_KEY, resetMenuModeForTests, takeTodayQuestionsRequest } from "../today/menuMode";
 import { updateProfile } from "../../data/api/profile";
 import { renderWithProviders } from "./testing/render";
 import { catalogModule } from "./testing/catalogMock";
@@ -46,6 +47,7 @@ beforeEach(async () => {
   mockOnline = true;
   resetDraft();
   resetOnboardingFlagForTests();
+  resetMenuModeForTests();
   await AsyncStorage.clear();
   catalogModule.getAllergyGroups.mockResolvedValue([]);
   catalogModule.getStores.mockResolvedValue([]);
@@ -108,6 +110,35 @@ describe("finish", () => {
     expect(await AsyncStorage.getItem(onboardingDoneKey("u1"))).toBe("1");
   });
 
+  it("«What to cook today» saves the profile, opens today's questions and never makes a week", async () => {
+    setDraft({ adults: 2, blocked_group_ids: ["gluten"] });
+    await renderWithProviders(<OnboardingStepScreen section="budget" />);
+    expect(screen.getByTestId("onboarding-next")).toHaveTextContent(en.onboarding.finish);
+    await fireEvent.press(screen.getByTestId("onboarding-today"));
+
+    await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith("/menu"));
+    expect(signInAnonymously).toHaveBeenCalledTimes(1);
+    expect(updateProfile).toHaveBeenCalledWith({ adults: 2, blocked_group_ids: ["gluten"] });
+    expect(generatePlan).not.toHaveBeenCalled();
+    expect(getPlan).not.toHaveBeenCalled();
+    expect(await AsyncStorage.getItem(MENU_MODE_KEY)).toBe("today");
+    expect(takeTodayQuestionsRequest()).toBe(true);
+    expect(await AsyncStorage.getItem(onboardingDoneKey("u1"))).toBe("1");
+  });
+
+  it("the week finish leaves the menu mode alone", async () => {
+    await renderWithProviders(<OnboardingStepScreen section="budget" />);
+    await fireEvent.press(screen.getByTestId("onboarding-next"));
+    await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith("/menu"));
+    expect(await AsyncStorage.getItem(MENU_MODE_KEY)).toBeNull();
+    expect(takeTodayQuestionsRequest()).toBe(false);
+  });
+
+  it("only the last step offers «What to cook today»", async () => {
+    await renderWithProviders(<OnboardingStepScreen section="household" />);
+    expect(screen.queryByTestId("onboarding-today")).toBeNull();
+  });
+
   it("does not sign in again when already signed in, and shows an error without leaving on failure", async () => {
     mockAuthStatus = "signedIn";
     (generatePlan as jest.Mock).mockRejectedValueOnce(new ApiError("internal", 500));
@@ -124,6 +155,7 @@ describe("finish", () => {
     await renderWithProviders(<OnboardingStepScreen section="budget" />);
     expect(screen.getByTestId("onboarding-offline")).toHaveTextContent(en.onboarding.errorOffline);
     expect(screen.getByTestId("onboarding-next")).toBeDisabled();
+    expect(screen.getByTestId("onboarding-today")).toBeDisabled();
     expect(screen.queryByTestId("onboarding-skip")).toBeNull();
     await fireEvent.press(screen.getByTestId("onboarding-next"));
     expect(updateProfile).not.toHaveBeenCalled();
