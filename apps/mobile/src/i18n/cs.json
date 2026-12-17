@@ -447,7 +447,7 @@
       "replaced": "Jídlo vyměněno",
       "undo": "Vrátit",
       "undoFailed": "Původní jídlo už nesedí, nejde ho vrátit",
-      "notCook": "Přejetím dolů jde vyměnit jen jídlo, které se vaří",
+      "notCook": "Tady není co vyměnit: zbytky se mění spolu s vařením",
       "offline": "Bez připojení jídlo vyměnit nejde",
       "outdated": "Menu je zastaralé — vytvořte nové",
       "error": "Jídlo se nepodařilo vyměnit",

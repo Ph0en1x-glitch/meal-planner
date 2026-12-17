@@ -152,23 +152,32 @@ export function PlateHero({ slots, index, onIndexChange, onOpen, macros = null, 
 
   // A released pull down: replace a cook (the plate leaves while the server works), or spring back
   // and say why not.
+  const { action: swipeAction, replace: swipeReplace } = swipe;
   const dropped = useCallback(async () => {
     const slot = currentRef.current;
     if (!slot) return;
-    if (swipe.action(slot) !== "replace") {
+    if (swipeAction(slot) !== "replace") {
       springBack();
-      await swipe.replace(slot);
+      await swipeReplace(slot);
       return;
     }
     if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
     dropY.value = withTiming(HERO_HEIGHT * 0.6, { duration: 220 });
     fade.value = withTiming(0, { duration: 220 });
-    const ok = await swipe.replace(slot);
-    if (!ok) springBack();
-  }, [dropY, fade, springBack, swipe]);
+    const next = await swipeReplace(slot);
+    // A failure, or the server kept the same dish (no in-place change drops a new plate in).
+    if (next === null || next === slot.recipeId) springBack();
+  }, [dropY, fade, springBack, swipeAction, swipeReplace]);
 
   const down = usePanGesture({
     activeOffsetY: 20,
+    // Only a pull that starts on the centre plate: one on the side plates or the corners scrolls.
+    hitSlop: {
+      left: -(width / 2 - PLATE_SIZE / 2),
+      right: -(width / 2 - PLATE_SIZE / 2),
+      top: -(HERO_HEIGHT - PLATE_SIZE) / 2,
+      bottom: -(HERO_HEIGHT - PLATE_SIZE) / 2,
+    },
     failOffsetY: -12,
     failOffsetX: [-16, 16],
     enabled: current != null && !swipe.busy,
@@ -192,6 +201,8 @@ export function PlateHero({ slots, index, onIndexChange, onOpen, macros = null, 
 
   const tap = useTapGesture({
     runOnJS: true,
+    // A finger that travels further is a pan (or a scroll), never a tap.
+    maxDistance: 10,
     enabled: current != null,
     onActivate: (e) => {
       if (hitsPlate(e.x, e.y, width, PLATE_SIZE, HERO_HEIGHT)) open();

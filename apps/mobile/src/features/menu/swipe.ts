@@ -53,11 +53,11 @@ export function releaseDown(translationY: number, velocityY: number): boolean {
 export type SwipeDownAction = "replace" | "notCook" | "offline" | "none";
 
 /**
- * What a swipe down on the plate does: only a cook is replaced (its leftovers follow it on the
- * server), and only online. A leftover, quick meal or empty slot springs back with a hint.
+ * What a swipe down on the plate does: a cook or a quick meal is replaced (a cook's leftovers
+ * follow it on the server), and only online. A leftover or empty slot springs back with a hint.
  */
 export function swipeDownAction(slot: { kind: string; recipeId: string | null } | null | undefined, online: boolean): SwipeDownAction {
   if (!slot) return "none";
-  if (slot.kind !== "cook" || !slot.recipeId) return "notCook";
+  if ((slot.kind !== "cook" && slot.kind !== "quick") || !slot.recipeId) return "notCook";
   return online ? "replace" : "offline";
 }

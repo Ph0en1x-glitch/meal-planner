@@ -1,5 +1,5 @@
 import type React from "react";
-import { cloneElement } from "react";
+import { cloneElement, useState } from "react";
 
 /**
  * Minimal stand-ins for react-native-reanimated / react-native-worklets in jest (the real mocks need
@@ -26,7 +26,8 @@ export const reanimatedModule = {
   __esModule: true,
   default: Animated,
   ...Animated,
-  useSharedValue: <T,>(v: T) => ({ value: v }),
+  // Kept across renders like the real one, so a test sees what the last gesture left behind.
+  useSharedValue: <T,>(v: T) => useState(() => ({ value: v }))[0],
   useAnimatedStyle: (fn: () => object) => fn(),
   withSpring: <T,>(v: T) => v,
   withTiming: <T,>(v: T) => v,

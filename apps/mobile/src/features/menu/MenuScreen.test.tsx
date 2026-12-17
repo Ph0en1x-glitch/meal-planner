@@ -100,10 +100,19 @@ describe("hero", () => {
     expect(routerMock.push).toHaveBeenCalledWith("/recipe/2/dinner");
   });
 
-  it("composes the tap with both pans in one detector", async () => {
+  it("races the tap against both pans in one detector", async () => {
     await show(dinnerWeek());
     await screen.findByText("Lentil soup");
-    expect(gesturesOf(screen.getByTestId("plate-stage")).map((g) => g.type).sort()).toEqual(["pan", "pan", "tap"]);
+    const stage = screen.getByTestId("plate-stage");
+    expect((stage.props.testGesture as { type: string }).type).toBe("competing");
+    expect(gesturesOf(stage).map((g) => g.type).sort()).toEqual(["pan", "pan", "tap"]);
+  });
+
+  it("fails the tap once the finger moves more than 10 pt", async () => {
+    await show(dinnerWeek());
+    await screen.findByText("Lentil soup");
+    const tapGesture = gesturesOf(screen.getByTestId("plate-stage")).find((g) => g.type === "tap");
+    expect(tapGesture?.config?.maxDistance).toBe(10);
   });
 
   it("never opens the recipe from a pan, nor from a tap right after one", async () => {
@@ -367,7 +376,7 @@ describe("swipe down to replace", () => {
     await fireEvent.press(screen.getByTestId("week-day-3"));
     await swipeDown();
     expect(planModule.replaceSlot).not.toHaveBeenCalled();
-    expect(screen.getByText(/Only a cooked dish/)).toBeTruthy();
+    expect(screen.getByText(/Nothing to swap here/)).toBeTruthy();
     await fireEvent.press(screen.getByTestId("week-day-5"));
     await swipeDown();
     expect(planModule.replaceSlot).not.toHaveBeenCalled();
@@ -388,6 +397,38 @@ describe("swipe down to replace", () => {
     await swipeDown(30);
     expect(planModule.replaceSlot).not.toHaveBeenCalled();
     expect(screen.queryByTestId("swipe-toast")).toBeNull();
+  });
+
+  it("replaces a quick meal too", async () => {
+    const quickWeek = (recipeId: string) => makePlan({
+      mealTypes: ["breakfast", "dinner"],
+      days: { 2: [{ meal: "breakfast", kind: "quick", recipeId }, { meal: "dinner", kind: "empty" }] },
+    });
+    await show(quickWeek("r-oats"));
+    await screen.findByTestId("week-strip");
+    await fireEvent.press(screen.getByTestId("week-day-2"));
+    await screen.findByText("Oatmeal with apple");
+    planModule.replaceSlot.mockResolvedValueOnce(quickWeek("r-salad"));
+    await swipeDown();
+    expect(planModule.replaceSlot).toHaveBeenCalledWith("plan-1", 2, "breakfast");
+    expect(await screen.findByText("Greek salad")).toBeTruthy();
+  });
+
+  it("brings the plate back when the replace returns the same dish", async () => {
+    await show(dinnerWeek());
+    await screen.findByText("Lentil soup");
+    planModule.replaceSlot.mockResolvedValueOnce(weekWith("r-soup"));
+    await swipeDown();
+    await screen.findByTestId("swipe-undo");
+    expect(screen.getByTestId("hero-plate")).toHaveStyle({ opacity: 1 });
+  });
+
+  it("only lets the pull down start on the centre plate, so the sides still scroll the page", async () => {
+    await show(dinnerWeek());
+    await screen.findByText("Lentil soup");
+    const down = gesturesOf(screen.getByTestId("plate-stage")).find((g) => g.type === "pan" && "activeOffsetY" in (g.config ?? {}));
+    // The default stage is 390 wide: the 236 plate leaves 77 pt either side, and 32 pt above and below.
+    expect(down?.config?.hitSlop).toEqual({ left: -77, right: -77, top: -32, bottom: -32 });
   });
 
   it("blocks the page scroll with the vertical pan too", async () => {

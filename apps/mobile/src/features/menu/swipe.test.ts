@@ -56,9 +56,12 @@ describe("swipeDownAction", () => {
   it("is blocked offline", () => {
     expect(swipeDownAction(cook, false)).toBe("offline");
   });
-  it("hints that only a cook can be swiped for leftovers, quick meals and empty slots", () => {
+  it("replaces a quick meal like a cook", () => {
+    expect(swipeDownAction({ kind: "quick", recipeId: "r1" }, true)).toBe("replace");
+    expect(swipeDownAction({ kind: "quick", recipeId: "r1" }, false)).toBe("offline");
+  });
+  it("hints for leftovers and empty slots", () => {
     expect(swipeDownAction({ kind: "leftover", recipeId: "r1" }, true)).toBe("notCook");
-    expect(swipeDownAction({ kind: "quick", recipeId: "r1" }, true)).toBe("notCook");
     expect(swipeDownAction({ kind: "empty", recipeId: null }, true)).toBe("notCook");
     expect(swipeDownAction({ kind: "leftover", recipeId: "r1" }, false)).toBe("notCook");
   });

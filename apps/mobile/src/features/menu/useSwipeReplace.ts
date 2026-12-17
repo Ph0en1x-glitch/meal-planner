@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { replaceSlot } from "../../data/api/plan";
 import { ApiError } from "../../data/errors";
@@ -8,6 +8,7 @@ import { queryKeys } from "../../data/queryClient";
 import type { MealType, PlanDto } from "../../data/types";
 import { useTranslation } from "../../i18n";
 import { type SwipeDownAction, swipeDownAction } from "./swipe";
+import { usePlanCacheWriter } from "./usePlanCacheWriter";
 import type { FlatSlot } from "./week";
 
 /** How long «Вернуть» stays up after a swipe replace, and a hint or error stays up. */
@@ -22,10 +23,11 @@ export type SwipeReplace = {
   /** What a swipe down on `slot` would do right now. */
   action: (slot: FlatSlot | null | undefined) => SwipeDownAction;
   /**
-   * Swipe-down on `slot`: replaces a cook (true once the new plan is in the cache), or shows why
-   * not (the hint for a leftover/empty slot, offline, the server's error) and resolves false.
+   * Swipe-down on `slot`: replaces a cook or quick meal and resolves with the slot's new recipeId
+   * once the new plan is in the cache; or shows why not (the hint for a leftover/empty slot,
+   * offline, the server's error) and resolves null.
    */
-  replace: (slot: FlatSlot) => Promise<boolean>;
+  replace: (slot: FlatSlot) => Promise<string | null>;
   /** «Вернуть»: puts the previous recipe back through `replace` with its `recipeId`. */
   undo: () => Promise<void>;
   dismiss: () => void;
@@ -35,28 +37,43 @@ export type SwipeReplace = {
 
 const isOffline = (err: unknown) => err instanceof ApiError && (err.code === "offline" || err.code === "network");
 
+function slotRecipe(plan: PlanDto, day: number, meal: MealType): string | null {
+  return plan.days.find((d) => d.day === day)?.slots.find((s) => s.meal === meal)?.recipeId ?? null;
+}
+
 /**
  * The week's swipe-down replace with a 6 s undo. The new plan goes straight into the plan cache
  * (as the recipe screen's «Другой вариант» does), so every screen shows it; the shopping list is
- * refetched.
+ * refetched. The callbacks are stable across renders (only `online` and the language change
+ * them), so the gestures built on them are not reconfigured every frame.
  */
 export function useSwipeReplace(): SwipeReplace {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
+  const writePlan = usePlanCacheWriter();
   const online = useOnline();
   const [toast, setToast] = useState<SwipeToast | null>(null);
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
+  const mounted = useRef(true);
   const undoTarget = useRef<UndoTarget | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const clearTimer = () => {
+  const clearTimer = useCallback(() => {
     if (timer.current) clearTimeout(timer.current);
     timer.current = null;
-  };
-  useEffect(() => clearTimer, []);
+  }, []);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      clearTimer();
+    };
+  }, [clearTimer]);
 
+  // No state and no timer once the screen is gone (a request can answer after unmount).
   const show = useCallback((next: SwipeToast | null, ms = MESSAGE_MS) => {
+    if (!mounted.current) return;
     clearTimer();
     setToast(next);
     if (next) {
@@ -66,61 +83,54 @@ export function useSwipeReplace(): SwipeReplace {
         setToast(null);
       }, ms);
     }
-  }, []);
+  }, [clearTimer]);
 
-  const showPlan = async (next: PlanDto) => {
-    // A plan refetch in flight would overwrite the new plan with the old one.
-    await queryClient.cancelQueries({ queryKey: queryKeys.plan() });
-    queryClient.setQueryData<PlanDto | null>(queryKeys.plan(), next);
-    void queryClient.invalidateQueries({ queryKey: ["shopping"] });
-  };
-
-  const run = async (work: () => Promise<void>) => {
+  const run = useCallback(async (work: () => Promise<void>) => {
     busyRef.current = true;
     setBusy(true);
     try {
       await work();
     } finally {
       busyRef.current = false;
-      setBusy(false);
+      if (mounted.current) setBusy(false);
     }
-  };
+  }, []);
 
-  const errorText = (err: unknown) => {
+  const errorText = useCallback((err: unknown) => {
     if (isOffline(err)) return t("menu.swipe.offline");
     if (err instanceof ApiError && err.code === "plan_outdated") return t("menu.swipe.outdated");
     if (err instanceof ApiError && err.code === "not_replaceable") return t("menu.swipe.notCook");
     return t("menu.swipe.error");
-  };
+  }, [t]);
 
-  const action = (slot: FlatSlot | null | undefined) => swipeDownAction(slot, online);
+  const action = useCallback((slot: FlatSlot | null | undefined) => swipeDownAction(slot, online), [online]);
 
-  const replace = async (slot: FlatSlot): Promise<boolean> => {
-    const what = action(slot);
+  const replace = useCallback(async (slot: FlatSlot): Promise<string | null> => {
+    const what = swipeDownAction(slot, online);
     if (what === "notCook" || what === "offline") {
       show({ kind: "message", text: t(`menu.swipe.${what}`) });
-      return false;
+      return null;
     }
     const plan = queryClient.getQueryData<PlanDto | null>(queryKeys.plan());
-    if (what !== "replace" || !plan || !slot.recipeId || busyRef.current) return false;
+    if (what !== "replace" || !plan || !slot.recipeId || busyRef.current) return null;
     const previous = slot.recipeId;
-    let ok = false;
+    let result: string | null = null;
     await run(async () => {
       try {
         const next = await replaceSlot(plan.id, slot.day, slot.meal);
-        await showPlan(next);
+        await writePlan(next);
         undoTarget.current = { planId: next.id, day: slot.day, meal: slot.meal, recipeId: previous };
         show({ kind: "undo", text: t("menu.swipe.replaced") }, UNDO_MS);
-        ok = true;
+        result = slotRecipe(next, slot.day, slot.meal);
       } catch (err) {
         undoTarget.current = null;
         show({ kind: "message", text: errorText(err) });
       }
     });
-    return ok;
-  };
+    return result;
+  }, [errorText, online, queryClient, run, show, t, writePlan]);
 
-  const undo = async () => {
+  const undo = useCallback(async () => {
     const target = undoTarget.current;
     if (!target || busyRef.current) return;
     undoTarget.current = null;
@@ -128,7 +138,7 @@ export function useSwipeReplace(): SwipeReplace {
     await run(async () => {
       try {
         const next = await replaceSlot(target.planId, target.day, target.meal, target.recipeId);
-        await showPlan(next);
+        await writePlan(next);
         show(null);
       } catch (err) {
         show({
@@ -137,17 +147,12 @@ export function useSwipeReplace(): SwipeReplace {
         });
       }
     });
-  };
+  }, [clearTimer, errorText, run, show, t, writePlan]);
 
-  return {
-    action,
-    replace,
-    undo,
-    dismiss: () => {
-      undoTarget.current = null;
-      show(null);
-    },
-    toast,
-    busy,
-  };
+  const dismiss = useCallback(() => {
+    undoTarget.current = null;
+    show(null);
+  }, [show]);
+
+  return useMemo(() => ({ action, replace, undo, dismiss, toast, busy }), [action, replace, undo, dismiss, toast, busy]);
 }
