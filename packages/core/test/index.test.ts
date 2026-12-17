@@ -6,7 +6,7 @@ describe("public API", () => {
     expect(Object.keys(api).sort()).toEqual([
       "MEAL_ORDER", "OCCASIONS", "buildShoppingList", "eligibleRecipes", "generatePlan", "generateWeek", "householdServings", "isRecent",
       "isRecipeSafe", "layoutWeek", "macroFit", "macrosPerServing", "replaceSlot", "replaceWeekSlot", "resolveBlocked",
-      "scaleIngredients", "scoreRecipe", "validateCatalog",
+      "scaleIngredients", "scoreRecipe", "suggestDish", "validateCatalog",
     ]);
   });
 

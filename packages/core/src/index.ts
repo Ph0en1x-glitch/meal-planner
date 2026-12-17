@@ -15,3 +15,6 @@ export {
   layoutWeek, MEAL_ORDER, OCCASIONS, type LayoutSlot, type SlotKind, type WeekLayout, type WeekOccasion,
 } from "./week-layout";
 export { validateCatalog, type CatalogIssue } from "./validate";
+export {
+  suggestDish, type DishSuggestion, type SuggestInput, type TodayMeal, type TodayRelaxation, type TodayWarning,
+} from "./today";
