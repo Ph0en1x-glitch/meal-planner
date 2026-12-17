@@ -336,6 +336,70 @@ describe("handleRequest", () => {
     expect((await storedSlots(uid, plan.id)).every((r) => r.rejected_recipe_ids.length === 0)).toBe(true);
   });
 
+  describe("replace with recipeId (undo of a swipe)", () => {
+    it("puts the recipe back: leftovers follow, servings stay, the list matches the slots", async () => {
+      const uid = await createUser(sql);
+      const { plan } = await read(await call({ action: "generate" }, uid));
+      const cook = at(plan, 0, "dinner");
+      const original = await storedSlots(uid, plan.id);
+      const swiped = (await read(await call({ action: "replace", planId: plan.id, day: 0, meal: "dinner" }, uid))).plan;
+      expect(at(swiped, 0, "dinner").recipeId).not.toBe(cook.recipeId);
+      const res = await call({ action: "replace", planId: plan.id, day: 0, meal: "dinner", recipeId: cook.recipeId }, uid);
+      expect(res.status).toBe(200);
+      const back = (await read(res)).plan;
+      expect(at(back, 0, "dinner")).toEqual(cook);
+      expect(leftoversOf(back, at(back, 0, "dinner")).map((l: any) => l.recipeId)).toEqual([cook.recipeId]);
+      expect(slotsOf(back)).toEqual(slotsOf(plan));
+      expect(back.shopping.items.map((i: any) => [i.productId, i.needed, i.costCzk]))
+        .toEqual(plan.shopping.items.map((i: any) => [i.productId, i.needed, i.costCzk]));
+      expect(back.shopping.totalCzk).toBe(plan.shopping.totalCzk);
+      const rows = await storedSlots(uid, plan.id);
+      const row = rows.find((r) => r.day === 0 && r.meal === "dinner")!;
+      expect(row.recipe_id).toBe(cook.recipeId);
+      // The undone replacement joins the slot's rejects, so a new swipe offers something else.
+      expect(row.rejected_recipe_ids).toEqual([cook.recipeId, at(swiped, 0, "dinner").recipeId]);
+      expect(rows.map((r) => [r.position, r.recipe_id, r.servings, r.ingredients]))
+        .toEqual(original.map((r) => [r.position, r.recipe_id, r.servings, r.ingredients]));
+    });
+
+    it("the current recipe returns the plan unchanged", async () => {
+      const uid = await createUser(sql);
+      const { plan } = await read(await call({ action: "generate" }, uid));
+      const cook = at(plan, 0, "dinner");
+      const res = await call({ action: "replace", planId: plan.id, day: 0, meal: "dinner", recipeId: cook.recipeId }, uid);
+      expect((await read(res)).plan).toEqual(plan);
+      expect((await storedSlots(uid, plan.id)).every((r) => r.rejected_recipe_ids.length === 0)).toBe(true);
+    });
+
+    it("answers 400 not_eligible for a recipe of another meal, an unknown or a blocked one, and writes nothing", async () => {
+      const uid = await createUser(sql);
+      await setProfile(uid, "{breakfast,dinner}", 4);
+      const { plan } = await read(await call({ action: "generate" }, uid));
+      const tryIt = async (day: number, meal: string, recipeId: string) => {
+        const res = await call({ action: "replace", planId: plan.id, day, meal, recipeId }, uid);
+        expect(res.status, `${meal} ${recipeId}`).toBe(400);
+        expect(await read(res)).toEqual({ error: "not_eligible" });
+      };
+      await tryIt(0, "dinner", "t_recipe_a"); // breakfast/snack only
+      await tryIt(0, "dinner", "t_no_such_recipe");
+      await tryIt(0, "breakfast", "t_main_1"); // lunch/dinner, 40 minutes
+      await asUser(sql, uid, (tx) => tx`update household_profile set blocked_product_ids = '{t_milk}'`);
+      await tryIt(0, "dinner", "t_recipe_b"); // has milk
+      expect(await read(await call({ action: "get", planId: plan.id }, uid))).toEqual({ plan });
+    });
+
+    it("still answers not_replaceable for a leftover and bad_request for a malformed id", async () => {
+      const uid = await createUser(sql);
+      const { plan } = await read(await call({ action: "generate" }, uid));
+      const res = await call({ action: "replace", planId: plan.id, day: 1, meal: "dinner", recipeId: "t_recipe_b" }, uid);
+      expect(await read(res)).toEqual({ error: "not_replaceable" });
+      for (const recipeId of ["", 5, null, "x".repeat(201)]) {
+        const bad = await call({ action: "replace", planId: plan.id, day: 0, meal: "dinner", recipeId }, uid);
+        expect(await read(bad)).toEqual({ error: "bad_request", message: "recipeId must be a recipe id" });
+      }
+    });
+  });
+
   it("rejects replacing a meal the plan does not have", async () => {
     const uid = await createUser(sql);
     const { plan } = await read(await call({ action: "generate" }, uid));

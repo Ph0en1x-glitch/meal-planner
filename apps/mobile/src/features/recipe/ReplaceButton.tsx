@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { Modal, Pressable, type StyleProp, StyleSheet, Text, View, type ViewStyle } from "react-native";
 
@@ -6,10 +6,10 @@ import { Notice } from "../../components/Notice";
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { generatePlan, replaceSlot } from "../../data/api/plan";
 import { ApiError } from "../../data/errors";
-import { queryKeys } from "../../data/queryClient";
 import type { PlanDto } from "../../data/types";
 import { useTranslation } from "../../i18n";
 import { font, radius, tokens } from "../../theme";
+import { usePlanCacheWriter } from "../menu/usePlanCacheWriter";
 import { type FlatSlot, resetWeekSelection } from "../menu/useWeek";
 
 const isOffline = (err: unknown) => err instanceof ApiError && (err.code === "offline" || err.code === "network");
@@ -33,15 +33,8 @@ export type Replace = {
  */
 export function useReplace({ plan, slot, online }: { plan: PlanDto | null; slot: FlatSlot | null; online: boolean }): Replace {
   const { t } = useTranslation();
-  const queryClient = useQueryClient();
+  const showPlan = usePlanCacheWriter();
   const [outdated, setOutdated] = useState(false);
-
-  const showPlan = async (next: PlanDto) => {
-    // A plan refetch in flight would overwrite the new plan with the old one.
-    await queryClient.cancelQueries({ queryKey: queryKeys.plan() });
-    queryClient.setQueryData<PlanDto | null>(queryKeys.plan(), next);
-    void queryClient.invalidateQueries({ queryKey: ["shopping"] });
-  };
 
   const swap = useMutation({
     mutationFn: ({ planId, day, meal }: { planId: string; day: number; meal: FlatSlot["meal"] }) => replaceSlot(planId, day, meal),

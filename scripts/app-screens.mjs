@@ -30,7 +30,15 @@ const ONBOARDING_ROUTES = [
   "family/join",
 ];
 // Stack screens of an onboarded user (no tab bar).
-const STACK_ROUTES = ["family/account", "family/settings", "family/about", "recipe/2/dinner", "recipe/2/breakfast"];
+const STACK_ROUTES = ["family/account", "family/settings", "family/about", "recipe/2/dinner", "recipe/2/breakfast", "recipe/today"];
+// The Меню tab in "Today" mode (part 4d): shot names → path, with the remembered mode set and, for
+// `menu-today-empty`, no dish of the day yet (today_get → 404).
+const TODAY_ROUTES = {
+  "menu-today": { path: "menu" },
+  "menu-today-list": { path: "menu", scroll: 640 },
+  "menu-today-empty": { path: "menu", noPick: true },
+};
+const isTodayRoute = (route) => route in TODAY_ROUTES || route === "recipe/today";
 // Routes reachable before onboarding; every other route is shot as an onboarded, signed-in user.
 const isPreOnboarding = (route) => route === "onboarding" || route.startsWith("onboarding/") || route === "family/join";
 const SUPABASE_REF = "ssmrmhapfpoflqtwccgr";
@@ -160,8 +168,33 @@ const FUNCTION_FIXTURES = {
     },
   },
 };
+// The dish of the day (part 4d): chicken with rice for the household's 2 servings, with its own list
+// (chicken ticked by the partner, rice, paprika).
+const HOUSEHOLD = FIXTURES.household_profile.household_id;
+const TODAY_ITEMS = [
+  ["chicken", "meat", L("Куриное филе", "Kuřecí prsa", "Chicken breast"), "g", [{ size: 500, count: 1, priceCzk: 119 }], 119, PETR],
+  ["rice", "dry", L("Рис", "Rýže", "Rice"), "g", [{ size: 1000, count: 1, priceCzk: 42 }], 42, null],
+  ["paprika", "produce", L("Паприка красная", "Paprika červená", "Red pepper"), "g", [{ size: 500, count: 1, priceCzk: 45 }], 45, null],
+].map(([product_id, department, name, unit, packs, cost_czk, checked_by]) => ({
+  pick_household_id: HOUSEHOLD, product_id, department, needed: packs[0].size * packs[0].count, packs, cost_czk,
+  checked: checked_by !== null, checked_by, products: { name, unit },
+}));
+FIXTURES.day_pick_items = TODAY_ITEMS;
+const TODAY_PICK = {
+  pickedOn: today, createdAt: new Date().toISOString(), meal: "dinner", maxMinutes: 40, occasion: null,
+  recipeId: "chicken_rice", servings: 2, seen: ["chicken_rice"],
+  shopping: {
+    items: TODAY_ITEMS.map((i) => ({
+      productId: i.product_id, department: i.department, needed: i.needed, packs: i.packs, costCzk: i.cost_czk,
+      checked: i.checked, checkedBy: i.checked_by,
+    })),
+    totalCzk: TODAY_ITEMS.reduce((s, i) => s + i.cost_czk, 0),
+  },
+  warnings: [], relaxed: [],
+};
 // RPC results served instead of the live project.
 const RPC_FIXTURES = {
+  my_household_id: HOUSEHOLD,
   household_member_list: [
     { user_id: "00000000-0000-4000-8000-000000000001", display_name: "Аня", is_me: true, joined_at: "2026-11-01T00:00:00Z" },
     { user_id: "00000000-0000-4000-8000-000000000002", display_name: "Пётр", is_me: false, joined_at: "2026-11-02T00:00:00Z" },
@@ -181,7 +214,7 @@ const lang = values.lang;
 if (!["ru", "cs", "en"].includes(lang)) throw new Error(`app-screens: --lang must be ru, cs or en, got ${lang}`);
 const routes = values.routes
   ? values.routes.split(",").map((r) => r.trim()).filter(Boolean)
-  : [...TAB_ROUTES, ...ONBOARDING_ROUTES, ...STACK_ROUTES];
+  : [...TAB_ROUTES, ...Object.keys(TODAY_ROUTES), ...ONBOARDING_ROUTES, ...STACK_ROUTES];
 
 if (values.build || !existsSync(join(DIST, "index.html"))) {
   console.log("app-screens: exporting web build…");
@@ -247,6 +280,9 @@ try {
     const table = new URL(r.request().url()).pathname.match(/^\/rest\/v1\/(\w+)/)?.[1];
     if (table && FIXTURES[table]) return r.fulfill({ json: FIXTURES[table] });
     const fn = new URL(r.request().url()).pathname.match(/^\/functions\/v1\/(\w+)/)?.[1];
+    if (fn === "plan" && String(r.request().postDataJSON()?.action ?? "").startsWith("today_")) {
+      return r.fulfill({ json: { pick: TODAY_PICK } });
+    }
     if (fn && FUNCTION_FIXTURES[fn]) return r.fulfill({ json: FUNCTION_FIXTURES[fn] });
     const rpc = new URL(r.request().url()).pathname.match(/^\/rest\/v1\/rpc\/(\w+)/)?.[1];
     if (rpc && RPC_FIXTURES[rpc]) return r.fulfill({ json: RPC_FIXTURES[rpc] });
@@ -258,6 +294,25 @@ try {
     const page = await context.newPage();
     page.on("pageerror", (err) => errors.push(`${page.url()}: ${err.message}`));
     const preOnboarding = isPreOnboarding(route);
+    const todayShot = TODAY_ROUTES[route];
+    // No dish of the day yet: today_* answers 404 not_found (page routes win over the context's).
+    if (todayShot?.noPick) {
+      await page.route(`https://${SUPABASE_REF}.supabase.co/functions/v1/plan`, (r) =>
+        String(r.request().postDataJSON()?.action ?? "").startsWith("today_")
+          ? r.fulfill({ status: 404, json: { error: "not_found" } })
+          : r.fallback());
+    }
+    // The remembered Меню mode (AsyncStorage on web is localStorage). Today shots start without the
+    // persisted query cache (shared by the pages), so no earlier page's pick or empty answer leaks in.
+    await page.addInitScript(({ mode, freshCache }) => {
+      try {
+        if (mode) window.localStorage.setItem("mp.menuMode", mode);
+        else window.localStorage.removeItem("mp.menuMode");
+        if (freshCache) {
+          for (const k of Object.keys(window.localStorage)) if (k.startsWith("mp.queryCache.")) window.localStorage.removeItem(k);
+        }
+      } catch {}
+    }, { mode: isTodayRoute(route) ? "today" : null, freshCache: isTodayRoute(route) });
     // Tab routes need a signed-in, onboarded user (the root gate sends anyone else to onboarding):
     // a fake, unexpired session that supabase-js restores without a request, plus the onboarding flag.
     await page.addInitScript(
@@ -282,7 +337,7 @@ try {
       },
       { preOnboarding, ref: SUPABASE_REF },
     );
-    await page.goto(`${base}/${route}`, { waitUntil: "networkidle" });
+    await page.goto(`${base}/${todayShot?.path ?? route}`, { waitUntil: "networkidle" });
     if (preOnboarding) {
       await page.waitForURL((u) => u.pathname === `/${route}`, { timeout: 30_000 });
       await page.waitForSelector('[data-testid^="onboarding-"], [data-testid="header-back"]', { timeout: 30_000 });
@@ -292,6 +347,10 @@ try {
       await page.waitForSelector('[role="tablist"]', { timeout: 30_000 });
     }
     await page.evaluate(() => document.fonts.ready);
+    if (todayShot?.scroll) {
+      await page.mouse.move(195, 400);
+      await page.mouse.wheel(0, todayShot.scroll);
+    }
     await page.waitForTimeout(500);
     const file = join(outDir, `${route.replaceAll("/", "_")}.png`);
     await page.screenshot({ path: file });

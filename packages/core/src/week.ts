@@ -188,6 +188,14 @@ export function generateWeek(input: WeekInput): WeekPlan {
   };
 }
 
+/** `replaceWeekSlot` with an explicit recipe that does not fit the slot or the household. */
+export class NotEligibleError extends Error {
+  constructor() {
+    super("not_eligible");
+    this.name = "NotEligibleError";
+  }
+}
+
 /**
  * Replaces the recipe of one cook or quick slot of `plan`, found by `{day, meal}`.
  * - Cook: the same meal/occasion pool and fallback as `generateWeek`; never a recipe used by another
@@ -197,10 +205,15 @@ export function generateWeek(input: WeekInput): WeekPlan {
  *   `repeats_allowed` as in `generateWeek`), never the current recipe or one in `exclude`.
  * - Leftover, empty or missing slot: throws `Error("not_replaceable")`.
  * - No alternative: the plan is returned unchanged plus `not_enough_recipes`.
+ * - `opts.recipeId` (an explicit pick, e.g. undoing a replace): that recipe instead of the best one. It must fit
+ *   the slot's meal, the allergens and kid mode, and for a quick slot take at most 20 minutes, else
+ *   `NotEligibleError`; the week's uniqueness, repeat, recency and occasion rules and `exclude` do not apply.
+ *   The slot's current recipe (still eligible) returns `plan` itself.
  * Shopping and `overBudgetCzk` are rebuilt; no budget swap runs. Warnings follow `replaceSlot`.
  */
 export function replaceWeekSlot(
   input: WeekInput, plan: WeekPlan, at: { day: number; meal: MealType }, exclude: RecipeId[] = [],
+  opts: { recipeId?: RecipeId } = {},
 ): WeekPlan {
   const target = plan.slots.find((s) => s.day === at.day && s.meal === at.meal);
   if (!target || (target.kind !== "cook" && target.kind !== "quick")) throw new Error("not_replaceable");
@@ -228,7 +241,12 @@ export function replaceWeekSlot(
 
   const added: WeekWarning[] = [];
   let picked: { recipe: Recipe; allowRecent: boolean; relaxed: boolean } | null = null;
-  if (target.kind === "cook") {
+  if (opts.recipeId !== undefined) {
+    const recipe = ctx.eligible({ meal: target.meal, quick: target.kind === "quick" }).find((r) => r.id === opts.recipeId);
+    if (!recipe) throw new NotEligibleError();
+    if (recipe.id === target.recipeId) return plan;
+    picked = { recipe, allowRecent: false, relaxed: false };
+  } else if (target.kind === "cook") {
     const tryOpts = (opts: EligibilityOptions) =>
       pickFrom(ctx, ctx.eligible(opts).filter((r) => !skip.has(r.id) && cookAllowed(r, target, others)));
     let pick = tryOpts({ occasion: target.occasion, meal: target.meal });

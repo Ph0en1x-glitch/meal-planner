@@ -23,9 +23,11 @@ export async function renderMenu(ui: ReactElement, { lang = "en" }: { lang?: Lan
   return render(<Providers queryClient={queryClient}>{ui}</Providers>);
 }
 
-export async function renderMenuHook<T>(hook: () => T) {
+/** `seed` fills the fresh query client before the hook mounts (e.g. a cached plan). */
+export async function renderMenuHook<T>(hook: () => T, { seed }: { seed?: (queryClient: QueryClient) => void } = {}) {
   await initI18n();
   await i18n.changeLanguage("en");
   const queryClient = client();
+  seed?.(queryClient);
   return renderHook(hook, { wrapper: ({ children }) => <Providers queryClient={queryClient}>{children}</Providers> });
 }

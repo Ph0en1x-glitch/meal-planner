@@ -5,6 +5,17 @@ export const slotsOf = (plan) => plan.days.flatMap((d) => d.slots);
 /** First cook slot of a plan, or undefined. */
 export const findCookSlot = (plan) => slotsOf(plan).find((s) => s.kind === "cook");
 
+/** Recipe id of a slot, and of the slots that eat its dish as leftovers. */
+export const leftoversOf = (plan, day, meal) =>
+  slotsOf(plan).filter((s) => s.kind === "leftover" && s.cookOf?.day === day && s.cookOf?.meal === meal);
+
+/** True when the cook slot holds `recipeId` and every leftover of it holds the same recipe (and there is one). */
+export function leftoversFollow(plan, day, meal, recipeId) {
+  const cook = slotsOf(plan).find((s) => s.kind === "cook" && s.day === day && s.meal === meal);
+  const left = leftoversOf(plan, day, meal);
+  return !!cook && cook.recipeId === recipeId && left.every((s) => s.recipeId === recipeId);
+}
+
 /** Collects check results; `failures` lists the labels that did not hold. */
 export function createChecks(log = () => {}) {
   const failures = [];

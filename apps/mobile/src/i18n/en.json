@@ -20,6 +20,14 @@
       "ml": "ml",
       "l": "l",
       "pcs": "pcs"
+    },
+    "macros": {
+      "protein": "Protein",
+      "fat": "Fat",
+      "carbs": "Carbs",
+      "kcal": "kcal",
+      "grams": "{{label}} {{value}} g",
+      "energy": "{{value}} {{label}}"
     }
   },
   "tabs": {
@@ -352,14 +360,10 @@
       "servings_many": "{{count}} servings",
       "servings_other": "{{count}} servings"
     },
-    "macros": {
-      "protein": "P {{value}} g",
-      "kcal": "{{value}} kcal"
-    },
     "hero": {
       "open": "Open recipe: {{name}}",
-      "hint": "Swipe left or right for the neighbouring meal",
-      "swipe": "swipe for the next meal"
+      "hint": "Swipe left or right for the neighbouring meal, down for another dish",
+      "swipe": "swipe sideways for the next meal, down for another dish"
     },
     "emptySlot": {
       "title": "Empty plate",
@@ -438,15 +442,20 @@
       "title": "This week has ended",
       "text": "This menu was for a past week. Make a new one, it takes a few seconds.",
       "cta": "Make a new menu"
+    },
+    "swipe": {
+      "replaced": "Dish replaced",
+      "undo": "Undo",
+      "undoFailed": "The previous dish no longer fits, so it can't come back",
+      "leftover": "Leftovers change together with their cooked dish",
+      "empty": "It's empty here — make the menu again",
+      "offline": "You can't replace a dish offline",
+      "outdated": "This menu is out of date — make a new one",
+      "error": "Couldn't replace the dish",
+      "a11yReplace": "Another dish"
     }
   },
   "recipe": {
-    "macros": {
-      "protein": "P {{value}} g",
-      "fat": "F {{value}} g",
-      "carbs": "C {{value}} g",
-      "kcal": "{{value}} kcal"
-    },
     "info": {
       "minutes": "{{count}} min",
       "servings_one": "{{count}} serving",
@@ -487,5 +496,74 @@
     "notFound": "Dish not found",
     "loadError": "Couldn't load the recipe",
     "plate": "Dish: {{name}}"
+  },
+  "today": {
+    "switch": {
+      "label": "Menu mode",
+      "week": "Week",
+      "today": "Today"
+    },
+    "empty": {
+      "title": "What to cook today?",
+      "text": "A couple of questions and we'll pick one dish for today, with its own shopping list. The week's menu stays as it is.",
+      "cta": "Pick a dish"
+    },
+    "questions": {
+      "title": "What to cook today?",
+      "text": "Family, allergies, tastes and budget come from your profile.",
+      "meal": "Meal",
+      "time": "Time",
+      "upTo": "Up to {{minutes}} min",
+      "anyTime": "Any",
+      "occasion": "Occasion",
+      "noOccasion": "No occasion",
+      "confirm": "Pick"
+    },
+    "headline": {
+      "breakfast": "Today's breakfast",
+      "lunch": "Today's lunch",
+      "dinner": "Today's dinner"
+    },
+    "toBuy": "{{amount}} to buy",
+    "allAtHome": "all at home",
+    "plate": {
+      "hint": "Tap to open the recipe. Swipe down for another dish",
+      "swipe": "tap — recipe · swipe down — another dish"
+    },
+    "reroll": "Another dish",
+    "again": "Pick again",
+    "undo": {
+      "text": "Dish replaced",
+      "action": "Undo"
+    },
+    "stale": {
+      "text": "This dish was picked on {{date}} — pick one for today?",
+      "cta": "Pick for today"
+    },
+    "relaxed": {
+      "time": "Nothing fit the time you chose — this one takes longer.",
+      "occasion": "Nothing fit the occasion — here's an everyday dish.",
+      "recent": "We had to pick a dish you had recently."
+    },
+    "warnings": {
+      "repeats_allowed": "You've been shown every dish that fits — starting over.",
+      "missing_price": "Some products have no price, so the total is approximate.",
+      "other": "There are notes on this pick."
+    },
+    "list": {
+      "title": "Shopping for this dish"
+    },
+    "onboarding": {
+      "finish": "What to cook today"
+    },
+    "errors": {
+      "generic": "Couldn't pick a dish. Please try again.",
+      "offline": "No connection. You can pick a dish once you're online.",
+      "noRecipes": "No dish for this meal passes your allergies and kid mode. Try another meal or check the allergies in your profile.",
+      "undoFailed": "The previous dish no longer fits — it can't be brought back.",
+      "load": "Couldn't load the dish of the day",
+      "loadOffline": "No connection. The dish of the day will load once you're online."
+    },
+    "perServing": "Per serving: {{macros}}"
   }
 }

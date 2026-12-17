@@ -31,7 +31,7 @@ import { RecipeHero } from "./RecipeHeader";
 import { RecipeScreen } from "./RecipeScreen";
 import { profileModule, routeParams, routerMock } from "./testing/mocks";
 
-const SOUP: Record<"en" | "ru", Recipe> = {
+const SOUP: Record<"en" | "ru" | "cs", Recipe> = {
   en: recipe("r-soup", "Lentil soup", {
     servings: 4,
     minutes: 40,
@@ -56,6 +56,11 @@ const SOUP: Record<"en" | "ru", Recipe> = {
       { productId: "sour_cream", quantity: 200, unit: "g", name: "Сметана" },
     ],
   }),
+  cs: recipe("r-soup", "Čočková polévka", {
+    servings: 4,
+    minutes: 40,
+    macros: { protein: 24.4, fat: 13.6, carbs: 46.2, kcal: 409.6 },
+  }),
 };
 
 beforeEach(() => {
@@ -64,7 +69,7 @@ beforeEach(() => {
   mockOnline = true;
   routeParams.day = "2";
   routeParams.meal = "dinner";
-  catalogModule.getRecipes.mockImplementation(async (_ids: string[], lang: "en" | "ru") =>
+  catalogModule.getRecipes.mockImplementation(async (_ids: string[], lang: "en" | "ru" | "cs") =>
     RECIPES.map((r) => (r.id === "r-soup" ? SOUP[lang] ?? SOUP.en : r)),
   );
   pantryModule.getPantry.mockResolvedValue([
@@ -91,7 +96,7 @@ function Remountable() {
   );
 }
 
-const show = async (lang: "en" | "ru" = "en") => {
+const show = async (lang: "en" | "ru" | "cs" = "en") => {
   await renderMenu(<RecipeScreen />, { lang });
   await screen.findByText(SOUP[lang].name);
 };
@@ -100,16 +105,22 @@ describe("recipe", () => {
   it("shows the name, the four macro chips and the info chips", async () => {
     await show();
     const chips = screen.getByTestId("recipe-macros");
-    for (const text of ["P 24 g", "F 14 g", "C 46 g", "410 kcal"]) expect(within(chips).getByText(text)).toBeTruthy();
+    for (const text of ["Protein 24 g", "Fat 14 g", "Carbs 46 g", "410 kcal"]) expect(within(chips).getByText(text)).toBeTruthy();
     expect(screen.getByText("40 min")).toBeTruthy();
     expect(screen.getByText("2 servings")).toBeTruthy();
     expect(screen.getByText("Kid-friendly")).toBeTruthy();
   });
 
-  it("localizes the macro chips (ru Б/Ж/У/ккал)", async () => {
+  it("spells the macro names out (ru Белки/Жиры/Углеводы/ккал)", async () => {
     await show("ru");
     const chips = screen.getByTestId("recipe-macros");
-    for (const text of ["Б 24 г", "Ж 14 г", "У 46 г", "410 ккал"]) expect(within(chips).getByText(text)).toBeTruthy();
+    for (const text of ["Белки 24 г", "Жиры 14 г", "Углеводы 46 г", "410 ккал"]) expect(within(chips).getByText(text)).toBeTruthy();
+  });
+
+  it("spells the macro names out in Czech", async () => {
+    await show("cs");
+    const chips = screen.getByTestId("recipe-macros");
+    for (const text of ["Bílkoviny 24 g", "Tuky 14 g", "Sacharidy 46 g", "410 kcal"]) expect(within(chips).getByText(text)).toBeTruthy();
   });
 
   it("scales ingredients to the slot's servings and marks what is at home", async () => {

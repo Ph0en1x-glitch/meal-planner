@@ -3,7 +3,7 @@ import { generatePlan } from "../src/planner";
 import { householdServings, scaleIngredients } from "../src/portions";
 import { buildShoppingList } from "../src/shopping";
 import type { Catalog, MealType, Product, Recipe } from "../src/types";
-import { generateWeek, replaceWeekSlot, type WeekInput, type WeekPlan, type WeekSlot } from "../src/week";
+import { generateWeek, NotEligibleError, replaceWeekSlot, type WeekInput, type WeekPlan, type WeekSlot } from "../src/week";
 import { baseProfile, catalog, prod, recipe } from "./fixtures";
 
 // Runtime global in Node/vitest; the package compiles with lib ES2022 only (no DOM/Node types).
@@ -548,6 +548,67 @@ describe("replaceWeekSlot", () => {
     expect(r.overBudgetCzk).toBe(Math.round(Math.max(0, expected.totalCzk - 1) * 100) / 100);
     expect(r.overBudgetCzk).toBeGreaterThan(0);
     expect(r.minCooks).toBe(w.minCooks);
+  });
+
+  describe("with an explicit recipeId", () => {
+    it("puts that recipe in a cook: servings kept, ingredients rescaled, leftovers follow, shopping rebuilt", () => {
+      const input = weekInput({ mealTypes: ["lunch", "dinner"], cooksPerWeek: 4, weeklyBudgetCzk: 1 });
+      const w = gen(input);
+      const cook = cooks(w).find((c) => w.slots.some((s) => s.cookPosition === c.position)) as WeekSlot;
+      // A recipe already used elsewhere in the week and recent: an explicit pick ignores both rules.
+      const other = cooks(w).find((c) => c.position !== cook.position) as WeekSlot;
+      const r = replaceWeekSlot({ ...input, history: [{ recipeId: other.recipeId as string, cookedOn: "2026-11-29" }] },
+        w, at(cook), [other.recipeId as string], { recipeId: other.recipeId as string });
+      expectWeekInvariants(r);
+      const next = r.slots.find((s) => s.position === cook.position) as WeekSlot;
+      expect(next).toEqual({ ...cook, recipeId: other.recipeId,
+        ingredients: scaleIngredients(rec(other.recipeId), cook.servings as number, weekCatalog.products) });
+      expect(r.slots.filter((s) => s.cookPosition === cook.position).every((s) => s.recipeId === other.recipeId)).toBe(true);
+      const expected = buildShoppingList(filled(r).flatMap((s) => s.ingredients ?? []), [], weekCatalog.products);
+      expect(r.shopping).toEqual(expected);
+      expect(r.overBudgetCzk).toBe(Math.round(Math.max(0, expected.totalCzk - 1) * 100) / 100);
+      expect(r.warnings).not.toContain("not_enough_recipes");
+      expect(r.warnings).not.toContain("repeats_allowed");
+    });
+
+    it("the current recipe returns the plan unchanged", () => {
+      const input = weekInput({ mealTypes: ["dinner"], cooksPerWeek: 4 });
+      const w = gen(input);
+      const cook = cooks(w)[0] as WeekSlot;
+      expect(replaceWeekSlot(input, w, at(cook), [], { recipeId: cook.recipeId as string })).toBe(w);
+      // Unless it no longer fits the household.
+      const blocked = rec(cook.recipeId).ingredients.map((i) => i.productId);
+      expect(() => replaceWeekSlot({ ...input, profile: { ...input.profile, blockedProductIds: blocked } }, w, at(cook), [],
+        { recipeId: cook.recipeId as string })).toThrow(NotEligibleError);
+    });
+
+    it("throws NotEligibleError for another meal, a slow quick, a blocked, kid-unfriendly or unknown recipe", () => {
+      const input = weekInput({ mealTypes: ["breakfast", "dinner"], cooksPerWeek: 4 });
+      const w = gen(input);
+      const cook = cooks(w)[0] as WeekSlot, quick = quicks(w, "breakfast")[0] as WeekSlot;
+      const bad = (i: WeekInput, s: WeekSlot, recipeId: string) => {
+        expect(() => replaceWeekSlot(i, w, at(s), [], { recipeId }), recipeId).toThrow(NotEligibleError);
+        expect(() => replaceWeekSlot(i, w, at(s), [], { recipeId }), recipeId).toThrow("not_eligible");
+      };
+      bad(input, cook, "qb_egg_toast");
+      bad(input, quick, "slow_breakfast");
+      bad(input, quick, "chicken_rice");
+      bad(input, cook, "no_such_recipe");
+      bad({ ...input, profile: { ...input.profile, blockedProductIds: ["chicken"] } }, cook, "chicken_rice");
+      bad({ ...input, profile: { ...input.profile, kidMode: true } }, cook, "rice_veg");
+      // A leftover is still not_replaceable, whatever the recipe.
+      const left = gen(weekInput({ mealTypes: ["dinner"], cooksPerWeek: 4 })).slots.find((s) => s.kind === "leftover") as WeekSlot;
+      expect(() => replaceWeekSlot(input, w, at(left), [], { recipeId: "chicken_rice" })).toThrow("not_replaceable");
+    });
+
+    it("accepts a quick recipe of the slot's meal", () => {
+      const input = weekInput({ mealTypes: ["breakfast", "dinner"], cooksPerWeek: 4 });
+      const w = gen(input);
+      const quick = quicks(w, "breakfast")[0] as WeekSlot;
+      const id = ["qb_egg_toast", "qb_milk_rice"].find((x) => x !== quick.recipeId)!;
+      const r = replaceWeekSlot(input, w, at(quick), [], { recipeId: id });
+      expect(r.slots.find((s) => s.position === quick.position)!.recipeId).toBe(id);
+    });
   });
 
   it("throws not_replaceable for leftover, empty and absent slots", () => {

@@ -10,8 +10,13 @@ export interface PlanningContext {
   history: HistoryEntry[];
 }
 
-/** Runs under the caller's RLS; the household comes from `my_household_id()`. */
-export async function loadPlanningContext(tx: Tx, today: string): Promise<PlanningContext> {
+/**
+ * Runs under the caller's RLS; the household comes from `my_household_id()`.
+ * `picksBefore` (default `today`): dishes of the day count as history when dated before it.
+ */
+export async function loadPlanningContext(
+  tx: Tx, today: string, opts: { picksBefore?: string } = {},
+): Promise<PlanningContext> {
   const [h] = await tx<{ id: string | null }[]>`select public.my_household_id() as id`;
   if (!h?.id) throw new Error("no_household");
 
@@ -39,6 +44,17 @@ export async function loadPlanningContext(tx: Tx, today: string): Promise<Planni
     ) p on p.id = s.plan_id
     where s.kind in ('cook', 'quick') and p.starts_on + s.day >= ${minusDays(today, 21)}::date
     order by p.starts_on + s.day, s.position`;
+  // Dishes of the day count on their Prague date (the last one shown that day), once that date is before
+  // `picksBefore`: a pick dated today may still be replaced by a re-pick, like a same-day regeneration.
+  const picks = await tx<{ recipe_id: string; picked_on: string }[]>`
+    select recipe_id, picked_on::text as picked_on from day_pick_history
+    where household_id = ${h.id} and picked_on < ${opts.picksBefore ?? today}::date
+      and picked_on >= ${minusDays(today, 21)}::date
+    order by picked_on`;
+  const entries = [
+    ...history.map((r) => ({ recipeId: r.recipe_id, cookedOn: r.cooked_on })),
+    ...picks.map((r) => ({ recipeId: r.recipe_id, cookedOn: r.picked_on })),
+  ].sort((a, b) => (a.cookedOn < b.cookedOn ? -1 : a.cookedOn > b.cookedOn ? 1 : 0));
 
   return {
     householdId: h.id,
@@ -51,6 +67,6 @@ export async function loadPlanningContext(tx: Tx, today: string): Promise<Planni
       mealTypes: MEAL_ORDER.filter((m) => p.meal_types.includes(m)) as MealType[],
     },
     pantry: pantry.map((r) => ({ productId: r.product_id, quantity: Number(r.quantity) })),
-    history: history.map((r) => ({ recipeId: r.recipe_id, cookedOn: r.cooked_on })),
+    history: entries,
   };
 }

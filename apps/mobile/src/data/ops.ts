@@ -8,6 +8,8 @@ import { ApiError, fromPostgrest } from "./errors";
  */
 export type QueuedOp =
   | { kind: "setChecked"; planId: string; productId: string; checked: boolean }
+  /** A tick on the household's dish-of-the-day list (day_pick_items, one pick per household). */
+  | { kind: "setTodayChecked"; householdId: string; productId: string; checked: boolean }
   | { kind: "setPantryQuantity"; productId: string; quantity: number }
   | { kind: "removePantry"; productId: string };
 
@@ -17,6 +19,8 @@ export function isQueuedOp(v: unknown): v is QueuedOp {
   switch (o.kind) {
     case "setChecked":
       return typeof o.planId === "string" && typeof o.productId === "string" && typeof o.checked === "boolean";
+    case "setTodayChecked":
+      return typeof o.householdId === "string" && typeof o.productId === "string" && typeof o.checked === "boolean";
     case "setPantryQuantity":
       return typeof o.productId === "string" && typeof o.quantity === "number";
     case "removePantry":
@@ -50,6 +54,17 @@ export async function executeOp(op: QueuedOp): Promise<void> {
           .eq("plan_id", op.planId)
           .eq("product_id", op.productId)
           .select("id"),
+      );
+      return;
+    case "setTodayChecked":
+      // Keyed by (pick_household_id, product_id): a product kept across a reroll keeps its row.
+      checkUpdated(
+        await supabase
+          .from("day_pick_items")
+          .update({ checked: op.checked })
+          .eq("pick_household_id", op.householdId)
+          .eq("product_id", op.productId)
+          .select("product_id"),
       );
       return;
     case "setPantryQuantity": {
