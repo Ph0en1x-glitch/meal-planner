@@ -126,17 +126,14 @@ describe("today_pick", () => {
 
   it("answers 409 no_recipes when nothing passes the hard filters", async () => {
     const uid = await createUser(sql);
-    await asUser(sql, uid, (tx) => tx`update household_profile set blocked_product_ids = '{t_rice,t_milk,t_wheat,t_bread}'`);
-    const blockedAll = await asUser(sql, uid, async (tx) => {
-      const [catalog, ctx] = await Promise.all([loadCatalog(tx), loadPlanningContext(tx, "2026-12-17")]);
-      return suggestDish({ catalog, ...ctx, meal: "dinner", today: "2026-12-17", rng: () => 0 });
-    });
-    // Other test files may add recipes without these products; only assert when nothing is left.
-    if (blockedAll === null) {
-      const res = await call({ action: "today_pick", meal: "dinner" }, uid);
-      expect(res.status).toBe(409);
-      expect(await read(res)).toEqual({ error: "no_recipes" });
-    }
+    // Every product blocked: only a recipe without ingredients could pass, and the catalog has none.
+    await asUser(sql, uid, (tx) => tx`update household_profile
+      set blocked_product_ids = (select coalesce(array_agg(id), '{}') from products)`);
+    const res = await call({ action: "today_pick", meal: "dinner" }, uid);
+    expect(res.status).toBe(409);
+    expect(await read(res)).toEqual({ error: "no_recipes" });
+    expect(await sql`select 1 from day_picks d join household_members m on m.household_id = d.household_id
+      where m.user_id = ${uid}`).toEqual([]);
   });
 });
 
@@ -245,6 +242,38 @@ describe("history", () => {
     // Out of the 21-day window.
     const late = await asUser(sql, uid, (tx) => loadPlanningContext(tx, "2027-01-08"));
     expect(late.history).toEqual([]);
+  });
+
+  it("yesterday's dish stays history after today's pick: rerolls and a week planned today avoid it", async () => {
+    const uid = await createUser(sql);
+    const day16 = { ...deps, now: () => new Date("2026-12-16T10:00:00Z") };
+    const old = await ok({ action: "today_pick", meal: "dinner" }, uid, day16);
+    const p17 = await ok({ action: "today_pick", meal: "dinner" }, uid);
+    expect(p17.recipeId).not.toBe(old.recipeId);
+    const r17 = await ok({ action: "today_reroll" }, uid);
+    expect(r17.recipeId).not.toBe(old.recipeId);
+    expect(r17.relaxed).not.toContain("recent");
+    // One history row per day: the last dish shown that day.
+    const rows = await sql`select picked_on::text, recipe_id from day_pick_history h
+      join household_members m on m.household_id = h.household_id where m.user_id = ${uid} order by 1`;
+    expect(rows).toEqual([{ picked_on: "2026-12-16", recipe_id: old.recipeId }, { picked_on: "2026-12-17", recipe_id: r17.recipeId }]);
+    const res = await call({ action: "generate" }, uid);
+    expect(res.status).toBe(200);
+    const { plan } = await read(res);
+    const used = plan.days.flatMap((d: any) => d.slots).map((s: any) => s.recipeId);
+    expect(used).not.toContain(old.recipeId);
+    // The week starts tomorrow, so today's dish counts too.
+    expect(used).not.toContain(r17.recipeId);
+  });
+
+  it("loadPlanningContext takes picks dated before picksBefore (replace of a week that started earlier)", async () => {
+    const uid = await createUser(sql);
+    const day16 = { ...deps, now: () => new Date("2026-12-16T10:00:00Z") };
+    const old = await ok({ action: "today_pick", meal: "dinner" }, uid, day16);
+    const plain = await asUser(sql, uid, (tx) => loadPlanningContext(tx, "2026-12-10"));
+    expect(plain.history).toEqual([]);
+    const ctx = await asUser(sql, uid, (tx) => loadPlanningContext(tx, "2026-12-10", { picksBefore: "2026-12-17" }));
+    expect(ctx.history).toEqual([{ recipeId: old.recipeId, cookedOn: "2026-12-16" }]);
   });
 });
 

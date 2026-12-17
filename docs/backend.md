@@ -142,10 +142,10 @@ exhaust direct connections. The gateway verifies the JWT
 (`verify_jwt: true`, see the SECURITY-CRITICAL note at the top); the handler reads its claims without
 re-verifying them and runs each request in one transaction as role `authenticated` with
 `request.jwt.claims` set, so row-level security applies. The one exception is the dish of the day: clients have no
-write grant on `day_picks` / `day_pick_items`, so the `today_*` actions lock and write those two tables as the
+write grant on `day_picks` / `day_pick_items` / `day_pick_history`, so the `today_*` actions lock and write them as the
 session user (`set local role none`, i.e. `postgres`, their owner), filtering every statement by the caller's
 household id read under RLS, and switch back to `authenticated` for everything else. The planned move to a
-low-privilege connection role must grant that role select/insert/update/delete on these two tables.
+low-privilege connection role must grant that role select/insert/update/delete on these three tables.
 
 **Request**: `POST /functions/v1/plan`, headers `Authorization: Bearer <user access token>`,
 `Content-Type: application/json`. `OPTIONS` returns 204 with CORS headers.
@@ -237,7 +237,7 @@ empty slot returns 400 `not_replaceable`. With `recipeId` (the app's undo of a s
 that recipe in the slot instead: it must fit the slot's meal (a quick slot also takes at most 20 minutes) and the
 household's current allergens and kid mode, else 400 `not_eligible` and nothing changes; it need not be new to the
 week or unrejected. Leftovers follow, servings stay, and the recipe being replaced joins the slot's rejects as on
-any replace (so after an undo, the next swipe offers neither). The slot's current recipe returns the plan
+any replace (so after an undo, the next swipe offers neither). The slot's current recipe, if still eligible, returns the plan
 unchanged. On replace the shopping items are rebuilt (new ids); a product stays
 ticked only if it was ticked before and its new `needed` is not larger than before.
 
@@ -246,10 +246,12 @@ created that day (by `created_at`); earlier plans of the same day, already repla
 The plan that is current when you regenerate is the latest of its day, so it **does** count: a regeneration avoids
 the recipes of the plan it replaces (with `repeats_allowed` if the pool is too small). Each cook and quick slot of
 those plans counts on its own date (`starts_on + day`) when that date is fewer than 21 days before the new plan's
-first day, or later (dates on or after the new start count too). Leftovers do not count. The household's dish of
-the day (`day_picks`) also counts, on its `picked_on` date, once that date is before the planning day: a week
-planned today avoids today's dish, and a new dish of the day avoids yesterday's, but a re-pick on the same day does
-not treat the dish it replaces as eaten. The planning catalog
+first day, or later (dates on or after the new start count too). Leftovers do not count. Dishes of the day count too:
+`day_pick_history` keeps the last dish shown on each Prague date (written on every pick, reroll and undo), and an entry
+counts within the same 21-day window when its date is before a cutoff. For `generate` the cutoff is the new week's
+first day (so a week planned today avoids today's dish), for `replace` the later of the plan's first day and today
+(a plan that started days ago still avoids the dishes of those days), for `today_*` today (a new dish avoids
+yesterday's, but a re-pick on the same day does not treat the dish it replaces as eaten). The planning catalog
 omits recipe steps (`steps: []`); the app reads steps from `recipes` directly.
 
 Warnings are plan-level and accumulate: `replace` keeps the plan's earlier warnings (dropping only a stale
@@ -319,7 +321,10 @@ interface DayPickDto {
   does not meet; the list is rebuilt.
 - **`today_get`**: the dish of the day, or 404 `not_found`. The app shows a dish with `pickedOn` before today
   (Prague) and offers a new pick.
-- Each pick and reroll locks the household's `day_picks` row, so concurrent calls run one after another.
+- Each pick and reroll locks the household's `day_picks` row first, so concurrent calls run one after another. The
+  very first pick of a household has no row to lock yet: two concurrent first picks both compute a dish, and the
+  second one's write waits on the first one's insert of the row (the row is upserted before the list), then
+  overwrites it; the result is the second pick with a consistent list.
 - **The list** is this dish alone at household servings, minus the pantry. On every pick, reroll or undo, a product
   the new dish still needs keeps its row (same `id`), `checked` and `checkedBy` (even if its quantity grew);
   products no longer needed are deleted; new ones start unchecked.
@@ -342,7 +347,8 @@ role `authenticated`; every row is scoped to the caller's household (`my_househo
 | `plans` | all columns; the shopping-list leftovers are `plans.leftovers`; `starts_on` (day 0), `meal_types` (the meals at creation), `min_cooks` | normally written by the `plan` function |
 | `plan_slots` | `plan_id, position, day, meal, kind, recipe_id, occasion, cook_position, servings, ingredients` (with `recipes` for recipe views); one row per non-empty slot | normally written by the `plan` function |
 | `day_picks` | the household's dish of the day (one row, `household_id` primary key): `picked_on, meal, max_minutes, occasion, recipe_id, servings, seen_recipe_ids, total_czk, warnings, relaxed, created_at` | none (written by the `plan` function) |
-| `day_pick_items` | its shopping list: `pick_household_id, product_id, department, needed, packs, cost_czk, checked, checked_by` | `update` of `checked` only; `checked_by` is set by the same trigger as `shopping_list_items` |
+| `day_pick_items` | its shopping list: `id, pick_household_id, product_id, department, needed, packs, cost_czk, checked, checked_by` | `update` of `checked` only; `checked_by` is set by the same trigger as `shopping_list_items` |
+| `day_pick_history` | `household_id, picked_on, recipe_id`: the last dish of the day shown on each date (planning history) | none |
 | `recipes`, `recipe_ingredients`, `products`, `product_packs`, `allergy_groups`, `allergy_group_products`, `stores` | all columns (catalog; also readable by `anon`); recipe steps come from `recipes.steps` | none |
 
 ### Meals and week slots

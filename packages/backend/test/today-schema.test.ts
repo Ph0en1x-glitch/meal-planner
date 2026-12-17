@@ -27,7 +27,7 @@ async function pickFor(householdId: string) {
 describe("day_picks schema (0011)", () => {
   it("has RLS on and lets clients only select, plus update day_pick_items.checked", async () => {
     const privs = ["select", "insert", "update", "delete", "truncate", "references", "trigger"] as const;
-    for (const t of ["day_picks", "day_pick_items"]) {
+    for (const t of ["day_picks", "day_pick_items", "day_pick_history"]) {
       const [r] = await sql<{ rls: boolean }[]>`select relrowsecurity as rls from pg_class where oid = ${`public.${t}`}::regclass`;
       expect(r!.rls, t).toBe(true);
       for (const p of privs) {
@@ -40,7 +40,7 @@ describe("day_picks schema (0011)", () => {
     const cols = await sql<{ table_name: string; column_name: string }[]>`
       select table_name, column_name from information_schema.column_privileges
       where grantee in ('anon', 'authenticated') and privilege_type in ('INSERT', 'UPDATE')
-        and table_name in ('day_picks', 'day_pick_items')`;
+        and table_name in ('day_picks', 'day_pick_items', 'day_pick_history')`;
     expect(cols).toEqual([{ table_name: "day_pick_items", column_name: "checked" }]);
     for (const role of ["anon", "authenticated"]) {
       for (const p of ["usage", "select", "update"]) {
@@ -100,10 +100,28 @@ describe("day_picks schema (0011)", () => {
     expect(row!.checked_by).toBe(a.owner);
   });
 
-  it("checks meal and cascades items when the pick goes", async () => {
+  it("shows a household only its own pick history and denies client writes to it", async () => {
+    const a = await family(), b = await family();
+    for (const h of [a.householdId, b.householdId]) {
+      await sql`insert into day_pick_history values (${h}, '2026-12-16', 't_recipe_b')`;
+    }
+    expect(await asUser(sql, a.joiner, (tx) => tx`select household_id from day_pick_history`))
+      .toEqual([{ household_id: a.householdId }]);
+    await expect(asUser(sql, a.owner, (tx) => tx`insert into day_pick_history values (${a.householdId}, '2026-12-15', 't_recipe_c')`))
+      .rejects.toThrow(/permission denied/);
+    await expect(asUser(sql, a.owner, (tx) => tx`delete from day_pick_history`)).rejects.toThrow(/permission denied/);
+    await expect(asUser(sql, a.owner, (tx) => tx`update day_pick_history set recipe_id = 't_recipe_c'`))
+      .rejects.toThrow(/permission denied/);
+  });
+
+  it("checks meal, max_minutes and occasion, and cascades items when the pick goes", async () => {
     const a = await family();
-    await expect(sql`insert into day_picks (household_id, picked_on, meal, recipe_id, servings, total_czk)
-      values (${a.householdId}, '2026-12-17', 'snack', 't_recipe_b', 2, 0)`).rejects.toThrow(/day_picks_meal_check/);
+    const ins = (meal: string, maxMinutes: number | null, occasion: string | null) =>
+      sql`insert into day_picks (household_id, picked_on, meal, max_minutes, occasion, recipe_id, servings, total_czk)
+        values (${a.householdId}, '2026-12-17', ${meal}, ${maxMinutes}, ${occasion}, 't_recipe_b', 2, 0)`;
+    await expect(ins("snack", null, null)).rejects.toThrow(/day_picks_meal_check/);
+    await expect(ins("dinner", 30, null)).rejects.toThrow(/day_picks_max_minutes_check/);
+    await expect(ins("dinner", null, "party")).rejects.toThrow(/day_picks_occasion_check/);
     await pickFor(a.householdId);
     await sql`delete from day_picks where household_id = ${a.householdId}`;
     expect(await sql`select 1 from day_pick_items where pick_household_id = ${a.householdId}`).toEqual([]);

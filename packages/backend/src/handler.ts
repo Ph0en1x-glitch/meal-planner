@@ -1,7 +1,6 @@
 import {
-  buildShoppingList, eligibleRecipes, generateWeek, householdServings, MEAL_ORDER, OCCASIONS, replaceWeekSlot,
-  scaleIngredients, type MealType, type Occasion, type Recipe, type TodayMeal, type WeekInput, type WeekOccasion,
-  type WeekPlan, type WeekSlot,
+  generateWeek, householdServings, MEAL_ORDER, NotEligibleError, OCCASIONS, replaceWeekSlot, type MealType,
+  type Occasion, type TodayMeal, type WeekInput, type WeekOccasion,
 } from "@meal-planner/core";
 import type { Sql } from "postgres";
 import { loadCatalog, type Tx } from "./catalog";
@@ -177,10 +176,12 @@ function checkOccasions(occasions: WeekOccasion[], mealTypes: MealType[]): void 
  * Loads what core needs for a week starting on `startsOn`. Core's `today` is that start, so the 21-day
  * recency window is measured from the plan's first day.
  */
-async function weekInput(tx: Tx, deps: HandlerDeps, startsOn: string, occasions: WeekOccasion[]) {
+async function weekInput(
+  tx: Tx, deps: HandlerDeps, startsOn: string, occasions: WeekOccasion[], opts: { picksBefore?: string } = {},
+) {
   const [catalog, ctx] = await Promise.all([
     loadCatalog(tx),
-    loadPlanningContext(tx, startsOn).catch((e: unknown) => {
+    loadPlanningContext(tx, startsOn, opts).catch((e: unknown) => {
       throw e instanceof Error && e.message === "no_household" ? new HttpError(409, "no_household") : e;
     }),
   ]);
@@ -202,32 +203,6 @@ async function generate(tx: Tx, deps: HandlerDeps, occasions: WeekOccasion[]): P
   return readPlanDto(tx, await savePlan(tx, householdId, meta, week));
 }
 
-/**
- * The plan with `recipe` in the cook or quick slot `target`: the slot's servings stay, its leftovers follow, and the
- * shopping list is rebuilt from every cook and quick slot the way core's replace does.
- */
-function withRecipe(input: WeekInput, plan: WeekPlan, target: WeekSlot, recipe: Recipe): WeekPlan {
-  const { products } = input.catalog;
-  const byId = new Map(input.catalog.recipes.map((r) => [r.id, r]));
-  const slots = plan.slots.map((s): WeekSlot => {
-    if (s.position === target.position) {
-      return { ...s, recipeId: recipe.id, ingredients: scaleIngredients(recipe, s.servings as number, products) };
-    }
-    if (s.kind === "leftover" && s.cookPosition === target.position) return { ...s, recipeId: recipe.id };
-    return s;
-  });
-  const ingredients = slots.flatMap((s) => {
-    if (s.kind !== "cook" && s.kind !== "quick") return [];
-    const r = s.recipeId === undefined ? undefined : byId.get(s.recipeId);
-    if (!r) throw new HttpError(409, "plan_outdated");
-    return scaleIngredients(r, s.servings as number, products);
-  });
-  const shopping = buildShoppingList(ingredients, input.pantry, products);
-  const overBudgetCzk = Math.round(Math.max(0, shopping.totalCzk - input.profile.weeklyBudgetCzk) * 100) / 100;
-  const warnings = [...new Set([...plan.warnings.filter((w) => w !== "missing_price"), ...shopping.warnings])];
-  return { ...plan, slots, shopping, overBudgetCzk, warnings };
-}
-
 async function replace(
   tx: Tx, deps: HandlerDeps, planId: string, at: { day: number; meal: MealType }, recipeId?: string,
 ): Promise<PlanDto> {
@@ -237,7 +212,11 @@ async function replace(
   const target = stored.plan.slots.find((s) => s.day === at.day && s.meal === at.meal);
   if (!target || (target.kind !== "cook" && target.kind !== "quick")) throw new HttpError(400, "not_replaceable");
   const occasions = stored.plan.slots.flatMap((s) => (s.occasion ? [{ day: s.day, meal: s.meal, occasion: s.occasion }] : []));
-  const { input } = await weekInput(tx, deps, stored.startsOn, occasions);
+  // A plan may have started days ago: every dish of the day before today counts, not just those before its start
+  // (and, as for generate, a plan starting tomorrow also counts today's).
+  const today = pragueToday(deps.now());
+  const picksBefore = today > stored.startsOn ? today : stored.startsOn;
+  const { input } = await weekInput(tx, deps, stored.startsOn, occasions, { picksBefore });
   // Cooks stored before 0007 have no servings; they were planned for the household.
   const servings = householdServings(input.profile);
   const plan = {
@@ -245,20 +224,13 @@ async function replace(
     slots: stored.plan.slots.map((s) =>
       (s.kind === "cook" || s.kind === "quick") && s.servings === undefined ? { ...s, servings } : s),
   };
-  if (recipeId !== undefined) {
-    // An explicit recipe (undo of a swipe): it must fit the slot's meal and the household's allergies and kid mode.
-    const recipe = eligibleRecipes(input.catalog, input.profile, { meal: at.meal, quick: target.kind === "quick" })
-      .find((r) => r.id === recipeId);
-    if (!recipe) throw new HttpError(400, "not_eligible");
-    if (recipe.id === target.recipeId) return readPlanDto(tx, planId);
-    const current = plan.slots.find((s) => s.position === target.position)!;
-    await saveReplacement(tx, { ...stored, plan }, at, withRecipe(input, plan, current, recipe));
-    return readPlanDto(tx, planId);
-  }
   let next;
   try {
-    next = replaceWeekSlot(input, plan, at, stored.rejected.get(target.position) ?? []);
+    // With recipeId (undo of a swipe) core puts exactly that recipe in, if it fits the slot and the household.
+    next = replaceWeekSlot(input, plan, at, stored.rejected.get(target.position) ?? [],
+      recipeId !== undefined ? { recipeId } : {});
   } catch (e) {
+    if (e instanceof NotEligibleError) throw new HttpError(400, "not_eligible");
     if (e instanceof Error && e.message === "not_replaceable") throw new HttpError(400, "not_replaceable");
     // The plan uses a recipe the planning catalog no longer has (retired): the app should offer to regenerate.
     if (e instanceof Error && e.message === "recipe_not_in_catalog") throw new HttpError(409, "plan_outdated");

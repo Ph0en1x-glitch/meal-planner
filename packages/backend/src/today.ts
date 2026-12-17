@@ -57,8 +57,9 @@ const jsonb = (tx: Tx, value: unknown) => tx.json(value as Parameters<Tx["json"]
 /**
  * Runs `fn` as the session user (the tables' owner): clients have no write grant on day_picks or
  * day_pick_items (nor the row lock that needs one), so the function writes them itself. Every statement
- * inside filters by an explicit household id. Back to `authenticated` afterwards; an error aborts the
- * whole transaction anyway.
+ * inside filters by an explicit household id. Back to `authenticated` afterwards.
+ * No try/finally on purpose: any error inside `fn` rolls the whole transaction back (the handler never catches
+ * and continues), and after a failed statement a `set local role` would itself fail and hide the real error.
  */
 async function asOwner<T>(tx: Tx, fn: () => Promise<T>): Promise<T> {
   await tx`set local role none`;
@@ -95,7 +96,7 @@ async function context(tx: Tx, household: string, today: string) {
 }
 
 /**
- * Writes the pick and its list. The pick row is upserted first, so a concurrent first pick of the same household
+ * Writes the pick, today's history row and the list. The pick row is upserted first, so a concurrent first pick of the same household
  * waits here for this one to commit. Items are upserted on (household, product): a product the new dish still
  * needs keeps its row, `checked` and `checked_by`; the others are deleted; new ones start unchecked.
  * The insert only happens while the caller is still a member of `household`.
@@ -115,6 +116,10 @@ async function savePick(tx: Tx, household: string, now: Date, today: string, c: 
         total_czk = excluded.total_czk, warnings = excluded.warnings, relaxed = excluded.relaxed
       returning 1`;
     if (saved.length === 0) throw new Error("household changed during the request");
+    // The last dish shown today stays history after a later day's pick replaces the row above.
+    await tx`insert into day_pick_history (household_id, picked_on, recipe_id)
+      values (${household}, ${today}, ${c.recipeId})
+      on conflict (household_id, picked_on) do update set recipe_id = excluded.recipe_id`;
     const rows = c.shopping.items.map((i) => ({
       product_id: i.productId, department: i.department, needed: i.needed, packs: i.packs, cost_czk: i.costCzk,
     }));

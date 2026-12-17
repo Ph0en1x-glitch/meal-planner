@@ -727,7 +727,13 @@ function generateWeek(input) {
     minCooks: layout.minCooks
   };
 }
-function replaceWeekSlot(input, plan, at, exclude = []) {
+var NotEligibleError = class extends Error {
+  constructor() {
+    super("not_eligible");
+    this.name = "NotEligibleError";
+  }
+};
+function replaceWeekSlot(input, plan, at, exclude = [], opts = {}) {
   const target = plan.slots.find((s) => s.day === at.day && s.meal === at.meal);
   if (!target || target.kind !== "cook" && target.kind !== "quick") throw new Error("not_replaceable");
   validateProfile(input.profile);
@@ -756,8 +762,13 @@ function replaceWeekSlot(input, plan, at, exclude = []) {
   }
   const added = [];
   let picked = null;
-  if (target.kind === "cook") {
-    const tryOpts = (opts) => pickFrom(ctx, ctx.eligible(opts).filter((r) => !skip.has(r.id) && cookAllowed(r, target, others)));
+  if (opts.recipeId !== void 0) {
+    const recipe = ctx.eligible({ meal: target.meal, quick: target.kind === "quick" }).find((r) => r.id === opts.recipeId);
+    if (!recipe) throw new NotEligibleError();
+    if (recipe.id === target.recipeId) return plan;
+    picked = { recipe, allowRecent: false, relaxed: false };
+  } else if (target.kind === "cook") {
+    const tryOpts = (opts2) => pickFrom(ctx, ctx.eligible(opts2).filter((r) => !skip.has(r.id) && cookAllowed(r, target, others)));
     let pick = tryOpts({ occasion: target.occasion, meal: target.meal });
     if (!pick && target.occasion !== void 0) {
       added.push("not_enough_recipes");
@@ -765,12 +776,12 @@ function replaceWeekSlot(input, plan, at, exclude = []) {
     }
     if (pick) picked = { ...pick, relaxed: false };
   } else {
-    let opts = { occasion: target.occasion, meal: target.meal, quick: true };
-    if (target.occasion !== void 0 && ctx.eligible(opts).length === 0) {
+    let opts2 = { occasion: target.occasion, meal: target.meal, quick: true };
+    if (target.occasion !== void 0 && ctx.eligible(opts2).length === 0) {
       added.push("not_enough_recipes");
-      opts = { meal: target.meal, quick: true };
+      opts2 = { meal: target.meal, quick: true };
     }
-    const pool = ctx.eligible(opts).filter((r) => !skip.has(r.id));
+    const pool = ctx.eligible(opts2).filter((r) => !skip.has(r.id));
     for (const [i, level] of QUICK_LEVELS.entries()) {
       const pick = pickFrom(ctx, pool.filter((r) => quickAllowed(r, target, level, others)));
       if (pick) {
@@ -923,7 +934,7 @@ function plusDays(isoDate, days) {
 }
 
 // packages/backend/src/household.ts
-async function loadPlanningContext(tx, today) {
+async function loadPlanningContext(tx, today, opts = {}) {
   const [h] = await tx`select public.my_household_id() as id`;
   if (!h?.id) throw new Error("no_household");
   const [p] = await tx`select * from household_profile where household_id = ${h.id}`;
@@ -940,13 +951,15 @@ async function loadPlanningContext(tx, today) {
     ) p on p.id = s.plan_id
     where s.kind in ('cook', 'quick') and p.starts_on + s.day >= ${minusDays(today, 21)}::date
     order by p.starts_on + s.day, s.position`;
-  const [pick] = await tx`
-    select recipe_id, picked_on::text as picked_on from day_picks
-    where household_id = ${h.id} and picked_on < ${today}::date and picked_on >= ${minusDays(today, 21)}::date`;
-  if (pick) {
-    const at = history.findIndex((r) => r.cooked_on > pick.picked_on);
-    history.splice(at < 0 ? history.length : at, 0, { recipe_id: pick.recipe_id, cooked_on: pick.picked_on });
-  }
+  const picks = await tx`
+    select recipe_id, picked_on::text as picked_on from day_pick_history
+    where household_id = ${h.id} and picked_on < ${opts.picksBefore ?? today}::date
+      and picked_on >= ${minusDays(today, 21)}::date
+    order by picked_on`;
+  const entries = [
+    ...history.map((r) => ({ recipeId: r.recipe_id, cookedOn: r.cooked_on })),
+    ...picks.map((r) => ({ recipeId: r.recipe_id, cookedOn: r.picked_on }))
+  ].sort((a, b) => a.cookedOn < b.cookedOn ? -1 : a.cookedOn > b.cookedOn ? 1 : 0);
   return {
     householdId: h.id,
     profile: {
@@ -964,7 +977,7 @@ async function loadPlanningContext(tx, today) {
       mealTypes: MEAL_ORDER.filter((m) => p.meal_types.includes(m))
     },
     pantry: pantry.map((r) => ({ productId: r.product_id, quantity: Number(r.quantity) })),
-    history: history.map((r) => ({ recipeId: r.recipe_id, cookedOn: r.cooked_on }))
+    history: entries
   };
 }
 
@@ -1218,6 +1231,9 @@ async function savePick(tx, household, now, today, c) {
         total_czk = excluded.total_czk, warnings = excluded.warnings, relaxed = excluded.relaxed
       returning 1`;
     if (saved.length === 0) throw new Error("household changed during the request");
+    await tx`insert into day_pick_history (household_id, picked_on, recipe_id)
+      values (${household}, ${today}, ${c.recipeId})
+      on conflict (household_id, picked_on) do update set recipe_id = excluded.recipe_id`;
     const rows = c.shopping.items.map((i) => ({
       product_id: i.productId,
       department: i.department,
@@ -1494,10 +1510,10 @@ function checkOccasions(occasions, mealTypes) {
     }
   });
 }
-async function weekInput(tx, deps, startsOn, occasions) {
+async function weekInput(tx, deps, startsOn, occasions, opts = {}) {
   const [catalog, ctx] = await Promise.all([
     loadCatalog(tx),
-    loadPlanningContext(tx, startsOn).catch((e) => {
+    loadPlanningContext(tx, startsOn, opts).catch((e) => {
       throw e instanceof Error && e.message === "no_household" ? new HttpError(409, "no_household") : e;
     })
   ]);
@@ -1522,27 +1538,6 @@ async function generate(tx, deps, occasions) {
   const meta = { createdOn, startsOn, mealTypes, weeklyBudgetCzk: input.profile.weeklyBudgetCzk };
   return readPlanDto(tx, await savePlan(tx, householdId2, meta, week));
 }
-function withRecipe(input, plan, target, recipe) {
-  const { products } = input.catalog;
-  const byId2 = new Map(input.catalog.recipes.map((r) => [r.id, r]));
-  const slots = plan.slots.map((s) => {
-    if (s.position === target.position) {
-      return { ...s, recipeId: recipe.id, ingredients: scaleIngredients(recipe, s.servings, products) };
-    }
-    if (s.kind === "leftover" && s.cookPosition === target.position) return { ...s, recipeId: recipe.id };
-    return s;
-  });
-  const ingredients = slots.flatMap((s) => {
-    if (s.kind !== "cook" && s.kind !== "quick") return [];
-    const r = s.recipeId === void 0 ? void 0 : byId2.get(s.recipeId);
-    if (!r) throw new HttpError(409, "plan_outdated");
-    return scaleIngredients(r, s.servings, products);
-  });
-  const shopping = buildShoppingList(ingredients, input.pantry, products);
-  const overBudgetCzk = Math.round(Math.max(0, shopping.totalCzk - input.profile.weeklyBudgetCzk) * 100) / 100;
-  const warnings = [.../* @__PURE__ */ new Set([...plan.warnings.filter((w) => w !== "missing_price"), ...shopping.warnings])];
-  return { ...plan, slots, shopping, overBudgetCzk, warnings };
-}
 async function replace(tx, deps, planId, at, recipeId) {
   const stored = await loadPlan(tx, planId);
   if (!stored) throw new HttpError(404, "plan_not_found");
@@ -1550,24 +1545,25 @@ async function replace(tx, deps, planId, at, recipeId) {
   const target = stored.plan.slots.find((s) => s.day === at.day && s.meal === at.meal);
   if (!target || target.kind !== "cook" && target.kind !== "quick") throw new HttpError(400, "not_replaceable");
   const occasions = stored.plan.slots.flatMap((s) => s.occasion ? [{ day: s.day, meal: s.meal, occasion: s.occasion }] : []);
-  const { input } = await weekInput(tx, deps, stored.startsOn, occasions);
+  const today = pragueToday(deps.now());
+  const picksBefore = today > stored.startsOn ? today : stored.startsOn;
+  const { input } = await weekInput(tx, deps, stored.startsOn, occasions, { picksBefore });
   const servings = householdServings(input.profile);
   const plan = {
     ...stored.plan,
     slots: stored.plan.slots.map((s) => (s.kind === "cook" || s.kind === "quick") && s.servings === void 0 ? { ...s, servings } : s)
   };
-  if (recipeId !== void 0) {
-    const recipe = eligibleRecipes(input.catalog, input.profile, { meal: at.meal, quick: target.kind === "quick" }).find((r) => r.id === recipeId);
-    if (!recipe) throw new HttpError(400, "not_eligible");
-    if (recipe.id === target.recipeId) return readPlanDto(tx, planId);
-    const current = plan.slots.find((s) => s.position === target.position);
-    await saveReplacement(tx, { ...stored, plan }, at, withRecipe(input, plan, current, recipe));
-    return readPlanDto(tx, planId);
-  }
   let next;
   try {
-    next = replaceWeekSlot(input, plan, at, stored.rejected.get(target.position) ?? []);
+    next = replaceWeekSlot(
+      input,
+      plan,
+      at,
+      stored.rejected.get(target.position) ?? [],
+      recipeId !== void 0 ? { recipeId } : {}
+    );
   } catch (e) {
+    if (e instanceof NotEligibleError) throw new HttpError(400, "not_eligible");
     if (e instanceof Error && e.message === "not_replaceable") throw new HttpError(400, "not_replaceable");
     if (e instanceof Error && e.message === "recipe_not_in_catalog") throw new HttpError(409, "plan_outdated");
     throw e;

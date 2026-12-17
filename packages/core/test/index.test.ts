@@ -4,7 +4,7 @@ import * as api from "../src/index";
 describe("public API", () => {
   it("exports exactly the documented runtime functions", () => {
     expect(Object.keys(api).sort()).toEqual([
-      "MEAL_ORDER", "OCCASIONS", "buildShoppingList", "eligibleRecipes", "generatePlan", "generateWeek", "householdServings", "isRecent",
+      "MEAL_ORDER", "NotEligibleError", "OCCASIONS", "buildShoppingList", "eligibleRecipes", "generatePlan", "generateWeek", "householdServings", "isRecent",
       "isRecipeSafe", "layoutWeek", "macroFit", "macrosPerServing", "replaceSlot", "replaceWeekSlot", "resolveBlocked",
       "scaleIngredients", "scoreRecipe", "suggestDish", "validateCatalog",
     ]);
