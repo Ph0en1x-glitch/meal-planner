@@ -11,6 +11,8 @@ import { ApiError } from "../../data/errors";
 import { useLanguage, useTranslation } from "../../i18n";
 import { formatCzk } from "../../lib/format";
 import { font, tokens } from "../../theme";
+import { useHowtoAuto } from "../howto/howtoFlag";
+import { HowtoOverlay } from "../howto/HowtoOverlay";
 import { EmptyPlate } from "../menu/EmptyPlate";
 import { macroTexts } from "../menu/MacroChips";
 import { usePragueToday } from "../menu/useToday";
@@ -37,6 +39,9 @@ export function TodayScreen({ scrollGesture = null }: { scrollGesture?: NativeGe
   useTodayRealtime();
   const [asking, setAsking] = useState(false);
   const [hint, setHint] = useState<string | null>(null);
+  // «Как пользоваться» opens by itself the first time a user sees this mode; the questions sheet
+  // (onboarding's "today" finish opens it) waits until it is closed: one modal at a time.
+  const howto = useHowtoAuto("today", !pick.query.isPending);
 
   // The offline hint of a blocked swipe goes once the connection is back.
   useEffect(() => {
@@ -54,17 +59,20 @@ export function TodayScreen({ scrollGesture = null }: { scrollGesture?: NativeGe
   };
   const dish = pick.pick;
   const questions = (
-    <TodayQuestions
-      visible={asking}
-      initial={dish ? { meal: dish.meal, maxMinutes: (dish.maxMinutes as TodayMinutes | null) ?? null, occasion: dish.occasion } : null}
-      onConfirm={(answers) => {
-        void pick.pickDish(answers).then(() => setAsking(false), () => {});
-      }}
-      onClose={() => setAsking(false)}
-      busy={pick.picking}
-      offline={!pick.online}
-      error={pick.pickError}
-    />
+    <>
+      <HowtoOverlay mode="today" visible={howto.visible} onClose={howto.dismiss} />
+      <TodayQuestions
+        visible={asking && !howto.visible}
+        initial={dish ? { meal: dish.meal, maxMinutes: (dish.maxMinutes as TodayMinutes | null) ?? null, occasion: dish.occasion } : null}
+        onConfirm={(answers) => {
+          void pick.pickDish(answers).then(() => setAsking(false), () => {});
+        }}
+        onClose={() => setAsking(false)}
+        busy={pick.picking}
+        offline={!pick.online}
+        error={pick.pickError}
+      />
+    </>
   );
 
   if (pick.query.isPending) {

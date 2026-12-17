@@ -21,6 +21,8 @@ import { queryKeys } from "../../data/queryClient";
 import type { HouseholdProfileRow, PlanDto, PlanOccasion } from "../../data/types";
 import { useLanguage, useTranslation } from "../../i18n";
 import { font, tokens } from "../../theme";
+import { useHowtoAuto } from "../howto/howtoFlag";
+import { HowtoOverlay } from "../howto/HowtoOverlay";
 import { useMenuMode } from "../today/menuMode";
 import { ModeSwitch } from "../today/ModeSwitch";
 import { TodayScreen } from "../today/TodayScreen";
@@ -52,6 +54,8 @@ export function MenuScreen() {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [mode, setMode] = useMenuMode();
   const swipe = useSwipeReplace();
+  // «Как пользоваться» opens by itself the first time a user sees their week.
+  const howto = useHowtoAuto("week", mode === "week" && !!week.plan);
   // The page's scroll gesture, handed to the plate pan so a horizontal swipe blocks scrolling.
   const [scrollGesture, setScrollGesture] = useState<NativeGesture | null>(null);
 
@@ -170,6 +174,7 @@ export function MenuScreen() {
         />
       ) : null}
       {mode === "today" ? <TodaySnackbar style={snackbarDock} /> : null}
+      <HowtoOverlay mode="week" visible={howto.visible} onClose={howto.dismiss} />
     </GestureHandlerRootView>
   );
 }

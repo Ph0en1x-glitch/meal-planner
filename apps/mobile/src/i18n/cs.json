@@ -565,5 +565,64 @@
       "loadOffline": "Bez připojení. Jídlo dne se načte, až bude internet."
     },
     "perServing": "Na porci: {{macros}}"
+  },
+  "howto": {
+    "row": "Jak aplikaci používat",
+    "rowHint": "Krátký návod k ovládání gesty",
+    "next": "Dále",
+    "skip": "Přeskočit",
+    "start": "Začít",
+    "progress": "Krok {{step}} z {{count}}",
+    "demoUndo": "Vrátit",
+    "demoReplaced": "Jídlo vyměněno",
+    "week": {
+      "swipe": {
+        "title": "Listujte mezi jídly",
+        "text": "Posuňte talíř doleva nebo doprava — otevře se sousední jídlo.",
+        "a11y": "Animace: talíř odjede do strany a přijede sousední."
+      },
+      "tap": {
+        "title": "Klepněte na talíř — otevře se recept",
+        "text": "Najdete tam suroviny, postup a bílkoviny, tuky a sacharidy na porci.",
+        "a11y": "Animace: prst klepne na talíř a talíř se zvětší."
+      },
+      "down": {
+        "title": "Jídlo vám nesedí? Stáhněte talíř dolů — vybereme jiné",
+        "text": "Rozmysleli jste si to — klepněte na „Vrátit“.",
+        "a11y": "Animace: talíř odjede dolů, přijede nový a objeví se tlačítko „Vrátit“."
+      },
+      "list": {
+        "title": "Nákupní seznam je společný pro celou rodinu — odškrtnutí vidí všichni hned",
+        "text": "Odškrtávejte nakoupené v obchodě — ostatní to uvidí u sebe.",
+        "a11y": "Animace: v nákupním seznamu se objeví zaškrtnutí a vedle něj avatar člena rodiny."
+      }
+    },
+    "today": {
+      "ask": {
+        "title": "Odpovězte na pár otázek — vybereme jedno jídlo",
+        "text": "Jaké jídlo, kolik máte času a jestli je nějaká příležitost.",
+        "a11y": "Animace: postupně se vyberou odpovědi a pak se objeví talíř."
+      },
+      "plate": {
+        "title": "Stáhněte dolů — jiné jídlo; klepněte — recept",
+        "text": "Nákupní seznam k jídlu najdete níže na obrazovce.",
+        "a11y": "Animace: talíř odjede dolů a přijede nový."
+      }
+    },
+    "chips": {
+      "meal": "Večeře",
+      "time": "Do 40 minut",
+      "occasion": "Bez příležitosti"
+    }
+  },
+  "feedback": {
+    "row": "Dotazy a návrhy",
+    "rowHint": "Napište vývojáři",
+    "subject": "Planeat — dotaz nebo návrh",
+    "infoTitle": "Servisní informace",
+    "fallbackTitle": "Poštu se nepodařilo otevřít",
+    "fallbackBody": "Napište nám na tuto adresu:",
+    "copy": "Zkopírovat",
+    "copied": "Zkopírováno"
   }
 }

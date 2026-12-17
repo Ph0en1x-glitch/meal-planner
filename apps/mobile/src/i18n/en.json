@@ -565,5 +565,64 @@
       "loadOffline": "No connection. The dish of the day will load once you're online."
     },
     "perServing": "Per serving: {{macros}}"
+  },
+  "howto": {
+    "row": "How to use",
+    "rowHint": "A short guide to the gestures",
+    "next": "Next",
+    "skip": "Skip",
+    "start": "Start",
+    "progress": "Step {{step}} of {{count}}",
+    "demoUndo": "Undo",
+    "demoReplaced": "Dish replaced",
+    "week": {
+      "swipe": {
+        "title": "Swipe through your meals",
+        "text": "Swipe the plate left or right to see the next meal.",
+        "a11y": "Animation: the plate slides aside and the next one slides in."
+      },
+      "tap": {
+        "title": "Tap the plate to open the recipe",
+        "text": "It has the ingredients, the steps, and protein, fat and carbohydrates per serving.",
+        "a11y": "Animation: a finger taps the plate and the plate grows."
+      },
+      "down": {
+        "title": "Don't fancy a dish? Swipe down and we'll pick another",
+        "text": "Changed your mind? Tap “Undo”.",
+        "a11y": "Animation: the plate slides down, a new one drops in and an Undo button appears."
+      },
+      "list": {
+        "title": "The shopping list is shared by the family — ticks show up for everyone at once",
+        "text": "Tick things off in the shop and the others see it on their phones.",
+        "a11y": "Animation: an item on the shopping list is ticked and a family member's avatar appears next to it."
+      }
+    },
+    "today": {
+      "ask": {
+        "title": "Answer a couple of questions and we'll pick one dish",
+        "text": "Which meal, how much time you have and whether there's an occasion.",
+        "a11y": "Animation: answers are picked one by one, then a plate appears."
+      },
+      "plate": {
+        "title": "Swipe down for another dish; tap for the recipe",
+        "text": "The shopping list for the dish is further down the screen.",
+        "a11y": "Animation: the plate slides down and a new one drops in."
+      }
+    },
+    "chips": {
+      "meal": "Dinner",
+      "time": "Up to 40 minutes",
+      "occasion": "No occasion"
+    }
+  },
+  "feedback": {
+    "row": "Questions and suggestions",
+    "rowHint": "Write to the developer",
+    "subject": "Planeat — question or suggestion",
+    "infoTitle": "Service information",
+    "fallbackTitle": "Couldn't open your mail app",
+    "fallbackBody": "Write to us at this address:",
+    "copy": "Copy",
+    "copied": "Copied"
   }
 }

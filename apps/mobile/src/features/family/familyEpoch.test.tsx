@@ -1,3 +1,5 @@
+jest.mock("react-native-worklets", () => require("../menu/testing/reanimatedMock").workletsModule);
+jest.mock("react-native-reanimated", () => require("../menu/testing/reanimatedMock").reanimatedModule);
 // Join from the family tab with the real resetHouseholdData: old household state must not linger.
 jest.mock("@react-native-async-storage/async-storage", () => require("../../data/testing/mocks").asyncStorageModule);
 jest.mock("@react-native-community/netinfo", () => require("../../data/testing/mocks").netInfoModule);
