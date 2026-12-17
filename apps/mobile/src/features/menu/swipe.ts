@@ -17,3 +17,47 @@ export function releaseTarget(base: number, moved: number, velocityX: number, co
   else if (moved < -STEP_THRESHOLD) to = base - 1;
   return Math.min(Math.max(count - 1, 0), Math.max(0, to));
 }
+
+/**
+ * A tap that lands this soon after a pan that really moved the plate is dropped (a finger lifting
+ * off a flick can register as a tap on some devices). Only pans that activated count: a plain tap
+ * also ends the pans (finalize without activation), and counting those swallowed every tap on
+ * Android, where the tap arrives after the pan's finalize.
+ */
+export const TAP_AFTER_PAN_MS = 300;
+
+export function tapAllowed(lastPanEnd: number | null, now: number): boolean {
+  return lastPanEnd === null || now - lastPanEnd >= TAP_AFTER_PAN_MS;
+}
+
+/** Whether (x, y), in stage coordinates, is on the centre plate (a circle of `plate` centred on the stage). */
+export function hitsPlate(x: number, y: number, width: number, plate: number, height: number): boolean {
+  "worklet";
+  const dx = x - width / 2;
+  const dy = y - height / 2;
+  const r = plate / 2;
+  return dx * dx + dy * dy <= r * r;
+}
+
+/** How far (pt) or how fast (pt/s) a downward pull must go to replace the dish. */
+export const DOWN_THRESHOLD = 90;
+export const DOWN_VELOCITY = 800;
+
+/** Whether a released downward pull counts as "replace" (a fast flick down wins over a short pull). */
+export function releaseDown(translationY: number, velocityY: number): boolean {
+  "worklet";
+  if (velocityY < -DOWN_VELOCITY) return false;
+  return translationY >= DOWN_THRESHOLD || velocityY > DOWN_VELOCITY;
+}
+
+export type SwipeDownAction = "replace" | "notCook" | "offline" | "none";
+
+/**
+ * What a swipe down on the plate does: only a cook is replaced (its leftovers follow it on the
+ * server), and only online. A leftover, quick meal or empty slot springs back with a hint.
+ */
+export function swipeDownAction(slot: { kind: string; recipeId: string | null } | null | undefined, online: boolean): SwipeDownAction {
+  if (!slot) return "none";
+  if (slot.kind !== "cook" || !slot.recipeId) return "notCook";
+  return online ? "replace" : "offline";
+}

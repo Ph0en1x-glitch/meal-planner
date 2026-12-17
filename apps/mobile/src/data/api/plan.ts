@@ -5,7 +5,7 @@ import type { MealType, PlanDto, PlanOccasion } from "../types";
 
 type PlanBody =
   | { action: "generate"; occasions?: PlanOccasion[] }
-  | { action: "replace"; planId: string; day: number; meal: MealType }
+  | { action: "replace"; planId: string; day: number; meal: MealType; recipeId?: string }
   | { action: "get"; date?: string; planId?: string };
 
 type InvokeError = { name?: string; message?: string; context?: { status?: number; json?: () => Promise<unknown> } };
@@ -51,7 +51,11 @@ export async function getPlan(args: { date?: string; planId?: string } = {}): Pr
   }
 }
 
-/** Replace one cook/quick slot. Errors: not_replaceable, plan_outdated (offer to regenerate), plan_not_found. */
-export function replaceSlot(planId: string, day: number, meal: MealType): Promise<PlanDto> {
-  return callPlan({ action: "replace", planId, day, meal });
+/**
+ * Replace one cook/quick slot (its leftovers follow). With `recipeId` the slot gets exactly that
+ * recipe (the undo of a swipe), or 400 `not_eligible` when it no longer fits the slot.
+ * Errors: not_replaceable, not_eligible, plan_outdated (offer to regenerate), plan_not_found.
+ */
+export function replaceSlot(planId: string, day: number, meal: MealType, recipeId?: string): Promise<PlanDto> {
+  return callPlan(recipeId ? { action: "replace", planId, day, meal, recipeId } : { action: "replace", planId, day, meal });
 }

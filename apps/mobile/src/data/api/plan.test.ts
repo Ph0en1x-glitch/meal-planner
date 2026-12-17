@@ -58,3 +58,21 @@ it("maps a fetch failure to ApiError('network')", async () => {
   mockSupabase.functions.invoke.mockResolvedValue({ data: null, error: new FunctionsFetchError(new TypeError("Network request failed")) });
   await expect(getPlan()).rejects.toMatchObject({ code: "network" });
 });
+
+it("sends replace with an explicit recipeId only when one is given", async () => {
+  mockSupabase.functions.invoke.mockResolvedValue({ data: { plan }, error: null });
+  await replaceSlot("p1", 2, "dinner");
+  expect(mockSupabase.functions.invoke).toHaveBeenLastCalledWith("plan", { body: { action: "replace", planId: "p1", day: 2, meal: "dinner" } });
+  await replaceSlot("p1", 2, "dinner", "r-soup");
+  expect(mockSupabase.functions.invoke).toHaveBeenLastCalledWith("plan", {
+    body: { action: "replace", planId: "p1", day: 2, meal: "dinner", recipeId: "r-soup" },
+  });
+});
+
+it("maps 400 not_eligible on replace with a recipeId to ApiError('not_eligible')", async () => {
+  mockSupabase.functions.invoke.mockResolvedValue({
+    data: null,
+    error: new FunctionsHttpError(httpErrorContext(400, { error: "not_eligible" })),
+  });
+  await expect(replaceSlot("p1", 2, "dinner", "r-old")).rejects.toMatchObject({ code: "not_eligible", status: 400 });
+});

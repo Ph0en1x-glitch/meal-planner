@@ -20,6 +20,14 @@
       "ml": "ml",
       "l": "l",
       "pcs": "pcs"
+    },
+    "macros": {
+      "protein": "Protein",
+      "fat": "Fat",
+      "carbs": "Carbs",
+      "kcal": "kcal",
+      "grams": "{{label}} {{value}} g",
+      "energy": "{{value}} {{label}}"
     }
   },
   "tabs": {
@@ -352,13 +360,9 @@
       "servings_many": "{{count}} servings",
       "servings_other": "{{count}} servings"
     },
-    "macros": {
-      "protein": "P {{value}} g",
-      "kcal": "{{value}} kcal"
-    },
     "hero": {
       "open": "Open recipe: {{name}}",
-      "hint": "Swipe left or right for the neighbouring meal",
+      "hint": "Swipe left or right for the neighbouring meal, down for another dish",
       "swipe": "swipe for the next meal"
     },
     "emptySlot": {
@@ -438,15 +442,19 @@
       "title": "This week has ended",
       "text": "This menu was for a past week. Make a new one, it takes a few seconds.",
       "cta": "Make a new menu"
+    },
+    "swipe": {
+      "replaced": "Dish replaced",
+      "undo": "Undo",
+      "undoFailed": "The previous dish no longer fits, so it can't come back",
+      "notCook": "Only a cooked dish can be replaced with a swipe down",
+      "offline": "You can't replace a dish offline",
+      "outdated": "This menu is out of date — make a new one",
+      "error": "Couldn't replace the dish",
+      "a11yReplace": "Another dish"
     }
   },
   "recipe": {
-    "macros": {
-      "protein": "P {{value}} g",
-      "fat": "F {{value}} g",
-      "carbs": "C {{value}} g",
-      "kcal": "{{value}} kcal"
-    },
     "info": {
       "minutes": "{{count}} min",
       "servings_one": "{{count}} serving",

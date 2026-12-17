@@ -5,6 +5,7 @@ import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withSpri
 import type { Macros } from "../../data/api/catalog";
 import { useTranslation } from "../../i18n";
 import { font, tokens } from "../../theme";
+import { macroTexts } from "../menu/MacroChips";
 import { Plate, type PlateRecipe } from "../menu/Plate";
 import { flightStart, hasFlight, takeFlight } from "../../lib/flight";
 
@@ -31,6 +32,7 @@ export type RecipeHeroProps = {
  */
 export function RecipeHero({ recipe, macros, rootRef, name }: RecipeHeroProps) {
   const { t } = useTranslation();
+  const texts = macros ? macroTexts(t, macros) : null;
   const recipeId = recipe?.id ?? null;
   const plateRef = useRef<ComponentRef<typeof View>>(null);
   const flying = useRef(Platform.OS !== "web" && recipeId !== null && hasFlight(recipeId));
@@ -129,12 +131,12 @@ export function RecipeHero({ recipe, macros, rootRef, name }: RecipeHeroProps) {
       >
         <Plate recipe={recipe} size={HERO_PLATE} shadow="hero" photo="full" />
       </Animated.View>
-      {macros ? (
+      {texts ? (
         <Animated.View style={[StyleSheet.absoluteFill, chipsStyle]} pointerEvents="none" testID="recipe-macros">
-          <Text style={[styles.chip, styles.protein]}>{t("recipe.macros.protein", { value: Math.round(macros.protein) })}</Text>
-          <Text style={[styles.chip, styles.fat]}>{t("recipe.macros.fat", { value: Math.round(macros.fat) })}</Text>
-          <Text style={[styles.chip, styles.carbs]}>{t("recipe.macros.carbs", { value: Math.round(macros.carbs) })}</Text>
-          <Text style={[styles.chip, styles.kcal]}>{t("recipe.macros.kcal", { value: Math.round(macros.kcal) })}</Text>
+          <Text style={[styles.chip, styles.protein]}>{texts.protein}</Text>
+          <Text style={[styles.chip, styles.fat]}>{texts.fat}</Text>
+          <Text style={[styles.chip, styles.carbs]}>{texts.carbs}</Text>
+          <Text style={[styles.chip, styles.kcal]}>{texts.kcal}</Text>
         </Animated.View>
       ) : null}
     </View>

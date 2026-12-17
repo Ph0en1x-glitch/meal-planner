@@ -20,6 +20,14 @@
       "ml": "ml",
       "l": "l",
       "pcs": "ks"
+    },
+    "macros": {
+      "protein": "Bílkoviny",
+      "fat": "Tuky",
+      "carbs": "Sacharidy",
+      "kcal": "kcal",
+      "grams": "{{label}} {{value}} g",
+      "energy": "{{value}} {{label}}"
     }
   },
   "tabs": {
@@ -352,13 +360,9 @@
       "servings_many": "{{count}} porce",
       "servings_other": "{{count}} porcí"
     },
-    "macros": {
-      "protein": "B {{value}} g",
-      "kcal": "{{value}} kcal"
-    },
     "hero": {
       "open": "Otevřít recept: {{name}}",
-      "hint": "Přejeďte doleva nebo doprava na sousední jídlo",
+      "hint": "Přejeďte doleva nebo doprava na sousední jídlo, dolů pro jiné jídlo",
       "swipe": "přejeďte na další jídlo"
     },
     "emptySlot": {
@@ -438,15 +442,19 @@
       "title": "Tento týden skončil",
       "text": "Menu bylo na minulý týden. Sestavte nové, zabere to pár vteřin.",
       "cta": "Sestavit nové menu"
+    },
+    "swipe": {
+      "replaced": "Jídlo vyměněno",
+      "undo": "Vrátit",
+      "undoFailed": "Původní jídlo už nesedí, nejde ho vrátit",
+      "notCook": "Přejetím dolů jde vyměnit jen jídlo, které se vaří",
+      "offline": "Bez připojení jídlo vyměnit nejde",
+      "outdated": "Menu je zastaralé — vytvořte nové",
+      "error": "Jídlo se nepodařilo vyměnit",
+      "a11yReplace": "Jiné jídlo"
     }
   },
   "recipe": {
-    "macros": {
-      "protein": "B {{value}} g",
-      "fat": "T {{value}} g",
-      "carbs": "S {{value}} g",
-      "kcal": "{{value}} kcal"
-    },
     "info": {
       "minutes": "{{count}} min",
       "servings_one": "{{count}} porce",

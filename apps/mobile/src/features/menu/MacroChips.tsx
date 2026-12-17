@@ -1,9 +1,26 @@
 import { StyleSheet, Text, View } from "react-native";
 
+import type { TFunction } from "i18next";
+
 import { useTranslation } from "../../i18n";
 import { font, tokens } from "../../theme";
 
 export type MacroValues = { protein: number; fat: number; carbs: number; kcal: number };
+
+/**
+ * The macro chip texts with the names spelled out: «Белки 24 г», «Жиры 14 г», «Углеводы 46 г»,
+ * «410 ккал» (`common.macros.*`), values rounded. Shared by the menu, recipe and today screens.
+ */
+export function macroTexts(t: TFunction, macros: MacroValues): Record<keyof MacroValues, string> {
+  const grams = (key: "protein" | "fat" | "carbs") =>
+    t("common.macros.grams", { label: t(`common.macros.${key}`), value: Math.round(macros[key]) });
+  return {
+    protein: grams("protein"),
+    fat: grams("fat"),
+    carbs: grams("carbs"),
+    kcal: t("common.macros.energy", { label: t("common.macros.kcal"), value: Math.round(macros.kcal) }),
+  };
+}
 
 /**
  * The two chips floating around the hero plate (`D-Home`): protein top-left on white, kcal
@@ -14,10 +31,9 @@ export function MacroChips({ macros, minutes, servings }: {
   macros: MacroValues | null; minutes: number | null; servings: number | null;
 }) {
   const { t } = useTranslation();
-  const first = macros ? t("menu.macros.protein", { value: Math.round(macros.protein) })
-    : minutes != null ? t("menu.info.minutes", { count: minutes }) : null;
-  const second = macros ? t("menu.macros.kcal", { value: Math.round(macros.kcal) })
-    : servings != null ? t("menu.info.servings", { count: servings }) : null;
+  const texts = macros ? macroTexts(t, macros) : null;
+  const first = texts ? texts.protein : minutes != null ? t("menu.info.minutes", { count: minutes }) : null;
+  const second = texts ? texts.kcal : servings != null ? t("menu.info.servings", { count: servings }) : null;
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none" testID="macro-chips">
       {first ? <Text style={[styles.chip, styles.light]}>{first}</Text> : null}

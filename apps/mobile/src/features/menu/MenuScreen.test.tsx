@@ -17,10 +17,12 @@ let mockOnline = true;
 jest.mock("../../data/offlineQueue", () => ({ useOnline: () => mockOnline, isOnline: () => mockOnline }));
 jest.mock("react-native-gesture-handler", () => require("./testing/reanimatedMock").gestureHandlerModule);
 
-import { fireEvent, screen, within } from "@testing-library/react-native";
+import { act, fireEvent, screen, within } from "@testing-library/react-native";
 
+import { ApiError } from "../../data/errors";
 import { tokens } from "../../theme";
 import { MenuScreen } from "./MenuScreen";
+import { gesturesOf, pan, tap, touchWithoutPan } from "./testing/gestures";
 import { catalogModule, familyModule, pantryModule, planModule, profileModule, routerMock } from "./testing/mocks";
 import { RECIPES, dinnerWeek, makePlan } from "./testing/fixtures";
 import { renderMenu } from "./testing/render";
@@ -83,18 +85,58 @@ describe("hero", () => {
     await show(dinnerWeek());
     expect(await screen.findByText("Lentil soup")).toBeTruthy();
     expect(screen.getByTestId("hero-label")).toHaveTextContent(/Cook/);
-    await fireEvent.press(screen.getByTestId("plate-hero"));
+    await tap(screen.getByTestId("plate-stage"), 195, 150);
     expect(routerMock.push).toHaveBeenCalledWith("/recipe/2/dinner");
   });
 
-  it("shows the recipe's per-serving protein and kcal on the hero chips", async () => {
+  it("opens the recipe on a tap the pans saw but never activated on (the Android tap bug)", async () => {
+    await show(dinnerWeek());
+    await screen.findByText("Lentil soup");
+    const stage = screen.getByTestId("plate-stage");
+    // Every touch ends both pans (finalize without activation); that must not count as a swipe.
+    await touchWithoutPan(stage, "x");
+    await touchWithoutPan(stage, "y");
+    await tap(stage, 195, 150);
+    expect(routerMock.push).toHaveBeenCalledWith("/recipe/2/dinner");
+  });
+
+  it("composes the tap with both pans in one detector", async () => {
+    await show(dinnerWeek());
+    await screen.findByText("Lentil soup");
+    expect(gesturesOf(screen.getByTestId("plate-stage")).map((g) => g.type).sort()).toEqual(["pan", "pan", "tap"]);
+  });
+
+  it("never opens the recipe from a pan, nor from a tap right after one", async () => {
+    await show(dinnerWeek());
+    await screen.findByText("Lentil soup");
+    const stage = screen.getByTestId("plate-stage");
+    await pan(stage, "x", 20);
+    await tap(stage, 195, 150);
+    expect(routerMock.push).not.toHaveBeenCalled();
+  });
+
+  it("does not open the recipe from a tap on a side plate", async () => {
+    await show(dinnerWeek());
+    await screen.findByText("Lentil soup");
+    await tap(screen.getByTestId("plate-stage"), 20, 150);
+    expect(routerMock.push).not.toHaveBeenCalled();
+  });
+
+  it("opens the recipe from the accessibility activate action", async () => {
+    await show(dinnerWeek());
+    await screen.findByText("Lentil soup");
+    await fireEvent(screen.getByTestId("plate-hero"), "accessibilityAction", { nativeEvent: { actionName: "activate" } });
+    expect(routerMock.push).toHaveBeenCalledWith("/recipe/2/dinner");
+  });
+
+  it("shows the recipe's per-serving protein and kcal on the hero chips, with full names", async () => {
     catalogModule.getRecipes.mockResolvedValue(
       RECIPES.map((r) => (r.id === "r-soup" ? { ...r, macros: { protein: 24.4, fat: 14, carbs: 46, kcal: 409.6 } } : r)),
     );
     await show(dinnerWeek());
     await screen.findByText("Lentil soup");
     const chips = screen.getByTestId("macro-chips");
-    expect(within(chips).getByText("P 24 g")).toBeTruthy();
+    expect(within(chips).getByText("Protein 24 g")).toBeTruthy();
     expect(within(chips).getByText("410 kcal")).toBeTruthy();
   });
 
@@ -251,5 +293,107 @@ describe("rest of the screen", () => {
     await show(dinnerWeek());
     const button = await screen.findByTestId("new-menu");
     expect(button).toBeDisabled();
+  });
+});
+
+describe("swipe down to replace", () => {
+  const weekWith = (day2: string, id = "plan-1") => {
+    const p = dinnerWeek();
+    const day = p.days[2]!;
+    return { ...p, id, days: p.days.map((d) => (d === day ? { ...d, slots: [{ ...d.slots[0]!, recipeId: day2 }] } : d)) };
+  };
+
+  const swipeDown = async (distance = 140) => pan(screen.getByTestId("plate-stage"), "y", distance, 0);
+
+  it("replaces the cook, shows the new dish and offers an undo that restores the previous recipe", async () => {
+    await show(dinnerWeek());
+    await screen.findByText("Lentil soup");
+    planModule.replaceSlot.mockResolvedValueOnce(weekWith("r-pasta", "plan-1"));
+    await swipeDown();
+    expect(planModule.replaceSlot).toHaveBeenCalledWith("plan-1", 2, "dinner");
+    expect(await screen.findByText("Pasta primavera")).toBeTruthy();
+    const snack = screen.getByTestId("swipe-undo");
+    expect(within(snack).getByText("Dish replaced")).toBeTruthy();
+
+    planModule.replaceSlot.mockResolvedValueOnce(weekWith("r-soup", "plan-1"));
+    await fireEvent.press(within(snack).getByText("Undo"));
+    expect(planModule.replaceSlot).toHaveBeenLastCalledWith("plan-1", 2, "dinner", "r-soup");
+    expect(await screen.findByText("Lentil soup")).toBeTruthy();
+    expect(screen.queryByTestId("swipe-undo")).toBeNull();
+  });
+
+  it("takes the undo away after 6 seconds", async () => {
+    jest.useFakeTimers({ advanceTimers: true });
+    try {
+      await show(dinnerWeek());
+      await screen.findByText("Lentil soup");
+      planModule.replaceSlot.mockResolvedValueOnce(weekWith("r-pasta"));
+      await swipeDown();
+      await screen.findByText("Pasta primavera");
+      await act(async () => jest.advanceTimersByTime(5900));
+      expect(screen.getByTestId("swipe-undo")).toBeTruthy();
+      await act(async () => jest.advanceTimersByTime(200));
+      expect(screen.queryByTestId("swipe-undo")).toBeNull();
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it("says the old dish cannot come back when the undo is not_eligible", async () => {
+    await show(dinnerWeek());
+    await screen.findByText("Lentil soup");
+    planModule.replaceSlot.mockResolvedValueOnce(weekWith("r-pasta"));
+    await swipeDown();
+    await screen.findByText("Pasta primavera");
+    planModule.replaceSlot.mockRejectedValueOnce(new ApiError("not_eligible", 400));
+    await fireEvent.press(within(screen.getByTestId("swipe-undo")).getByText("Undo"));
+    expect(await screen.findByText(/previous dish no longer fits/)).toBeTruthy();
+    expect(screen.getByText("Pasta primavera")).toBeTruthy();
+  });
+
+  it("keeps the dish and shows the error when the replace fails", async () => {
+    await show(dinnerWeek());
+    await screen.findByText("Lentil soup");
+    planModule.replaceSlot.mockRejectedValueOnce(new ApiError("internal", 500));
+    await swipeDown();
+    expect(await screen.findByText("Couldn't replace the dish")).toBeTruthy();
+    expect(screen.getByText("Lentil soup")).toBeTruthy();
+    expect(screen.queryByTestId("swipe-undo")).toBeNull();
+  });
+
+  it("does not call the server for a leftover or an empty slot and shows a hint", async () => {
+    await show(dinnerWeek());
+    await screen.findByText("Lentil soup");
+    await fireEvent.press(screen.getByTestId("week-day-3"));
+    await swipeDown();
+    expect(planModule.replaceSlot).not.toHaveBeenCalled();
+    expect(screen.getByText(/Only a cooked dish/)).toBeTruthy();
+    await fireEvent.press(screen.getByTestId("week-day-5"));
+    await swipeDown();
+    expect(planModule.replaceSlot).not.toHaveBeenCalled();
+  });
+
+  it("is unavailable offline", async () => {
+    mockOnline = false;
+    await show(dinnerWeek());
+    await screen.findByText("Lentil soup");
+    await swipeDown();
+    expect(planModule.replaceSlot).not.toHaveBeenCalled();
+    expect(screen.getByText("You can't replace a dish offline")).toBeTruthy();
+  });
+
+  it("ignores a short pull", async () => {
+    await show(dinnerWeek());
+    await screen.findByText("Lentil soup");
+    await swipeDown(30);
+    expect(planModule.replaceSlot).not.toHaveBeenCalled();
+    expect(screen.queryByTestId("swipe-toast")).toBeNull();
+  });
+
+  it("blocks the page scroll with the vertical pan too", async () => {
+    await show(dinnerWeek());
+    await screen.findByText("Lentil soup");
+    const pans = gesturesOf(screen.getByTestId("plate-stage")).filter((g) => g.type === "pan");
+    expect(pans.every((g) => "block" in (g.config ?? {}))).toBe(true);
   });
 });

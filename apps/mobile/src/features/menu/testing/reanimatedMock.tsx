@@ -1,4 +1,5 @@
 import type React from "react";
+import { cloneElement } from "react";
 
 /**
  * Minimal stand-ins for react-native-reanimated / react-native-worklets in jest (the real mocks need
@@ -39,12 +40,21 @@ export const workletsModule = {
   runOnJS: (fn: unknown) => fn,
 };
 
-/** Gesture handler: the root view is a plain view, detectors render their child, gestures are inert. */
+/**
+ * Gesture handler: the root view is a plain view and gestures never fire on their own. A detector
+ * hands its gesture to its child as the `testGesture` prop, so a test can drive the callbacks
+ * (see `./gestures`).
+ */
 export const gestureHandlerModule = {
   GestureHandlerRootView: View,
   ScrollView: ({ onGestureUpdate_CAN_CAUSE_INFINITE_RERENDER: _ignored, ...props }: ScrollViewProps & { onGestureUpdate_CAN_CAUSE_INFINITE_RERENDER?: unknown }) => (
     <ScrollView {...props} />
   ),
-  GestureDetector: ({ children }: { children: React.ReactNode }) => children,
-  usePanGesture: (config: object) => ({ config }),
+  GestureDetector: ({ children, gesture }: { children: React.ReactElement; gesture: unknown }) =>
+    cloneElement(children as React.ReactElement<{ testGesture?: unknown }>, { testGesture: gesture }),
+  usePanGesture: (config: object) => ({ type: "pan", config }),
+  useTapGesture: (config: object) => ({ type: "tap", config }),
+  useCompetingGestures: (...gestures: unknown[]) => ({ type: "competing", gestures }),
+  useExclusiveGestures: (...gestures: unknown[]) => ({ type: "exclusive", gestures }),
+  useSimultaneousGestures: (...gestures: unknown[]) => ({ type: "simultaneous", gestures }),
 };
