@@ -62,7 +62,7 @@
 - [ ] **Step 1: Write the failing tests.**
   - Filters: allergens (transitive), kid mode, meal, `maxMinutes`, and the occasion.
   - `exclude` is honoured until it would empty the pool. Then the cycle restarts: exclude is ignored and the warning `repeats_allowed` is set.
-  - Relaxation order: time → occasion → recent, with `relaxed` reported.
+  - Relaxation order: recent → time → occasion, with `relaxed` reported.
   - Servings equal the household size; the shopping list subtracts the pantry.
   - Determinism with an injected rng.
   - Returns null only when nothing at all fits (for example, every recipe blocked).
