@@ -15,7 +15,7 @@ describe("buildAuthConfig", () => {
     const c = buildAuthConfig({ senderEmail: "a@b.cz", template: T });
     expect(c).toMatchObject({
       external_email_enabled: true, mailer_otp_exp: 600, mailer_otp_length: 6,
-      smtp_admin_email: "a@b.cz", smtp_sender_name: "Planeat", rate_limit_email_sent: 30,
+      smtp_admin_email: "a@b.cz", smtp_sender_name: "Raciona", rate_limit_email_sent: 30,
       mailer_templates_magic_link_content: T, mailer_templates_email_change_content: T,
       // a new email user (signInWithOtp creating the account) gets the confirmation template: a code too
       mailer_templates_confirmation_content: T,

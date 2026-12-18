@@ -18,10 +18,11 @@ function svg({ scale = 1, background = null, circle = null, mono = false }) {
   const bg = background ? `<rect width="1024" height="1024" fill="${background}"/>` : "";
   const disc = circle ? `<circle cx="512" cy="512" r="${circle.r}" fill="${circle.fill}"/>` : "";
   const body = mono
-    ? // Monochrome (Android themed icons use alpha only): the plate with the rim and a basil sprig cut out.
-      `<mask id="m"><circle cx="512" cy="512" r="330" fill="#fff"/><circle cx="512" cy="512" r="292" fill="none" stroke="#000" stroke-width="16"/>
-       <g transform="translate(512 520) scale(2.2) rotate(-20)"><ellipse cx="-30" cy="0" rx="44" ry="20" transform="rotate(-24 -30 0)" fill="#000"/>
-       <ellipse cx="30" cy="-4" rx="44" ry="20" transform="rotate(20 30 -4)" fill="#000"/></g></mask>
+    ? // Monochrome (Android themed icons use alpha only): the plate with the three macro arcs cut out.
+      `<mask id="m"><circle cx="512" cy="512" r="330" fill="#fff"/>
+       <g transform="translate(512 512) scale(1.1) translate(-512 -512)" fill="none" stroke="#000" stroke-width="64" stroke-linecap="round">
+       <path d="M333.9 357.2 A236 236 0 0 1 743.7 467.0"/><path d="M743.7 557.0 A236 236 0 0 1 475.1 745.1"/>
+       <path d="M390.5 714.3 A236 236 0 0 1 288.9 435.2"/></g></mask>
        <rect width="1024" height="1024" fill="#fff" mask="url(#m)"/>`
     : inner;
   return Buffer.from(

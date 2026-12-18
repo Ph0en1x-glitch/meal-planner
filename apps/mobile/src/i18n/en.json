@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Weekly Menu",
+    "appName": "Raciona",
     "loading": "Loading…",
     "retry": "Try again",
     "cancel": "Cancel",
@@ -246,7 +246,7 @@
       "share": "Share",
       "copy": "Copy",
       "copied": "Copied",
-      "shareMessage": "Join our family in Weekly Menu with the code {{code}}",
+      "shareMessage": "Join our family in Raciona with the code {{code}}",
       "error": "Couldn't create a code. Try again.",
       "accountPending": "Your account is still being saved. Try again in a moment."
     },
@@ -292,7 +292,7 @@
     },
     "about": {
       "title": "About the app",
-      "body": "Weekly Menu plans a week of meals for your household and builds one shopping list.",
+      "body": "Raciona plans a week of meals for your household and builds one shopping list.",
       "dataTitle": "Data",
       "off": "Data from Open Food Facts (ODbL)",
       "offBody": "Product names and allergen data come from Open Food Facts, an open database of food products made by volunteers.",
@@ -618,7 +618,7 @@
   "feedback": {
     "row": "Questions and suggestions",
     "rowHint": "Write to the developer",
-    "subject": "Planeat — question or suggestion",
+    "subject": "Raciona — question or suggestion",
     "infoTitle": "Service information",
     "fallbackTitle": "Couldn't open your mail app",
     "fallbackBody": "Write to us at this address:",

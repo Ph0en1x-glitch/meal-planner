@@ -17,7 +17,7 @@ if (process.env.EAS_BUILD && !process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY) {
  */
 const projectId: string | null = process.env.EAS_PROJECT_ID || (easProject as { projectId: string | null }).projectId;
 const config: ExpoConfig = {
-  name: "Meal Planner",
+  name: "Raciona",
   slug: "meal-planner",
   owner: "phoenixincs-team",
   scheme: "mealplanner",

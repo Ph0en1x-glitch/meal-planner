@@ -1,4 +1,6 @@
-# Meal Planner
+# Raciona
+
+Raciona — сбалансированный рацион на неделю для всей семьи: меню, остатки и один список покупок. / A balanced weekly ration for the family: meals, leftovers and one shopping list.
 
 ## Мобильное приложение / Mobile app
 

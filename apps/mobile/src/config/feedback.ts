@@ -2,7 +2,7 @@
 export const FEEDBACK_EMAIL = "phoenix.it.contact@gmail.com";
 
 export type FeedbackInfo = {
-  /** The localized subject («Planeat — вопрос или предложение»). */
+  /** The localized subject («Raciona — вопрос или предложение»). */
   subject: string;
   /** The localized title of the service block («Служебная информация»). */
   infoTitle: string;

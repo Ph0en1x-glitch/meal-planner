@@ -4,13 +4,13 @@
   <div style="max-width:420px;margin:0 auto">
     {{ $l := "" }}{{ with .Data }}{{ with .lang }}{{ $l = . }}{{ end }}{{ end }}
     {{ if eq $l "ru" }}
-    <h2 style="margin:0 0 12px">Planeat: код входа</h2>
+    <h2 style="margin:0 0 12px">Raciona: код входа</h2>
     <p>Введите этот код в приложении:</p>
     {{ else if eq $l "cs" }}
-    <h2 style="margin:0 0 12px">Planeat: přihlašovací kód</h2>
+    <h2 style="margin:0 0 12px">Raciona: přihlašovací kód</h2>
     <p>Zadejte tento kód v aplikaci:</p>
     {{ else }}
-    <h2 style="margin:0 0 12px">Planeat: login code</h2>
+    <h2 style="margin:0 0 12px">Raciona: login code</h2>
     <p>Enter this code in the app:</p>
     {{ end }}
     <p style="font-size:32px;letter-spacing:8px;font-weight:700;margin:16px 0">{{ .Token }}</p>
